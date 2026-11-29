@@ -1,0 +1,7 @@
+{
+  "realm_import": "Transient512MiOOM; new import only raised to2Gi and completed, other Keycloak realms untouched",
+  "registry_UI": "Arbitrary UID cannot rewrite image-ownedindex.html; init copies same-image assets into writable128Mi emptyDir, no anyuid/root grant",
+  "API": "Controlled pod-template annotation reinitializes OIDC after successful realm import, no client test",
+  "tests_run": 0,
+  "application_payloads_sent": 0
+}

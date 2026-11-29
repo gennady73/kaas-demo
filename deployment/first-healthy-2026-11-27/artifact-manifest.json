@@ -1,0 +1,13 @@
+{
+  "C5_source_commit": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+  "files": {
+    "README.md": "745066419e04a296900fce73c42b2f56851ef70712203fa2777c18e63b8856d9",
+    "execution-status.json": "f746daa6d6583c8793d8a762a4cfe09756f66c2e29f526e3ee7fb80ad3eea7ef",
+    "intent.json": "ac316e9318da2b7d2e6bf45611c0b546f9a5333476fde2a4c5cb29ba51cd7fdb",
+    "operator.yaml": "e5ea30bd0241402c9b8354b90fba33ac3c882bb97f6460842e627d215c3253ff",
+    "postgres.yaml": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+    "realm.yaml": "ad8b28185f4df450296d3eb920a2464bcd28b6bf711824d3e07cd019aa0aefc5",
+    "registration.yaml": "635780f5d1684ac5b78c65e56506b008df482efe14bfc45a3d22aadc621e138b",
+    "registry.yaml": "edb4c41d31ee7696ae674f3f96fdd8e1dedc0d913e1df07a7409417e6412efff"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "AUTHORIZED_FIRST_HEALTHY_DEPLOYMENT_PENDING_SANDBOX_CONNECTIVITY",
+  "authority": "User2026-11-27: configure existing Keycloak and deploy selected solution/prerequisites, no tests/topic data",
+  "deployment_authorized": true,
+  "tests_authorized": false,
+  "application_topic_data_authorized": false,
+  "external_notifications_enabled": false,
+  "four_client_Jobs": "MUST_REMAIN_SUSPENDED",
+  "Gravitino": "CANCELLED",
+  "selected_components": {
+    "Kafka": "Existing3broker TLS/SCRAM/simpleACL service preserved",
+    "GitOps": "Existing operator/ArgoCD/manual source-pinned applications retained",
+    "Keycloak": "Reuse existing server/keycloak/keycloak; isolated kaas-c5-poc realm and registry clients/roles only; existing master/sso/OpenShift OAuth untouched",
+    "Registry": "Pinned Apicurio3.3.4-r1 API/UI with TLS routes",
+    "Database": "New dedicated PostgreSQL16 TLS/verify-full,10Gi gp3-csi",
+    "Monitoring": "Existing collection-only pipeline; no external delivery",
+    "CruiseControl": "Deploy candidate rebalancing service if current schema supports it; no KafkaRebalance/automatic rebalance",
+    "Test_components": "Do not run AUTH, R2, xk6, smoke, soak or negative probes; no producer/consumer data"
+  },
+  "source_pins": {
+    "C5resources": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+    "Kafka_current": "38ff7de3db7094c9b9661b2683544e556dd4f5ad",
+    "tenants": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+    "AUTH_inactive": "96b046d44a671b2d2aaaa77cdc0aa035e9a4b644"
+  },
+  "initial_health_acceptance": [
+    "Selected operator CSV Succeeded and controller Deployment Available",
+    "Keycloak Ready and new RealmImport done",
+    "Registry PostgreSQL PVC Bound/deployment Available; API/UI Ready",
+    "Routes admitted and GitOps Apps manual Synced/Healthy",
+    "Kafka Ready after any required broker rollout; CruiseControl Ready if enabled",
+    "Existing4testJobs suspended/active0; external notifications unchanged/disabled"
+  ],
+  "not_acceptance_tests": [
+    "No functional user-login/token/permission/schema-write test",
+    "No topic produce/consume or load/recovery/security qualification",
+    "Normal component startup/readiness/DB-initialization and broker internal telemetry are service operation, not application payload tests"
+  ],
+  "new_resource_estimate": {
+    "C5_steady_requests": "950mCPU/1152Mi",
+    "C5_limits": "3CPU/2816Mi",
+    "realm_import_transient_requests": "100mCPU/256Mi",
+    "DB_storage": "10Gi gp3-csi",
+    "CruiseControl_proposed_requests": "100mCPU/512Mi",
+    "CruiseControl_proposed_limits": "500mCPU/768Mi"
+  }
+}

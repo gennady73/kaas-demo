@@ -1,0 +1,8 @@
+{
+  "status": "DEPLOYMENT_IN_PROGRESS_CONNECTIVITY_RESTORED_2026_11_29",
+  "operator_database_API_UI": "Present/Ready; UIstartupconfigurationpermissionfix prepared",
+  "Keycloak_realm_import": "Done",
+  "CruiseControl": "GitOps sourcea6abc43 rollout in progress",
+  "tests_run": 0,
+  "application_topic_data_sent": 0
+}
