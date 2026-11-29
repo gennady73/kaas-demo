@@ -1,5 +1,7 @@
 # First healthy solution deployment — no data tests
 
+**2026-11-29 execution update:** connectivity restored; operator/database/registry deployed and isolated Keycloak import completed. Startup corrections are recorded in startup-corrections.json. Registry application source uses registry/ for writable arbitrary-UID UI assets. Initial registration.yaml is bootstrap-only; subsequent source-pin patches are captured in live execution receipts. No tests or application-topic payloads run.
+
 **User authorized deployment and sandbox Keycloak configuration on2026-11-27. Tests and application-topic payloads remain prohibited.** This is an operational milestone, not R3 qualification or production acceptance. Old no-deployment flags in historical preparation packages describe their original scope; this explicit deployment instruction supersedes those holds only for the selected installation below.
 
 ## Selected result
@@ -22,6 +24,6 @@ C6 latest chat/handoff was reviewed: the November27 update accepts owner-only R3
 
 No xk6, smoke, AUTH, producer/consumer, schema-write, recovery or security probes run in this milestone. Standard installed readiness/liveness checks and configuration/import/database-initialization jobs are required service startup, not user-data tests. No automatic prune or PVC deletion. Existing R1/R2/R3 evidence retained; no baseline tests are repeated.
 
-## Current blocker
+## Historical2026-11-27 connectivity blocker (superseded)
 
 The first authenticated CLI identity discovery timed out before returning identity or performing any mutation. Two independent direct TCP/TLS connection attempts to the API also timed out before authentication. No credential-expiry claim follows. The user was asked to restore the sandbox or supply its replacement API URL; no additional approval is required for this already authorized deployment. Work must resume from identity discovery when connectivity returns. No resources, realm or Jobs have been changed in this attempt.

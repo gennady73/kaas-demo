@@ -1,13 +1,17 @@
 {
-  "C5_source_commit": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+  "baseline_C5_source_commit": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+  "overlays": "Realm memory corrected in realm.yaml;registry/ is the current registry Application source",
   "files": {
-    "README.md": "745066419e04a296900fce73c42b2f56851ef70712203fa2777c18e63b8856d9",
-    "execution-status.json": "f746daa6d6583c8793d8a762a4cfe09756f66c2e29f526e3ee7fb80ad3eea7ef",
-    "intent.json": "ac316e9318da2b7d2e6bf45611c0b546f9a5333476fde2a4c5cb29ba51cd7fdb",
+    "README.md": "989425f025d4009df6449e13e8b501005d41315245586c10375c8ed312dd580a",
+    "execution-status.json": "ca6b6a448470324087aaf58b8f57bff0acc4eaee882975a7a1f22b09dc2e9270",
+    "intent.json": "2017112974b659197c96f0e783064285a3dc68897a157e857b13c3f90399cfe0",
     "operator.yaml": "e5ea30bd0241402c9b8354b90fba33ac3c882bb97f6460842e627d215c3253ff",
     "postgres.yaml": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
-    "realm.yaml": "ad8b28185f4df450296d3eb920a2464bcd28b6bf711824d3e07cd019aa0aefc5",
+    "realm.yaml": "6e690a5b777a84216c85061abe7a83e3e8f8af1e813d0e32603cfec71485cd1b",
     "registration.yaml": "635780f5d1684ac5b78c65e56506b008df482efe14bfc45a3d22aadc621e138b",
-    "registry.yaml": "edb4c41d31ee7696ae674f3f96fdd8e1dedc0d913e1df07a7409417e6412efff"
+    "registry/kustomization.yaml": "4fe0245114630ad93c69d1c9c6d065f1a8d79aeabb30358883916a5f190d4fb5",
+    "registry/resources.yaml": "2224be66d4d91d84bd611cdfc99e86c382fd1e64648949a3a214c9577dc3ca1a",
+    "registry.yaml": "edb4c41d31ee7696ae674f3f96fdd8e1dedc0d913e1df07a7409417e6412efff",
+    "startup-corrections.json": "d3beb8a32f2ea8435745b16c03a6cbf2fe5b42eb992571dabb337cd534406153"
   }
 }
