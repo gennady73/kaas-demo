@@ -1,0 +1,11 @@
+{
+  "plan": "install-xgs2b",
+  "CSV": "apicurio-registry-3.v3.3.4-r1",
+  "operator_images": [
+    "registry.redhat.io/apicurio/apicurio-registry-rhel9-operator@sha256:eac1d0ef4d709e6c27849a42e13d3bf5bae97c0a21d7cbd62dc94ed922d11008"
+  ],
+  "manifest_source": "OLM bundle-unpack ConfigMap from current initial plan",
+  "retained_CRD_UID": "fd00561b-2ac4-402e-b50c-02b5a3943bea",
+  "user_authority": "Deploy whole selected solution, no tests",
+  "unrelated_upgrades_approved": false
+}

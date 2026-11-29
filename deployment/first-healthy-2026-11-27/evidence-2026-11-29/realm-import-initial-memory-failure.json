@@ -1,0 +1,32 @@
+{
+  "spec_resources": {
+    "limits": {
+      "cpu": "500m",
+      "memory": "512Mi"
+    },
+    "requests": {
+      "cpu": "100m",
+      "memory": "256Mi"
+    }
+  },
+  "status": {
+    "conditions": [
+      {
+        "message": "",
+        "status": "False",
+        "type": "Done"
+      },
+      {
+        "message": "",
+        "status": "False",
+        "type": "Started"
+      },
+      {
+        "message": "Import Job failed",
+        "status": "True",
+        "type": "HasErrors"
+      }
+    ]
+  },
+  "correction": "Only new isolated realm import:512Mi limit OOM;increase transient job limit2Gi,retain same realm/bootstrapSecret;replace new import CR/job,not existing Keycloak or other realms"
+}

@@ -1,0 +1,59 @@
+{
+  "pods": [
+    {
+      "name": "prometheus-operator-7f8c7c8654-5c2h8",
+      "phase": "Running",
+      "Ready": true
+    },
+    {
+      "name": "prometheus-user-workload-0",
+      "phase": "Running",
+      "Ready": true
+    },
+    {
+      "name": "prometheus-user-workload-1",
+      "phase": "Running",
+      "Ready": true
+    },
+    {
+      "name": "thanos-ruler-user-workload-0",
+      "phase": "Running",
+      "Ready": true
+    },
+    {
+      "name": "thanos-ruler-user-workload-1",
+      "phase": "Running",
+      "Ready": true
+    }
+  ],
+  "PVC": [
+    {
+      "name": "prometheus-user-workload-db-prometheus-user-workload-0",
+      "phase": "Bound",
+      "capacity": {
+        "storage": "10Gi"
+      }
+    },
+    {
+      "name": "prometheus-user-workload-db-prometheus-user-workload-1",
+      "phase": "Bound",
+      "capacity": {
+        "storage": "10Gi"
+      }
+    },
+    {
+      "name": "thanos-ruler-user-workload-data-thanos-ruler-user-workload-0",
+      "phase": "Bound",
+      "capacity": {
+        "storage": "2Gi"
+      }
+    },
+    {
+      "name": "thanos-ruler-user-workload-data-thanos-ruler-user-workload-1",
+      "phase": "Bound",
+      "capacity": {
+        "storage": "2Gi"
+      }
+    }
+  ]
+}

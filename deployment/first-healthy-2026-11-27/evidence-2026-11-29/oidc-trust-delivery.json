@@ -1,0 +1,33 @@
+{
+  "verified_TLS_hostname": "sso.apps.ocp.rddgh.sandbox3088.opentlc.com",
+  "public_root_only": true,
+  "private_Keycloak_key_accessed": false,
+  "chain_certificates": 3,
+  "peer_issuer": [
+    [
+      [
+        "countryName",
+        "AT"
+      ]
+    ],
+    [
+      [
+        "organizationName",
+        "ZeroSSL GmbH"
+      ]
+    ],
+    [
+      [
+        "commonName",
+        "ZeroSSL RSA DV SSL CA 2"
+      ]
+    ]
+  ],
+  "peer_notAfter": "Feb 15 23:59:59 2027 GMT",
+  "secret": "kaas-c5-registry/registry-oidc-trust",
+  "keys": [
+    "ca.p12",
+    "ca.password"
+  ],
+  "values_saved_locally": false
+}

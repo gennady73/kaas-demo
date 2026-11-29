@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "name": "kaas-c5-poc-import",
+    "generation": 1,
+    "uid": "72e87011-4ff2-47b7-bc27-7aa1d7f5808d"
+  },
+  "resources": {
+    "limits": {
+      "cpu": "1",
+      "memory": "2Gi"
+    },
+    "requests": {
+      "cpu": "250m",
+      "memory": "512Mi"
+    }
+  },
+  "status": {
+    "conditions": [
+      {
+        "message": "",
+        "status": "True",
+        "type": "Done"
+      },
+      {
+        "message": "",
+        "status": "False",
+        "type": "Started"
+      },
+      {
+        "message": "",
+        "status": "False",
+        "type": "HasErrors"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "issuer": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc",
+  "authorization_endpoint": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc/protocol/openid-connect/auth",
+  "jwks_uri": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc/protocol/openid-connect/certs",
+  "TLS_verified": true,
+  "tenant_authentication_test": false
+}

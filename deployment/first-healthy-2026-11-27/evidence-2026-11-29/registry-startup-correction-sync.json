@@ -1,0 +1,8 @@
+{
+  "source_commit": "2c61b31f717f64a37ff284c091607c6e6f11b2e7",
+  "path": "deployment/first-healthy-2026-11-27/registry",
+  "manual_sync": true,
+  "prune": false,
+  "change": "Writable same-image UI assets;API realm-ready reinitialization",
+  "tests_run": 0
+}

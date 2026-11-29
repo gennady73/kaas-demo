@@ -1,5 +1,5 @@
 {
-  "status": "AUTHORIZED_DEPLOYMENT_IN_PROGRESS_2026_11_29",
+  "status": "FIRST_HEALTHY_DEPLOYMENT_OBSERVED_2026_11_29",
   "authority": "User2026-11-27: configure existing Keycloak and deploy selected solution/prerequisites, no tests/topic data",
   "deployment_authorized": true,
   "tests_authorized": false,
@@ -45,5 +45,38 @@
     "CruiseControl_proposed_limits": "500mCPU/768Mi"
   },
   "runtime_corrections": "startup-corrections.json",
-  "realm_import_actual_limit": "2Gi transient after observed512MiOOM"
+  "realm_import_actual_limit": "2Gi transient after observed512MiOOM",
+  "actual_application_source_pins": {
+    "kaas-demo-kafka": {
+      "path": "environments/dev/kafka",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "a6abc438f42d4b23476b9e7fd16f253217b19406"
+    },
+    "kaas-sbx-tenants-a": {
+      "path": "environments/sandbox-tenants/a",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+    },
+    "kaas-sbx-tenants-b": {
+      "path": "environments/sandbox-tenants/b",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+    },
+    "kaas-c5-operator": {
+      "path": "governance/c5-registry/rendered/operator",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+    },
+    "kaas-c5-postgres": {
+      "path": "governance/c5-registry/rendered/postgres",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+    },
+    "kaas-c5-registry": {
+      "path": "deployment/first-healthy-2026-11-27/registry",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7"
+    }
+  },
+  "results": "evidence-2026-11-29/final-summary.json"
 }

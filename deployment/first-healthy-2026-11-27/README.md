@@ -1,29 +1,50 @@
-# First healthy solution deployment — no data tests
+# First healthy sandbox deployment —29November2026
 
-**2026-11-29 execution update:** connectivity restored; operator/database/registry deployed and isolated Keycloak import completed. Startup corrections are recorded in startup-corrections.json. Registry application source uses registry/ for writable arbitrary-UID UI assets. Initial registration.yaml is bootstrap-only; subsequent source-pin patches are captured in live execution receipts. No tests or application-topic payloads run.
+**COMPLETE for the selected first-deployment milestone.** Final readiness was observed on29November2026 at13:40UTC (15:40Asia/Jerusalem). No data tests or application-topic messages were run. This is live component/deployment health, not functional, isolation, capacity, recovery or production qualification.
 
-**User authorized deployment and sandbox Keycloak configuration on2026-11-27. Tests and application-topic payloads remain prohibited.** This is an operational milestone, not R3 qualification or production acceptance. Old no-deployment flags in historical preparation packages describe their original scope; this explicit deployment instruction supersedes those holds only for the selected installation below.
+| Component | Observed result |
+| --- | --- |
+| Kafka |4.2.0, generation3 fully reconciled,3broker Pods Ready |
+| Cruise Control | Deployment Available,1Ready Pod; no KafkaRebalance created |
+| Keycloak | Existing server Ready; isolated kaas-c5-poc realm import Done; verified-TLS issuer discovery available |
+| Schema Registry | Apicurio3.3.4-r1 operator Succeeded/Available; API/UI Ready; Registry CR generation2 Ready |
+| Database | Dedicated PostgreSQL16 Available;10Gi gp3-csi PVC Bound; configured JDBC verify-full TLS |
+| Routes | Registry API and UI admitted with edge TLS |
+| GitOps | ArgoCD Available; all6checked Kafka/tenant/C5Applications Synced/Healthy, automatic sync absent |
+| Monitoring | Existing user-workload monitoring5Pods Ready; collection retained |
+| Test controls |4existingclientJobs suspended/active0; no AUTH/xk6/smoke/producer/consumer tests |
+| Notifications | Main Alertmanager external integration count0; no route/config change or notification send |
 
-## Selected result
+Registry UI: https://kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com
 
-Reuse existing3brokerKafka/tenants, ArgoCD and collection-only monitoring. Deploy the prepared Apicurio3.3.4-r1 operator/API/UI and dedicated PostgreSQL16 TLS database with10Gi gp3-csi PVC. Configure only new Keycloak realm kaas-c5-poc, its registry clients, roles and initial namespace-local credentials on the existing Keycloak server. Preserve master/sso, existing OpenShift login/federation and current Kafka TLS/SCRAM/simpleACL clients. Gravitino is cancelled. Cruise Control is the remaining solution candidate to deploy without starting a rebalance after the installed schema/live profile are available; any broker change remains GitOps-published/manual-sync.
+Registry API: https://kaas-c5-registry-api.apps.ocp.rddgh.sandbox3088.opentlc.com
 
-C6 latest chat/handoff was reviewed: the November27 update accepts owner-only R3-01/offline auditor scope and describes remaining security cases. It does not establish a deployed Kafka OAuth/Keycloak authorizer migration. C5's prepared registry realm is the concrete applicable integration; do not break existing Kafka ACLs or OpenShift login while trying to complete unrelated future security qualification.
+Keycloak issuer: https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc
 
-## Prepared artifacts and order
+## What changed
 
-`intent.json` records deployment authority, source pins, resources, exclusions and health acceptance. C5 operator/postgres/registry/realm YAML copies are byte-exact from published d8dac192d30a98c1ad7c3a1e9c077b8dea85c248. `registration.yaml` retains manual pinned applications and scoped namespace RBAC. It deliberately omits the realm Application: an authorized administrator performs the one-shot Git-versioned realm import without granting the shared Argo controller namespace-admin-level realm-import/Secret authority.
+Installed only the initial pinned Apicurio3.3.4-r1 plan after inspecting its current unpacked bundle CSV and exact operator digest. The matching retained CRD was preserved/adopted by OLM without deletion. No Kafka/GitOps/Keycloak upgrades were approved. New registry namespace, manual source-pinned Applications/RBAC, isolated database, verified public issuer-CA truststore and namespace-local credentials were provisioned. Existing Keycloak master/sso/OpenShift OAuth and Kafka SCRAM/simpleACL configurations were preserved.
 
-1. Establish current verified-TLS sandbox identity; preserve four suspended client Jobs. Inspect current Keycloak/operator/namespace/collisions and resource availability; reuse existing healthy components rather than reinstalling them.
-2. Create the isolated registry namespace/manual Argo projects/apps/RBAC. Generate new distinct registry DB password and realm bootstrap credentials in memory, store only namespace-local Kubernetes Secrets; never reuse the Keycloak DB password or publish secrets.
-3. Manually sync pinned operator resources. Review/approve only the initial3.3.4-r1 InstallPlan, preserving unrelated Kafka/GitOps upgrades. Preserve retained CRD/schema/data; inspect stale ownership before any narrowly scoped metadata adoption, never delete a CRD as an installation shortcut.
-4. Build registry OIDC trust from the verified public issuer CA chain, not Keycloak private keys; create PKCS12/password Secret in the registry namespace. Invoke the administrator's one-shot isolated realm import. Wait for import completion/Keycloak Ready; no user login/token/permission test.
-5. Manually sync PostgreSQL/service-ca configuration; observe PVC Bound and Deployment Available, resolving startup/configuration errors within this isolated deployment. Then sync registry/API/UI/routes and wait for component readiness/admitted Routes/Argo Healthy. Registry-to-database verify-full and IdP trust remain configured; edge TLS/backend HTTP follows the existing PoC design.
-6. Enable the selected Cruise Control deployment through a reviewed GitOps Kafka change if absent, using installed CRD fields and a small resource envelope. Observe orderly Kafka rollout and service readiness, without creating KafkaRebalance or generating application records. Ordinary broker internal metadata/telemetry is not an application payload test.
-7. Capture final readiness/component versions/source pins/PVC/Routes and verify four client Jobs remain suspended/active0. Keep external alert delivery disabled. Save concrete remaining deployment failures; do not relabel them as qualification tests or claim healthy without observed status.
+Imported realm kaas-c5-poc, clients c5-registry-api/c5-registry-ui/c5-registry-publisher and roles sr-admin/sr-developer/sr-readonly, with initial c5-admin/writer/reader/denied fixture accounts. This is configuration evidence from the successful import and issuer discovery; no account login/token/permission test was performed. Administrative password references remain in keycloak/kaas-c5-realm-bootstrap; registry DB and OIDC trust Secrets stay inkaas-c5-registry. No passwords, tokens, private keys or credential hashes are in this result. Registry SSO does not change the Kafka listener to OAuth.
 
-No xk6, smoke, AUTH, producer/consumer, schema-write, recovery or security probes run in this milestone. Standard installed readiness/liveness checks and configuration/import/database-initialization jobs are required service startup, not user-data tests. No automatic prune or PVC deletion. Existing R1/R2/R3 evidence retained; no baseline tests are repeated.
+Cruise Control was enabled through GitOps sourcea6abc438f42d4b23476b9e7fd16f253217b19406. The broker rollout completed with all3Ready and aReadyCruiseControlPod; no rebalance or application-data workload was started. Normal broker metadata/component telemetry, including Cruise Control internal metrics, remains ordinary service operation.
 
-## Historical2026-11-27 connectivity blocker (superseded)
+## Startup errors fixed during deployment
 
-The first authenticated CLI identity discovery timed out before returning identity or performing any mutation. Two independent direct TCP/TLS connection attempts to the API also timed out before authentication. No credential-expiry claim follows. The user was asked to restore the sandbox or supply its replacement API URL; no additional approval is required for this already authorized deployment. Work must resume from identity discovery when connectivity returns. No resources, realm or Jobs have been changed in this attempt.
+1. Keycloak's import job exceeded its initial512Mi memory limit. Only the newly created isolated import was recreated with250mCPU/512Mi requests and1CPU/2Gi transient limits. The same bootstrap Secret/realm was retained; import completed. Existing Keycloak/database/other realms were not recreated.
+2. Registry UI startup could not rewrite its image-ownedindex.html under the arbitrary OpenShift UID. A small init container using the exact same UI image now copies assets into a128Mi emptyDir, mounted writable for configuration. The new UI logs show Config Complete/Nginx started with the permission error gone. All new registry Pods are admitted asrestricted-v2; no root/anyuid permission was added.
+3. The API was reconciled once after the realm became available so its OIDC configuration initialized without the earlier realm-not-found startup warning. The finalAPI/UI source is2c61b31f717f64a37ff284c091607c6e6f11b2e7 atdeployment/first-healthy-2026-11-27/registry. Vendor unrecognized/deprecated configuration warnings remain informational; deployment and OIDC discovery are healthy. User login/schema/API authorization behavior remains untested as requested.
+
+## Reproducibility and source pins
+
+- Kafka Application:a6abc438f42d4b23476b9e7fd16f253217b19406.
+- Registry Application:2c61b31f717f64a37ff284c091607c6e6f11b2e7, registry/ subdirectory below this package.
+- Registry operator/database Applications:d8dac192d30a98c1ad7c3a1e9c077b8dea85c248.
+- Tenant Applications:3211df93ae40d7d6f47c6334966ae6d1f658fee7.
+- Realm import: administrator-applied realm.yaml here, with documented transient-memory correction. No broad Argo realm-import grant was introduced.
+
+registration.yaml is the initial namespace/project/manual-Application bootstrap. registry-startup-correction-sync receipt and final-summary record the later authoritative registry source/path; do not use the bootstrap's older pin to roll back the UI fix. Existing Applications were manually synced without pruning. No active test/soak package or AUTH candidate was enabled. Gravitino is cancelled, with no new catalog requirement.
+
+See evidence-2026-11-29/final-summary.json and linked sanitized receipts for actual status/generation/image/pin/PVC/Route/security observations. Discovery/login checks in the executed scripts are administration and installed readiness checks; no qualification test suite ran. Credentials were handled in a memory-only verified-TLS session (now closed) and persisted only as intended namespace-local Kubernetes Secrets. No recurring automation was created.
+
+The deployment is ready for user inspection. Further tests require a subsequent explicit instruction. No additional preparation/review campaign is imposed by this result.

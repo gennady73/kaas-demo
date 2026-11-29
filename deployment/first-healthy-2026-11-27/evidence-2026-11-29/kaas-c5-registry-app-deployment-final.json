@@ -1,0 +1,46 @@
+{
+  "name": "kaas-c5-registry-app-deployment",
+  "namespace": "kaas-c5-registry",
+  "generation": 2,
+  "status": {
+    "availableReplicas": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T13:35:55Z",
+        "lastUpdateTime": "2026-11-29T13:35:55Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-11-29T13:35:21Z",
+        "lastUpdateTime": "2026-11-29T13:38:42Z",
+        "message": "ReplicaSet \"kaas-c5-registry-app-deployment-79cb6cd67b\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      }
+    ],
+    "observedGeneration": 2,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "updatedReplicas": 1
+  },
+  "pod_resources": [
+    {
+      "name": "apicurio-registry-app",
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "500m",
+          "memory": "512Mi"
+        }
+      },
+      "image": "registry.redhat.io/apicurio/apicurio-registry-rhel9@sha256:73a58499f0c827ecb958de02753962ab951ddc39bfa3c17f692fed8cded3f4b5"
+    }
+  ]
+}

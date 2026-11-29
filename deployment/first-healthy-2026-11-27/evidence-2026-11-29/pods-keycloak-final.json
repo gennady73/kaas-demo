@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "name": "kaas-c5-poc-import-rp7sx",
+      "phase": "Succeeded",
+      "Ready": false,
+      "containerStatuses": [
+        {
+          "name": "keycloak",
+          "ready": false,
+          "restartCount": 0,
+          "imageID": "registry.redhat.io/rhbk/keycloak-rhel9@sha256:1ee7d1a8b5be8549bf91f377ffc46b5bd8a979dc977ce09698d09e2887649fbd"
+        }
+      ],
+      "initContainers": []
+    },
+    {
+      "name": "keycloak-0",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "keycloak",
+          "ready": true,
+          "restartCount": 14,
+          "imageID": "registry.redhat.io/rhbk/keycloak-rhel9@sha256:1ee7d1a8b5be8549bf91f377ffc46b5bd8a979dc977ce09698d09e2887649fbd"
+        }
+      ],
+      "initContainers": []
+    },
+    {
+      "name": "keycloak-pgsql-7546c6dd9d-mkn5j",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "pgsql",
+          "ready": true,
+          "restartCount": 2,
+          "imageID": "registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e"
+        }
+      ],
+      "initContainers": []
+    },
+    {
+      "name": "rhbk-operator-6cccd54f6-99tl6",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "rhbk-operator",
+          "ready": true,
+          "restartCount": 4,
+          "imageID": "registry.redhat.io/rhbk/keycloak-rhel9-operator@sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9"
+        }
+      ],
+      "initContainers": []
+    }
+  ]
+}

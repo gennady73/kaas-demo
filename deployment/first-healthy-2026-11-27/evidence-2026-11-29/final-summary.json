@@ -1,0 +1,163 @@
+{
+  "observed_UTC": "2026-11-29T13:39:36.330032+00:00",
+  "tests_run": 0,
+  "application_topic_payloads_sent": 0,
+  "rebalance_requested": false,
+  "Gravitino": "CANCELLED",
+  "components": {
+    "Kafka": {
+      "Ready": true,
+      "version": "4.2.0",
+      "generation": 3,
+      "CruiseControl_configured": true
+    },
+    "kaas-dev-cruise-control": {
+      "Available": true,
+      "replicas": 1,
+      "images": [
+        "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+      ]
+    },
+    "registry-postgres": {
+      "Available": true,
+      "replicas": 1,
+      "images": [
+        "registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e"
+      ]
+    },
+    "apicurio-registry-operator-v3.3.4-r1": {
+      "Available": true,
+      "replicas": 1,
+      "images": [
+        "registry.redhat.io/apicurio/apicurio-registry-rhel9-operator@sha256:eac1d0ef4d709e6c27849a42e13d3bf5bae97c0a21d7cbd62dc94ed922d11008"
+      ]
+    },
+    "kaas-c5-registry-app-deployment": {
+      "Available": true,
+      "replicas": 1,
+      "images": [
+        "registry.redhat.io/apicurio/apicurio-registry-rhel9@sha256:73a58499f0c827ecb958de02753962ab951ddc39bfa3c17f692fed8cded3f4b5"
+      ]
+    },
+    "kaas-c5-registry-ui-deployment": {
+      "Available": true,
+      "replicas": 1,
+      "images": [
+        "registry.redhat.io/apicurio/apicurio-registry-ui-rhel9@sha256:6ff4b3a98498d8acd4249b8cf5e11926a86e7fe5969d13531255ec11d34e10fa"
+      ]
+    },
+    "Keycloak": {
+      "Ready": true,
+      "isolated_realm": "kaas-c5-poc",
+      "RealmImport_Done": true,
+      "original_sso_realm_preserved": true,
+      "issuer_discovery_available": true
+    },
+    "ArgoCD": {
+      "Available": true
+    },
+    "Monitoring": {
+      "namespace": "openshift-user-workload-monitoring",
+      "Ready_pods": 5,
+      "external_delivery": "No change;disabled"
+    },
+    "Registry_security": {
+      "actual_SCC": "restricted-v2",
+      "root_or_anyuid_grant_added": false
+    }
+  },
+  "applications": {
+    "kaas-demo-kafka": {
+      "source": {
+        "path": "environments/dev/kafka",
+        "repoURL": "https://github.com/gennady73/kaas-demo.git",
+        "targetRevision": "a6abc438f42d4b23476b9e7fd16f253217b19406"
+      },
+      "health": "Healthy",
+      "sync": "Synced",
+      "automatic_sync": false
+    },
+    "kaas-sbx-tenants-a": {
+      "source": {
+        "path": "environments/sandbox-tenants/a",
+        "repoURL": "https://github.com/gennady73/kaas-demo.git",
+        "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+      },
+      "health": "Healthy",
+      "sync": "Synced",
+      "automatic_sync": false
+    },
+    "kaas-sbx-tenants-b": {
+      "source": {
+        "path": "environments/sandbox-tenants/b",
+        "repoURL": "https://github.com/gennady73/kaas-demo.git",
+        "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+      },
+      "health": "Healthy",
+      "sync": "Synced",
+      "automatic_sync": false
+    },
+    "kaas-c5-operator": {
+      "source": {
+        "path": "governance/c5-registry/rendered/operator",
+        "repoURL": "https://github.com/gennady73/kaas-demo.git",
+        "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+      },
+      "health": "Healthy",
+      "sync": "Synced",
+      "automatic_sync": false
+    },
+    "kaas-c5-postgres": {
+      "source": {
+        "path": "governance/c5-registry/rendered/postgres",
+        "repoURL": "https://github.com/gennady73/kaas-demo.git",
+        "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+      },
+      "health": "Healthy",
+      "sync": "Synced",
+      "automatic_sync": false
+    },
+    "kaas-c5-registry": {
+      "source": {
+        "path": "deployment/first-healthy-2026-11-27/registry",
+        "repoURL": "https://github.com/gennady73/kaas-demo.git",
+        "targetRevision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7"
+      },
+      "health": "Healthy",
+      "sync": "Synced",
+      "automatic_sync": false
+    }
+  },
+  "PVC": [
+    {
+      "name": "registry-postgres-data",
+      "phase": "Bound",
+      "capacity": {
+        "storage": "10Gi"
+      }
+    }
+  ],
+  "Routes": [
+    {
+      "name": "kaas-c5-registry-app",
+      "host": "kaas-c5-registry-api.apps.ocp.rddgh.sandbox3088.opentlc.com",
+      "TLS": "edge",
+      "admitted": true
+    },
+    {
+      "name": "kaas-c5-registry-ui",
+      "host": "kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com",
+      "TLS": "edge",
+      "admitted": true
+    }
+  ],
+  "four_client_Jobs": "SUSPENDED_ACTIVE0",
+  "external_notifications": {
+    "base_Alertmanager_integrations": 0,
+    "configuration_changed": false,
+    "test_notifications_sent": 0
+  },
+  "scope": "Observed first healthy deployment and prerequisites, not authentication/payload/load/recovery/production qualification",
+  "status": "FIRST_HEALTHY_DEPLOYMENT_OBSERVED",
+  "completed_UTC": "2026-11-29T13:40:55.773260+00:00"
+}

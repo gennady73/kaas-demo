@@ -1,0 +1,8 @@
+{
+  "source_commit": "a6abc438f42d4b23476b9e7fd16f253217b19406",
+  "change": "resources+jvmOptions cruiseControl only",
+  "manual_sync": true,
+  "prune": false,
+  "rebalance_requested": false,
+  "application_data_producers_started": false
+}

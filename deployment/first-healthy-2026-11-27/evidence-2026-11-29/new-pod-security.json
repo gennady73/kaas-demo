@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "name": "apicurio-registry-operator-v3.3.4-r1-785d7bfbc9-pv47l",
+      "SCC": "restricted-v2",
+      "podSecurityContext": {
+        "fsGroup": 1000810000,
+        "runAsNonRoot": true,
+        "seLinuxOptions": {
+          "level": "s0:c28,c27"
+        },
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "container_UIDs": [
+        1000810000
+      ]
+    },
+    {
+      "name": "kaas-c5-registry-app-deployment-79cb6cd67b-9tdzx",
+      "SCC": "restricted-v2",
+      "podSecurityContext": {
+        "fsGroup": 1000810000,
+        "runAsNonRoot": true,
+        "seLinuxOptions": {
+          "level": "s0:c28,c27"
+        },
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "container_UIDs": [
+        1000810000
+      ]
+    },
+    {
+      "name": "kaas-c5-registry-ui-deployment-666bd547d4-lhbsz",
+      "SCC": "restricted-v2",
+      "podSecurityContext": {
+        "fsGroup": 1000810000,
+        "runAsNonRoot": true,
+        "seLinuxOptions": {
+          "level": "s0:c28,c27"
+        },
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "container_UIDs": [
+        1000810000
+      ]
+    },
+    {
+      "name": "registry-postgres-8694cb55bb-mm4fh",
+      "SCC": "restricted-v2",
+      "podSecurityContext": {
+        "fsGroup": 1000810000,
+        "runAsNonRoot": true,
+        "seLinuxOptions": {
+          "level": "s0:c28,c27"
+        },
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "container_UIDs": [
+        1000810000
+      ]
+    }
+  ]
+}

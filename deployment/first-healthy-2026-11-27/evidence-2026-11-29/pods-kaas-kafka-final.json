@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "name": "kaas-dev-cruise-control-5448bfc77b-ntjh4",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "cruise-control",
+          "ready": true,
+          "restartCount": 0,
+          "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05"
+        }
+      ],
+      "initContainers": []
+    },
+    {
+      "name": "kaas-dev-dual-role-0",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "kafka",
+          "ready": true,
+          "restartCount": 0,
+          "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05"
+        }
+      ],
+      "initContainers": []
+    },
+    {
+      "name": "kaas-dev-dual-role-1",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "kafka",
+          "ready": true,
+          "restartCount": 0,
+          "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05"
+        }
+      ],
+      "initContainers": []
+    },
+    {
+      "name": "kaas-dev-dual-role-2",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "kafka",
+          "ready": true,
+          "restartCount": 0,
+          "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05"
+        }
+      ],
+      "initContainers": []
+    },
+    {
+      "name": "kaas-dev-entity-operator-59d9d9785b-87f5q",
+      "phase": "Running",
+      "Ready": true,
+      "containerStatuses": [
+        {
+          "name": "topic-operator",
+          "ready": true,
+          "restartCount": 0,
+          "imageID": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:464727b8c5a57d58f86d3f5e5c704ed283b890951a7fa0f0f45fe039afee3f6b"
+        },
+        {
+          "name": "user-operator",
+          "ready": true,
+          "restartCount": 0,
+          "imageID": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:464727b8c5a57d58f86d3f5e5c704ed283b890951a7fa0f0f45fe039afee3f6b"
+        }
+      ],
+      "initContainers": []
+    }
+  ]
+}
