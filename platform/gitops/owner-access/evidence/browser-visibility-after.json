@@ -1,0 +1,28 @@
+{
+  "status": "APPLICATIONS_VISIBLE_AFTER_OPENSHIFT_SSO_REFRESH",
+  "observed_UTC": "2026-11-29T15:57:24.615683+00:00",
+  "source": "Direct visible DOM observation, transcribed; not an exported API response or screenshot",
+  "URL": "https://openshift-gitops-server-openshift-gitops.apps.ocp.rddgh.sandbox3088.opentlc.com/applications",
+  "version": "v3.5.6+c2b1e30",
+  "visible_names": [
+    "kaas-c5-operator",
+    "kaas-c5-postgres",
+    "kaas-c5-registry",
+    "kaas-demo-kafka",
+    "kaas-demo-monitoring-platform",
+    "kaas-demo-observability",
+    "kaas-demo-operator",
+    "kaas-sbx-tenants-a",
+    "kaas-sbx-tenants-b"
+  ],
+  "Synced_counter": 9,
+  "Healthy_counter": 9,
+  "SyncOK_counter": 9,
+  "OutOfSync_counter": 0,
+  "Degraded_counter": 0,
+  "Syncing_counter": 0,
+  "actions": "Signout then normal OpenShiftSSO login; inspect rendered page only",
+  "refreshed_JWT_or_cookies_read": false,
+  "post_refresh_UserInfo_groups_exported": false,
+  "screenshot_status": "Browser reported Unable to capture screenshot; no image saved/claimed"
+}

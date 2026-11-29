@@ -1,0 +1,9 @@
+{
+  "uid": "d70059e3-33ff-47f1-adfc-e36c0c716fca",
+  "resourceVersion": "1401883",
+  "data": {
+    "policy.csv": "g, system:cluster-admins, role:admin\ng, cluster-admins, role:admin\ng, kaas-sandbox-argocd-admins, role:admin\n",
+    "policy.default": "",
+    "scopes": "[groups]"
+  }
+}

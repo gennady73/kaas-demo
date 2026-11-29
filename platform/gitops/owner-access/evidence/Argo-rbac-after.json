@@ -1,0 +1,10 @@
+{
+  "uid": "57f4d798-6952-4032-bc83-a9670d027d16",
+  "generation": 3,
+  "rbac": {
+    "defaultPolicy": "",
+    "policy": "g, system:cluster-admins, role:admin\ng, cluster-admins, role:admin\ng, kaas-sandbox-argocd-admins, role:admin\n",
+    "scopes": "[groups]"
+  },
+  "phase": "Available"
+}

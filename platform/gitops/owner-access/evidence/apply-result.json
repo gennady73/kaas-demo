@@ -1,0 +1,108 @@
+{
+  "status": "MAPPING_APPLIED_AND_OPERATOR_CONFIG_VERIFIED",
+  "reason": null,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/apis/user.openshift.io/v1/users/~",
+      "at_UTC": "2026-11-29T15:54:46.637905+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client",
+      "at_UTC": "2026-11-29T15:54:47.208541+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-02e2e2f-r2",
+      "at_UTC": "2026-11-29T15:54:47.696413+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-351528d-r2",
+      "at_UTC": "2026-11-29T15:54:48.198063+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-05a3f2d-r2",
+      "at_UTC": "2026-11-29T15:54:48.671136+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/argoproj.io/v1beta1/namespaces/openshift-gitops/argocds/openshift-gitops",
+      "at_UTC": "2026-11-29T15:54:49.157296+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/user.openshift.io/v1/groups/kaas-sandbox-argocd-admins",
+      "at_UTC": "2026-11-29T15:54:49.624354+00:00",
+      "http": 404
+    },
+    {
+      "method": "POST",
+      "path": "/apis/user.openshift.io/v1/groups",
+      "at_UTC": "2026-11-29T15:54:50.105212+00:00",
+      "http": 201
+    },
+    {
+      "method": "PATCH",
+      "path": "/apis/argoproj.io/v1beta1/namespaces/openshift-gitops/argocds/openshift-gitops",
+      "at_UTC": "2026-11-29T15:54:50.573921+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/namespaces/openshift-gitops/configmaps/argocd-rbac-cm",
+      "at_UTC": "2026-11-29T15:54:51.071754+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/argoproj.io/v1beta1/namespaces/openshift-gitops/argocds/openshift-gitops",
+      "at_UTC": "2026-11-29T15:54:51.560791+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/user.openshift.io/v1/users/~",
+      "at_UTC": "2026-11-29T15:54:52.042841+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client",
+      "at_UTC": "2026-11-29T15:54:52.516029+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-02e2e2f-r2",
+      "at_UTC": "2026-11-29T15:54:52.999656+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-351528d-r2",
+      "at_UTC": "2026-11-29T15:54:53.461834+00:00",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-05a3f2d-r2",
+      "at_UTC": "2026-11-29T15:54:53.924765+00:00",
+      "http": 200
+    }
+  ],
+  "tests_run": 0,
+  "Jobs_modified": 0,
+  "Application_syncs": 0,
+  "default_role_broadened": false,
+  "Kubernetes_cluster_role_bindings_modified": 0,
+  "credentials_saved": false
+}

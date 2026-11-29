@@ -1,0 +1,39 @@
+{
+  "status": "APPLIED_OPERATOR_RECONCILED_AND_BROWSER_VISIBILITY_VERIFIED",
+  "date": "2026-11-29",
+  "group": "kaas-sandbox-argocd-admins",
+  "members": [
+    "admin"
+  ],
+  "Argo_role": "role:admin",
+  "managed_CR": "openshift-gitops/openshift-gitops",
+  "generated_ConfigMap": "openshift-gitops/argocd-rbac-cm",
+  "default_role": "EMPTY_UNCHANGED",
+  "existing_policy_lines": "PRESERVED",
+  "Kubernetes_cluster_role_changes": 0,
+  "direct_resource_mutations": [
+    {
+      "method": "POST",
+      "path": "/apis/user.openshift.io/v1/groups",
+      "at_UTC": "2026-11-29T15:54:50.105212+00:00",
+      "http": 201
+    },
+    {
+      "method": "PATCH",
+      "path": "/apis/argoproj.io/v1beta1/namespaces/openshift-gitops/argocds/openshift-gitops",
+      "at_UTC": "2026-11-29T15:54:50.573921+00:00",
+      "http": 200
+    }
+  ],
+  "operator_generated_RBAC_verified": true,
+  "browser_visible_Applications": 9,
+  "browser_Healthy": 9,
+  "browser_Synced": 9,
+  "tests_run": 0,
+  "Application_syncs": 0,
+  "Jobs": "ALL4SUSPENDED_ACTIVE0_RESOURCEVERSIONS_UNCHANGED",
+  "external_notifications": "NO_CHANGE_DISABLED",
+  "password_or_token_values_saved": false,
+  "evidence_limit": "Immediate existing API token groups did not yet show the new group; after SSO refresh the requested Applications visibility was directly observed. NewJWT/group claims were not decoded.",
+  "publication": "INCLUDED_IN_OWNING_COMMIT_CONFIGURATION_AND_EVIDENCE_ONLY"
+}

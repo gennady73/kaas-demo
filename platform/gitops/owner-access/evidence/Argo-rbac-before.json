@@ -1,0 +1,9 @@
+{
+  "uid": "57f4d798-6952-4032-bc83-a9670d027d16",
+  "resourceVersion": "1141405",
+  "rbac": {
+    "defaultPolicy": "",
+    "policy": "g, system:cluster-admins, role:admin\ng, cluster-admins, role:admin\n",
+    "scopes": "[groups]"
+  }
+}

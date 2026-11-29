@@ -1,0 +1,13 @@
+{
+  "apiVersion": "user.openshift.io/v1",
+  "kind": "Group",
+  "metadata": {
+    "name": "kaas-sandbox-argocd-admins",
+    "labels": {
+      "kaas.example.com/purpose": "argocd-owner-access"
+    }
+  },
+  "users": [
+    "admin"
+  ]
+}

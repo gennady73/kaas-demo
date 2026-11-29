@@ -69,6 +69,10 @@ The configured issuer is https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/real
 
 ## Argo CD reference and the supplied empty view
 
+**Access restored:** the [applied owner-group mapping](argocd-owner-access-result-2026-11-29.md) now permits OpenShiftadmin through kaas-sandbox-argocd-admins →role:admin. Sign out/back in through OpenShift to refresh an older session. All9Applications were visibly Healthy/Synced after this refresh; no tests ran.
+
+**Read-only follow-up,29November:** the [diagnosis](argocd-visibility-diagnosis-2026-11-29.md) confirmed all9Applications exist/Healthy/Synced. The signed-in OpenShiftadmin lacks the two groups mapped by Argo RBAC, with no default role. No permission change was made. The screenshot-only observations below retain their original scope.
+
 The deployed GitOps instance is [openshift-gitops](https://openshift-gitops-server-openshift-gitops.apps.ocp.rddgh.sandbox3088.opentlc.com).
 
 The screenshot shows ArgoCDv3.5.6+c2b1e30 with no applications visible. Its address and effective account permissions are not visible, so the image alone cannot establish which instance was opened, whether RBAC filters the view or whether Applications were removed. The earlier29November deployment API snapshot observed six selected Applications Synced/Healthy in openshift-gitops; it is retained as dated evidence, not a fresh query for this documentation task.

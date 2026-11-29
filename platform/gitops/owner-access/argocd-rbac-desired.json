@@ -1,0 +1,15 @@
+{
+  "apiVersion": "argoproj.io/v1beta1",
+  "kind": "ArgoCD",
+  "metadata": {
+    "name": "openshift-gitops",
+    "namespace": "openshift-gitops"
+  },
+  "spec": {
+    "rbac": {
+      "defaultPolicy": "",
+      "policy": "g, system:cluster-admins, role:admin\ng, cluster-admins, role:admin\ng, kaas-sandbox-argocd-admins, role:admin\n",
+      "scopes": "[groups]"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "files": {
+    "README.md": "23f06b277552964e6d237426b8caa3dc5d08702557ebcfee2483fda1fce200ed",
+    "argocd-rbac-desired.json": "999a9aaa72178c574cc8d54e2019be1a2b1d782623df08a07876b507ffdbad0c",
+    "evidence/API-admin-after.json": "ab8af49af42ba6f93b7c1056075409e2ba3172ac37db003f99df1ae2d2b36d6d",
+    "evidence/Argo-rbac-after.json": "ea28489b918b9c797f36d811ca2f31bdb992c938134dbd8b0847c940c878e092",
+    "evidence/Argo-rbac-before.json": "27207aba6a822cc510897b2ee41bc6ed1e6d75aef5dbba26308739fc0d62012d",
+    "evidence/OpenShift-group.json": "fd11ce9e30a9aeb22bdb00a3f7660461f34629fd24c65518ccfffc2379707d91",
+    "evidence/apply-result.json": "a34bf6a9302ff231eeef438d601927a64721fbd2b563b2386ea7da87c99349c8",
+    "evidence/browser-visibility-after.json": "6100dd62074f644d84e85cbac04128571181a4cbbeab3fb61fc758c95c7b20eb",
+    "evidence/generated-RBAC-after.json": "02d76867a4e451519950fa554a33d5a082a53429335759aeeb39569239112c83",
+    "evidence/jobs-after.json": "dcb6932ddf6e2ad04bb084479b80d28a9be0ad924aa3be01d890393e4f5532b8",
+    "evidence/jobs-before.json": "dcb6932ddf6e2ad04bb084479b80d28a9be0ad924aa3be01d890393e4f5532b8",
+    "openshift-group.json": "670b5492685ad54c2c7a09d2821895f96c77c3c6a64e188e6a2ead343e69c985",
+    "result.json": "d1b7ca1e51e52332c72bb98d2d09710a9f4109c1a03f004afabce7cb572659ed"
+  }
+}

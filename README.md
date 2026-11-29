@@ -6,6 +6,9 @@ Status verified 2026-11-24: Kafka 4.2.0 dev cluster is Ready. The rebuilt custom
 
 ## Guides
 
+- [Current project position and remaining work](docs/project-status-2026-11-29.md).
+- [Applied Argo CD owner access and verification](docs/argocd-owner-access-result-2026-11-29.md).
+
 - [Registry UI and Keycloak login guide](docs/sandbox-login-guide.md), including credential retrieval, realm selection and the supplied Argo CD observation.
 
 - [Staged continuity plan](docs/staged-xk6-continuity-plan.md): preparation only; 24-hour/100 MB sandbox continuity before later terabyte-profile finalization, plus existing Argo CD UI URL.
