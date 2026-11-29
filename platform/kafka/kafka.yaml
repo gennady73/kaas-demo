@@ -55,3 +55,14 @@ spec:
         -Xms: 128m
         -Xmx: 256m
     userOperator: *id001
+  cruiseControl:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 768Mi
+    jvmOptions:
+      -Xms: 128m
+      -Xmx: 256m
