@@ -21,6 +21,10 @@ Registry API: https://kaas-c5-registry-api.apps.ocp.rddgh.sandbox3088.opentlc.co
 
 Keycloak issuer: https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc
 
+## Login instructions and owner follow-up
+
+See the [Registry UI/Keycloak login guide](sandbox-login-guide.md) and [owner-supplied observations](evidence/login-observations-2026-11-29/README.md). The owner subsequently reported successful Registry logins for all users and empty views; the visible Registry image shows c5-reader. This manual follow-up does not change the original no-tests deployment record or qualify authorization/schema/Kafka behavior. The supplied empty Argo CD view is recorded without assuming an instance, RBAC cause or resource loss.
+
 ## What changed
 
 Installed only the initial pinned Apicurio3.3.4-r1 plan after inspecting its current unpacked bundle CSV and exact operator digest. The matching retained CRD was preserved/adopted by OLM without deletion. No Kafka/GitOps/Keycloak upgrades were approved. New registry namespace, manual source-pinned Applications/RBAC, isolated database, verified public issuer-CA truststore and namespace-local credentials were provisioned. Existing Keycloak master/sso/OpenShift OAuth and Kafka SCRAM/simpleACL configurations were preserved.

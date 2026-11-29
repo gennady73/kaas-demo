@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "kind": "USER_REPORTED_MANUAL_LOGIN_AND_SCREENSHOT_OBSERVATIONS",
+  "source_deployment_report_commit": "30d8a5c04eac0db8b2890b5d54424cd52bae178d",
+  "user_report": "Registry logins passed for all users; views currently empty. RHBK shows new clients. ArgoCD screenshot supplied for reference.",
+  "screenshots": {
+    "registry-empty-reader.png": "Visible signed-in c5-reader;groups0/artifacts0/versions0/no recent artifacts. Does not independently demonstrate other account sessions or global stored-object counts.",
+    "keycloak-master-clients.png": "Master realm indicated by account URLs /realms/master/. Visible kaas-c5-poc-realm and sso-realm entries, alongside defaults. Does not show registry clients in the isolated realm.",
+    "argocd-empty-view.png": "ArgoCDv3.5.6+c2b1e30,no applications visible. URL/instance and effective user/RBAC unavailable from image. Do not infer resource deletion or loss."
+  },
+  "recorded_registry_accounts_from_config": [
+    "c5-admin",
+    "c5-writer",
+    "c5-reader",
+    "c5-denied"
+  ],
+  "claim_limits": [
+    "User-reported manual login success, not an independently executed test suite",
+    "Empty UI does not establish create/read/write authorization, isolation, schema compatibility or Kafka behavior",
+    "Earlier API deployment health snapshot and current empty Argo UI screenshot are different observations; live cause not investigated in this documentation task"
+  ],
+  "assistant_cluster_requests": 0,
+  "assistant_tests_run": 0,
+  "client_Jobs_modified": 0,
+  "external_notifications_modified": false,
+  "credential_values_retrieved_or_stored": false,
+  "files": {
+    "keycloak-master-clients.png": "a1af7d906e9e22b3dbc427d85682c8154fdfde6ca599235ea3f30a5849d1fbc1",
+    "registry-empty-reader.png": "b9e7115bb5db7fa146d4d89221cd86701102e93b5ae590298ea9a311722adcf6",
+    "argocd-empty-view.png": "b09a497b237e35c80b670f2acf2914d725813ed6b210cc9b6712216c41e17bba"
+  }
+}
