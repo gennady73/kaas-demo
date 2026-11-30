@@ -1,0 +1,170 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T10:11:21Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515537",
+        "uid": "680e5cbf-2c90-42dd-867c-8d72f623788e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T10:11:21Z",
+      "message": "Successfully assigned kaas-demo/kaas-r3-auth-96b046d-r1-gjphg to ip-10-0-50-65.us-east-2.compute.internal",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T10:11:21Z",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg.18eccaef91b2328f",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515542",
+        "uid": "0f3d2696-ab54-4d09-a544-0d942fd31755"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T10:11:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515544",
+        "uid": "680e5cbf-2c90-42dd-867c-8d72f623788e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T10:11:22Z",
+      "message": "Add eth0 [10.128.2.14/23] from ovn-kubernetes",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T10:11:22Z",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg.18eccaefb5bfad3c",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515548",
+        "uid": "458bf16e-dc70-4217-affb-2e34b6abe500"
+      },
+      "reason": "AddedInterface",
+      "reportingComponent": "multus",
+      "reportingInstance": "",
+      "source": {
+        "component": "multus"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T10:11:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{auth-probe}",
+        "kind": "Pod",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515540",
+        "uid": "680e5cbf-2c90-42dd-867c-8d72f623788e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T10:11:22Z",
+      "message": "Container image \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T10:11:22Z",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg.18eccaefb77daac4",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515552",
+        "uid": "f98176f8-92df-43b3-85a6-342c3089cf44"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-0-50-65.us-east-2.compute.internal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-0-50-65.us-east-2.compute.internal"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T10:11:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{auth-probe}",
+        "kind": "Pod",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515540",
+        "uid": "680e5cbf-2c90-42dd-867c-8d72f623788e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T10:11:22Z",
+      "message": "Created container: auth-probe",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T10:11:22Z",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg.18eccaefbc1d00e5",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515555",
+        "uid": "cddd5c56-cb00-4319-812c-9bc416d25398"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-0-50-65.us-east-2.compute.internal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-0-50-65.us-east-2.compute.internal"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T10:11:22Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{auth-probe}",
+        "kind": "Pod",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515540",
+        "uid": "680e5cbf-2c90-42dd-867c-8d72f623788e"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T10:11:22Z",
+      "message": "Started container auth-probe",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T10:11:22Z",
+        "name": "kaas-r3-auth-96b046d-r1-gjphg.18eccaefbd12a8f6",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515556",
+        "uid": "43f268be-e053-4bb8-84c7-e02b7c668260"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-0-50-65.us-east-2.compute.internal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-0-50-65.us-east-2.compute.internal"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

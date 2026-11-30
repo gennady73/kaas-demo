@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "name": "kaas-dev-kafka-bootstrap",
+    "namespace": "kaas-kafka",
+    "uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+    "resourceVersion": "422060",
+    "generation": null
+  },
+  "spec": {
+    "ports": [
+      {
+        "name": "tcp-replication",
+        "protocol": "TCP",
+        "port": 9091,
+        "targetPort": "tcp-replication"
+      },
+      {
+        "name": "tcp-clientstls",
+        "protocol": "TCP",
+        "port": 9093,
+        "targetPort": "tcp-clientstls"
+      }
+    ],
+    "selector": {
+      "strimzi.io/broker-role": "true",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka"
+    },
+    "clusterIP": "172.30.10.0",
+    "clusterIPs": [
+      "172.30.10.0"
+    ],
+    "type": "ClusterIP",
+    "sessionAffinity": "None",
+    "ipFamilies": [
+      "IPv4"
+    ],
+    "ipFamilyPolicy": "SingleStack",
+    "internalTrafficPolicy": "Cluster"
+  }
+}

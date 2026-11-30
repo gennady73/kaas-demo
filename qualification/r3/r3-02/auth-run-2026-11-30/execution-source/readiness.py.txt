@@ -1,0 +1,35 @@
+# Reuse the published bounded GET discovery with a fresh output directory.
+manifest=json.loads((B/'artifact-manifest.json').read_text())
+for name,h in manifest['files'].items():
+ if hashlib.sha256((B/name).read_bytes()).hexdigest()!=h:raise RuntimeError('published_package_drift')
+raw=(B/'readiness/refresh-executed.py.txt').read_text()
+raw=raw.replace("R=Path(__file__).resolve().parents[3]", "R=Path('/home/gunger/Projects/kaas-solution')")
+raw=raw.replace("O=R/'kaas-demo/packaging/r3-auth-probe/readiness-96b046d/evidence'", "O=R/'kaas-demo/qualification/r3/r3-02/auth-run-2026-11-30/readiness'")
+raw=raw.replace("token=getpass.getpass('Sandbox token (memory only): ')","token=session_token")
+raw=raw.replace('print(json.dumps(result))',"print('Readiness refresh:',status,'requests:',len(receipts),flush=True)")
+# Separate namespace prevents clobbering the live session's output/functions.
+scope={'__file__':str(B/'readiness/refresh-executed.py.txt'),'session_token':session_token}
+exec(compile(raw,'published-bounded-readiness-refresh','exec'),scope)
+if scope['status']!='COMPLETE_GET_ONLY':raise RuntimeError('readiness_refresh_stopped_'+str(scope.get('reason')))
+fresh=O/'readiness'
+def freshfile(n):return json.loads((fresh/(n+'.json')).read_text())
+for name in JOBS:
+ d=freshfile(name)
+ if d['suspend'] is not True or d['active']!=0:raise RuntimeError('protected_jobs_not_suspended')
+for n in ['kafka','principal','topic']:
+ d=freshfile(n)
+ if not any(c['type']=='Ready' and c['status']=='True' for c in d['status']['conditions']):raise RuntimeError('not_ready_'+n)
+ if d['status'].get('observedGeneration')!=d['metadata']['generation']:raise RuntimeError('stale_generation_'+n)
+if not freshfile('credential-consistency')['match'] or not freshfile('CA-consistency')['match']:raise RuntimeError('credentials_or_CA_mismatch')
+for name in ['kaas-demo-kafka','kaas-sbx-tenants-a','kaas-sbx-tenants-b']:
+ d=freshfile('app-'+name)
+ if d['status']['health']['status']!='Healthy' or d['status']['sync']['status']!='Synced' or d['spec'].get('syncPolicy',{}).get('automated') is not None:raise RuntimeError('gitops_gate_'+name)
+# Check collisions for all exact proposed objects; GET failures other than404 stop.
+resources=list(yaml.safe_load_all((B/'resources.yaml.disabled').read_text()))
+for d in resources:
+ kind=d['kind'].lower();name=d['metadata']['name']
+ if get(kind,'kaas-demo',name,optional=True) is not None:raise RuntimeError('proposed_resource_name_collision_'+kind)
+for verb,resource in [('create','serviceaccounts'),('create','configmaps'),('create','networkpolicies.networking.k8s.io'),('create','jobs.batch'),('patch','jobs.batch'),('get','pods/log')]:
+ if oc(['auth','can-i',verb,resource,'-n','kaas-demo']).stdout.decode().strip()!='yes':raise RuntimeError('permission_gate_'+resource)
+save('readiness-gates',{'status':'PASS_READ_ONLY_PRECONDITIONS','observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'package_source':'8c2eced3d359639915affdc7805d4ebdb16104f6','probe_source':'96b046d44a671b2d2aaaa77cdc0aa035e9a4b644','all_protected_jobs_suspended':True,'no_name_collisions':True,'credential_CA_consistency':True,'permissions':True,'in_pod_protocol_not_yet_tested':True,'deletion_policy':'NO_REGISTRY_CONFIGURATION_WRITES; owner-selected deletion remains disabled'})
+session_token='';print('Readiness gates PASS; no probe started',flush=True)

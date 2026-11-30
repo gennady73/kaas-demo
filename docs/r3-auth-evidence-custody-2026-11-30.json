@@ -1,0 +1,10 @@
+{
+  "status": "SECOND_COPY_VERIFIED",
+  "case": "R3-02-AUTH",
+  "files_verified": 73,
+  "source_manifest_sha256": "c396f570a597c6ae2810d7a152ab6aa412e477a5328d23ab79f2f0d0eb1a3059",
+  "source": "kaas-demo/qualification/r3/r3-02/auth-run-2026-11-30",
+  "destination": "docs/reviews/r3-auth-96b046d-r1-2026-11-30",
+  "verified_utc": "2026-11-30T10:14:52.806436+00:00",
+  "no_live_rerun": true
+}

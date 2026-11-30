@@ -1,0 +1,9 @@
+{
+  "exported_utc": "2026-11-30T10:12:51.715547+00:00",
+  "retain_until_at_least_utc": "2026-12-07T10:12:51.715547+00:00",
+  "sandbox": "Retain completed Job/Pod and scoped resources; no TTL or automatic cleanup",
+  "second_copy": "Shared project workspace docs/reviews/r3-auth-96b046d-r1-2026-11-30/",
+  "credentials_or_password_hashes_exported": false,
+  "raw_SDK_stderr": "discarded by reviewed supervisor",
+  "ephemeral_file_limitation": "/evidence/result.json not separately read after process exit; exported stdout and termination JSON exactly match; source writes both after result-file fsync"
+}

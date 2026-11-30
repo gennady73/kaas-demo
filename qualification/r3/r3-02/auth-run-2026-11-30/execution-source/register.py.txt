@@ -1,0 +1,43 @@
+assert json.loads((O/'readiness-gates.json').read_text())['status']=='PASS_READ_ONLY_PRECONDITIONS'
+# Final applicable topology/delivery gates from the same freshly exported snapshot.
+brokers=freshfile('broker-pods')['items']
+if len(brokers)!=3 or not all(any(c['type']=='Ready' and c['status']=='True' for c in x['status']['conditions']) for x in brokers):raise RuntimeError('broker_readiness_gate')
+for x in brokers:
+ if x['labels'].get('strimzi.io/name')!='kaas-dev-kafka':raise RuntimeError('network_peer_selector_drift')
+endpoint_ips=[]
+for subset in freshfile('bootstrap-endpoints').get('items',[]):
+ endpoint_ips += [address for ep in subset.get('endpoints',[]) if ep.get('conditions',{}).get('ready') is True for address in ep.get('addresses',[])]
+# The saved Endpoints projection is inspected below; no data-plane request.
+if len(endpoint_ips)!=3:raise RuntimeError('no_ready_bootstrap_addresses')
+if freshfile('alert-routing')['external_delivery_integrations_total']!=0:raise RuntimeError('notification_configuration_changed')
+if freshfile('resourcequotas')['items'] or freshfile('limitranges')['items']:raise RuntimeError('new_resource_constraints_require_review')
+if jobs()!=json.loads((O/'protected-jobs-before.json').read_text()):raise RuntimeError('protected_jobs_changed')
+now=int(time.time());armed=json.loads((B/'profile.disabled.json').read_text())
+armed.update(status='AUTHORIZED_SINGLE_BOUNDED_AUTH',deployment_enabled=True,execution_enabled=True,authorization_reference='user-2026-11-30-single-metadata-only-AUTH-request',window_start_epoch=now-2,window_end_epoch=now+598)
+raw_profile=(json.dumps(armed,indent=2)+'\n');approval=hashlib.sha256(raw_profile.encode()).hexdigest()
+CMNAME='kaas-r3-auth-96b046d-r1-armed-20261130'
+if get('configmap','kaas-demo',CMNAME,optional=True) is not None:raise RuntimeError('armed_config_name_collision')
+resources=list(yaml.safe_load_all((B/'resources.yaml.disabled').read_text()))
+for d in resources:
+ d['metadata']['annotations']['kaas.example.com/activation']='authorized-single-metadata-only-AUTH-2026-11-30'
+ if d['kind']=='ConfigMap':
+  d['metadata']['name']=CMNAME;d['data']['profile.json']=raw_profile
+ if d['kind']=='Job':
+  for v in d['spec']['template']['spec']['volumes']:
+   if v['name']=='source':v['configMap']['name']=CMNAME
+  for e in d['spec']['template']['spec']['containers'][0]['env']:
+   if e['name']=='R3_AUTH_APPROVED_PROFILE_SHA256':e['value']=approval
+save('authorized-profile',armed)
+runrec=json.loads((B/'run-record.disabled.json').read_text());runrec.update(deployment_enabled=True,execution_enabled=True,authorization_reference=armed['authorization_reference'],window_start_epoch=armed['window_start_epoch'],window_end_epoch=armed['window_end_epoch'],approved_profile_SHA256=approval)
+save('authorized-run-record',runrec)
+(O/'registered-resources.yaml').write_text(yaml.safe_dump_all(resources,sort_keys=False))
+for d in resources:
+ response=oc(['create','-f','-','-o','json'],json.dumps(d).encode())
+ actual=json.loads(response.stdout)
+ save('registered-'+d['kind'].lower(),{'kind':d['kind'],'metadata':{k:actual['metadata'].get(k) for k in ['name','namespace','uid','resourceVersion']},'suspend':actual.get('spec',{}).get('suspend'),'immutable':actual.get('immutable')})
+sa=get('serviceaccount','kaas-demo','kaas-r3-auth-96b046d-r1')
+save('new-SA-admission',{'name':sa['metadata']['name'],'automountServiceAccountToken':sa.get('automountServiceAccountToken'),'imagePullSecret_names':[x['name'] for x in sa.get('imagePullSecrets',[])]})
+j=get('job','kaas-demo','kaas-r3-auth-96b046d-r1')
+assert j['spec']['suspend'] is True and not j.get('status',{}).get('active')
+assert j['spec']['template']['spec']['automountServiceAccountToken'] is False
+print('Registered four scoped resources; new Job still suspended; no probe started',flush=True)

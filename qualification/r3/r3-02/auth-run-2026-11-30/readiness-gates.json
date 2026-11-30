@@ -1,0 +1,12 @@
+{
+  "status": "PASS_READ_ONLY_PRECONDITIONS",
+  "observed_utc": "2026-11-30T10:09:53.503974+00:00",
+  "package_source": "8c2eced3d359639915affdc7805d4ebdb16104f6",
+  "probe_source": "96b046d44a671b2d2aaaa77cdc0aa035e9a4b644",
+  "all_protected_jobs_suspended": true,
+  "no_name_collisions": true,
+  "credential_CA_consistency": true,
+  "permissions": true,
+  "in_pod_protocol_not_yet_tested": true,
+  "deletion_policy": "NO_REGISTRY_CONFIGURATION_WRITES; owner-selected deletion remains disabled"
+}

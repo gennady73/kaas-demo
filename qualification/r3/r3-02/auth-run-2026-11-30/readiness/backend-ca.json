@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "name": "kaas-dev-cluster-ca-cert",
+    "namespace": "kaas-kafka",
+    "uid": "486fe015-fa63-4ada-befd-4951f5f8ae21",
+    "resourceVersion": "422014",
+    "generation": null
+  },
+  "public_cert_keys": [
+    "ca.crt",
+    "ca.p12",
+    "ca.password"
+  ]
+}

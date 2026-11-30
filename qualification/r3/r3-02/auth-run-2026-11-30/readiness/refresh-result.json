@@ -1,0 +1,212 @@
+{
+  "status": "COMPLETE_GET_ONLY",
+  "reason": null,
+  "completed_UTC": "2026-11-30T10:09:29.792386+00:00",
+  "elapsed_seconds": 17.746,
+  "requests": [
+    {
+      "name": "identity",
+      "path": "/apis/user.openshift.io/v1/users/~",
+      "at_UTC": "2026-11-30T10:09:12.048248+00:00",
+      "http": 200
+    },
+    {
+      "name": "kaas-r2-native-client",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client",
+      "at_UTC": "2026-11-30T10:09:12.552813+00:00",
+      "http": 200
+    },
+    {
+      "name": "kaas-r2-native-client-02e2e2f-r2",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-02e2e2f-r2",
+      "at_UTC": "2026-11-30T10:09:13.063019+00:00",
+      "http": 200
+    },
+    {
+      "name": "kaas-r2-native-client-351528d-r2",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-351528d-r2",
+      "at_UTC": "2026-11-30T10:09:13.564554+00:00",
+      "http": 200
+    },
+    {
+      "name": "kaas-r2-native-client-05a3f2d-r2",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r2-native-client-05a3f2d-r2",
+      "at_UTC": "2026-11-30T10:09:14.073444+00:00",
+      "http": 200
+    },
+    {
+      "name": "kafka",
+      "path": "/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkas/kaas-dev",
+      "at_UTC": "2026-11-30T10:09:14.574724+00:00",
+      "http": 200
+    },
+    {
+      "name": "broker-pods",
+      "path": "/api/v1/namespaces/kaas-kafka/pods?labelSelector=strimzi.io%2Fname%3Dkaas-dev-kafka&limit=100",
+      "at_UTC": "2026-11-30T10:09:15.080986+00:00",
+      "http": 200
+    },
+    {
+      "name": "bootstrap",
+      "path": "/api/v1/namespaces/kaas-kafka/services/kaas-dev-kafka-bootstrap",
+      "at_UTC": "2026-11-30T10:09:15.745136+00:00",
+      "http": 200
+    },
+    {
+      "name": "bootstrap-endpoints",
+      "path": "/apis/discovery.k8s.io/v1/namespaces/kaas-kafka/endpointslices?labelSelector=kubernetes.io%2Fservice-name%3Dkaas-dev-kafka-bootstrap&limit=100",
+      "at_UTC": "2026-11-30T10:09:16.237177+00:00",
+      "http": 200
+    },
+    {
+      "name": "principal",
+      "path": "/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkausers/kaas-sbx-a-producer",
+      "at_UTC": "2026-11-30T10:09:16.742713+00:00",
+      "http": 200
+    },
+    {
+      "name": "topic",
+      "path": "/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkatopics/kaas-sbx-a-events",
+      "at_UTC": "2026-11-30T10:09:17.234096+00:00",
+      "http": 200
+    },
+    {
+      "name": "client-credential",
+      "path": "/api/v1/namespaces/kaas-demo/secrets/kaas-sbx-a-producer",
+      "at_UTC": "2026-11-30T10:09:17.730451+00:00",
+      "http": 200
+    },
+    {
+      "name": "backend-credential",
+      "path": "/api/v1/namespaces/kaas-kafka/secrets/kaas-sbx-a-producer",
+      "at_UTC": "2026-11-30T10:09:18.241761+00:00",
+      "http": 200
+    },
+    {
+      "name": "client-ca",
+      "path": "/api/v1/namespaces/kaas-demo/configmaps/kaas-r2-cluster-ca",
+      "at_UTC": "2026-11-30T10:09:18.755821+00:00",
+      "http": 200
+    },
+    {
+      "name": "backend-ca",
+      "path": "/api/v1/namespaces/kaas-kafka/secrets/kaas-dev-cluster-ca-cert",
+      "at_UTC": "2026-11-30T10:09:19.248531+00:00",
+      "http": 200
+    },
+    {
+      "name": "policies-kaas-demo",
+      "path": "/apis/networking.k8s.io/v1/namespaces/kaas-demo/networkpolicies?limit=100",
+      "at_UTC": "2026-11-30T10:09:19.754632+00:00",
+      "http": 200
+    },
+    {
+      "name": "policies-kaas-kafka",
+      "path": "/apis/networking.k8s.io/v1/namespaces/kaas-kafka/networkpolicies?limit=100",
+      "at_UTC": "2026-11-30T10:09:20.266784+00:00",
+      "http": 200
+    },
+    {
+      "name": "dns-pods",
+      "path": "/api/v1/namespaces/openshift-dns/pods?labelSelector=dns.operator.openshift.io%2Fdaemonset-dns%3Ddefault&limit=100",
+      "at_UTC": "2026-11-30T10:09:20.758917+00:00",
+      "http": 200
+    },
+    {
+      "name": "namespace",
+      "path": "/api/v1/namespaces/kaas-demo",
+      "at_UTC": "2026-11-30T10:09:21.606016+00:00",
+      "http": 200
+    },
+    {
+      "name": "serviceaccounts",
+      "path": "/api/v1/namespaces/kaas-demo/serviceaccounts?limit=100",
+      "at_UTC": "2026-11-30T10:09:22.102382+00:00",
+      "http": 200
+    },
+    {
+      "name": "rolebindings",
+      "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/kaas-demo/rolebindings?limit=100",
+      "at_UTC": "2026-11-30T10:09:22.600881+00:00",
+      "http": 200
+    },
+    {
+      "name": "resourcequotas",
+      "path": "/api/v1/namespaces/kaas-demo/resourcequotas?limit=100",
+      "at_UTC": "2026-11-30T10:09:23.115394+00:00",
+      "http": 200
+    },
+    {
+      "name": "limitranges",
+      "path": "/api/v1/namespaces/kaas-demo/limitranges?limit=100",
+      "at_UTC": "2026-11-30T10:09:23.607613+00:00",
+      "http": 200
+    },
+    {
+      "name": "restricted-scc",
+      "path": "/apis/security.openshift.io/v1/securitycontextconstraints/restricted-v2",
+      "at_UTC": "2026-11-30T10:09:24.116330+00:00",
+      "http": 200
+    },
+    {
+      "name": "image",
+      "path": "/apis/image.openshift.io/v1/namespaces/kaas-demo/imagestreamimages/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+      "at_UTC": "2026-11-30T10:09:24.607050+00:00",
+      "http": 200
+    },
+    {
+      "name": "test-namespace-pods",
+      "path": "/api/v1/namespaces/kaas-demo/pods?limit=100",
+      "at_UTC": "2026-11-30T10:09:25.102667+00:00",
+      "http": 200
+    },
+    {
+      "name": "app-kaas-demo-kafka",
+      "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-kafka",
+      "at_UTC": "2026-11-30T10:09:26.307830+00:00",
+      "http": 200
+    },
+    {
+      "name": "app-kaas-sbx-tenants-a",
+      "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-sbx-tenants-a",
+      "at_UTC": "2026-11-30T10:09:26.806264+00:00",
+      "http": 200
+    },
+    {
+      "name": "app-kaas-sbx-tenants-b",
+      "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-sbx-tenants-b",
+      "at_UTC": "2026-11-30T10:09:27.306013+00:00",
+      "http": 200
+    },
+    {
+      "name": "proposed-probe-absent",
+      "path": "/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r3-auth-proposed",
+      "at_UTC": "2026-11-30T10:09:27.801375+00:00",
+      "http": 404
+    },
+    {
+      "name": "rules-kaas-kafka",
+      "path": "/apis/monitoring.coreos.com/v1/namespaces/kaas-kafka/prometheusrules?limit=100",
+      "at_UTC": "2026-11-30T10:09:28.303034+00:00",
+      "http": 200
+    },
+    {
+      "name": "rules-kaas-demo",
+      "path": "/apis/monitoring.coreos.com/v1/namespaces/kaas-demo/prometheusrules?limit=100",
+      "at_UTC": "2026-11-30T10:09:28.793639+00:00",
+      "http": 200
+    },
+    {
+      "name": "alert-routing",
+      "path": "/api/v1/namespaces/openshift-monitoring/secrets/alertmanager-main",
+      "at_UTC": "2026-11-30T10:09:29.292839+00:00",
+      "http": 200
+    }
+  ],
+  "HTTP_methods": [
+    "GET"
+  ],
+  "resource_writes": 0,
+  "pod_exec_or_probe_runs": 0,
+  "credential_values_or_hashes_saved": false
+}

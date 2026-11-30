@@ -1,0 +1,764 @@
+[
+  {
+    "at_utc": "2026-11-30T10:11:23.123495+00:00",
+    "job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-11-30T10:11:21Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Pending",
+        "containerStatuses": [
+          {
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": false,
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "waiting": {
+                "reason": "ContainerCreating"
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_utc": "2026-11-30T10:11:28.554152+00:00",
+    "job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-11-30T10:11:21Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T10:11:22Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_utc": "2026-11-30T10:11:33.928036+00:00",
+    "job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-11-30T10:11:21Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T10:11:22Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_utc": "2026-11-30T10:11:42.407027+00:00",
+    "job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-11-30T10:11:21Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T10:11:22Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_utc": "2026-11-30T10:11:47.766644+00:00",
+    "job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-11-30T10:11:21Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T10:11:22Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_utc": "2026-11-30T10:11:53.126320+00:00",
+    "job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-11-30T10:11:21Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T10:11:22Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_utc": "2026-11-30T10:12:01.603302+00:00",
+    "job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-11-30T10:11:21Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+                "exitCode": 0,
+                "finishedAt": "2026-11-30T10:11:59Z",
+                "message": "{\"application_value_bytes\":0,\"credential_values_or_hashes_recorded\":false,\"elapsed_ms\":37270,\"events\":[{\"outcome\":\"OWN_METADATA_OK\",\"phase\":\"positive_before\",\"sdk_stderr_bytes_discarded\":0},{\"outcome\":\"BROKER_SASL_REJECTED\",\"phase\":\"negative\",\"sdk_stderr_bytes_discarded\":0},{\"outcome\":\"OWN_METADATA_OK\",\"phase\":\"positive_after\",\"sdk_stderr_bytes_discarded\":0}],\"external_notifications\":false,\"producer_consumer_operations\":0,\"profile_sha256\":\"653b35c5f1bbd0d17eaaaa25cb8645f13613774bf0c6377cc4c5547c2fceeb9a\",\"reason\":\"CONTROLS_AND_BROKER_SASL_REJECTION\",\"run_id\":\"r3-auth-96b046d-r1\",\"runtime_image_reference_configured_not_attested\":\"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\",\"schema\":\"kaas-r3-auth-result/v1\",\"sdk_version_expected\":\"4.2.1.redhat-00003\",\"source_lock_sha256\":\"e556bee685013f2db0fdf09bd5fb86e9bc878e84e41a10fb266e1f08092fe0ca\",\"status\":\"AUTH_PAIR_OBSERVED\"}\n",
+                "reason": "Completed",
+                "startedAt": "2026-11-30T10:11:22Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_utc": "2026-11-30T10:12:06.951004+00:00",
+    "job_status": {
+      "completionTime": "2026-11-30T10:12:02Z",
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-30T10:11:21Z",
+          "lastTransitionTime": "2026-11-30T10:11:21Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        },
+        {
+          "lastProbeTime": "2026-11-30T10:12:02Z",
+          "lastTransitionTime": "2026-11-30T10:12:02Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-11-30T10:12:02Z",
+          "lastTransitionTime": "2026-11-30T10:12:02Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-11-30T10:11:21Z",
+      "succeeded": 1,
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "pods": [
+      {
+        "name": "kaas-r3-auth-96b046d-r1-gjphg",
+        "phase": "Succeeded",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "auth-probe",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://56c9d55d32f0b4a92eac60c126d3401b0d43343558f32b06a59c5bba61b8a7f1",
+                "exitCode": 0,
+                "finishedAt": "2026-11-30T10:11:59Z",
+                "message": "{\"application_value_bytes\":0,\"credential_values_or_hashes_recorded\":false,\"elapsed_ms\":37270,\"events\":[{\"outcome\":\"OWN_METADATA_OK\",\"phase\":\"positive_before\",\"sdk_stderr_bytes_discarded\":0},{\"outcome\":\"BROKER_SASL_REJECTED\",\"phase\":\"negative\",\"sdk_stderr_bytes_discarded\":0},{\"outcome\":\"OWN_METADATA_OK\",\"phase\":\"positive_after\",\"sdk_stderr_bytes_discarded\":0}],\"external_notifications\":false,\"producer_consumer_operations\":0,\"profile_sha256\":\"653b35c5f1bbd0d17eaaaa25cb8645f13613774bf0c6377cc4c5547c2fceeb9a\",\"reason\":\"CONTROLS_AND_BROKER_SASL_REJECTION\",\"run_id\":\"r3-auth-96b046d-r1\",\"runtime_image_reference_configured_not_attested\":\"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\",\"schema\":\"kaas-r3-auth-result/v1\",\"sdk_version_expected\":\"4.2.1.redhat-00003\",\"source_lock_sha256\":\"e556bee685013f2db0fdf09bd5fb86e9bc878e84e41a10fb266e1f08092fe0ca\",\"status\":\"AUTH_PAIR_OBSERVED\"}\n",
+                "reason": "Completed",
+                "startedAt": "2026-11-30T10:11:22Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/principal",
+                "name": "principal",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,264 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "dns-default-2q7jr",
+        "namespace": "openshift-dns",
+        "uid": "842f197b-1211-47b7-8b38-00f00d4f14ff",
+        "resourceVersion": "1475789",
+        "generation": 1
+      },
+      "labels": {
+        "controller-revision-hash": "7ffb75f8c4",
+        "dns.operator.openshift.io/daemonset-dns": "default",
+        "pod-template-generation": "1"
+      },
+      "phase": "Running",
+      "conditions": [
+        {
+          "type": "PodReadyToStartContainers",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:19Z"
+        },
+        {
+          "type": "Initialized",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T18:04:32Z"
+        },
+        {
+          "type": "Ready",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:29Z"
+        },
+        {
+          "type": "ContainersReady",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:29Z"
+        },
+        {
+          "type": "PodScheduled",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T18:04:32Z"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "dns-default-bs9g7",
+        "namespace": "openshift-dns",
+        "uid": "b7542ad1-da31-46c0-893a-1b58215d9b8b",
+        "resourceVersion": "1476108",
+        "generation": 1
+      },
+      "labels": {
+        "controller-revision-hash": "7ffb75f8c4",
+        "dns.operator.openshift.io/daemonset-dns": "default",
+        "pod-template-generation": "1"
+      },
+      "phase": "Running",
+      "conditions": [
+        {
+          "type": "PodReadyToStartContainers",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:29Z"
+        },
+        {
+          "type": "Initialized",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T17:18:47Z"
+        },
+        {
+          "type": "Ready",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:39Z"
+        },
+        {
+          "type": "ContainersReady",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:39Z"
+        },
+        {
+          "type": "PodScheduled",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T17:18:47Z"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "dns-default-dccts",
+        "namespace": "openshift-dns",
+        "uid": "6840d18f-38af-4135-a64b-6054a0ecd2be",
+        "resourceVersion": "1476577",
+        "generation": 1
+      },
+      "labels": {
+        "controller-revision-hash": "7ffb75f8c4",
+        "dns.operator.openshift.io/daemonset-dns": "default",
+        "pod-template-generation": "1"
+      },
+      "phase": "Running",
+      "conditions": [
+        {
+          "type": "PodReadyToStartContainers",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:30Z"
+        },
+        {
+          "type": "Initialized",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T17:18:47Z"
+        },
+        {
+          "type": "Ready",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:37Z"
+        },
+        {
+          "type": "ContainersReady",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:37Z"
+        },
+        {
+          "type": "PodScheduled",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T17:18:47Z"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "dns-default-mkdnx",
+        "namespace": "openshift-dns",
+        "uid": "5bda022a-097d-493a-96ff-6cd3702fe9d1",
+        "resourceVersion": "1476962",
+        "generation": 1
+      },
+      "labels": {
+        "controller-revision-hash": "7ffb75f8c4",
+        "dns.operator.openshift.io/daemonset-dns": "default",
+        "pod-template-generation": "1"
+      },
+      "phase": "Running",
+      "conditions": [
+        {
+          "type": "PodReadyToStartContainers",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:28Z"
+        },
+        {
+          "type": "Initialized",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T17:18:47Z"
+        },
+        {
+          "type": "Ready",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:32Z"
+        },
+        {
+          "type": "ContainersReady",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:32Z"
+        },
+        {
+          "type": "PodScheduled",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T17:18:47Z"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "dns-default-s4j9d",
+        "namespace": "openshift-dns",
+        "uid": "5b0a8720-d8c9-4938-b67a-3cef6718faa4",
+        "resourceVersion": "1475978",
+        "generation": 1
+      },
+      "labels": {
+        "controller-revision-hash": "7ffb75f8c4",
+        "dns.operator.openshift.io/daemonset-dns": "default",
+        "pod-template-generation": "1"
+      },
+      "phase": "Running",
+      "conditions": [
+        {
+          "type": "PodReadyToStartContainers",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:23:52Z"
+        },
+        {
+          "type": "Initialized",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T18:00:53Z"
+        },
+        {
+          "type": "Ready",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:24:02Z"
+        },
+        {
+          "type": "ContainersReady",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-30T08:24:02Z"
+        },
+        {
+          "type": "PodScheduled",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-17T18:00:53Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "kaas-r3-auth-96b046d-r1",
+  "automountServiceAccountToken": false,
+  "imagePullSecret_names": [
+    "kaas-r3-auth-96b046d-r1-dockercfg-gv5hb"
+  ]
+}
