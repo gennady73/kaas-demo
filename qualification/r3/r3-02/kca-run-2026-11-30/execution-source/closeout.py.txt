@@ -1,0 +1,34 @@
+jobname=NAME
+for attempt in range(5):
+ j=get('job','kaas-demo',jobname)
+ if any(c['type'] in ['Complete','Failed'] and c['status']=='True' for c in j.get('status',{}).get('conditions',[])):break
+ time.sleep(2)
+else:raise RuntimeError('Job_terminal_condition_not_observed')
+save('new-job-controller-terminal',j)
+patch=[{'op':'test','path':'/metadata/uid','value':j['metadata']['uid']},{'op':'test','path':'/spec/suspend','value':False},{'op':'replace','path':'/spec/suspend','value':True}]
+oc(['patch','job',jobname,'-n','kaas-demo','--type=json','-p',json.dumps(patch)])
+j=get('job','kaas-demo',jobname);assert j['spec']['suspend'] is True and j.get('status',{}).get('active',0)==0;save('new-job-suspended-final',j)
+pods=json.loads(oc(['get','pods','-n','kaas-demo','-l','job-name='+jobname,'-o','json']).stdout)['items']
+assert len(pods)==1 and pods[0]['status']['phase']=='Failed';save('probe-pod-final',pods[0])
+protected=jobs();save('protected-jobs-after',protected)
+assert protected==json.loads((O/'protected-jobs-before.json').read_text())
+kafka=get('kafka','kaas-kafka','kaas-dev');save('kafka-after',{'metadata':{k:kafka['metadata'].get(k) for k in ['name','namespace','generation','uid']},'status':kafka.get('status')})
+assert any(c['type']=='Ready' and c['status']=='True' for c in kafka['status']['conditions'])
+assert kafka['metadata']['generation']==json.loads((O/'kafka-before.json').read_text())['metadata']['generation']
+r=json.loads((O/'probe-result.json').read_text());term=json.loads((O/'termination-message.json').read_text())
+assert r==term and r['status']=='INCONCLUSIVE'
+assert [(e['phase'],e['outcome']) for e in r['events']]==[('positive_before','TLS_OK'),('negative','PEER_CERT_CHANGED_INCONCLUSIVE')]
+assert r['events'][0]['leaf_sha256']!=r['events'][1]['leaf_sha256']
+assert r['source_resource_commit']==PIN and r['profile_sha256']==approval
+assert r['source_lock_sha256']==hashlib.sha256((B/'source/source-lock.json').read_bytes()).hexdigest()
+assert r['kafka_protocol_requests']==0 and r['application_value_bytes']==0 and r['credential_mounts']==0
+cs=pods[0]['status']['containerStatuses'][0]
+assert cs['state']['terminated']['exitCode']==100 and cs['restartCount']==0
+assert cs['imageID'].endswith(armed['runtime_image_reference'].split('@')[1])
+conclusion=json.loads((O/'conclusion.json').read_text());conclusion.pop('reason',None)
+conclusion.update(status='INCONCLUSIVE_PEER_CERT_CHANGED',finding='R3-TLS-LIVE-01',reason='Same-leaf guard refused a negative connection with a different broker leaf; no final positive was attempted',actual_imageID=cs['imageID'],client_elapsed_ms=r['elapsed_ms'],phase_outcomes=r['events'],stdout_and_termination_match=True,container_exit_code=100,source_commit=PIN,profile_sha256=approval,source_lock_sha256=r['source_lock_sha256'],protected_jobs_unchanged=True,all_four_client_jobs_suspended=True,prior_AUTH_job_suspended=True,new_probe_job_suspended=True,one_Pod_only=True,kafka_ready_after=True,kafka_generation_unchanged=True,KHOST_started=False,automatic_retries=0,deletion_policy_changed=False,external_notifications=False,interpretation='Different leaf fingerprints observed. Backend selection across three ready bootstrap endpoints is a plausible explanation, not established connection-to-broker attribution. Underlying negative error was overwritten by the peer-change outcome; do not claim typed PKIX success.',ephemeral_result_file='Written before stdout by reviewed supervisor; not independently read after container exit')
+save('conclusion',conclusion)
+save('registry-policy-preservation',{'probe_Registry_API_requests':0,'configuration_changes':0,'selected_policy':'KEEP_DELETION_DISABLED','effective_flags_reference':'../../r3-06/denied-delete-followup-2026-11-30/result.json','note':'Prior same-day effective false flags retained; no fresh Registry dynamic-property query'})
+now=datetime.datetime.now(datetime.timezone.utc)
+save('custody',{'exported_utc':now.isoformat(),'retain_until_at_least_utc':(now+datetime.timedelta(days=7)).isoformat(),'sandbox':'Retain failed completed probe Job/Pod and scoped resources; no TTL/automatic cleanup','second_copy':'Shared project workspace docs/reviews/r3-kca-v1-r1-2026-11-30/','secrets_exported':False})
+print('CLOSEOUT COMPLETE: new KCA Job suspended; original four plus AUTH unchanged; no retry',flush=True)

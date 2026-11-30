@@ -1,0 +1,520 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: kca-v1-r1
+  name: kaas-r3-kca-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-single-wrong-CA-attempt
+    kaas.example.com/source: uncommitted-TLS-candidate-not-AUTH-source
+    kaas.example.com/reused-auth-evidence: bf261d4a164b726b7f626e533b4e97948fcb3f08
+    kaas.example.com/source-commit: 65738ed66c673d9843a085c9eebcd670e2832a99
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+immutable: true
+metadata:
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: kca-v1-r1
+  name: kaas-r3-kca-v1-r1-armed-20261130
+  annotations:
+    kaas.example.com/activation: authorized-single-wrong-CA-attempt
+    kaas.example.com/source: uncommitted-TLS-candidate-not-AUTH-source
+    kaas.example.com/reused-auth-evidence: bf261d4a164b726b7f626e533b4e97948fcb3f08
+    kaas.example.com/source-commit: 65738ed66c673d9843a085c9eebcd670e2832a99
+data:
+  TlsBoundaryProbe.java: "// Offline TLS candidate. Compilation does not authorize\
+    \ behavior tests or deployment.\nimport java.io.InputStream;\nimport java.net.*;\n\
+    import java.nio.file.*;\nimport java.security.*;\nimport java.security.cert.*;\n\
+    import java.util.*;\nimport javax.net.ssl.*;\n\nclass TlsBoundaryProbe {\n  static\
+    \ final String HOST=\"kaas-dev-kafka-bootstrap.kaas-kafka.svc\";\n  static final\
+    \ String BAD_HOST=\"kaas-r3-hostname-mismatch.invalid\";\n  static final Path\
+    \ REAL_CA=Path.of(\"/trust/real/ca.crt\");\n  static final Path WRONG_CA=Path.of(\"\
+    /probe/wrong-ca.crt\");\n  static String fingerprint(X509Certificate c) throws\
+    \ Exception {\n    return HexFormat.of().formatHex(MessageDigest.getInstance(\"\
+    SHA-256\").digest(c.getEncoded()));\n  }\n  static List<X509Certificate> certificates(Path\
+    \ path) throws Exception {\n    if (Files.size(path)>131072) throw new IllegalArgumentException();\n\
+    \    try (InputStream in=Files.newInputStream(path)) {\n      var found=CertificateFactory.getInstance(\"\
+    X.509\").generateCertificates(in);\n      if (found.isEmpty() || found.size()>8)\
+    \ throw new IllegalArgumentException();\n      List<X509Certificate> out=new ArrayList<>();\n\
+    \      for (var c:found) out.add((X509Certificate)c);\n      return out;\n   \
+    \ }\n  }\n  static boolean pkixPathFailure(Throwable e) {\n    for (int i=0;e!=null\
+    \ && i<12;i++,e=e.getCause()) {\n      if (e instanceof CertPathBuilderException)\
+    \ return true;\n      if (e instanceof CertPathValidatorException &&\n       \
+    \   ((CertPathValidatorException)e).getReason()==PKIXReason.NO_TRUST_ANCHOR) return\
+    \ true;\n    }\n    return false;\n  }\n  static boolean nativeDnsMismatch(CertificateException\
+    \ error) {\n    // Exact JDK21.0.12 java.base bytecode inspected in compile-review\
+    \ evidence.\n    // Algorithm/path failures and generic SSL/CertificateException\
+    \ are not names.\n    if (error.getClass()!=CertificateException.class || error.getCause()!=null\
+    \ ||\n        error.getSuppressed().length!=0) return false;\n    StackTraceElement[]\
+    \ frames=error.getStackTrace();\n    if (frames.length==0 || frames.length>64)\
+    \ return false;\n    StackTraceElement origin=frames[0];\n    if (!\"java.base\"\
+    .equals(origin.getModuleName()) ||\n        !\"sun.security.util.HostnameChecker\"\
+    .equals(origin.getClassName()) ||\n        !\"matchDNS\".equals(origin.getMethodName()))\
+    \ return false;\n    for (StackTraceElement frame:frames) {\n      if (\"java.base\"\
+    .equals(frame.getModuleName()) &&\n          \"sun.security.ssl.X509TrustManagerImpl\"\
+    .equals(frame.getClassName()) &&\n          \"checkIdentity\".equals(frame.getMethodName()))\
+    \ return true;\n    }\n    return false;\n  }\n  static final class ObservingTrust\
+    \ extends X509ExtendedTrustManager {\n    final X509ExtendedTrustManager delegate;\n\
+    \    final String verifyHost;\n    String leaf=\"none\";\n    boolean chainAccepted=false,\
+    \ chainRejected=false, endpointRejected=false;\n    boolean hasGoodDns=false,\
+    \ hasBadDns=false, wildcardOrUnsupportedDns=false;\n    ObservingTrust(X509ExtendedTrustManager\
+    \ d,String h) {delegate=d;verifyHost=h;}\n    void inspect(X509Certificate[] chain)\
+    \ throws CertificateException {\n      try {\n        if (chain==null || chain.length==0\
+    \ || chain.length>8) throw new CertificateException();\n        for (var c:chain)\
+    \ c.checkValidity();\n        leaf=fingerprint(chain[0]);\n        var sans=chain[0].getSubjectAlternativeNames();\n\
+    \        if (sans==null) throw new CertificateException();\n        for (var san:sans)\
+    \ {\n          if (san.size()!=2 || !(san.get(0) instanceof Integer)) throw new\
+    \ CertificateException();\n          if (((Integer)san.get(0))==2) {\n       \
+    \     if (!(san.get(1) instanceof String)) throw new CertificateException();\n\
+    \            String dns=((String)san.get(1)).toLowerCase(Locale.ROOT);\n     \
+    \       hasGoodDns |= dns.equals(HOST);\n            hasBadDns |= dns.equals(BAD_HOST);\n\
+    \            // Deliberately narrow exact-DNS fixture. Wildcards are inconclusive,\n\
+    \            // never reimplemented using a permissive custom hostname matcher.\n\
+    \            wildcardOrUnsupportedDns |= dns.contains(\"*\") || !dns.matches(\"\
+    [a-z0-9.-]+\");\n          }\n        }\n      } catch (CertificateException e)\
+    \ {throw e;}\n      catch (Exception e) {throw new CertificateException();}\n\
+    \    }\n    public void checkServerTrusted(X509Certificate[] chain,String auth,Socket\
+    \ socket) throws CertificateException {\n      inspect(chain);\n      // Observe\
+    \ chain validation separately; this does NOT replace the real\n      // socket-aware\
+    \ trust manager, which still enforces HTTPS identification.\n      try {delegate.checkServerTrusted(chain,auth);chainAccepted=true;}\n\
+    \      catch (CertificateException e) {chainRejected=pkixPathFailure(e);throw\
+    \ e;}\n      try {delegate.checkServerTrusted(chain,auth,socket);}\n      catch\
+    \ (CertificateException e) {\n        endpointRejected=chainAccepted && verifyHost.equals(BAD_HOST)\
+    \ && hasGoodDns &&\n            !hasBadDns && !wildcardOrUnsupportedDns && nativeDnsMismatch(e);\n\
+    \        throw e;\n      }\n    }\n    public void checkServerTrusted(X509Certificate[]\
+    \ c,String a,SSLEngine e) throws CertificateException {throw new CertificateException();}\n\
+    \    public void checkServerTrusted(X509Certificate[] c,String a) throws CertificateException\
+    \ {throw new CertificateException();}\n    public void checkClientTrusted(X509Certificate[]\
+    \ c,String a) throws CertificateException {throw new CertificateException();}\n\
+    \    public void checkClientTrusted(X509Certificate[] c,String a,Socket s) throws\
+    \ CertificateException {throw new CertificateException();}\n    public void checkClientTrusted(X509Certificate[]\
+    \ c,String a,SSLEngine e) throws CertificateException {throw new CertificateException();}\n\
+    \    public X509Certificate[] getAcceptedIssuers() {return delegate.getAcceptedIssuers();}\n\
+    \  }\n  static ObservingTrust trust(Path path,String hostname) throws Exception\
+    \ {\n    KeyStore ks=KeyStore.getInstance(KeyStore.getDefaultType());ks.load(null,null);\n\
+    \    int i=0;\n    for (var c:certificates(path)) ks.setCertificateEntry(\"ca-\"\
+    +(i++),c);\n    TrustManagerFactory f=TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());f.init(ks);\n\
+    \    for (var manager:f.getTrustManagers()) if (manager instanceof X509ExtendedTrustManager)\n\
+    \      return new ObservingTrust((X509ExtendedTrustManager)manager,hostname);\n\
+    \    throw new IllegalArgumentException();\n  }\n  // Package-private seams for\
+    \ loopback fixtures; main's endpoint/paths remain fixed.\n  static void configureSocket(SSLSocket\
+    \ socket) throws SocketException {\n    socket.setSoTimeout(5000);SSLParameters\
+    \ params=socket.getSSLParameters();\n    params.setEndpointIdentificationAlgorithm(\"\
+    HTTPS\");\n    // Empty SNI in all phases prevents the correct SNI name from overriding\n\
+    \    // the deliberate peer-name mismatch; HTTPS verification remains enabled.\n\
+    \    params.setServerNames(Collections.emptyList());socket.setSSLParameters(params);\n\
+    \    if (!\"HTTPS\".equals(socket.getSSLParameters().getEndpointIdentificationAlgorithm()))\n\
+    \      throw new IllegalArgumentException();\n  }\n  static String observeSocket(SSLSocket\
+    \ socket,ObservingTrust manager) throws Exception {\n    socket.startHandshake();\n\
+    \    if (!manager.chainAccepted || !manager.hasGoodDns || manager.wildcardOrUnsupportedDns)\n\
+    \      throw new IllegalArgumentException();\n    return \"TLS_OK\";\n  }\n  static\
+    \ String classifyHandshake(SSLHandshakeException error,ObservingTrust manager,String\
+    \ kind,String phase) {\n    if (error.getSuppressed().length!=0) return \"CLOSE_FAILED_INCONCLUSIVE\"\
+    ;\n    if (manager!=null && kind.equals(\"KCA\") && phase.equals(\"negative\"\
+    ) && manager.chainRejected)\n      return \"PKIX_CHAIN_REJECTED\";\n    if (manager!=null\
+    \ && kind.equals(\"KHOST\") && phase.equals(\"negative\") && manager.endpointRejected)\n\
+    \      return \"ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN\";\n    return \"TLS_FAILURE_INCONCLUSIVE\"\
+    ;\n  }\n  public static void main(String[] args) {\n    String phase=\"invalid\"\
+    ,kind=\"invalid\",outcome=\"INPUT_INVALID\";\n    ObservingTrust manager=null;int\
+    \ connections=0,code=21;\n    try {\n      if (args.length!=3 || !List.of(\"KCA\"\
+    ,\"KHOST\").contains(args[0]) ||\n          !List.of(\"positive_before\",\"negative\"\
+    ,\"positive_after\").contains(args[1]) ||\n          !(args[2].equals(\"none\"\
+    ) || args[2].matches(\"[0-9a-f]{64}\"))) throw new IllegalArgumentException();\n\
+    \      kind=args[0];phase=args[1];\n      if (Runtime.version().feature()!=21\
+    \ || !System.getProperty(\"java.version\").equals(\"21.0.12\")) throw new IllegalArgumentException();\n\
+    \      var real=certificates(REAL_CA);var unrelated=certificates(WRONG_CA);\n\
+    \      if (unrelated.size()!=1 || unrelated.get(0).getBasicConstraints()<0) throw\
+    \ new IllegalArgumentException();\n      unrelated.get(0).checkValidity();unrelated.get(0).verify(unrelated.get(0).getPublicKey());\n\
+    \      for (var c:real) if (Arrays.equals(c.getEncoded(),unrelated.get(0).getEncoded()))\
+    \ throw new IllegalArgumentException();\n      boolean negative=phase.equals(\"\
+    negative\");\n      String verifyHost=kind.equals(\"KHOST\") && negative ? BAD_HOST\
+    \ : HOST;\n      manager=trust(kind.equals(\"KCA\") && negative ? WRONG_CA : REAL_CA,verifyHost);\n\
+    \      SSLContext ctx=SSLContext.getInstance(\"TLS\");ctx.init(null,new TrustManager[]{manager},null);\n\
+    \      try (Socket raw=new Socket()) {\n        connections=1;raw.connect(new\
+    \ InetSocketAddress(HOST,9093),5000);\n        try (SSLSocket socket=(SSLSocket)ctx.getSocketFactory().createSocket(raw,verifyHost,9093,true))\
+    \ {\n          configureSocket(socket);\n          outcome=observeSocket(socket,manager);\n\
+    \        }\n      }\n    } catch (SSLHandshakeException e) {\n      outcome=classifyHandshake(e,manager,kind,phase);\n\
+    \    } catch (SocketTimeoutException e) {outcome=\"TIMEOUT_INCONCLUSIVE\";}\n\
+    \    catch (Exception e) {outcome=\"LOCAL_OR_TRANSPORT_INCONCLUSIVE\";}\n    if\
+    \ (manager!=null && !args[2].equals(\"none\") && !manager.leaf.equals(args[2]))\
+    \ outcome=\"PEER_CERT_CHANGED_INCONCLUSIVE\";\n    code=outcome.equals(\"TLS_OK\"\
+    )?0:List.of(\"PKIX_CHAIN_REJECTED\",\"ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN\"\
+    ).contains(outcome)?20:21;\n    System.out.println(\"{\\\"schema\\\":\\\"kaas-r3-tls-phase/v1\\\
+    \",\\\"phase\\\":\\\"\"+phase+\"\\\",\\\"outcome\\\":\\\"\"+outcome+\n       \
+    \ \"\\\",\\\"leaf_sha256\\\":\\\"\"+(manager==null?\"none\":manager.leaf)+\"\\\
+    \",\\\"connections\\\":\"+connections+\n        \",\\\"chain_accepted\\\":\"+(manager!=null&&manager.chainAccepted)+\"\
+    ,\\\"kafka_protocol_requests\\\":0}\");\n    System.exit(code);\n  }\n}\n"
+  run_probe.py: "\"\"\"Disabled TLS-only supervisor, adapted from AUTH. Offline fixtures\
+    \ do not qualify live behavior.\nDo not execute during offline preparation; the\
+    \ future profile must be explicitly armed.\n\"\"\"\nimport hashlib\nimport json\n\
+    import os\nfrom pathlib import Path\nimport re\nimport selectors\nimport signal\n\
+    import subprocess\nimport time\n\nROOT = Path('/probe')\nCA = Path('/trust/real/ca.crt')\n\
+    EVIDENCE = Path('/evidence')\nACTIVE_PROCESS = None\nPHASES = ('positive_before',\
+    \ 'negative', 'positive_after')\nOUTCOMES = {'TLS_OK','PKIX_CHAIN_REJECTED','ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN',\n\
+    \            'TLS_FAILURE_INCONCLUSIVE','TIMEOUT_INCONCLUSIVE','LOCAL_OR_TRANSPORT_INCONCLUSIVE',\n\
+    \            'INPUT_INVALID','PEER_CERT_CHANGED_INCONCLUSIVE','CLOSE_FAILED_INCONCLUSIVE'}\n\
+    \nclass Stop(Exception):\n    pass\n\ndef strict_json(raw):\n    def pairs(items):\n\
+    \        result = {}\n        for key, value in items:\n            if key in\
+    \ result:\n                raise Stop('DUPLICATE_JSON_KEY')\n            result[key]\
+    \ = value\n        return result\n    return json.loads(raw, object_pairs_hook=pairs,\
+    \ parse_constant=lambda _: (_ for _ in ()).throw(Stop('INVALID_JSON_NUMBER')))\n\
+    \ndef file_bytes(path, maximum):\n    with path.open('rb') as stream:\n      \
+    \  data = stream.read(maximum + 1)\n    if len(data) > maximum:\n        raise\
+    \ Stop('INPUT_SIZE')\n    return data\n\ndef source_lock():\n    lock = strict_json(file_bytes(ROOT\
+    \ / 'source-lock.json', 8192))\n    expected = {'TlsBoundaryProbe.java', 'run_probe.py',\
+    \ 'wrong-ca.crt'}\n    if set(lock['files']) != expected:\n        raise Stop('SOURCE_LOCK_SHAPE')\n\
+    \    for name, digest in lock['files'].items():\n        if not re.fullmatch(r'[0-9a-f]{64}',\
+    \ digest) or hashlib.sha256(file_bytes(ROOT / name, 65536)).hexdigest() != digest:\n\
+    \            raise Stop('SOURCE_DRIFT')\n    return hashlib.sha256(file_bytes(ROOT\
+    \ / 'source-lock.json', 8192)).hexdigest()\n\ndef kill_group(process):\n    #\
+    \ Any timeout/forced termination is nonpassing. Killing a wait never proves\n\
+    \    # SDK cancellation; termination itself must be externally observed later.\n\
+    \    try:\n        os.killpg(process.pid, signal.SIGTERM)\n    except ProcessLookupError:\n\
+    \        pass\n    try:\n        process.wait(timeout=1)\n    except subprocess.TimeoutExpired:\n\
+    \        pass\n    try:\n        os.killpg(process.pid, signal.SIGKILL)\n    except\
+    \ ProcessLookupError:\n        pass\n    try:\n        process.wait(timeout=1)\n\
+    \    except subprocess.TimeoutExpired:\n        raise Stop('PROCESS_TERMINATION_UNCONFIRMED')\n\
+    \ndef child_phase(kind, phase, expected_leaf, deadline):\n    global ACTIVE_PROCESS\n\
+    \    remaining = deadline - time.monotonic()\n    if remaining < 3:\n        raise\
+    \ Stop('OVERALL_DEADLINE')\n    end = time.monotonic() + min(20, remaining - 2)\n\
+    \    command = ['java', '-Xms32m', '-Xmx128m', '-XX:MaxMetaspaceSize=128m',\n\
+    \               '-XX:ReservedCodeCacheSize=32m', '-XX:ActiveProcessorCount=1',\n\
+    \               '-Djava.io.tmpdir=/tmp', '--source', '17',\n               '/probe/TlsBoundaryProbe.java',\
+    \ kind, phase, expected_leaf]\n    # No credential mounts, stdin, arguments or\
+    \ environment values. Only fixed\n    # case/phase and the nonsecret expected\
+    \ leaf fingerprint reach the child.\n    child_env = {'PATH': os.environ.get('PATH',\
+    \ '/usr/bin:/bin'), 'HOME': '/tmp', 'LANG': 'C.UTF-8'}\n    if 'JAVA_HOME' in\
+    \ os.environ:\n        child_env['JAVA_HOME'] = os.environ['JAVA_HOME']\n    previous_mask\
+    \ = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT})\n\
+    \    try:\n        process = subprocess.Popen(command, stdin=subprocess.DEVNULL,\
+    \ stdout=subprocess.PIPE,\n                                   stderr=subprocess.PIPE,\
+    \ start_new_session=True, env=child_env)\n        ACTIVE_PROCESS = process\n \
+    \   finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)\n\
+    \    streams = selectors.DefaultSelector()\n    output = bytearray()\n    error_count\
+    \ = 0\n    try:\n        for stream, tag in [(process.stdout, 'out'), (process.stderr,\
+    \ 'err')]:\n            os.set_blocking(stream.fileno(), False)\n            streams.register(stream,\
+    \ selectors.EVENT_READ, tag)\n        while streams.get_map():\n            if\
+    \ time.monotonic() >= end:\n                raise Stop('PHASE_DEADLINE')\n   \
+    \         for key, _ in streams.select(timeout=min(.1, max(0, end - time.monotonic()))):\n\
+    \                chunk = os.read(key.fileobj.fileno(), 4096)\n               \
+    \ if not chunk:\n                    streams.unregister(key.fileobj)\n       \
+    \             continue\n                if key.data == 'out':\n              \
+    \      output.extend(chunk)\n                    if len(output) > 8192:\n    \
+    \                    raise Stop('OUTPUT_LIMIT')\n                else:\n     \
+    \               error_count += len(chunk)  # Discard JVM/provider text, never\
+    \ retain it.\n                    if error_count > 65536:\n                  \
+    \      raise Stop('OUTPUT_LIMIT')\n        code = process.wait(timeout=max(.01,\
+    \ end - time.monotonic()))\n        event = strict_json(output)\n        if set(event)\
+    \ != {'schema','phase','outcome','leaf_sha256','connections','chain_accepted','kafka_protocol_requests'}\
+    \ or event['schema'] != 'kaas-r3-tls-phase/v1' or event['phase'] != phase or event['outcome']\
+    \ not in OUTCOMES:\n            raise Stop('INVALID_PHASE_RESULT')\n        if\
+    \ type(event['connections']) is not int or event['connections'] not in [0,1] or\
+    \ type(event['chain_accepted']) is not bool or type(event['kafka_protocol_requests'])\
+    \ is not int or event['kafka_protocol_requests'] != 0:\n            raise Stop('INVALID_PHASE_ACCOUNTING')\n\
+    \        if not isinstance(event['leaf_sha256'], str) or not (event['leaf_sha256']=='none'\
+    \ or re.fullmatch(r'[0-9a-f]{64}',event['leaf_sha256'])):\n            raise Stop('INVALID_LEAF_IDENTITY')\n\
+    \        expected_code = 0 if event['outcome'] == 'TLS_OK' else (20 if event['outcome']\
+    \ in ['PKIX_CHAIN_REJECTED','ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN'] else\
+    \ 21)\n        if code != expected_code or time.monotonic() > deadline:\n    \
+    \        raise Stop('PHASE_EXIT_OR_DEADLINE')\n        event['stderr_bytes_discarded']\
+    \ = error_count\n        return event\n    except Stop:\n        kill_group(process)\n\
+    \        raise\n    except Exception:\n        kill_group(process)\n        raise\
+    \ Stop('CHILD_PROCESS_ERROR') from None\n    finally:\n        ACTIVE_PROCESS\
+    \ = None\n        streams.close()\n        for stream in [process.stdout, process.stderr]:\n\
+    \            stream.close()\n        output[:] = b''\n\ndef atomic_evidence(name,\
+    \ data):\n    temp = EVIDENCE / ('.' + name + '.partial')\n    target = EVIDENCE\
+    \ / name\n    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,\
+    \ 0o600)\n    try:\n        with os.fdopen(fd, 'wb') as stream:\n            stream.write(data)\n\
+    \            stream.flush()\n            os.fsync(stream.fileno())\n        os.replace(temp,\
+    \ target)\n        parent = os.open(EVIDENCE, os.O_RDONLY | os.O_DIRECTORY)\n\
+    \        try:\n            os.fsync(parent)\n        finally:\n            os.close(parent)\n\
+    \    except Exception:\n        raise Stop('EVIDENCE_WRITE_FAILED') from None\n\
+    \ndef termination_evidence(data):\n    # Kubernetes can bind-mount the termination\
+    \ file. Renaming over that mount\n    # can fail with EBUSY; write this bounded\
+    \ nonsecret summary in place.\n    fd = os.open(EVIDENCE / 'termination.json',\
+    \ os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW)\n    try:\n        with os.fdopen(fd,\
+    \ 'wb') as stream:\n            stream.write(data)\n            stream.flush()\n\
+    \            os.fsync(stream.fileno())\n    except Exception:\n        raise Stop('EVIDENCE_WRITE_FAILED')\
+    \ from None\n\ndef main():\n    started=time.monotonic();deadline=started+90\n\
+    \    record={'schema':'kaas-r3-tls-result/v1','status':'NOT_RUN','reason':'GATE_DISABLED',\n\
+    \            'events':[],'application_value_bytes':0,'kafka_protocol_requests':0,\n\
+    \            'credential_mounts':0,'external_notifications':False,'phase_start_attempted':False}\n\
+    \    code=100\n    try:\n        raw=file_bytes(ROOT/'profile.json',16384);p=strict_json(raw)\n\
+    \        if p.get('execution_enabled') is not True or p.get('deployment_enabled')\
+    \ is not True:\n            raise Stop('GATE_DISABLED')\n        approval=os.environ.get('R3_TLS_APPROVED_PROFILE_SHA256','')\n\
+    \        if not re.fullmatch(r'[0-9a-f]{64}',approval) or hashlib.sha256(raw).hexdigest()!=approval:\n\
+    \            raise Stop('PROFILE_APPROVAL_MISMATCH')\n        if p.get('case')\
+    \ not in ['R3-02-KCA','R3-02-KHOST'] or p.get('external_notifications_enabled')\
+    \ is not False or p.get('protected_Jobs_must_remain_suspended') is not True or\
+    \ p.get('deletion_enabled') is not False:\n            raise Stop('SCOPE_MISMATCH')\n\
+    \        if p.get('sequence')!=list(PHASES) or p.get('transport_contract')!={'connect_host':'kaas-dev-kafka-bootstrap.kaas-kafka.svc','port':9093,'correct_verification_name':'kaas-dev-kafka-bootstrap.kaas-kafka.svc','wrong_verification_name':'kaas-r3-hostname-mismatch.invalid','endpoint_identification':'HTTPS','SNI':'EMPTY_ALL_PHASES','positive_CA':'/trust/real/ca.crt','wrong_CA':'/probe/wrong-ca.crt','kafka_protocol_requests':0,'credentials':False}:\n\
+    \            raise Stop('SCOPE_MISMATCH')\n        image='image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a'\n\
+    \        if p.get('runtime_image_reference')!=image or p.get('expected_java_version')!='21.0.12':\n\
+    \            raise Stop('RUNTIME_PIN_MISMATCH')\n        if not isinstance(p.get('run_id'),str)\
+    \ or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}',p['run_id']) or not isinstance(p.get('authorization_reference'),str)\
+    \ or not p['authorization_reference']:\n            raise Stop('AUTHORIZATION_MISSING')\n\
+    \        if not isinstance(p.get('source_resource_commit'),str) or not re.fullmatch(r'[0-9a-f]{40}',p['source_resource_commit']):\n\
+    \            raise Stop('SOURCE_COMMIT_MISSING')\n        now=time.time()\n  \
+    \      if type(p.get('window_start_epoch')) is not int or type(p.get('window_end_epoch'))\
+    \ is not int or not (p['window_start_epoch']<=now<p['window_end_epoch']) or not\
+    \ (0<p['window_end_epoch']-p['window_start_epoch']<=600):\n            raise Stop('WINDOW_MISMATCH')\n\
+    \        deadline=min(deadline,started+p['window_end_epoch']-now)\n        record.update(run_id=p['run_id'],case=p['case'],profile_sha256=approval,source_resource_commit=p['source_resource_commit'],\n\
+    \                      source_lock_sha256=source_lock(),runtime_image_reference_configured_not_attested=image)\n\
+    \        real_ca=file_bytes(CA,131072)\n        if b'-----BEGIN CERTIFICATE-----'\
+    \ not in real_ca:raise Stop('TRUST_INPUT_INVALID')\n        leaf='none';kind=p['case'].removeprefix('R3-02-')\n\
+    \        for phase in PHASES:\n            if file_bytes(CA,131072)!=real_ca:raise\
+    \ Stop('TRUST_CHANGED')\n            record['phase_start_attempted']=True\n  \
+    \          event=child_phase(kind,phase,leaf,deadline);record['events'].append(event)\n\
+    \            expected=('PKIX_CHAIN_REJECTED' if kind=='KCA' else 'ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN')\
+    \ if phase=='negative' else 'TLS_OK'\n            if event['outcome']!=expected:\n\
+    \                record['status']='FAIL' if phase=='negative' and event['outcome']=='TLS_OK'\
+    \ else 'INCONCLUSIVE'\n                raise Stop('UNEXPECTED_NEGATIVE_SUCCESS_OR_WRONG_LAYER'\
+    \ if phase=='negative' else 'POSITIVE_CONTROL_FAILED')\n            if event['connections']!=1\
+    \ or not re.fullmatch(r'[0-9a-f]{64}',event['leaf_sha256']):\n               \
+    \ raise Stop('MISSING_PEER_OR_CONNECTION_EVIDENCE')\n            if leaf=='none':leaf=event['leaf_sha256']\n\
+    \            if event['leaf_sha256']!=leaf:raise Stop('PEER_CERT_CHANGED')\n \
+    \           if event['chain_accepted'] is not (not (phase=='negative' and kind=='KCA')):\n\
+    \                raise Stop('WRONG_CERTIFICATE_FAILURE_LAYER')\n        if file_bytes(CA,131072)!=real_ca:raise\
+    \ Stop('TRUST_CHANGED')\n        if time.monotonic()>=deadline:raise Stop('OVERALL_DEADLINE')\n\
+    \        record.update(status='TLS_BOUNDARY_OBSERVED',reason='PAIRED_CONTROLS_AND_TYPED_BOUNDARY_REJECTION');code=0\n\
+    \    except Stop as error:\n        record['reason']=str(error)\n        if record['status']=='NOT_RUN'\
+    \ and (record['phase_start_attempted'] or record['events'] or str(error)=='EXTERNAL_STOP'):record['status']='INCONCLUSIVE'\n\
+    \    except Exception:\n        record.update(status='INCONCLUSIVE',reason='LOCAL_PRECONDITION_ERROR')\n\
+    \    record['elapsed_ms']=round((time.monotonic()-started)*1000)\n    data=(json.dumps(record,sort_keys=True,separators=(',',':'))+'\\\
+    n').encode()\n    if len(data)>3000:\n        record.update(status='INCONCLUSIVE',reason='RESULT_SIZE_LIMIT',events=[]);code=101\n\
+    \        data=(json.dumps(record,sort_keys=True,separators=(',',':'))+'\\n').encode()\n\
+    \    try:\n        atomic_evidence('result.json',data);termination_evidence(data)\n\
+    \        if code==0 and time.monotonic()>=deadline:raise Stop('OVERALL_DEADLINE')\n\
+    \    except Exception:\n        print('{\"schema\":\"kaas-r3-tls-result/v1\",\"\
+    status\":\"INCONCLUSIVE\",\"reason\":\"EVIDENCE_OR_FINAL_DEADLINE_FAILED\"}',flush=True)\n\
+    \        return 101\n    print(data.decode(),end='',flush=True);return code\n\n\
+    def external_stop(signum,frame):\n    if ACTIVE_PROCESS is not None:\n       \
+    \ try:os.killpg(ACTIVE_PROCESS.pid,signal.SIGKILL)\n        except ProcessLookupError:pass\n\
+    \    raise Stop('EXTERNAL_STOP')\n\nif __name__=='__main__':\n    signal.signal(signal.SIGTERM,external_stop);signal.signal(signal.SIGINT,external_stop)\n\
+    \    try:code=main()\n    except BaseException:\n        print('{\"schema\":\"\
+    kaas-r3-tls-result/v1\",\"status\":\"INCONCLUSIVE\",\"reason\":\"EXTERNAL_STOP_OR_SUPERVISOR_ERROR\"\
+    }',flush=True);code=101\n    raise SystemExit(code)\n"
+  source-lock.json: "{\n  \"schema\": \"kaas-r3-kafka-tls-source-lock/v1\",\n  \"\
+    files\": {\n    \"TlsBoundaryProbe.java\": \"ec0cce685db205d0ad6611c00ce20441babe05488257e432865cde33f3e6cc2a\"\
+    ,\n    \"run_probe.py\": \"3e61e54d033139cdf54d19a056df3ece2aeb9ea3fe9b8648c5682bffe25e637d\"\
+    ,\n    \"wrong-ca.crt\": \"a2fd6cc61269886bf61488917de7384a8e4f7f15b0fff39df9bfd4e3e7cf716f\"\
+    \n  }\n}\n"
+  wrong-ca.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDFDCCAfygAwIBAgIUIgBR8QOs1LqlXQMmp8hU0qlMlKswDQYJKoZIhvcNAQEL
+
+    BQAwMDEuMCwGA1UEAwwlS2FhUyBkaXNwb3NhYmxlIHVucmVsYXRlZCBUTFMgdGVz
+
+    dCBDQTAeFw0yNTAxMDEwMDAwMDBaFw0zNjAxMDEwMDAwMDBaMDAxLjAsBgNVBAMM
+
+    JUthYVMgZGlzcG9zYWJsZSB1bnJlbGF0ZWQgVExTIHRlc3QgQ0EwggEiMA0GCSqG
+
+    SIb3DQEBAQUAA4IBDwAwggEKAoIBAQC8yWll7Y9/vJECxD/s9zgjLyWh4eVeaLHP
+
+    Y0HptnfGcGr1sLU6FA3YVOvPCz/OpEnY0N6u87UIoLUWpiDyLjL2BWWbp5n6NCtR
+
+    HploMPsT0fTHBssP67Zg9wpSybYSgPkANfNa/8z40/eOYZXxn04mqXQ5ZBzGxM+P
+
+    yQYZXYKMwtktOrw0M0uNxqod280SPk6g+6w0KiLwKS+ny4sw/5CIqkH+cQ/QYHL+
+
+    VBpUT05ptTpRuwXdlzVWcluDig/ZL9CuZbaIyEqBaw7MRmGj3kn4NpDlOntLS2ya
+
+    RhJ++gwEWvzfB32avbRlj18rwVJzGIi1cBZEj6/ycjWhXVsPbrvDAgMBAAGjJjAk
+
+    MBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgGGMA0GCSqGSIb3DQEB
+
+    CwUAA4IBAQA6bT30fbR5y9gQ+Llg2MsxXR+ZPAXXKBkR4jfw5gPuZ40d9WGDm6WS
+
+    ji3E1/E8zCUU+9E4R+JaGI9k+a29on3Xa3NHUngf8xF5xVQTua40zRZZ436g93mC
+
+    WQOQ3PGuZz4sLZ+ncweUho70i17BSE5qaNbpjw8cTQ06u12toEGZIO5ww24RDQoj
+
+    +ll8RO9EbC6hNWYje+JkI0o4cYEJGPkxUK+lFaqqHPsN+L4XgwJZKlcSbcjyI3gD
+
+    evJXzFhF/Sq/bGXC9B2Cb1/rEFjz/YkxHm4RA3EqbsRwWByPLvj40Do4fs/hIPIF
+
+    XULi7gm+PM4D93fCc3NCf+VRJJLx3bxp
+
+    -----END CERTIFICATE-----
+
+    '
+  profile.json: "{\n  \"schema\": \"kaas-r3-kafka-tls-profile/v1\",\n  \"status\"\
+    : \"AUTHORIZED_SINGLE_WRONG_CA_ATTEMPT\",\n  \"case\": \"R3-02-KCA\",\n  \"run_id\"\
+    : \"r3-kca-v1-r1\",\n  \"execution_enabled\": true,\n  \"deployment_enabled\"\
+    : true,\n  \"deletion_enabled\": false,\n  \"external_notifications_enabled\"\
+    : false,\n  \"protected_Jobs_must_remain_suspended\": true,\n  \"source_resource_commit\"\
+    : \"65738ed66c673d9843a085c9eebcd670e2832a99\",\n  \"authorization_reference\"\
+    : \"user-2026-11-30-one-bounded-KCA-from-65738ed\",\n  \"window_start_epoch\"\
+    : 1796045768,\n  \"window_end_epoch\": 1796046368,\n  \"runtime_image_reference\"\
+    : \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\"\
+    ,\n  \"expected_java_version\": \"21.0.12\",\n  \"sequence\": [\n    \"positive_before\"\
+    ,\n    \"negative\",\n    \"positive_after\"\n  ],\n  \"transport_contract\":\
+    \ {\n    \"connect_host\": \"kaas-dev-kafka-bootstrap.kaas-kafka.svc\",\n    \"\
+    port\": 9093,\n    \"correct_verification_name\": \"kaas-dev-kafka-bootstrap.kaas-kafka.svc\"\
+    ,\n    \"wrong_verification_name\": \"kaas-r3-hostname-mismatch.invalid\",\n \
+    \   \"endpoint_identification\": \"HTTPS\",\n    \"SNI\": \"EMPTY_ALL_PHASES\"\
+    ,\n    \"positive_CA\": \"/trust/real/ca.crt\",\n    \"wrong_CA\": \"/probe/wrong-ca.crt\"\
+    ,\n    \"kafka_protocol_requests\": 0,\n    \"credentials\": false\n  },\n  \"\
+    proposal_bounds\": {\n    \"maximum_client_seconds\": 90,\n    \"maximum_phase_seconds\"\
+    : 20,\n    \"Job_activeDeadlineSeconds\": 120,\n    \"maximum_connections\": 3,\n\
+    \    \"maximum_negative_connections\": 1,\n    \"maximum_Kafka_protocol_requests\"\
+    : 0,\n    \"application_value_bytes\": 0,\n    \"automatic_retries\": 0,\n   \
+    \ \"maximum_phase_stdout_bytes\": 8192,\n    \"maximum_discarded_stderr_bytes\"\
+    : 65536,\n    \"maximum_result_bytes\": 3000\n  }\n}\n"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: kca-v1-r1
+  name: kaas-r3-kca-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-single-wrong-CA-attempt
+    kaas.example.com/source: uncommitted-TLS-candidate-not-AUTH-source
+    kaas.example.com/reused-auth-evidence: bf261d4a164b726b7f626e533b4e97948fcb3f08
+    kaas.example.com/source-commit: 65738ed66c673d9843a085c9eebcd670e2832a99
+spec:
+  podSelector:
+    matchLabels:
+      kaas.example.com/r3-probe: kca-v1-r1
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress: []
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: openshift-dns
+      podSelector:
+        matchLabels:
+          dns.operator.openshift.io/daemonset-dns: default
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: UDP
+      port: 5353
+    - protocol: TCP
+      port: 53
+    - protocol: TCP
+      port: 5353
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kaas-kafka
+      podSelector:
+        matchLabels:
+          strimzi.io/cluster: kaas-dev
+          strimzi.io/name: kaas-dev-kafka
+    ports:
+    - protocol: TCP
+      port: 9093
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: kca-v1-r1
+  name: kaas-r3-kca-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-single-wrong-CA-attempt
+    kaas.example.com/source: uncommitted-TLS-candidate-not-AUTH-source
+    kaas.example.com/reused-auth-evidence: bf261d4a164b726b7f626e533b4e97948fcb3f08
+    kaas.example.com/source-commit: 65738ed66c673d9843a085c9eebcd670e2832a99
+spec:
+  suspend: true
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r3-probe: kca-v1-r1
+    spec:
+      serviceAccountName: kaas-r3-kca-v1-r1
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 3
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 1000770000
+      containers:
+      - name: tls-probe
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a
+        imagePullPolicy: IfNotPresent
+        command:
+        - timeout
+        - --signal=TERM
+        - --kill-after=2s
+        - 90s
+        - python3
+        - -I
+        - /probe/run_probe.py
+        env:
+        - name: R3_TLS_APPROVED_PROFILE_SHA256
+          value: 7ca2ec2b0436ce1603344aa627023e300d25d5b8396bb0a7a02de508cd70e34f
+        - name: PYTHONDONTWRITEBYTECODE
+          value: '1'
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: HOME
+          value: /tmp
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: source
+          mountPath: /probe
+          readOnly: true
+        - name: cluster-ca
+          mountPath: /trust/real
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: evidence
+          mountPath: /evidence
+        terminationMessagePath: /evidence/termination.json
+        terminationMessagePolicy: File
+      volumes:
+      - name: source
+        configMap:
+          name: kaas-r3-kca-v1-r1-armed-20261130
+          defaultMode: 292
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: tmp
+        emptyDir:
+          medium: Memory
+          sizeLimit: 64Mi
+      - name: evidence
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi

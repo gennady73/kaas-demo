@@ -1,0 +1,211 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "annotations": {
+      "kaas.example.com/activation": "authorized-single-wrong-CA-attempt",
+      "kaas.example.com/reused-auth-evidence": "bf261d4a164b726b7f626e533b4e97948fcb3f08",
+      "kaas.example.com/source": "uncommitted-TLS-candidate-not-AUTH-source",
+      "kaas.example.com/source-commit": "65738ed66c673d9843a085c9eebcd670e2832a99"
+    },
+    "creationTimestamp": "2026-11-30T13:36:13Z",
+    "generation": 3,
+    "labels": {
+      "kaas.example.com/r3-probe": "kca-v1-r1"
+    },
+    "name": "kaas-r3-kca-v1-r1",
+    "namespace": "kaas-demo",
+    "resourceVersion": "1586194",
+    "uid": "b962eab9-c310-442a-aaaa-3059ce12730f"
+  },
+  "spec": {
+    "activeDeadlineSeconds": 120,
+    "backoffLimit": 0,
+    "completionMode": "NonIndexed",
+    "completions": 1,
+    "manualSelector": false,
+    "parallelism": 1,
+    "podReplacementPolicy": "TerminatingOrFailed",
+    "selector": {
+      "matchLabels": {
+        "batch.kubernetes.io/controller-uid": "b962eab9-c310-442a-aaaa-3059ce12730f"
+      }
+    },
+    "suspend": true,
+    "template": {
+      "metadata": {
+        "labels": {
+          "batch.kubernetes.io/controller-uid": "b962eab9-c310-442a-aaaa-3059ce12730f",
+          "batch.kubernetes.io/job-name": "kaas-r3-kca-v1-r1",
+          "controller-uid": "b962eab9-c310-442a-aaaa-3059ce12730f",
+          "job-name": "kaas-r3-kca-v1-r1",
+          "kaas.example.com/r3-probe": "kca-v1-r1"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "timeout",
+              "--signal=TERM",
+              "--kill-after=2s",
+              "90s",
+              "python3",
+              "-I",
+              "/probe/run_probe.py"
+            ],
+            "env": [
+              {
+                "name": "R3_TLS_APPROVED_PROFILE_SHA256",
+                "value": "7ca2ec2b0436ce1603344aa627023e300d25d5b8396bb0a7a02de508cd70e34f"
+              },
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              },
+              {
+                "name": "PYTHONUNBUFFERED",
+                "value": "1"
+              },
+              {
+                "name": "HOME",
+                "value": "/tmp"
+              }
+            ],
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "tls-probe",
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/evidence/termination.json",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/trust/real",
+                "name": "cluster-ca",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 1000770000,
+          "runAsNonRoot": true,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "kaas-r3-kca-v1-r1",
+        "serviceAccountName": "kaas-r3-kca-v1-r1",
+        "terminationGracePeriodSeconds": 3,
+        "volumes": [
+          {
+            "configMap": {
+              "defaultMode": 292,
+              "name": "kaas-r3-kca-v1-r1-armed-20261130"
+            },
+            "name": "source"
+          },
+          {
+            "configMap": {
+              "defaultMode": 292,
+              "items": [
+                {
+                  "key": "ca.crt",
+                  "path": "ca.crt"
+                }
+              ],
+              "name": "kaas-r2-cluster-ca"
+            },
+            "name": "cluster-ca"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "64Mi"
+            },
+            "name": "tmp"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "1Mi"
+            },
+            "name": "evidence"
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-30T13:37:01Z",
+        "lastTransitionTime": "2026-11-30T13:37:01Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-30T13:37:17Z",
+        "lastTransitionTime": "2026-11-30T13:37:17Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-30T13:37:17Z",
+        "lastTransitionTime": "2026-11-30T13:37:17Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ],
+    "failed": 1,
+    "ready": 0,
+    "startTime": "2026-11-30T13:37:01Z",
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  }
+}

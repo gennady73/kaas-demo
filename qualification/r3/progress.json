@@ -1,5 +1,5 @@
 {
-  "revision": "0.26",
+  "revision": "0.27",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -215,6 +215,22 @@
         "behavioral_evidence": "../../packaging/r3-kafka-tls-probe/evidence/behavioral/result.json",
         "java_assertions": 22,
         "live_tests_run": 0
+      },
+      "KCA_live": {
+        "status": "INCONCLUSIVE_PEER_CERT_CHANGED",
+        "finding": "R3-TLS-LIVE-01",
+        "result": "r3-02/kca-run-2026-11-30/conclusion.json",
+        "source_commit": "65738ed66c673d9843a085c9eebcd670e2832a99",
+        "attempts": 1,
+        "retries": 0,
+        "observed_TLS_connections": 2,
+        "client_elapsed_ms": 12786,
+        "application_value_bytes": 0,
+        "Kafka_protocol_requests": 0,
+        "new_probe_job_suspended": true,
+        "four_original_jobs_unchanged": true,
+        "KHOST_started": false,
+        "further_execution_enabled": false
       }
     },
     "R3-06": {
@@ -233,7 +249,7 @@
       }
     }
   },
-  "remaining_cases": "R3-02-AUTH passed one bounded metadata-only attempt; nine other C6 boundary cases remain unqualified. Bounded Registry role/schema acceptance complete with deletion disabled. Applicable payload/quota, recovery/continuity/capacity and release claims remain open; no automatic further execution.",
+  "remaining_cases": "AUTH scoped pass; KCA single attempt inconclusive on peer-leaf change across bootstrap connections, no retry. Eight other unqualified cases plus KCA = nine C6 gaps; payload/quota add two (eleven area items). Fix deterministic backend selection offline before any later KCA/KHOST attempt. All existing Jobs suspended; deletion disabled.",
   "note": "Progress overlay supersedes pre-correction OPEN labels only for this exact offline source/result; does not arm any planned case",
   "coordination_sync": {
     "date": "2026-11-26",

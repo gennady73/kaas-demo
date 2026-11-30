@@ -1,0 +1,10 @@
+{
+  "status": "SECOND_COPY_VERIFIED",
+  "capsule": "kaas-demo/qualification/r3/r3-02/kca-run-2026-11-30",
+  "destination": "docs/reviews/r3-kca-v1-r1-2026-11-30",
+  "file_count": 52,
+  "manifest_sha256": "f76f4e5c9c0b421af9d9b65d8f95109eed54c993b503926fda3fa94d5632c1d8",
+  "verified_utc": "2026-11-30T13:41:58.945386+00:00",
+  "outcome": "INCONCLUSIVE_PEER_CERT_CHANGED",
+  "no_retry": true
+}

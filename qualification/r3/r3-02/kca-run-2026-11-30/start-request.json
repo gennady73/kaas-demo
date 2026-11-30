@@ -1,0 +1,27 @@
+{
+  "job": "kaas-r3-kca-v1-r1",
+  "patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "b962eab9-c310-442a-aaaa-3059ce12730f"
+    },
+    {
+      "op": "test",
+      "path": "/metadata/resourceVersion",
+      "value": "1585310"
+    },
+    {
+      "op": "test",
+      "path": "/spec/suspend",
+      "value": true
+    },
+    {
+      "op": "replace",
+      "path": "/spec/suspend",
+      "value": false
+    }
+  ],
+  "at_utc": "2026-11-30T13:37:00.373392+00:00",
+  "single_attempt": true
+}

@@ -1,0 +1,5 @@
+{
+  "readiness_local_formatter": "Initial image receipt assumed metadata.name; cached successful ImageStreamImage response omitted it. Corrected formatting and resumed remaining gates without repeating initial discovery or starting a probe. Current archived readiness source includes that correction; stage-error.json retains the original KeyError.",
+  "postrun_observer": "Initial generic expected-PASS assertions yielded an AssertionError because the target explicitly emitted INCONCLUSIVE. Final closeout characterizes the actual peer-change outcome; original stdout and termination JSON are preserved byte-for-byte.",
+  "inference_limit": "Three ready broker endpoints make backend selection plausible; target peer IP was not exported, so this is not proof of endpoint attribution or certificate rotation. No additional TLS request was used to investigate."
+}

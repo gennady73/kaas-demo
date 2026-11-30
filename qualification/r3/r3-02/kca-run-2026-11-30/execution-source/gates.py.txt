@@ -1,0 +1,6 @@
+save('image-presence',{'name':image.get('metadata',{}).get('name','kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a'),'uid':image.get('metadata',{}).get('uid'),'image':image['image'].get('dockerImageReference'),'digest':image['image']['metadata']['name']})
+for verb,resource in [('create','serviceaccounts'),('create','configmaps'),('create','networkpolicies.networking.k8s.io'),('create','jobs.batch'),('patch','jobs.batch'),('get','pods/log')]:
+ if oc(['auth','can-i',verb,resource,'-n','kaas-demo']).stdout.decode().strip()!='yes':raise RuntimeError('permission_denied_'+resource)
+if jobs()!=json.loads((O/'protected-jobs-before.json').read_text()):raise RuntimeError('protected_jobs_changed')
+save('readiness-gates',{'status':'PASS_READ_ONLY_PRECONDITIONS','at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_package_commit':PIN,'broker_ready_count':3,'ready_TLS_endpoints':3,'operator_CA_equals_mounted_public_CA':True,'fixture_CA_distinct':True,'no_credential_reads':True,'resource_names_available':True,'scoped_permissions':True,'four_R2_plus_AUTH_Jobs_suspended':True,'deletion_policy':'No Registry API or config changes; prior same-day false flags retained','target_in_Pod_behavior':'NOT_YET_RUN'})
+session_token='';print('KCA READINESS PASS; no probe started',flush=True)
