@@ -77,6 +77,10 @@ class NewHTTPBehavior(unittest.TestCase):
   with patch.object(m.subprocess,'Popen',side_effect=spawn),self.assertRaises(m.Stop)as caught:m.phase('HCA','negative','127.0.0.1',time.monotonic()+90)
   self.assertEqual(str(caught.exception),'PHASE_RESULT_CARDINALITY');self.assertNotIn('canary',str(caught.exception));self.assertIsNone(m.ACTIVE)
 if __name__=='__main__':
- result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(NewHTTPBehavior))
- output=Path(os.environ['R3_HTTP_FIRST_RESULT']);output.write_text(json.dumps({'status':'PASS' if result.wasSuccessful()else 'FAIL','tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'observations':OBSERVATIONS,'runtime_production_source_sha256':{f:hashlib.sha256((B/'source'/f).read_bytes()).hexdigest() for f in ['http_phase.js','supervise.py']},'existing_tests_rerun':False,'sandbox_requests':0,'Kafka_requests':0},indent=2)+'\n')
+ output=Path(os.environ['R3_HTTP_FIRST_RESULT'])
+ if output.exists():raise SystemExit('Refuse to overwrite an existing test receipt')
+ selected=os.environ.get('R3_HTTP_SELECT_FAILED_ONLY')=='true'
+ suite=unittest.TestSuite([NewHTTPBehavior('test_01_hca_first_real_http_stack'),NewHTTPBehavior('test_02_hhost_first_real_http_stack')]) if selected else unittest.defaultTestLoader.loadTestsFromTestCase(NewHTTPBehavior)
+ result=unittest.TextTestRunner(verbosity=2).run(suite)
+ output.write_text(json.dumps({'status':'PASS' if result.wasSuccessful()else 'FAIL','tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'observations':OBSERVATIONS,'runtime_production_source_sha256':{f:hashlib.sha256((B/'source'/f).read_bytes()).hexdigest() for f in ['http_phase.js','supervise.py']},'existing_tests_rerun':(B/'evidence/first-behavior.json').exists(),'selected_failed_HTTP_only':selected,'completed_HTTP_guard_cases_repeated':not selected,'sandbox_requests':0,'Kafka_requests':0},indent=2)+'\n')
  raise SystemExit(0 if result.wasSuccessful()else 1)

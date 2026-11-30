@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "first_failed_source_hashes_verified": true,
+  "historical_source_text_directory": "first-attempt-source/",
+  "source_test_harness_before_selection_change": "fa033bc2fa918dabc3eb7bad80e369aa8f38d25d:tests/r3-http-tls-probe/test_first_behavior.py",
+  "future_selection_environment": "R3_HTTP_SELECT_FAILED_ONLY=true",
+  "future_selected_cases": [
+    "test_01_hca_first_real_http_stack",
+    "test_02_hhost_first_real_http_stack"
+  ],
+  "completed_guard_cases_to_repeat": 0,
+  "output_receipt_overwrite": "REFUSED",
+  "new_test_invocations": 0,
+  "permission": "Current no-rerun restriction remains; selection support is not execution authority."
+}

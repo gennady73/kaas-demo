@@ -27,3 +27,9 @@ ADMIN requires its proposed narrow read-only observer and controlled delivery, n
 [Finite closeout plan](../qualification/r3/offline-closure-2026-11-30/closure-plan.md), [resolved owner inputs and C1–C7](../qualification/r3/offline-closure-2026-11-30/c0-owner-input-reconciliation.md), [disabled META observer](../packaging/r3-meta-run-f34b9b5/README.md), [HTTP finding](../packaging/r3-http-tls-probe/evidence/first-positive-control-finding.json), [network limits](../packaging/r3-network-boundary-probe/README.md).
 
 All new source/profiles remain disconnected from Kustomize/ArgoCD. No deployment, sync, prune, broker restart, operator upgrade, producer/consumer run, topic value, Secret delivery or external notification occurred in this checkpoint. Readiness used a memory-only credential context; it closed on the access failure without storing credentials. The availability failure is observed; maintenance, power state and token expiry are not established causes.
+
+## Later preparation in the same unattended window
+
+The disconnected observer resource is published at `a113d28508e967dfdf7d5cb15125f2fde370aeb3`; its disabled manual registration is published at `58e30338cabd85ce9556ae6a2a11f5e3d631638c`. Neither is registered or deployed. Only one literal-topic Describe/DescribeConfigs subject is proposed; runtime remainsf34b9b5, with no new RBAC grant or broker rollout. The Application's exact `user.yaml` include excludes neighboring preparation JSON from manifest processing.
+
+The original failed HTTP source is now retained as text with hashes matching its first-run receipt. A future authorized correction check can select only the two failed HTTP cases and refuse receipt overwrite. No selected case was rerun to prepare this support; the completed five guard cases need not be repeated. See the HTTP package's retest-selection receipt.
