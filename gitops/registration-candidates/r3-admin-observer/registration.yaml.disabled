@@ -1,0 +1,45 @@
+# Disabled registration preview; do not register/sync during preparation.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: kaas-r3-security-observer
+  namespace: openshift-gitops
+  annotations:
+    kaas.example.com/activation: disabled-unregistered-candidate
+spec:
+  description: One read-only KafkaUser for an owner-controlled R3 ADMIN positive control;
+    manual only
+  sourceRepos:
+  - https://github.com/gennady73/kaas-demo.git
+  destinations:
+  - namespace: kaas-kafka
+    server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+  - group: kafka.strimzi.io
+    kind: KafkaUser
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kaas-r3-config-observer
+  namespace: openshift-gitops
+  annotations:
+    kaas.example.com/activation: disabled-unregistered-candidate
+spec:
+  project: kaas-r3-security-observer
+  source:
+    repoURL: https://github.com/gennady73/kaas-demo.git
+    targetRevision: a113d28508e967dfdf7d5cb15125f2fde370aeb3
+    path: candidates/r3-admin-observer
+    directory:
+      recurse: false
+      include: user.yaml
+  destination:
+    namespace: kaas-kafka
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+    - FailOnSharedResource=true
+    retry:
+      limit: 0

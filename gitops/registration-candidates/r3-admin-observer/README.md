@@ -1,0 +1,11 @@
+# Disabled owner-controlled ADMIN observer registration
+
+Resource source is pinned to a113d28508e967dfdf7d5cb15125f2fde370aeb3; runtime remains the separately validated f34b9b5 source. Registration/deployment/execution are disabled. No application, project, KafkaUser, Secret or Job was created by this preparation.
+
+The AppProject allows only KafkaUser from the exact repository into kaas-kafka; no cluster-scoped kind. The Application is manual, retry0, no automated sync/prune/force/replace/finalizer. Its directory includes **only user.yaml**: the neighboring preparation JSON and README must not be treated as manifests. Do not connect the directory without this include guard.
+
+Before any later activation, verify API identity/window/health, no collisions, all protected Jobs, source blob hash and exact one-object diff, existing controller SA KafkaUser permissions, and the precise new subject/topic-only ACL. Refresh actual ArgoCD/controller policy; source templates alone do not establish current authority. No extra controller/Secret grant is proposed.
+
+The later controlled sequence is: register this narrow Project/Application, observe repository comparison; manually sync only the one KafkaUser at the exact resource commit with prune/force false; verify operator Ready/current generation, username/cluster label/source Secret owner UID and exact ACLs; perform create-only memory credential delivery into kaas-demo; then run one ADMIN candidate with its own fresh controls/window/stop/custody. No existing tenant ACL change or data privilege is required. Each step needs actual successful evidence before the next; current API failure blocks all live steps. No replay or automatic continuation is supplied.
+
+The observer ACL is topic-wide DescribeConfigs, not a per-key ACL; the bounded client requests only retention.ms and suppresses the value. After use, leave the dedicated account/resource under owner control until an authorized GitOps disposition; there is no automatic deletion, pruning, credential revocation or cleanup. No Read/Write/group/cluster/wildcard permission or broker rollout. AppProject kind/repository/destination rules cannot themselves enforce every KafkaUser field: the current trusted owner must review the exact pinned one-resource diff.

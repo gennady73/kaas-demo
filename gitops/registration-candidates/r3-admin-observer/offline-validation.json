@@ -1,0 +1,13 @@
+{
+  "status": "OFFLINE_EXACT_RESOURCE_AND_REGISTRATION_CONSISTENCY_PASS",
+  "server_dryrun": false,
+  "source_resource_sha256": "32badee18bb88bf2b18d6d943f0a3263994fc46877d9a5d76e6a009c9025a1ee",
+  "files": {
+    "README.md": "e5c45aded0443ea277f8dc5aa0940a4c453e165ecda2838c254f029216083aa8",
+    "inputs.disabled.json": "bd08081bb9a2f6fb2a25c74ca90b72243db3576b237d326b146b51c694203b0f",
+    "registration.yaml.disabled": "3908baa53d81e54c4ba6d076cf31dc2a3d3ba5682cbdf02940c4ee1aee8cc942"
+  },
+  "new_API_RBAC_grants": 0,
+  "live_mutations": 0,
+  "behavioral_tests_rerun": false
+}

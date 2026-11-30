@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_OFFLINE_UNREGISTERED_UNDEPLOYED",
+  "registration_enabled": false,
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "automatic_sync": false,
+  "prune": false,
+  "force_replace": false,
+  "resource_commit": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+  "runtime_source_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "source_path": "candidates/r3-admin-observer",
+  "directory_include_exact": "user.yaml",
+  "resource_count_expected": 1,
+  "kind_expected": "KafkaUser",
+  "name_expected": "kaas-r3-config-observer",
+  "namespace_expected": "kaas-kafka",
+  "permitted_operations": [
+    "Describe",
+    "DescribeConfigs"
+  ],
+  "topic_literal": "kaas-sbx-a-events",
+  "new_RBAC_grants": "None proposed. Reuse existing controller KafkaUser verbs after fresh effective permission review.",
+  "credential_delivery": "Pending separate create-only memory delivery; no existing Secret overwrite or operator credentials.",
+  "new_Pods_for_this_resource": 0,
+  "new_PVCs": 0,
+  "broker_rollout": false,
+  "tests_run_or_rerun": 0,
+  "API_server_dryrun": "NOT_RUN_API_UNREACHABLE",
+  "live_status": "NO_REGISTRATION_OR_ACCOUNT_CREATED"
+}
