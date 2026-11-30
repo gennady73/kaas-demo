@@ -1,0 +1,11 @@
+{
+  "purpose": "Valid unrelated public CA; no relationship to Kafka issuing CA intended",
+  "generation": "Offline preparation, not a test/probe",
+  "private_key": "Generated in memory, never serialized or saved; no key file",
+  "subject": "CN=KaaS disposable unrelated TLS test CA",
+  "not_before_utc": "2025-01-01T00:00:00Z",
+  "not_after_utc": "2036-01-01T00:00:00Z",
+  "pem_sha256": "a2fd6cc61269886bf61488917de7384a8e4f7f15b0fff39df9bfd4e3e7cf716f",
+  "DER_sha256": "790d2d93a446e6f5b5a78150685a004ab6bf37188e886ac8406fcad1d8ca2580",
+  "runtime_requirements": "Parse/current-valid/self-signed/CA basic constraint; reject equality with any mounted real-CA DER; same-leaf before/negative/after proof"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "OFFLINE_ASSEMBLY_REVIEW_ONLY",
+  "reviewed": {
+    "two_profiles_disabled": true,
+    "two_new_Jobs_suspended": true,
+    "embedded_sources_and_profiles_match": true,
+    "source_inventory_hashes_match": true,
+    "no_secret_mounts": true,
+    "AUTH_sealed_evidence_unchanged": true
+  },
+  "compilation_performed": false,
+  "candidate_source_executed": false,
+  "offline_tests_run": 0,
+  "live_tests_run": 0,
+  "cluster_access": false,
+  "network_access": false,
+  "runtime_result": "NOT_RUN",
+  "source_classifier_status": "UNVALIDATED_CANDIDATE; see source-review.json"
+}

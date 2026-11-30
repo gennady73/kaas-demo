@@ -1,0 +1,8 @@
+{
+  "schema": "kaas-r3-kafka-tls-source-lock/v1",
+  "files": {
+    "TlsBoundaryProbe.java": "e999b984933e66aff75a24db0ef4e72fc4f54b55a8cca2ca8e9d0adf544ac2be",
+    "run_probe.py": "177741dd8eb22837fff87282378ae54f054bbff0a143c3023056b1af8a1463ae",
+    "wrong-ca.crt": "a2fd6cc61269886bf61488917de7384a8e4f7f15b0fff39df9bfd4e3e7cf716f"
+  }
+}

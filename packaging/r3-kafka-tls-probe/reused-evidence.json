@@ -1,0 +1,24 @@
+{
+  "source_commit": "bf261d4a164b726b7f626e533b4e97948fcb3f08",
+  "inspection": "Offline local saved source and evidence only; no new live freshness or compatibility assertion",
+  "files": {
+    "docs/r3-auth-run-result-2026-11-30.md": "9b969f07f89420fd208a48052e5a7c7a5eb47302531469a9b8e4c8d53901ff4d",
+    "qualification/r3/r3-02/auth-run-2026-11-30/artifact-manifest.json": "c396f570a597c6ae2810d7a152ab6aa412e477a5328d23ab79f2f0d0eb1a3059",
+    "qualification/r3/r3-02/auth-run-2026-11-30/conclusion.json": "af5716f22278036b0ff28e95ef135a6df338d2a5837e75c0c46c877d32e7ed32",
+    "packaging/r3-auth-run-96b046d/source/AuthMetadataProbe.java": "3ba175ee740fc7d991b29a776a6c416fde360269fb6b31fb4cb73857a224564c",
+    "packaging/r3-auth-run-96b046d/source/run_probe.py": "18dd220f1999c2ce6a6f2a3942c5243e3e5041f2b131b982cdaca8ceb5e4a1fe",
+    "qualification/r3/r3-02/source/docs/security/r3-c6-review-2026-11-26/security-matrix.disabled.json": "56a517929e3ea282cc0d99212ae46d391b806432fc90c4980c2ae6d640b13b7a"
+  },
+  "reused_facts": [
+    "One AUTH attempt passed valid/wrong-password/valid with zero application bytes",
+    "Observed Java source-launcher, pinned image, restricted-v2 and credential/CA mounts worked for AUTH",
+    "Existing namespace/route/cluster/image/CA references reused as historical inputs"
+  ],
+  "not_inherited": [
+    "New TLS source compiles or behavior passes",
+    "Wrong-CA or hostname rejection already tested",
+    "New tokenless SA/Pod/image pull/mount readiness",
+    "New no-SNI transport policy and trust-manager classifier behavior"
+  ],
+  "positive_control_delta": "The C6 proposed matrix mentions fresh TLS plus own metadata. This candidate proposes fresh TLS-only bracketing controls and reuses historical AUTH own-topic metadata as supporting evidence. It does not claim new same-attempt SCRAM/metadata success. Record/review this narrowed acceptance before live use."
+}

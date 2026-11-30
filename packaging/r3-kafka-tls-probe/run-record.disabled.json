@@ -1,0 +1,79 @@
+{
+  "schema": "kaas-r3-kafka-tls-run-record/v1",
+  "status": "PREPARED_DISABLED_NOT_COMPILED_NOT_TESTED",
+  "cases": [
+    "R3-02-KCA",
+    "R3-02-KHOST"
+  ],
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "authority": null,
+  "window": null,
+  "approved_profile_sha256": null,
+  "source_resource_commit": null,
+  "owner_and_custodian": "user / sandbox admin (existing selection)",
+  "proposed_order": [
+    "KCA",
+    "KHOST only after KCA result reviewed"
+  ],
+  "proposed_Max_Pods_concurrent": 1,
+  "proposed_total_Pods": 2,
+  "per_case_resources": {
+    "requests": {
+      "cpu": "100m",
+      "memory": "256Mi"
+    },
+    "limits": {
+      "cpu": "500m",
+      "memory": "512Mi"
+    }
+  },
+  "per_case_bounds": {
+    "client_seconds": 90,
+    "Job_seconds": 120,
+    "TLS_connections": 3,
+    "negative_connections": 1,
+    "Kafka_RPCs": 0,
+    "application_bytes": 0,
+    "automatic_retries": 0
+  },
+  "resources_per_case": [
+    "tokenless ServiceAccount",
+    "immutable source/public-fixture/profile ConfigMap",
+    "unique-label NetworkPolicy",
+    "suspended Job"
+  ],
+  "new_PVCs": 0,
+  "broker_rollout": false,
+  "credential_mounts": 0,
+  "preserve_jobs": [
+    "kaas-r2-native-client",
+    "kaas-r2-native-client-02e2e2f-r2",
+    "kaas-r2-native-client-351528d-r2",
+    "kaas-r2-native-client-05a3f2d-r2",
+    "kaas-r3-auth-96b046d-r1"
+  ],
+  "stop": "Suspend only the new case Job, confirm Pod/process termination, export sanitized status/log/termination. No retry, DNS/certificate/policy repair or verification bypass.",
+  "stop_conditions": [
+    "Any protected Job active/unsuspended",
+    "Missing positive control or unmatched leaf across phases",
+    "Unexpected negative success, timeout, wrong-layer/local/parse/transport error",
+    "Wildcard/missing expected DNS SAN, SNI ambiguity or chain/endpoint classifier not established",
+    "Image/source/profile/window/real CA drift",
+    "Lost/conflicting output/termination or uncertain stop"
+  ],
+  "custody": {
+    "days": 7,
+    "second_copy": "shared project workspace docs/reviews/<new TLS run ID>/",
+    "automatic_cleanup": false
+  },
+  "remaining_before_live": [
+    "source review and compilation under exact pinned runtime",
+    "offline behavioral classifier/redaction/containment validation (not authorized now)",
+    "publish/pin new source commit and reviewed profile/runtime mapping",
+    "explicit one-attempt authority and bounded window, then applicable read-only readiness refresh"
+  ],
+  "last_observed_protected_jobs": "AUTH closeout2026-11-30; not refreshed by this offline preparation"
+}

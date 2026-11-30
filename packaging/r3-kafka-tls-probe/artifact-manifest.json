@@ -1,0 +1,20 @@
+{
+  "schema": "kaas-r3-kafka-tls-preparation-manifest/v1",
+  "status": "PREPARATION_NOT_RUNTIME_EVIDENCE",
+  "files": {
+    "README.md": "f5337d515c5e67feab053fd18936b56426ecb34685874f64aabd02e164c3ec35",
+    "disabled/profile-kca.disabled.json": "a8140b0df7ab875099b6ddb2ad78799d607c9b15367f74b06593052343afa8bc",
+    "disabled/profile-khost.disabled.json": "035f5007ef4652cd24d8e3454c56616ac4543aef1b20edfcfb469aeba2c1f9c5",
+    "disabled/resources-kca.yaml.disabled": "6463d2d37ddd305e41048dd6ce50538a5d8c94a17d455b009163b83bd1f132b3",
+    "disabled/resources-khost.yaml.disabled": "89097d77bebb736ac3b23f0e1c6499b12b76b162163606bd8f52181e286d7827",
+    "fixtures/provenance.json": "edb52606b37e8f6f5f033976f63d67ed029fe9f6bed40210294e27d13517ff37",
+    "fixtures/wrong-ca.crt": "a2fd6cc61269886bf61488917de7384a8e4f7f15b0fff39df9bfd4e3e7cf716f",
+    "preparation-record.json": "e32e556ddd2306f2e915b56ae7aa64bf124751c0956212ebf59e3215585c4607",
+    "reused-evidence.json": "1f9531c3b502fa2dab9dae496a5b69cf3c62c6cc26d03e8bb0dcd6ad72447757",
+    "run-record.disabled.json": "d77c57fa432a90777b42c687315e3e0a008884add916a96e5498f9fa4ffd1f3d",
+    "source/TlsBoundaryProbe.java": "e999b984933e66aff75a24db0ef4e72fc4f54b55a8cca2ca8e9d0adf544ac2be",
+    "source/run_probe.py": "177741dd8eb22837fff87282378ae54f054bbff0a143c3023056b1af8a1463ae",
+    "source/source-lock.json": "2d4d2b5ec6fcf39ee54df31687050a611c3c11e5e22ccb28ca8918a8677063ab",
+    "source-review.json": "04e8674fe76231139da73029efdbb535e97856b2169bdb4a9f167b5e274627c4"
+  }
+}
