@@ -1,0 +1,93 @@
+{
+  "status": "NO_START_WINDOW_REMAINING",
+  "started_UTC": "2026-11-30T15:28:39.548484+00:00",
+  "no_new_start_after_UTC": "2026-11-30T16:16:51Z",
+  "API": "https://api.ocp.rddgh.sandbox3088.opentlc.com:6443/readyz",
+  "credentials_used": false,
+  "TLS_verification": true,
+  "Kafka_requests": 0,
+  "resource_mutations": 0,
+  "samples": [
+    {
+      "observed_UTC": "2026-11-30T15:28:39.548519+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:31:51.646297+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:35:03.745226+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:38:15.842757+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:41:27.936038+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:44:40.032773+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:47:52.129859+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:51:04.224965+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:54:16.325023+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:57:28.418017+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T16:00:40.517040+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T16:03:52.611409+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T16:07:04.706755+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T16:10:16.802175+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T16:13:28.898065+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    },
+    {
+      "observed_UTC": "2026-11-30T16:16:40.993682+00:00",
+      "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+      "error_type": "URLError"
+    }
+  ],
+  "finished_UTC": "2026-11-30T16:16:53.091493+00:00"
+}

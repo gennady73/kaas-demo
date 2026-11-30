@@ -1,6 +1,6 @@
 {
-  "status": "OFFLINE_READY_ITEMS_CONSOLIDATED_LIVE_BLOCKED",
-  "snapshot_UTC": "2026-11-30T15:20:43.876161+00:00",
+  "status": "INCOMPLETE_LIVE_QUALIFICATION_BLOCKED_BY_API_ACCESS",
+  "snapshot_UTC": "2026-11-30T16:17:54.181655+00:00",
   "runtime_area_items_remaining": 9,
   "new_test_cases": {
     "total": 49,
@@ -22,5 +22,8 @@
   "external_notifications_enabled": false,
   "existing_R2_Job_mutations": 0,
   "last_verified_Job_state_reference": "../r3-02/khost-run-2026-11-30/protected-jobs-close.json",
-  "fresh_sandbox_Job_state": "UNKNOWN_API_UNREACHABLE"
+  "fresh_sandbox_Job_state": "UNKNOWN_API_UNREACHABLE",
+  "API_watch_complete": true,
+  "API_watch_samples": 16,
+  "full_R3_release": false
 }

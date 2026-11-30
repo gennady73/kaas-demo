@@ -1,5 +1,5 @@
 {
-  "revision": "0.30",
+  "revision": "0.31",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -347,11 +347,13 @@
   },
   "remaining_review": "../../docs/r3-remaining-review-2026-11-30.md",
   "current_environment_access": {
-    "status": "API_CONNECT_TIMEOUT_CONSOLE_TLS_EOF",
-    "observed_UTC": "2026-11-30T14:58Z",
+    "status": "NO_VERIFIED_API_RESPONSE_THROUGH_NEW_START_CUTOFF",
+    "observed_UTC": "2026-11-30T16:16:40.993682+00:00",
     "identity_refresh": "NOT_COMPLETED",
     "current_Job_health": "UNKNOWN_LAST_VERIFIED_ALL_EIGHT_SUSPENDED_NO_MUTATIONS",
-    "reference": "r3-02/meta-run-2026-11-30/access-blocked.json"
+    "reference": "r3-02/meta-run-2026-11-30/access-blocked.json",
+    "watch_reference": "offline-closure-2026-11-30/api-availability-watch.json"
   },
-  "offline_closure_review": "offline-closure-2026-11-30/closure-plan.md"
+  "offline_closure_review": "offline-closure-2026-11-30/closure-plan.md",
+  "unattended_closeout": "offline-closure-2026-11-30/closeout.json"
 }

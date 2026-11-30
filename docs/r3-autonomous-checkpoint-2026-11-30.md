@@ -33,3 +33,11 @@ All new source/profiles remain disconnected from Kustomize/ArgoCD. No deployment
 The disconnected observer resource is published at `a113d28508e967dfdf7d5cb15125f2fde370aeb3`; its disabled manual registration is published at `58e30338cabd85ce9556ae6a2a11f5e3d631638c`. Neither is registered or deployed. Only one literal-topic Describe/DescribeConfigs subject is proposed; runtime remainsf34b9b5, with no new RBAC grant or broker rollout. The Application's exact `user.yaml` include excludes neighboring preparation JSON from manifest processing.
 
 The original failed HTTP source is now retained as text with hashes matching its first-run receipt. A future authorized correction check can select only the two failed HTTP cases and refuse receipt overwrite. No selected case was rerun to prepare this support; the completed five guard cases need not be repeated. See the HTTP package's retest-selection receipt.
+
+## Window closeout
+
+The safe new-start cutoff16:16:51UTC passed without API recovery. The bounded watch ended after **16 unauthenticated, TLS-verified availability checks**, with no verified HTTP response. META never started; no account, registration, Secret delivery or Job was created. No existing Job, broker, deletion or notification setting was changed. Current cluster/Job health remains unrefreshed; the earlier all-eight-suspended receipt is historical.
+
+All nine runtime area items remain unqualified; the prepared source/controls and owner-input reconciliation stand. Three new supervisor sources also compile underPython3.9.25 (syntax only, not a test rerun). The requested results and all subsequent disabled checkpoints are published; this final closeout is published by its owning commit. See [final record](../qualification/r3/offline-closure-2026-11-30/closeout.json).
+
+**Next:** restore API access, then run the already prepared first META attempt fromf34 in a fresh authorized window. No new image or successful-suite repeat is needed. The corrected HTTP case and any data-producing qualifications remain held under the stated restrictions.

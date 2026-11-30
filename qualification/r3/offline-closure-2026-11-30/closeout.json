@@ -1,0 +1,53 @@
+{
+  "status": "INCOMPLETE_LIVE_QUALIFICATION_BLOCKED_BY_API_ACCESS",
+  "closed_UTC": "2026-11-30T16:17:54.181655+00:00",
+  "requested_work_window_start_UTC": "2026-11-30T14:21:51Z",
+  "requested_work_window_end_UTC": "2026-11-30T16:21:51Z",
+  "new_start_cutoff_UTC": "2026-11-30T16:16:51Z",
+  "reason_to_close_before_end": "Five-minute execution/closeout reserve reached; no verified API recovery during the watch.",
+  "results_publication": "98fa182756beec7a5aa6e6653bf9d1312f642cce",
+  "new_authz_source_publication": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "disabled_checkpoint_publication": "fa033bc2fa918dabc3eb7bad80e369aa8f38d25d",
+  "observer_resource_commit": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+  "observer_disabled_registration_commit": "58e30338cabd85ce9556ae6a2a11f5e3d631638c",
+  "HTTP_failed_source_and_selector_commit": "2aa064ec8ba37b24b554308e7f15482059538bad",
+  "new_first_time_checks": {
+    "tests": 49,
+    "passed": 47,
+    "errors": 2,
+    "initial_HTTP_setup_block_tests": 0,
+    "existing_tests_rerun": 0,
+    "HTTP_fix_behavioral_retests": 0
+  },
+  "compile_only": "Three new supervisor sources compile underPython3.9.25; no source main executed by that check.",
+  "API_watch_verified_HTTP_responses": 0,
+  "API_watch_samples": 16,
+  "API_watch_final_sample": {
+    "observed_UTC": "2026-11-30T16:16:40.993682+00:00",
+    "outcome": "NO_VERIFIED_HTTP_RESPONSE",
+    "error_type": "URLError"
+  },
+  "API_watch_finished": true,
+  "active_memory_credential_sessions": 0,
+  "sandbox_META_start_attempts": 0,
+  "new_cluster_resources": 0,
+  "new_Kafka_accounts": 0,
+  "ArgoCD_registrations_or_syncs": 0,
+  "Secret_deliveries": 0,
+  "broker_restarts_or_upgrades": 0,
+  "Kafka_topic_value_bytes": 0,
+  "existing_four_R2_Job_mutations": 0,
+  "existing_Job_current_state": "Fresh refresh unavailable; preceding sealed receipt is all8suspended/active0. No Job was unsuspended or changed by this work.",
+  "Registry_deletion_changes": 0,
+  "external_notifications": 0,
+  "runtime_area_items_remaining": 9,
+  "full_R3_qualified": false,
+  "pending_questions": [],
+  "next_minimum_action": "Restore API connectivity, then refresh and run the ready first-time META case atf34 in a newly authorized window. No new build or repeat of successful suites required.",
+  "other_constraints": [
+    "HTTP corrected behavior remains unvalidated; only its two failed cases are selectable for a later authorized repeat.",
+    "No Kafka topic data is currently authorized, so payload/quota/recovery/continuity traffic remains disabled.",
+    "ADMIN observer resource/registration are published but not applied; metadata-only META has no dependency on them.",
+    "Network timeout is not security qualification without actual controls and intended-layer evidence."
+  ]
+}
