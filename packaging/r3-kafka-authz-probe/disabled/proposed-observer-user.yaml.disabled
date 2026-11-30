@@ -1,0 +1,23 @@
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaUser
+metadata:
+  name: kaas-r3-config-observer
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/purpose: r3-read-only-observer
+  annotations:
+    kaas.example.com/activation: proposal-disabled-not-connected-to-GitOps
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+    - resource:
+        type: topic
+        name: kaas-sbx-a-events
+        patternType: literal
+      operations:
+      - Describe
+      - DescribeConfigs

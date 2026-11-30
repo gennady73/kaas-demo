@@ -1,0 +1,28 @@
+{
+  "status": "JAVA_COMPILE_PASS_SUPERVISOR_SYNTAX_PASS_BEHAVIOR_NOT_RUN",
+  "java_version": "cached Red Hat OpenJDK21.0.12",
+  "sdk_jar": "kafka-clients-4.2.1.redhat-00003.jar",
+  "sdk_jar_sha256": "5f13fa84c366c1b20388aadfea9b0539654563bc90bcacd2515c849e8d37e669",
+  "javac_argv": [
+    "javac",
+    "-proc:none",
+    "--release",
+    "17",
+    "-Xlint:all",
+    "-cp",
+    "<cached-SDK-and-SLF4J>",
+    "-d",
+    "<temporary-classes>",
+    "KafkaAuthorizationProbe.java"
+  ],
+  "javac_exit_code": 0,
+  "javac_diagnostics": 0,
+  "source_java_sha256": "762953bebccb75d8d6f6e24411d03dffd0586eee13a116f66867756189679966",
+  "executed_classes": false,
+  "network_requests": 0,
+  "tests_run": 0,
+  "DescribeConfigs_version": 1,
+  "API_version_reason": "Pinned SDK generated request/response classes declare v1 as lowest supported; v0 would be invalid before reaching the broker.",
+  "runtime_acceptance": "OPEN",
+  "owner_positive_control": "Proposed literal-topic Describe+DescribeConfigs observer only, not created/delivered; no existing admin credential assumed."
+}

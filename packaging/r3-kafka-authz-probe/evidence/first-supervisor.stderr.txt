@@ -1,0 +1,17 @@
+test_01_META_complete_sandwich (__main__.FirstSupervisorTests.test_01_META_complete_sandwich) ... ok
+test_02_foreign_success_stops_before_after_control (__main__.FirstSupervisorTests.test_02_foreign_success_stops_before_after_control) ... ok
+test_03_wrong_layer_is_inconclusive (__main__.FirstSupervisorTests.test_03_wrong_layer_is_inconclusive) ... ok
+test_04_RPC_drift_cannot_pass (__main__.FirstSupervisorTests.test_04_RPC_drift_cannot_pass) ... ok
+test_05_peer_drift_cannot_pass (__main__.FirstSupervisorTests.test_05_peer_drift_cannot_pass) ... ok
+test_06_ADMIN_no_observer_no_credentials_read (__main__.FirstSupervisorTests.test_06_ADMIN_no_observer_no_credentials_read) ... ok
+test_07_ADMIN_selects_one_identity_per_phase (__main__.FirstSupervisorTests.test_07_ADMIN_selects_one_identity_per_phase) ... ok
+test_08_disabled_gate_does_not_touch_credentials (__main__.FirstSupervisorTests.test_08_disabled_gate_does_not_touch_credentials) ... ok
+test_09_stale_binding_stops (__main__.FirstSupervisorTests.test_09_stale_binding_stops) ... ok
+test_10_boolean_window_refused (__main__.FirstSupervisorTests.test_10_boolean_window_refused) ... ok
+test_11_child_uses_stdin_and_discards_stderr (__main__.FirstSupervisorTests.test_11_child_uses_stdin_and_discards_stderr) ... ok
+test_12_new_integration_child_deadline_is_nonpassing (__main__.FirstSupervisorTests.test_12_new_integration_child_deadline_is_nonpassing) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.474s
+
+OK

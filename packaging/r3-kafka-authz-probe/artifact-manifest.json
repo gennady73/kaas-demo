@@ -1,0 +1,22 @@
+{
+  "status": "DISABLED_FIRST_BEHAVIOR_PASS_LIVE_UNQUALIFIED",
+  "files": {
+    "README.md": "5cf2cd5f1e31b3fc4225d299b3ab42e373954f6da4ecbd5526d1da3224aa73cf",
+    "disabled/profile-admin.disabled.json": "fdf3ffb7ad53e1a7fa6453435a9ec46f261265ee1957e9fb36ca74e3feaf2960",
+    "disabled/profile-meta.disabled.json": "5368f57d04a2255029b78cdddffd9ac5bd0a010cef8712bfa707822e80d599ac",
+    "disabled/proposed-observer-user.yaml.disabled": "115c04f2906e0cfeb82f4d3039cc74ba17762e45073e5c1faee6bdde473fd2f9",
+    "disabled/resources-admin.yaml.disabled": "1d207781f2dbf740737b34fd2f9ec0a694203da04ce0101776b8ccb53afb8723",
+    "disabled/resources-meta.yaml.disabled": "03ee9c5f4cfc51a7eb211a518c78904ff170a11e6b2cc8930ad3704572190886",
+    "evidence/compile-review.json": "229fc169fe4b610c896716ddf547f5a8e60f2bd5d83ab8594ec0dfeb8cbda79d",
+    "evidence/first-protocol.json": "09da60f3b46b05487f367cf5d189f5399ef14850127768f6bf0a091ee76798ad",
+    "evidence/first-protocol.stderr.txt": "e3022cc7c09fe4eadba58ba5ab2dffb948b3fcbcc75315d651fc45198aabf1db",
+    "evidence/first-supervisor.json": "6396575a9a15b5424f70dbc1bcee383986ba07329e5cc048f46813aab4b42488",
+    "evidence/first-supervisor.stderr.txt": "e0910cf850b5136e0ab66c9d7fe9bb59ddd382f952e8b47bfe2e60643cdd2f2d",
+    "evidence/first-validation.json": "a9c2f341548dca20317366c8691351c7eb03be61a4ac7b73d09fe1c3df3ec7a1",
+    "source/KafkaAuthorizationProbe.java": "762953bebccb75d8d6f6e24411d03dffd0586eee13a116f66867756189679966",
+    "source/log4j2.properties": "a10f28bc03e2804ca55bfe6e7ca17be4d0c7763b822bf37d01a120e77b4bb576",
+    "source/run_probe.py": "85af4fae46787c2318a9534c2309d32ffc94e51801570e6c981d1054c2aa085a",
+    "source/source-lock.json": "7d21eb96309deb386896f63d7a833d4f023676d614af38c23c64d1e252058e86",
+    "tools/render_disabled.py": "ede071cc7e14e78cdd7a42f74fd5fcf4e3ce22f40db52067ca69ab7cd4a243a5"
+  }
+}

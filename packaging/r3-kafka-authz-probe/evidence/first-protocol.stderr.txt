@@ -1,0 +1,20 @@
+test_01_META_before (__main__.FirstAuthorizationTests.test_01_META_before) ... ok
+test_02_META_foreign_denied (__main__.FirstAuthorizationTests.test_02_META_foreign_denied) ... ok
+test_03_META_after (__main__.FirstAuthorizationTests.test_03_META_after) ... ok
+test_04_META_wrong_resource_cannot_pass (__main__.FirstAuthorizationTests.test_04_META_wrong_resource_cannot_pass) ... ok
+test_05_META_wrong_correlation_cannot_pass (__main__.FirstAuthorizationTests.test_05_META_wrong_correlation_cannot_pass) ... ok
+test_06_META_wrong_error_layer_cannot_pass (__main__.FirstAuthorizationTests.test_06_META_wrong_error_layer_cannot_pass) ... ok
+test_07_META_unexpected_foreign_success_visible (__main__.FirstAuthorizationTests.test_07_META_unexpected_foreign_success_visible) ... ok
+test_08_ADMIN_owner_before (__main__.FirstAuthorizationTests.test_08_ADMIN_owner_before) ... ok
+test_09_ADMIN_tenant_denied_with_own_control (__main__.FirstAuthorizationTests.test_09_ADMIN_tenant_denied_with_own_control) ... ok
+test_10_ADMIN_owner_after (__main__.FirstAuthorizationTests.test_10_ADMIN_owner_after) ... ok
+test_11_ADMIN_wrong_resource_cannot_pass (__main__.FirstAuthorizationTests.test_11_ADMIN_wrong_resource_cannot_pass) ... ok
+test_12_ADMIN_wrong_resource_type_cannot_pass (__main__.FirstAuthorizationTests.test_12_ADMIN_wrong_resource_type_cannot_pass) ... ok
+test_13_ADMIN_wrong_correlation_cannot_pass (__main__.FirstAuthorizationTests.test_13_ADMIN_wrong_correlation_cannot_pass) ... ok
+test_14_ADMIN_wrong_error_layer_cannot_pass (__main__.FirstAuthorizationTests.test_14_ADMIN_wrong_error_layer_cannot_pass) ... ok
+test_15_ADMIN_unexpected_success_visible (__main__.FirstAuthorizationTests.test_15_ADMIN_unexpected_success_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 14.616s
+
+OK

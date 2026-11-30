@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "source_sha256": "85af4fae46787c2318a9534c2309d32ffc94e51801570e6c981d1054c2aa085a",
+  "network_requests": 0,
+  "existing_tests_rerun": false
+}

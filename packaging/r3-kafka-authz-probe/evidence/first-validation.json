@@ -1,0 +1,25 @@
+{
+  "status": "NEW_PROTOCOL_AND_SUPERVISOR_FIRST_RUN_PASS",
+  "date_utc": "2026-11-30T14:50:10.141341+00:00",
+  "protocol_tests": 15,
+  "supervisor_tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "existing_suites_rerun": false,
+  "source_files": {
+    "KafkaAuthorizationProbe.java": "762953bebccb75d8d6f6e24411d03dffd0586eee13a116f66867756189679966",
+    "run_probe.py": "85af4fae46787c2318a9534c2309d32ffc94e51801570e6c981d1054c2aa085a",
+    "log4j2.properties": "a10f28bc03e2804ca55bfe6e7ca17be4d0c7763b822bf37d01a120e77b4bb576"
+  },
+  "test_files": {
+    "tests/r3-kafka-authz-probe/LoopbackAuthorization.java": "0fa575872320789d30d9d36b3f2e0a4288724e458a34a18e65cfe24f403d7c74",
+    "tests/r3-kafka-authz-probe/test_first_protocol.py": "acd87495899483c8da524a4b733cc8ec1e6434185897d711ecdf11e551dcd88a",
+    "tests/r3-kafka-authz-probe/test_first_supervisor.py": "2b4eb04c4ce27fcd3cef87cbe5d9987a88a24a578af24dd960b333db7d5008f3"
+  },
+  "sandbox_access_during_tests": false,
+  "Kafka_topic_value_bytes": 0,
+  "META_runtime": "NOT_RUN",
+  "ADMIN_runtime": "NOT_RUN_OBSERVER_NOT_PROVISIONED",
+  "deployment_enabled": false,
+  "execution_enabled": false
+}
