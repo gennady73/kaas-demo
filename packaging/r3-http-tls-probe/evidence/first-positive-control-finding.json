@@ -1,0 +1,16 @@
+{
+  "id": "R3-HTTP-OFF-01",
+  "status": "SOURCE_CONTRACT_CORRECTED_NOT_RETESTED",
+  "first_behavior_result": "first-behavior.json",
+  "first_tests_run": 7,
+  "first_test_passes": 5,
+  "first_test_errors": 2,
+  "observed_failure": "PHASE_RESULT_OR_EXIT in first positive control of each HTTP sequence; no passing HCA/HHOST sequence.",
+  "source_fact": "k6@v1.7.1/lib/netext/httpext/transport.go maps HTTP4xx/5xx to1000+status, so known harmless404 carries1404. The earlier assumed zero code is invalid.",
+  "attribution_limit": "The helper discarded failed phase JSON.1404 is independently established from inspected source; it was not retained as an actual fixture response observation.",
+  "correction": "Require404 plus1404, nonemptyTLSversion and pinned remoteIP for positive control in both JS and supervisor.",
+  "correction_checks": "ES module syntax / Python AST only; no behavioral rerun.",
+  "existing_tests_rerun": false,
+  "sandbox_probe_started": false,
+  "source_URL": "https://github.com/grafana/k6/blob/v1.7.1/lib/netext/httpext/transport.go"
+}

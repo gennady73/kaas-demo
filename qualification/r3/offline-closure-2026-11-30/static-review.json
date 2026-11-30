@@ -1,0 +1,19 @@
+{
+  "Python_sources_AST_parsed": 9,
+  "JS_module_syntax_argv": [
+    "node",
+    "--input-type=module",
+    "--check"
+  ],
+  "JS_module_syntax_exit": 0,
+  "local_candidate_source_locks_match": true,
+  "auth-run-2026-11-30_sealed_files_verified": 73,
+  "kca-run-2026-11-30_sealed_files_verified": 52,
+  "kca-fixed-run-2026-11-30_sealed_files_verified": 51,
+  "khost-run-2026-11-30_sealed_files_verified": 54,
+  "secret-authority-refresh-2026-11-30_sealed_files_verified": 4,
+  "status": "STATIC_ARTIFACT_PRESERVATION_PASS_NOT_QUALIFICATION",
+  "date_UTC": "2026-11-30T15:10:56.407215+00:00",
+  "runtime_tests_rerun": false,
+  "cluster_operations": 0
+}

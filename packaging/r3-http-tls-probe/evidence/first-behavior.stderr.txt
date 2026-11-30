@@ -1,0 +1,42 @@
+test_01_hca_first_real_http_stack (__main__.NewHTTPBehavior.test_01_hca_first_real_http_stack) ... ERROR
+test_02_hhost_first_real_http_stack (__main__.NewHTTPBehavior.test_02_hhost_first_real_http_stack) ... ERROR
+test_03_duplicate_json_rejected (__main__.NewHTTPBehavior.test_03_duplicate_json_rejected) ... ok
+test_04_nonfinite_json_rejected (__main__.NewHTTPBehavior.test_04_nonfinite_json_rejected) ... ok
+test_05_private_binding_valid_and_bad_inputs_rejected (__main__.NewHTTPBehavior.test_05_private_binding_valid_and_bad_inputs_rejected) ... ok
+test_06_disabled_main_does_not_start_child (__main__.NewHTTPBehavior.test_06_disabled_main_does_not_start_child) ... ok
+test_07_raw_output_redacted_and_duplicate_safe_record_refused (__main__.NewHTTPBehavior.test_07_raw_output_redacted_and_duplicate_safe_record_refused) ... ok
+
+======================================================================
+ERROR: test_01_hca_first_real_http_stack (__main__.NewHTTPBehavior.test_01_hca_first_real_http_stack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-http-tls-probe/test_first_behavior.py", line 58, in test_01_hca_first_real_http_stack
+    def test_01_hca_first_real_http_stack(self):self.loopback('HCA')
+                                                ~~~~~~~~~~~~~^^^^^^^
+  File "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-http-tls-probe/test_first_behavior.py", line 53, in loopback
+    for phase in m.PHASES:events.append(m.phase(kind,phase,'127.0.0.1',time.monotonic()+90))
+                                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-http-tls-probe/source/supervise.py", line 89, in phase
+    if code!=0 or e['outcome'] not in allowed or allowed[e['outcome']]!=(e['status'],e['error_code']) or time.monotonic()>=end:raise Stop('PHASE_RESULT_OR_EXIT')
+                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+new_http_candidate.Stop: PHASE_RESULT_OR_EXIT
+
+======================================================================
+ERROR: test_02_hhost_first_real_http_stack (__main__.NewHTTPBehavior.test_02_hhost_first_real_http_stack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-http-tls-probe/test_first_behavior.py", line 59, in test_02_hhost_first_real_http_stack
+    def test_02_hhost_first_real_http_stack(self):self.loopback('HHOST')
+                                                  ~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-http-tls-probe/test_first_behavior.py", line 53, in loopback
+    for phase in m.PHASES:events.append(m.phase(kind,phase,'127.0.0.1',time.monotonic()+90))
+                                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-http-tls-probe/source/supervise.py", line 89, in phase
+    if code!=0 or e['outcome'] not in allowed or allowed[e['outcome']]!=(e['status'],e['error_code']) or time.monotonic()>=end:raise Stop('PHASE_RESULT_OR_EXIT')
+                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+new_http_candidate.Stop: PHASE_RESULT_OR_EXIT
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.767s
+
+FAILED (errors=2)

@@ -1,0 +1,53 @@
+{
+  "schema": "kaas-r3-quota-proposal/v1",
+  "status": "PROPOSED_DISABLED_NOT_AN_IMPLEMENTED_RUNNER_PROFILE",
+  "case": "R3-05",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "topic_data_authorized": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "duration_seconds_max": 300,
+  "producer_original_value_budget_decimal_bytes_max": 4000000,
+  "current_principal_quota_bytes_per_second": 65536,
+  "requestPercentage_configured": 5,
+  "budget_accounting": "Producer original value bytes; consumer/replay/replication bytes reported separately, never added as new ingestion. Broker charged record/request bytes differ from value bytes.",
+  "value_bytes": 1000,
+  "producer_A": {
+    "offered_value_bytes_per_second": 98304,
+    "offer_seconds": 20,
+    "maximum_original_value_bytes": 1967000,
+    "maximum_records": 1967,
+    "application_retries": 0
+  },
+  "producer_B_control": {
+    "offered_value_bytes_per_second": 8192,
+    "seconds_max": 90,
+    "maximum_original_value_bytes": 738000,
+    "maximum_records": 738
+  },
+  "aggregate_max_original_value_bytes": 2705000,
+  "stages": [
+    "Bcontrol baseline",
+    "Aoffered producer rate above one broker quota while Bcontinues",
+    "Bounded Adrain with exact acknowledgement ledger",
+    "Aconsumer backlog above its configured rate while Bcontinues",
+    "Bounded reconciliation and normal stop"
+  ],
+  "producer_quota_claim": "Requires matching principal/broker throttle evidence, offered-vs-ACK schedule and appropriate window/warmup context.",
+  "consumer_quota_claim": "Separate backlog/read phase reuses the same acknowledged records; no new ingestion counted. Must observe actual consumer throttle/read behavior rather than infer from producer results.",
+  "fairness_precondition": "Select existing A/Btopics with leaders on the same broker for a contended broker claim; refresh before/after and stop/inconclusive on movement. Different brokers do not prove shared-broker fairness. No reassignment is automatically authorized.",
+  "fairness_threshold_proposal": {
+    "status": "PROPOSED_NOT_ACCEPTED",
+    "B_errors_or_missing": 0,
+    "B_p95_limit": "max(2x own baseline p95,1000ms)",
+    "drain_and_reconciliation_within_total_seconds": 300
+  },
+  "required_evidence": [
+    "Per-principal/client/broker quota scope and effective configuration",
+    "Broker/SDK throttling metrics and exact offered/acknowledged/consumed bytes/timestamps",
+    "Bbaseline, impacted stage and recovery observations with sample counts",
+    "Exact record/offset reconciliation, in-flight/uncertain accounting and no-loss stop discipline"
+  ],
+  "scope_limit": "A finite diagnostic/fairness candidate, not a production SLO or2TB/20TB capacity result; no global tenant-throughput guarantee from per-broker quotas."
+}

@@ -1,0 +1,56 @@
+{
+  "status": "INSPECTED_SOURCE_NOT_BEHAVIORAL_TEST",
+  "files": {
+    "k6_error_codes": {
+      "path": "/home/gunger/go/pkg/mod/go.k6.io/k6@v1.7.1/lib/netext/httpext/error_codes.go",
+      "sha256": "b3f135c9418315e7e4fefb39c1cd588dba8ee34b38eac1b406011abf87b10528"
+    },
+    "k6_fixed_hosts": {
+      "path": "/home/gunger/go/pkg/mod/go.k6.io/k6@v1.7.1/lib/netext/dialer.go",
+      "sha256": "0dd8e40975b5ae182314ff2d29ed9258b89ef826a7919b06fb3741462c7f80d8"
+    },
+    "k6_raw_logger": {
+      "path": "/home/gunger/go/pkg/mod/go.k6.io/k6@v1.7.1/internal/cmd/root.go",
+      "sha256": "ceb08289a4ebb3f4e144fbc5852d53136b55ea0a8062473942f3adf9e00fa5b5"
+    },
+    "k6_TLS_versions": {
+      "path": "/home/gunger/go/pkg/mod/go.k6.io/k6@v1.7.1/lib/netext/tls.go",
+      "sha256": "1f9ae8a3fef9f84ba6e304caa5c4cae420cab0cd38d768849697348e70cb73fc"
+    },
+    "Go_root_environment": {
+      "path": "/home/gunger/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.4.linux-amd64/src/crypto/x509/root_unix.go",
+      "sha256": "421c066f193250dc1adaf13fce4779fc3dc576e20faa86e43bc22af6c9536a14"
+    },
+    "Go_verification_order": {
+      "path": "/home/gunger/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.4.linux-amd64/src/crypto/x509/verify.go",
+      "sha256": "3fbc65e9ba1a710f1276d6b9e36483bbc9dd98f48817ed0991ca0894505783f9"
+    },
+    "R2_HTTP_entrypoint": {
+      "path": "/home/gunger/Projects/kaas-solution/kaas-demo/tests/tenant-r2-native/entrypoint.js",
+      "sha256": "b4f1d3f555ebf9e16f1d27d3b389b26f0a5e7328ac8777aa05917d85244def5b"
+    },
+    "R2_HTTP_transport": {
+      "path": "/home/gunger/Projects/kaas-solution/kaas-demo/tests/tenant-r2-native/transport.mjs",
+      "sha256": "54defef5bb8574a6e210872e103052fea4e27ab04923f0329cde28a4af0df80b"
+    },
+    "sink_path_dispatch": {
+      "path": "/home/gunger/Projects/kaas-solution/kaas-demo/tests/tenant-r2-native/sink/server.py",
+      "sha256": "52433378434fc85d5dc54ef6198135a485faa6441fca3e2deec144fcd4ceb04d"
+    },
+    "k6_HTTP_status_mapping": {
+      "path": "/home/gunger/go/pkg/mod/go.k6.io/k6@v1.7.1/lib/netext/httpext/transport.go",
+      "sha256": "88ffa76a8004f9a8bca6742a9449f1607d17fb601b6bfa3d75e02e37977d7115"
+    }
+  },
+  "cached_exact_binary_sha256": "0174513d51947fb65aa17ae70f85fea19f7ed5a605aae0ca6d016d8e1cd94cc0",
+  "k6_module": "go.k6.io/k6@v1.7.1",
+  "toolchain": "go1.26.4",
+  "correction": "R2 evidence client is k6/http Go; Python is the sink server, not the native R2 HTTP client.",
+  "typed_codes": {
+    "x509.UnknownAuthorityError": 1310,
+    "x509.HostnameError": 1311,
+    "HTTP404": 1404
+  },
+  "hostname_claim_limit": "Go checks hostname before building trust chain. A1311 result alone does not prove the negative chain passed; independent correct-name/CA controls on the same selected backend establish applicable trust viability. No per-negative chain-accepted field is invented.",
+  "new_protocol_scope": "At most three credential-free GETs to fixed unknown path expected404, instead of TLS-only. Proposed bounded read-only control delta; no events/stop/seal/export or credentials. Not yet executed or accepted as live evidence."
+}

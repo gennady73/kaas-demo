@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_SYNTAX_ONLY_DISABLED_NOT_BEHAVIORALLY_TESTED",
+  "tests_run": 0,
+  "cluster_operations": 0,
+  "source_policy_snapshot": "qualification/r3/r3-02/khost-run-2026-11-30/networkpolicies-kaas-demo.json and networkpolicies-kaas-kafka.json at98fa182",
+  "source_findings": [
+    "Kafka9093 ingress admits all Pods from kaas-demo/kaas-kafka; same-namespace unlabelled source is not a Kafka negative.",
+    "Sink8443 ingress admits matching client OR evidence-owner label only in kaas-demo. Negative source carries neither label.",
+    "Policies are additive; refresh full selecting-policy union, Pod/namespace labels, source egress and route before interpreting a denied connect.",
+    "Namespace-scoped image pull and assigned SCC/UID allocation need readiness checks in the proposed negative namespace; cache presence is not an authorization guarantee.",
+    "One syscall connect attempt is not one SYN packet; kernel retransmission is not measured.",
+    "Neither timeout nor refused alone proves the intended ingress boundary."
+  ],
+  "new_namespace_created": false,
+  "image_pull_grant_applied": false,
+  "runtime_qualification": "OPEN"
+}

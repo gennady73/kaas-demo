@@ -1,0 +1,72 @@
+{
+  "schema": "kaas-r3-payload-proposal/v1",
+  "status": "PROPOSED_DISABLED_NOT_AN_IMPLEMENTED_RUNNER_PROFILE",
+  "case": "R3-04",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "topic_data_authorized": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "all_four_R2_jobs_suspended": true,
+  "duration_seconds_max": 300,
+  "producer_value_budget_decimal_bytes_max": 10000000,
+  "topics": [
+    "kaas-sbx-a-events",
+    "kaas-sbx-a-audit",
+    "kaas-sbx-b-events",
+    "kaas-sbx-b-audit"
+  ],
+  "records": [
+    {
+      "topic": "kaas-sbx-a-events",
+      "value_bytes": [
+        1000,
+        2097152
+      ],
+      "large_record_count": 1,
+      "control_record_count": 1
+    },
+    {
+      "topic": "kaas-sbx-a-audit",
+      "value_bytes": [
+        1000,
+        2097152
+      ],
+      "large_record_count": 1,
+      "control_record_count": 1
+    },
+    {
+      "topic": "kaas-sbx-b-events",
+      "value_bytes": [
+        1000,
+        2097152
+      ],
+      "large_record_count": 1,
+      "control_record_count": 1
+    },
+    {
+      "topic": "kaas-sbx-b-audit",
+      "value_bytes": [
+        1000,
+        2097152
+      ],
+      "large_record_count": 1,
+      "control_record_count": 1
+    }
+  ],
+  "producer_original_value_bytes": 8392608,
+  "producer_records": 8,
+  "max_value_payload_bytes": 2097152,
+  "existing_topic_record_ceiling_bytes": 3145728,
+  "broker_or_topic_limit_changes": false,
+  "claim_check": false,
+  "required_evidence": [
+    "Separate capable adapter and unchanged frozen R2 source",
+    "Current own-topic/group ACL/CA/credential/leader/ISR health",
+    "Unique record IDs, exact value lengths/checksums and producer-ACK-to-consumer-offset reconciliation",
+    "No-missing/unexpected/duplicate IDs and final group/offset state under the selected commit contract",
+    "Stop/in-flight/uncertain outcome accounting within whole300s budget and7day custody/second copy"
+  ],
+  "quota_implication": "2MiB at64KiB/s is32s of value traffic per principal/broker before overhead. Existing quotas stay enabled. Concurrent roles/limits/timeouts/drain must be budgeted;20s delivery timeout is not assumed adequate.",
+  "scope_limit": "Current tenant2MiB claim only. Does not qualify the2TB alternative with up-to10M values, exceed the current3MiB protocol ceiling, or prove xk6/production capacity."
+}

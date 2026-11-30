@@ -1,0 +1,30 @@
+{
+  "status": "BLOCKED_API_TIMEOUT_BEFORE_IDENTITY",
+  "observed_utc": "2026-11-30T14:54:05.902176+00:00",
+  "source_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "identity_verified": false,
+  "protected_Job_refresh": "NOT_COMPLETED",
+  "resources_created": 0,
+  "metadata_probe_start_attempts": 0,
+  "Kafka_protocol_requests": 0,
+  "topic_value_bytes": 0,
+  "credential_session": "memfd closed on process exit; no credential stored",
+  "token_expiry": "NOT_ESTABLISHED",
+  "reason": "oc whoami exceeded25second subprocess limit; API response headers were not obtained. Final read-only Job check also timed out.",
+  "unauthenticated_availability_checks": [
+    {
+      "observed_UTC": "2026-11-30T14:54Z",
+      "API_readyz": "TCP_connect_timeout_3s_HTTP000"
+    },
+    {
+      "observed_UTC": "2026-11-30T14:58Z",
+      "API_readyz": "TCP_connect_timeout_3s_HTTP000",
+      "console": "TLS_unexpected_EOF_HTTP000"
+    },
+    {
+      "observed_UTC": "2026-11-30T15:18Z",
+      "API_readyz": "TCP_connect_timeout_3s_HTTP000",
+      "credentials_sent": false
+    }
+  ]
+}

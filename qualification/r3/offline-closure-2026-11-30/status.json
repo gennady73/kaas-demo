@@ -1,0 +1,26 @@
+{
+  "status": "OFFLINE_READY_ITEMS_CONSOLIDATED_LIVE_BLOCKED",
+  "snapshot_UTC": "2026-11-30T15:20:43.876161+00:00",
+  "runtime_area_items_remaining": 9,
+  "new_test_cases": {
+    "total": 49,
+    "passed": 47,
+    "errors": 2,
+    "failed_assertions": 0,
+    "existing_tests_rerun": 0
+  },
+  "HTTP_corrected_source_retests": 0,
+  "META_live_start_attempts": 0,
+  "new_cluster_resources": 0,
+  "Kafka_topic_value_bytes": 0,
+  "source_pins": {
+    "results": "98fa182756beec7a5aa6e6653bf9d1312f642cce",
+    "authz": "f34b9b50e88864db07a220a47c463e1adb51fde7"
+  },
+  "pending_questions": [],
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "existing_R2_Job_mutations": 0,
+  "last_verified_Job_state_reference": "../r3-02/khost-run-2026-11-30/protected-jobs-close.json",
+  "fresh_sandbox_Job_state": "UNKNOWN_API_UNREACHABLE"
+}

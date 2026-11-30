@@ -1,0 +1,16 @@
+[
+  {
+    "at_utc": "2026-11-30T14:52:57.338195+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r2-native-client",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  }
+]

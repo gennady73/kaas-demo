@@ -1,5 +1,5 @@
 {
-  "revision": "0.29",
+  "revision": "0.30",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -269,6 +269,32 @@
         "negative_checks_denied": 10,
         "positive_controls_passed": 3,
         "forbidden_resource_operations": 0
+      },
+      "AUTHZ_preparation": {
+        "status": "FIRST_NEW_15_PROTOCOL_12_SUPERVISOR_CASES_PASS_LIVE_DISABLED",
+        "source_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+        "result": "../../packaging/r3-kafka-authz-probe/evidence/first-validation.json",
+        "deployment_enabled": false,
+        "execution_enabled": false,
+        "META_start_attempts": 0,
+        "META_blocker": "API_TIMEOUT_BEFORE_IDENTITY_NO_RESOURCES_CREATED",
+        "ADMIN_blocker": "OBSERVER_NOT_PROVISIONED_OR_DELIVERED"
+      },
+      "HTTP_preparation": {
+        "status": "FIRST_NEW_7_CASES_5_PASS_2_ERRORS_SOURCE_CORRECTED_NOT_RETESTED",
+        "finding": "R3-HTTP-OFF-01",
+        "result": "../../packaging/r3-http-tls-probe/evidence/first-positive-control-finding.json",
+        "deployment_enabled": false,
+        "execution_enabled": false,
+        "live_attempts": 0
+      },
+      "network_preparation": {
+        "status": "FIRST_NEW_15_STUBBED_SOCKET_CASES_PASS_LIVE_DISABLED",
+        "result": "../../packaging/r3-network-boundary-probe/evidence/first-observer.json",
+        "deployment_enabled": false,
+        "execution_enabled": false,
+        "actual_network_observations": 0,
+        "runtime_qualification": "OPEN_REQUIRES_INTENDED_LAYER_EVIDENCE"
       }
     },
     "R3-06": {
@@ -287,7 +313,7 @@
       }
     }
   },
-  "remaining_cases": "AUTH, corrected fixed-backend KCA and KHOST scoped live pass. Earlier KCA remains inconclusive historical evidence. Seven C6 boundaries plus payload/quota remain nine acceptance items. Scoped probe-SA access reviews advanced only; full tenant Secret/admission boundary stays open. No retry or further execution enabled; deletion disabled and all eight existing Jobs suspended.",
+  "remaining_cases": "Nine runtime area items remain (seven C6 plus payload/quota). AUTH/KCA/KHOST scoped live passes preserved. New27authz and15network guard cases pass; firstHTTP7had5pass/2errors, corrected source not retested. METAblocked before identity/readiness by API timeout;0probe starts/resources. No existing tests repeated, no Kafka values or Job/deletion/notification changes.",
   "note": "Later completed-run overlays supersede historical OPEN labels only for their exact scope/source/evidence; disabled source packages do not arm any next case.",
   "coordination_sync": {
     "date": "2026-11-26",
@@ -319,5 +345,13 @@
     "portable_record": "c0-sync-2026-11-26/README.md",
     "next_action": "Only separately selected future work; R3-02 probe capability/live cases remain unexecuted. No automatic tests, deployment or notification."
   },
-  "remaining_review": "../../docs/r3-remaining-review-2026-11-30.md"
+  "remaining_review": "../../docs/r3-remaining-review-2026-11-30.md",
+  "current_environment_access": {
+    "status": "API_CONNECT_TIMEOUT_CONSOLE_TLS_EOF",
+    "observed_UTC": "2026-11-30T14:58Z",
+    "identity_refresh": "NOT_COMPLETED",
+    "current_Job_health": "UNKNOWN_LAST_VERIFIED_ALL_EIGHT_SUSPENDED_NO_MUTATIONS",
+    "reference": "r3-02/meta-run-2026-11-30/access-blocked.json"
+  },
+  "offline_closure_review": "offline-closure-2026-11-30/closure-plan.md"
 }

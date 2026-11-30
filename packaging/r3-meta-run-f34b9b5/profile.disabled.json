@@ -1,0 +1,29 @@
+{
+  "schema": "kaas-r3-meta-observer-plan/v1",
+  "status": "PREPARED_SOURCE_PINNED_ACCESS_REFRESH_BLOCKED",
+  "source_resource_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "protected_four_R2_Jobs_suspended": true,
+  "authorized_window_latest_end_UTC": "2026-11-30T16:21:51Z",
+  "no_new_start_within_seconds_of_end": 300,
+  "new_Job_name": "kaas-r3-meta-v1-r1",
+  "case_attempts_max": 1,
+  "automatic_retries": 0,
+  "Kafka_topic_value_bytes": 0,
+  "maximum_metadata_requests": 3,
+  "maximum_Kafka_RPC_start_attempts": 12,
+  "client_seconds": 90,
+  "phase_seconds": 20,
+  "Job_seconds": 120,
+  "require_fresh_current_backend_before_and_after": true,
+  "expected_sequence": [
+    "OWN_METADATA_OK",
+    "FOREIGN_DESCRIBE_DENIED",
+    "OWN_METADATA_OK"
+  ],
+  "live_status": "NOT_STARTED_NO_RESOURCES_CREATED",
+  "evidence": "qualification/r3/r3-02/meta-run-2026-11-30/access-blocked.json"
+}

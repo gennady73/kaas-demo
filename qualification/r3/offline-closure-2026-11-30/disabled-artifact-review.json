@@ -1,0 +1,35 @@
+{
+  "status": "STATIC_DISABLED_ARTIFACT_REVIEW_PASS_NOT_RUNTIME_ACCEPTANCE",
+  "observed_UTC": "2026-11-30T15:23:42.775751+00:00",
+  "disabled_new_Jobs": [
+    "kaas-demo/kaas-r3-hca-v1-r1",
+    "kaas-demo/kaas-r3-hhost-v1-r1",
+    "kaas-demo/kaas-r3-net-k-positive-before-v1",
+    "kaas-r3-negative-peer/kaas-r3-net-k-negative-v1",
+    "kaas-demo/kaas-r3-net-k-positive-after-v1",
+    "kaas-demo/kaas-r3-net-h-positive-before-v1",
+    "kaas-demo/kaas-r3-net-h-negative-v1",
+    "kaas-demo/kaas-r3-net-h-positive-after-v1"
+  ],
+  "disabled_profiles_checked": [
+    "packaging/r3-http-tls-probe/disabled/profile-hca.disabled.json",
+    "packaging/r3-http-tls-probe/disabled/profile-hhost.disabled.json",
+    "packaging/r3-network-boundary-probe/disabled/profile-net-k-positive_before.json",
+    "packaging/r3-network-boundary-probe/disabled/profile-net-k-negative.json",
+    "packaging/r3-network-boundary-probe/disabled/profile-net-k-positive_after.json",
+    "packaging/r3-network-boundary-probe/disabled/profile-net-h-positive_before.json",
+    "packaging/r3-network-boundary-probe/disabled/profile-net-h-negative.json",
+    "packaging/r3-network-boundary-probe/disabled/profile-net-h-positive_after.json",
+    "packaging/r3-meta-run-f34b9b5/profile.disabled.json"
+  ],
+  "Python_sources_AST_checked": 9,
+  "JSON_files_parsed": 20,
+  "authz_published_package_fingerprints_preserved": 17,
+  "Kustomize_Argo_references_to_new_packages": 0,
+  "sanitized_pattern_scan": "PASS_PUBLIC_CA_EXPECTED",
+  "behavioral_tests_rerun": false,
+  "cluster_operations": 0,
+  "HTTP_correction": "NOT_RETESTED",
+  "META": "NOT_STARTED_API_UNREACHABLE",
+  "network_claims": "NOT_ESTABLISHED"
+}

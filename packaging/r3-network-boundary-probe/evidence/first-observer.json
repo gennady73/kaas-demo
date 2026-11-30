@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "tests": 15,
+  "failures": 0,
+  "errors": 0,
+  "source_sha256": "519f9541fc511e181afc98f3a813772ac38da38ef8ed14913632498e75353e92",
+  "network_requests": 0,
+  "existing_tests_rerun": false,
+  "live_security_qualification": "NOT_ESTABLISHED"
+}

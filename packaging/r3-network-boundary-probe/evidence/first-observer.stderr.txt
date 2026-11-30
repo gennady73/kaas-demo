@@ -1,0 +1,20 @@
+test_01_forbidden_connect_is_failure (__main__.FirstNetworkObserverTests.test_01_forbidden_connect_is_failure) ... ok
+test_02_timeout_is_not_security_pass (__main__.FirstNetworkObserverTests.test_02_timeout_is_not_security_pass) ... ok
+test_03_refused_is_not_security_pass (__main__.FirstNetworkObserverTests.test_03_refused_is_not_security_pass) ... ok
+test_04_permitted_connection_observation (__main__.FirstNetworkObserverTests.test_04_permitted_connection_observation) ... ok
+test_05_permitted_failure_is_inconclusive (__main__.FirstNetworkObserverTests.test_05_permitted_failure_is_inconclusive) ... ok
+test_06_local_permission_is_wrong_layer (__main__.FirstNetworkObserverTests.test_06_local_permission_is_wrong_layer) ... ok
+test_07_egress_route_failure_is_wrong_layer (__main__.FirstNetworkObserverTests.test_07_egress_route_failure_is_wrong_layer) ... ok
+test_08_disabled_no_connect (__main__.FirstNetworkObserverTests.test_08_disabled_no_connect) ... ok
+test_09_wrong_source_namespace_no_connect (__main__.FirstNetworkObserverTests.test_09_wrong_source_namespace_no_connect) ... ok
+test_10_changed_image_no_connect (__main__.FirstNetworkObserverTests.test_10_changed_image_no_connect) ... ok
+test_11_stale_target_no_connect (__main__.FirstNetworkObserverTests.test_11_stale_target_no_connect) ... ok
+test_12_wrong_target_port_no_connect (__main__.FirstNetworkObserverTests.test_12_wrong_target_port_no_connect) ... ok
+test_13_public_address_no_connect (__main__.FirstNetworkObserverTests.test_13_public_address_no_connect) ... ok
+test_14_no_app_bytes_and_socket_closed (__main__.FirstNetworkObserverTests.test_14_no_app_bytes_and_socket_closed) ... ok
+test_15_json_nonfinite_and_duplicate_rejected (__main__.FirstNetworkObserverTests.test_15_json_nonfinite_and_duplicate_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.021s
+
+OK
