@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "kaas-sbx-a-events",
+    "namespace": "kaas-kafka",
+    "uid": "c6adc499-8e0c-4b15-9ff8-9e3734ea40a7",
+    "resourceVersion": "984263",
+    "generation": 1
+  },
+  "spec": {
+    "config": {
+      "cleanup.policy": "delete",
+      "max.message.bytes": 3145728,
+      "min.insync.replicas": 2,
+      "retention.ms": 21600000
+    },
+    "partitions": 1,
+    "replicas": 2,
+    "topicName": "kaas-sbx-a-events"
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-25T15:41:30.246310767Z",
+        "status": "True",
+        "type": "Ready"
+      }
+    ],
+    "observedGeneration": 1,
+    "topicId": "CPJaJPdnS9itsQe7JfjdbA",
+    "topicName": "kaas-sbx-a-events"
+  }
+}

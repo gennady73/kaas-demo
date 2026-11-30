@@ -1,0 +1,5 @@
+notBefore=Nov 23 11:32:38 2026 GMT
+notAfter=Nov 23 11:32:38 2027 GMT
+subject=O=io.strimzi, CN=cluster-ca v0
+issuer=O=io.strimzi, CN=cluster-ca v0
+sha256 Fingerprint=99:97:ED:24:8B:6F:D5:A0:A3:DA:0D:9B:39:50:34:65:51:FD:09:01:2F:55:88:1C:A6:F3:00:AF:B2:3A:3D:E6

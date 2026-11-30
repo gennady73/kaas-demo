@@ -1,0 +1,2438 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "kaas-continuity-15m-20261125074735-d966-r5pgx",
+        "namespace": "kaas-demo",
+        "uid": "fcedd177-c882-4482-bdf8-19fdf494b858",
+        "resourceVersion": "1017008",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "ad9228d5-95fe-45f2-8073-9a6a3162279f",
+        "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125074735-d966",
+        "controller-uid": "ad9228d5-95fe-45f2-8073-9a6a3162279f",
+        "job-name": "kaas-continuity-15m-20261125074735-d966",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-run": "continuity-15m-20261125074735-d966"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "continuity",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:07:28Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T07:47:51Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:07:27Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:07:27Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T07:47:42Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "continuity",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "state": {
+              "terminated": {
+                "exitCode": 108,
+                "reason": "Error",
+                "startedAt": "2026-11-25T07:47:51Z",
+                "finishedAt": "2026-11-25T08:07:26Z",
+                "containerID": "cri-o://945b4ccbda0d9e4260bc614095d6a0f7eceff2380a6aafd9b4bfddb5bae7822a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-15m-20261125074735-d966-watch-b2mj2",
+        "namespace": "kaas-demo",
+        "uid": "b04fd0bf-919a-4a49-aec2-21dd58c9c7eb",
+        "resourceVersion": "1017307",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "0b9a7c36-5755-4edd-b2d7-c44310e01bab",
+        "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125074735-d966-watch",
+        "controller-uid": "0b9a7c36-5755-4edd-b2d7-c44310e01bab",
+        "job-name": "kaas-continuity-15m-20261125074735-d966-watch",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-observer": "true"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "observer",
+          "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "ephemeral-storage": "3Gi",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "ephemeral-storage": "512Mi",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:07:34Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T07:48:00Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:07:33Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:07:33Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T07:48:00Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "observer",
+            "ready": false,
+            "restartCount": 0,
+            "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+            "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+            "state": {
+              "terminated": {
+                "exitCode": 2,
+                "reason": "Error",
+                "startedAt": "2026-11-25T07:48:00Z",
+                "finishedAt": "2026-11-25T08:07:32Z",
+                "containerID": "cri-o://9b14e5d6cb05cbfded606caebd28c5409c1d25ac914810b81b856fa90ab5c2e0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-15m-20261125081237-5917-rs5wd",
+        "namespace": "kaas-demo",
+        "uid": "3afff009-cb62-41e8-b49e-a6f1378b07c5",
+        "resourceVersion": "1016937",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "495fbe57-0671-4861-a631-fc4cb4bb1108",
+        "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125081237-5917",
+        "controller-uid": "495fbe57-0671-4861-a631-fc4cb4bb1108",
+        "job-name": "kaas-continuity-15m-20261125081237-5917",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-run": "continuity-15m-20261125081237-5917"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "continuity",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:34:11Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:12:53Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:34:09Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:34:09Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:12:44Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "continuity",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-25T08:12:53Z",
+                "finishedAt": "2026-11-25T08:34:09Z",
+                "containerID": "cri-o://284327a9b4d9d50f9e0a33861393694a48e6cdf4956cc8a822bbb6237d7dedf7"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-15m-20261125081237-5917-watch-7lbkl",
+        "namespace": "kaas-demo",
+        "uid": "336da22a-73b4-43e4-8c3a-5b02d9c6f147",
+        "resourceVersion": "1017078",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "e4d1eebe-a958-4cc4-8227-d6e488793a26",
+        "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125081237-5917-watch",
+        "controller-uid": "e4d1eebe-a958-4cc4-8227-d6e488793a26",
+        "job-name": "kaas-continuity-15m-20261125081237-5917-watch",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-observer": "true"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "observer",
+          "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "ephemeral-storage": "3Gi",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "ephemeral-storage": "512Mi",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:34:29Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:12:54Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:34:27Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:34:27Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:12:54Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "observer",
+            "ready": false,
+            "restartCount": 0,
+            "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+            "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-25T08:12:55Z",
+                "finishedAt": "2026-11-25T08:34:27Z",
+                "containerID": "cri-o://0258672ec1d87baa4ec1a83ce737da2e5e3d603b771085624559fa3f6183361e"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-24h-20261124170112-1a83-bwgb9",
+        "namespace": "kaas-demo",
+        "uid": "61c31ee6-e587-4572-8017-1e463a27a221",
+        "resourceVersion": "1017150",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "9f877733-2a34-4005-bb52-bc6c9faa1128",
+        "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261124170112-1a83",
+        "controller-uid": "9f877733-2a34-4005-bb52-bc6c9faa1128",
+        "job-name": "kaas-continuity-24h-20261124170112-1a83",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-run": "continuity-24h-20261124170112-1a83"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "continuity",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T04:50:51Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T17:01:30Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T04:50:50Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T04:50:50Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T17:01:21Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "continuity",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "state": {
+              "terminated": {
+                "exitCode": 108,
+                "reason": "Error",
+                "startedAt": "2026-11-24T17:01:30Z",
+                "finishedAt": "2026-11-25T04:50:50Z",
+                "containerID": "cri-o://f7a37df875fedcb942ec645acc1796b8fb5d78432685dd478a00a44de28aff3f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-24h-20261124170112-1a83-watch-bnwx7",
+        "namespace": "kaas-demo",
+        "uid": "fad6d634-8810-4603-92b4-d41016e387d1",
+        "resourceVersion": "1017205",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "acb39c10-4d8d-434c-bb92-d1997aa0bee0",
+        "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261124170112-1a83-watch",
+        "controller-uid": "acb39c10-4d8d-434c-bb92-d1997aa0bee0",
+        "job-name": "kaas-continuity-24h-20261124170112-1a83-watch",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-observer": "true"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "watch",
+          "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "ephemeral-storage": "3Gi",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "ephemeral-storage": "512Mi",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T04:50:50Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T17:09:36Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T04:50:49Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T04:50:49Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T17:09:36Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "watch",
+            "ready": false,
+            "restartCount": 0,
+            "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+            "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+            "state": {
+              "terminated": {
+                "exitCode": 2,
+                "reason": "Error",
+                "startedAt": "2026-11-24T17:09:37Z",
+                "finishedAt": "2026-11-25T04:50:49Z",
+                "containerID": "cri-o://65ebdb2957e2f7d80d4b4ece7a7ac1f48b57a300894661e6c95eb49ba2896b0d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-24h-20261125083551-5d08-lbmz7",
+        "namespace": "kaas-demo",
+        "uid": "395b1ed6-0590-4940-9512-4627cc6be436",
+        "resourceVersion": "1017232",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "5b2d4498-75b6-43cf-8db2-81322dc2f1af",
+        "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261125083551-5d08",
+        "controller-uid": "5b2d4498-75b6-43cf-8db2-81322dc2f1af",
+        "job-name": "kaas-continuity-24h-20261125083551-5d08",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-run": "continuity-24h-20261125083551-5d08"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "continuity",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T12:27:58Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:36:07Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T12:27:56Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T12:27:56Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:35:58Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "continuity",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "state": {
+              "terminated": {
+                "exitCode": 108,
+                "reason": "Error",
+                "startedAt": "2026-11-25T08:36:07Z",
+                "finishedAt": "2026-11-25T12:27:55Z",
+                "containerID": "cri-o://a25bf481abed19d25e0cc628f1aff1a661990504d788f8e60f84294ea9c4d298"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-24h-20261125083551-5d08-watch-x49kb",
+        "namespace": "kaas-demo",
+        "uid": "4f288f17-c67f-4a8c-98d3-2469d2a060c4",
+        "resourceVersion": "1016902",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "e0c9e354-e604-443a-a709-a9b78c93451a",
+        "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261125083551-5d08-watch",
+        "controller-uid": "e0c9e354-e604-443a-a709-a9b78c93451a",
+        "job-name": "kaas-continuity-24h-20261125083551-5d08-watch",
+        "kaas-continuity-client": "true",
+        "kaas-continuity-observer": "true"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "observer",
+          "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "ephemeral-storage": "3Gi",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "ephemeral-storage": "512Mi",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T12:27:57Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:36:05Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T12:27:55Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T12:27:55Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:36:05Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "observer",
+            "ready": false,
+            "restartCount": 0,
+            "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+            "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+            "state": {
+              "terminated": {
+                "exitCode": 2,
+                "reason": "Error",
+                "startedAt": "2026-11-25T08:36:06Z",
+                "finishedAt": "2026-11-25T12:27:55Z",
+                "containerID": "cri-o://571475383f876f11c74d5e77114d79ae98f4d165ddbdf9b3f857c9a1fb158a55"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-continuity-collector-6f59f9897f-fgwj7",
+        "namespace": "kaas-demo",
+        "uid": "8483842a-77b9-4fe0-bfba-ef1c03d21c18",
+        "resourceVersion": "1227193",
+        "generation": 1
+      },
+      "labels": {
+        "app.kubernetes.io/name": "kaas-continuity-collector",
+        "pod-template-hash": "6f59f9897f"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "collector",
+          "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-27T06:11:27Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:10:12Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-27T06:11:27Z"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-27T06:11:27Z"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-25T08:10:12Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "collector",
+            "ready": true,
+            "restartCount": 3,
+            "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+            "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-27T06:11:25Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-evidence-68fbdb6467-dkjbh",
+        "namespace": "kaas-demo",
+        "uid": "db320382-cda8-4a4b-8ea0-957e75cb9ec6",
+        "resourceVersion": "1226974",
+        "generation": 1
+      },
+      "labels": {
+        "kaas.example.com/r2-component": "evidence",
+        "pod-template-hash": "68fbdb6467"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "kaas-r2-evidence",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "evidence",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "256Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "runAsNonRoot": true,
+            "readOnlyRootFilesystem": true,
+            "allowPrivilegeEscalation": false,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-27T06:11:24Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:10:45Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-27T06:11:26Z"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-27T06:11:26Z"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:10:45Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "evidence",
+            "ready": true,
+            "restartCount": 2,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-27T06:11:24Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-native-client-02e2e2f-r2-6rz8w",
+        "namespace": "kaas-demo",
+        "uid": "f94f0cc5-efd5-4a5b-b054-877ddce0687e",
+        "resourceVersion": "1132983",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+        "batch.kubernetes.io/job-name": "kaas-r2-native-client-02e2e2f-r2",
+        "controller-uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+        "job-name": "kaas-r2-native-client-02e2e2f-r2",
+        "kaas.example.com/r2-component": "client",
+        "kaas.example.com/r2-runner": "trusted"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "kaas-r2-harness",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "native-client",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-02e2e2f@sha256:d82a1444de832a824a135d66eef9c7486d8587299b54b5c490bccc194c42dabe",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "runAsNonRoot": true,
+            "readOnlyRootFilesystem": true,
+            "allowPrivilegeEscalation": false,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:49:14Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:49:05Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:49:12Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:49:12Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:49:04Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "native-client",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-02e2e2f@sha256:d82a1444de832a824a135d66eef9c7486d8587299b54b5c490bccc194c42dabe",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-02e2e2f@sha256:d82a1444de832a824a135d66eef9c7486d8587299b54b5c490bccc194c42dabe",
+            "state": {
+              "terminated": {
+                "exitCode": 108,
+                "reason": "Error",
+                "startedAt": "2026-11-26T13:49:07Z",
+                "finishedAt": "2026-11-26T13:49:12Z",
+                "containerID": "cri-o://137075f412cba52563dafd5af76234b95f5007ddeba35f4ae7e058c71cbc843f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-native-client-05a3f2d-r2-vdmvr",
+        "namespace": "kaas-demo",
+        "uid": "32e18f20-06dd-477e-a91a-0b23035cda54",
+        "resourceVersion": "1133078",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+        "batch.kubernetes.io/job-name": "kaas-r2-native-client-05a3f2d-r2",
+        "controller-uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+        "job-name": "kaas-r2-native-client-05a3f2d-r2",
+        "kaas.example.com/r2-component": "client",
+        "kaas.example.com/r2-runner": "trusted"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "kaas-r2-harness",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "native-client",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "runAsNonRoot": true,
+            "readOnlyRootFilesystem": true,
+            "allowPrivilegeEscalation": false,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:12:06Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:11:40Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:12:05Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:12:05Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:11:40Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "native-client",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-26T15:11:42Z",
+                "finishedAt": "2026-11-26T15:12:05Z",
+                "containerID": "cri-o://da9a0f04369e1b6b6721a1a398a448ef9800761c90d9fafd36a92856e9b5ba54"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-native-client-351528d-r2-7knpd",
+        "namespace": "kaas-demo",
+        "uid": "8f7ae0a7-91a7-4a00-a231-c3a8284afcb0",
+        "resourceVersion": "1132995",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+        "batch.kubernetes.io/job-name": "kaas-r2-native-client-351528d-r2",
+        "controller-uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+        "job-name": "kaas-r2-native-client-351528d-r2",
+        "kaas.example.com/r2-component": "client",
+        "kaas.example.com/r2-runner": "trusted"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "kaas-r2-harness",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "native-client",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-351528d@sha256:7773f3ed708cbf8ab07703ed978afd478f05d9afcb13f888a27ef4159124b1af",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "runAsNonRoot": true,
+            "readOnlyRootFilesystem": true,
+            "allowPrivilegeEscalation": false,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:32:17Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:31:53Z"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:32:16Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:32:16Z",
+            "reason": "PodFailed"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:31:53Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "native-client",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-351528d@sha256:7773f3ed708cbf8ab07703ed978afd478f05d9afcb13f888a27ef4159124b1af",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-351528d@sha256:7773f3ed708cbf8ab07703ed978afd478f05d9afcb13f888a27ef4159124b1af",
+            "state": {
+              "terminated": {
+                "exitCode": 108,
+                "reason": "Error",
+                "startedAt": "2026-11-26T14:31:56Z",
+                "finishedAt": "2026-11-26T14:32:16Z",
+                "containerID": "cri-o://629ed49432ad0a1241d0dc3b3d23229f32db88e297ff70b7480d28f92671b68a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-native-client-btxgf",
+        "namespace": "kaas-demo",
+        "uid": "3432c54b-0808-480b-9767-ffa421c5c9ad",
+        "resourceVersion": "1133056",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+        "batch.kubernetes.io/job-name": "kaas-r2-native-client",
+        "controller-uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+        "job-name": "kaas-r2-native-client",
+        "kaas.example.com/r2-component": "client",
+        "kaas.example.com/r2-runner": "trusted"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "kaas-r2-harness",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "native-client",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner@sha256:dec50714130f1244403f8bb1a79847dc28821b7e87a02507bbd923d081fe2d8d",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "runAsNonRoot": true,
+            "readOnlyRootFilesystem": true,
+            "allowPrivilegeEscalation": false,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:09:05Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:08:54Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:09:04Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:09:04Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:08:54Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "native-client",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner@sha256:dec50714130f1244403f8bb1a79847dc28821b7e87a02507bbd923d081fe2d8d",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner@sha256:dec50714130f1244403f8bb1a79847dc28821b7e87a02507bbd923d081fe2d8d",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-26T13:08:56Z",
+                "finishedAt": "2026-11-26T13:09:03Z",
+                "containerID": "cri-o://d7a14acacd7487272c8764ce667fcfd3c9a2dad2ab01e963703e02ea7127948f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-runner-02e2e2f-1-build",
+        "namespace": "kaas-demo",
+        "uid": "3b0a29bd-3f31-44d7-b523-a7f41622fed7",
+        "resourceVersion": "1133066",
+        "generation": 1
+      },
+      "labels": {
+        "openshift.io/build.name": "kaas-r2-runner-02e2e2f-1"
+      },
+      "SCC": "privileged",
+      "serviceAccountName": "builder",
+      "securityContext": {},
+      "containers": [
+        {
+          "name": "docker-build",
+          "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "privileged": true,
+            "runAsUser": 0,
+            "runAsGroup": 0,
+            "seccompProfile": {
+              "type": "Unconfined"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:46:13Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:44:29Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:46:12Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:46:12Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T13:44:03Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "docker-build",
+            "ready": false,
+            "restartCount": 0,
+            "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-26T13:44:29Z",
+                "finishedAt": "2026-11-26T13:46:11Z",
+                "containerID": "cri-o://40f046cd6121200515d38ba081d84958d1262e0ee65fa0e49ff4f9e0ab13241a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-runner-05a3f2d-1-build",
+        "namespace": "kaas-demo",
+        "uid": "0869a04f-09e3-433c-8f28-c149f33b432d",
+        "resourceVersion": "1133046",
+        "generation": 1
+      },
+      "labels": {
+        "openshift.io/build.name": "kaas-r2-runner-05a3f2d-1"
+      },
+      "SCC": "privileged",
+      "serviceAccountName": "builder",
+      "securityContext": {},
+      "containers": [
+        {
+          "name": "docker-build",
+          "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "privileged": true,
+            "runAsUser": 0,
+            "runAsGroup": 0,
+            "seccompProfile": {
+              "type": "Unconfined"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:09:16Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:07:32Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:09:14Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:09:14Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T15:07:07Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "docker-build",
+            "ready": false,
+            "restartCount": 0,
+            "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-26T15:07:32Z",
+                "finishedAt": "2026-11-26T15:09:14Z",
+                "containerID": "cri-o://e06dc31b7a3612c9281f5cdefdf57705a5c419d39240eab581c278d9c4cd6eb1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-runner-1-build",
+        "namespace": "kaas-demo",
+        "uid": "ab57bc2c-9918-44de-b49e-f06ce06bb5ea",
+        "resourceVersion": "1133106",
+        "generation": 1
+      },
+      "labels": {
+        "openshift.io/build.name": "kaas-r2-runner-1"
+      },
+      "SCC": "privileged",
+      "serviceAccountName": "builder",
+      "securityContext": {},
+      "containers": [
+        {
+          "name": "docker-build",
+          "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "privileged": true,
+            "runAsUser": 0,
+            "runAsGroup": 0,
+            "seccompProfile": {
+              "type": "Unconfined"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:35:02Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:33:13Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:35:01Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:35:01Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:32:46Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "docker-build",
+            "ready": false,
+            "restartCount": 0,
+            "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-26T11:33:13Z",
+                "finishedAt": "2026-11-26T11:35:00Z",
+                "containerID": "cri-o://61ce15c4d41a05100e85d0fa27d8cfa28767650284ce007c4c27aa4493b611fe"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-runner-351528d-1-build",
+        "namespace": "kaas-demo",
+        "uid": "3c42b452-9f07-4640-bad1-12eaed4529b2",
+        "resourceVersion": "1133052",
+        "generation": 1
+      },
+      "labels": {
+        "openshift.io/build.name": "kaas-r2-runner-351528d-1"
+      },
+      "SCC": "privileged",
+      "serviceAccountName": "builder",
+      "securityContext": {},
+      "containers": [
+        {
+          "name": "docker-build",
+          "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "privileged": true,
+            "runAsUser": 0,
+            "runAsGroup": 0,
+            "seccompProfile": {
+              "type": "Unconfined"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:29:11Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:27:27Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:29:10Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:29:10Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T14:27:01Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "docker-build",
+            "ready": false,
+            "restartCount": 0,
+            "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-26T14:27:27Z",
+                "finishedAt": "2026-11-26T14:29:09Z",
+                "containerID": "cri-o://f4ca7298b57c63ed63583d068ebb49373e3eb2682ec5ba38021b00a7f6256080"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-r2-sink-1-build",
+        "namespace": "kaas-demo",
+        "uid": "ed800586-818b-4c93-bb3b-79df768d1e77",
+        "resourceVersion": "1133041",
+        "generation": 1
+      },
+      "labels": {
+        "openshift.io/build.name": "kaas-r2-sink-1"
+      },
+      "SCC": "privileged",
+      "serviceAccountName": "builder",
+      "securityContext": {},
+      "containers": [
+        {
+          "name": "docker-build",
+          "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "securityContext": {
+            "privileged": true,
+            "runAsUser": 0,
+            "runAsGroup": 0,
+            "seccompProfile": {
+              "type": "Unconfined"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:36:51Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:35:31Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:36:50Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:36:50Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-26T11:35:28Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "docker-build",
+            "ready": false,
+            "restartCount": 0,
+            "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-26T11:35:31Z",
+                "finishedAt": "2026-11-26T11:36:49Z",
+                "containerID": "cri-o://d248d4e5e243496f1c70e5a59ec0223bffdf76c29976112b91ed9414471a9d66"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-smoke-20261124-c-p2rqb",
+        "namespace": "kaas-demo",
+        "uid": "7a4ff6a2-3811-4b2b-9562-dc4ed90136e0",
+        "resourceVersion": "1017291",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "09402267-32d0-4883-b994-a77860598c8c",
+        "batch.kubernetes.io/job-name": "kaas-smoke-20261124-c",
+        "controller-uid": "09402267-32d0-4883-b994-a77860598c8c",
+        "job-name": "kaas-smoke-20261124-c"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "smoke",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:16:02Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:11:32Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:16:00Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:16:00Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:11:32Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "smoke",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-24T14:11:33Z",
+                "finishedAt": "2026-11-24T14:16:00Z",
+                "containerID": "cri-o://a12c94ebfeffd057188ed2384ae9d192d89d48b28840e6d15eebc578e306bc94"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-xk6-config-probe-20261124-8xfmx",
+        "namespace": "kaas-demo",
+        "uid": "f8df1299-291a-4eed-a036-eb3bcd9b3ee6",
+        "resourceVersion": "1016956",
+        "generation": 1
+      },
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "6005ee6b-5ab5-4ec5-aa7f-32c9afd87491",
+        "batch.kubernetes.io/job-name": "kaas-xk6-config-probe-20261124",
+        "controller-uid": "6005ee6b-5ab5-4ec5-aa7f-32c9afd87491",
+        "job-name": "kaas-xk6-config-probe-20261124"
+      },
+      "SCC": "restricted-v2",
+      "serviceAccountName": "default",
+      "securityContext": {
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "runAsNonRoot": true,
+        "fsGroup": 1000770000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "containers": [
+        {
+          "name": "smoke",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "securityContext": {
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "runAsUser": 1000770000,
+            "allowPrivilegeEscalation": false
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:10:21Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:10:15Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:10:20Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:10:20Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:10:15Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "smoke",
+            "ready": false,
+            "restartCount": 0,
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-24T14:10:19Z",
+                "finishedAt": "2026-11-24T14:10:19Z",
+                "containerID": "cri-o://fad0c3c967d9e66f4ffe824bdee9be5801f9d2bf27386db08919380435943ee1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kaas-xk6-verified-20261124-1-build",
+        "namespace": "kaas-demo",
+        "uid": "dfdc320b-b215-497e-8063-1abb9aec0696",
+        "resourceVersion": "1017223",
+        "generation": 1
+      },
+      "labels": {
+        "openshift.io/build.name": "kaas-xk6-verified-20261124-1"
+      },
+      "SCC": "privileged",
+      "serviceAccountName": "builder",
+      "securityContext": {},
+      "containers": [
+        {
+          "name": "docker-build",
+          "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+          "resources": {
+            "limits": {
+              "cpu": "2",
+              "memory": "2Gi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "512Mi"
+            }
+          },
+          "securityContext": {
+            "privileged": true,
+            "runAsUser": 0,
+            "runAsGroup": 0,
+            "seccompProfile": {
+              "type": "Unconfined"
+            }
+          }
+        }
+      ],
+      "status": {
+        "phase": "Succeeded",
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:06:29Z"
+          },
+          {
+            "type": "Initialized",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:06:14Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:06:28Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "observedGeneration": 1,
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:06:28Z",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "observedGeneration": 1,
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-11-24T14:05:43Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "docker-build",
+            "ready": false,
+            "restartCount": 0,
+            "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-24T14:06:14Z",
+                "finishedAt": "2026-11-24T14:06:28Z",
+                "containerID": "cri-o://053005d44b9ff81c1d743455264cd426441985f0191904300625216b79a71771"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

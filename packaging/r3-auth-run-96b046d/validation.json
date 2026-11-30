@@ -1,0 +1,15 @@
+{
+  "status": "PINNED_SOURCE_DISABLED_PACKAGE_STATIC_CONSISTENCY_PASS",
+  "source_commit": "96b046d44a671b2d2aaaa77cdc0aa035e9a4b644",
+  "source_matches_committed_blobs": true,
+  "new_objects": 4,
+  "Job_suspended": true,
+  "profile_deployment_execution_notifications": false,
+  "authority_window_profile_approval": "UNSET",
+  "fsGroup": "Observed namespace range1000770000/10000, candidate1000770000",
+  "tests_or_probe_runs": 0,
+  "server_dryrun": false,
+  "new_live_registration": false,
+  "credential_values_or_password_hashes_included": false,
+  "limits": "Readiness checks are GET-only; admission/scheduling/pull/mount and in-Pod service behavior remain unexecuted"
+}

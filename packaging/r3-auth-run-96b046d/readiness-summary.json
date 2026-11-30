@@ -1,0 +1,126 @@
+{
+  "source_commit": "96b046d44a671b2d2aaaa77cdc0aa035e9a4b644",
+  "status": "READ_ONLY_CONFIG_READY_RUN_DISABLED",
+  "freshness_UTC": "2026-11-27T12:09:21.360983+00:00",
+  "GET_requests": 33,
+  "checks": [
+    {
+      "check": "kaas-r2-native-client_suspended",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/kaas-r2-native-client.json"
+    },
+    {
+      "check": "kaas-r2-native-client-02e2e2f-r2_suspended",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/kaas-r2-native-client-02e2e2f-r2.json"
+    },
+    {
+      "check": "kaas-r2-native-client-351528d-r2_suspended",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/kaas-r2-native-client-351528d-r2.json"
+    },
+    {
+      "check": "kaas-r2-native-client-05a3f2d-r2_suspended",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/kaas-r2-native-client-05a3f2d-r2.json"
+    },
+    {
+      "check": "Kafka_Ready_current_generation",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/kafka.json"
+    },
+    {
+      "check": "three_brokers_Ready_zero_restarts",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/broker-pods.json"
+    },
+    {
+      "check": "principal_Ready_current_generation",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/principal.json"
+    },
+    {
+      "check": "topic_Ready_current_generation",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/topic.json"
+    },
+    {
+      "check": "delivered_password_matches_backend",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/credential-consistency.json"
+    },
+    {
+      "check": "delivered_CA_matches_backend",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/CA-consistency.json"
+    },
+    {
+      "check": "pinned_runner_present",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/image.json"
+    },
+    {
+      "check": "external_delivery_integrations_zero",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/alert-routing.json"
+    },
+    {
+      "check": "kaas-demo-kafka_manual_Healthy_Synced",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/app-kaas-demo-kafka.json"
+    },
+    {
+      "check": "kaas-sbx-tenants-a_manual_Healthy_Synced",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/app-kaas-sbx-tenants-a.json"
+    },
+    {
+      "check": "kaas-sbx-tenants-b_manual_Healthy_Synced",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/app-kaas-sbx-tenants-b.json"
+    },
+    {
+      "check": "Kafka_ingress_9093_from_test_namespace",
+      "status": "VERIFIED_READ_ONLY",
+      "evidence": "readiness/policies-kaas-kafka.json"
+    }
+  ],
+  "derived": [
+    "Explicit fsGroup1000770000 is within observed namespace range; restricted-v2 admission not executed",
+    "Existing namespace image-puller role binding covers serviceaccount group; new SA not created",
+    "Unique AUTH label selected only by proposed NP; egress DNS+Kafka9093, no R2 sink/collector label",
+    "Exact base static inventory: Java21.0.12/compiler, Python3.9 and timeout present; new source-launcher invocation not executed"
+  ],
+  "not_proven": [
+    "New SA/PVC-free Pod admission, scheduling, actual image pull, source launcher and arbitrary-UID credential/CA mount access",
+    "In-Pod DNS/TLS/SCRAM/live Kafka metadata and actual protocol-version behavior",
+    "Actual full ISR/quorum lag via Kafka backend; resource Ready status is the GET-only health evidence here",
+    "New Pod effective network isolation and runtime evidence/termination export"
+  ],
+  "resource_delta": {
+    "new_objects": [
+      "ServiceAccount",
+      "immutable ConfigMap",
+      "NetworkPolicy",
+      "suspended Job"
+    ],
+    "Pod_max": 1,
+    "requests": {
+      "cpu": "100m",
+      "memory": "256Mi"
+    },
+    "limits": {
+      "cpu": "500m",
+      "memory": "512Mi"
+    },
+    "new_PVC": 0,
+    "new_operator_or_image_build": 0,
+    "expected_broker_rollout": false
+  },
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "probe_runs": 0,
+  "authority": "NOT_GRANTED_FOR_EXECUTION",
+  "window": "UNSET",
+  "external_notifications_enabled": false
+}

@@ -1,0 +1,87 @@
+"""Bounded GET-only discovery. Token is prompted into memory, never persisted."""
+import base64,datetime,getpass,hmac,json,ssl,time,urllib.request,urllib.error
+from pathlib import Path
+import yaml
+R=Path(__file__).resolve().parents[3]
+O=R/'kaas-demo/packaging/r3-auth-probe/readiness-96b046d/evidence'
+O.mkdir(parents=True,exist_ok=True)
+token=getpass.getpass('Sandbox token (memory only): ')
+started=time.monotonic();receipts=[];observed={}
+ctx=ssl.create_default_context(cafile=str(R/'config/environments/certificates/ocp-rddgh-api-ca.crt'))
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args,**kwargs):return None
+op=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=ctx),NoRedirect())
+def meta(d):return {k:d.get('metadata',{}).get(k) for k in ['name','namespace','uid','resourceVersion','generation']}
+def get(name,path,project,optional=False):
+ if len(receipts)>=40 or time.monotonic()-started>300:raise RuntimeError('DISCOVERY_BUDGET')
+ q={'name':name,'path':path,'at_UTC':datetime.datetime.now(datetime.timezone.utc).isoformat()};receipts.append(q)
+ try:
+  with op.open(urllib.request.Request('https://api.ocp.rddgh.sandbox3088.opentlc.com:6443'+path,headers={'Authorization':'Bearer '+token}),timeout=12) as response:
+   raw=response.read(8388609);q['http']=response.status
+  if len(raw)>8388608:raise RuntimeError('RESPONSE_SIZE')
+  d=json.loads(raw)
+  if d.get('metadata',{}).get('continue'):raise RuntimeError('PAGINATION')
+  safe=project(d);text=json.dumps(safe,indent=2)+'\n'
+  if token and token in text:raise RuntimeError('REDACTION')
+  (O/(name+'.json')).write_text(text);observed[name]=safe;return d
+ except urllib.error.HTTPError as error:
+  q['http']=error.code
+  if optional and error.code==404:
+   safe={'absent':True,'http':404};observed[name]=safe;(O/(name+'.json')).write_text(json.dumps(safe)+'\n');return None
+  raise RuntimeError(name+'_HTTP_'+str(error.code)) from None
+ except (TimeoutError,urllib.error.URLError):raise RuntimeError(name+'_TRANSPORT_ERROR') from None
+
+def pod(d):
+ return {'metadata':meta(d),'labels':d['metadata'].get('labels',{}),'SCC':d['metadata'].get('annotations',{}).get('openshift.io/scc'),'serviceAccountName':d['spec'].get('serviceAccountName'),'securityContext':d['spec'].get('securityContext'),'containers':[{'name':c['name'],'image':c['image'],'resources':c.get('resources'),'securityContext':c.get('securityContext')} for c in d['spec']['containers']],'status':{'phase':d['status'].get('phase'),'conditions':d['status'].get('conditions'),'containerStatuses':[{k:c.get(k) for k in ['name','ready','restartCount','image','imageID','state']} for c in d['status'].get('containerStatuses',[])]}}
+def secret(d):
+ return {'metadata':meta(d),'type':d.get('type'),'keys':sorted(d.get('data',{})),'password_present_nonempty':bool(d.get('data',{}).get('password'))}
+def monitoring(d):
+ raw=base64.b64decode(d.get('data',{}).get('alertmanager.yaml','')).decode();cfg=yaml.safe_load(raw) or {};types=['email_configs','webhook_configs','slack_configs','pagerduty_configs','opsgenie_configs','msteams_configs','msteamsv2_configs','discord_configs','telegram_configs','sns_configs','wechat_configs','webex_configs','victorops_configs','pushover_configs','rocketchat_configs','jira_configs']
+ return {'metadata':meta(d),'receivers':[{'name':x.get('name'),'integration_counts':{k:len(x.get(k,[])) for k in types if x.get(k)}} for x in cfg.get('receivers',[])],'SMTP_configured':bool(cfg.get('global',{}).get('smtp_smarthost')),'external_delivery_integrations_total':sum(len(x.get(k,[])) for x in cfg.get('receivers',[]) for k in types)}
+try:
+ d=get('identity','/apis/user.openshift.io/v1/users/~',lambda d:{'name':d['metadata']['name']})
+ if d['metadata']['name']!='admin':raise RuntimeError('IDENTITY_MISMATCH')
+ for name in ['kaas-r2-native-client','kaas-r2-native-client-02e2e2f-r2','kaas-r2-native-client-351528d-r2','kaas-r2-native-client-05a3f2d-r2']:
+  d=get(name,'/apis/batch/v1/namespaces/kaas-demo/jobs/'+name,lambda d:{'metadata':meta(d),'suspend':d['spec'].get('suspend'),'active':d.get('status',{}).get('active',0)})
+  if d['spec'].get('suspend') is not True or d.get('status',{}).get('active',0):raise RuntimeError('PROTECTED_JOB_STATE')
+ get('kafka','/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkas/kaas-dev',lambda d:{'metadata':meta(d),'spec':d['spec'],'status':d.get('status')})
+ get('broker-pods','/api/v1/namespaces/kaas-kafka/pods?labelSelector=strimzi.io%2Fname%3Dkaas-dev-kafka&limit=100',lambda d:{'items':[pod(x) for x in d['items']]})
+ get('bootstrap','/api/v1/namespaces/kaas-kafka/services/kaas-dev-kafka-bootstrap',lambda d:{'metadata':meta(d),'spec':d['spec']})
+ get('bootstrap-endpoints','/apis/discovery.k8s.io/v1/namespaces/kaas-kafka/endpointslices?labelSelector=kubernetes.io%2Fservice-name%3Dkaas-dev-kafka-bootstrap&limit=100',lambda d:{'items':[{'metadata':meta(x),'ports':x.get('ports'),'endpoints':x.get('endpoints')} for x in d['items']]})
+ for kind,name,label in [('kafkausers','kaas-sbx-a-producer','principal'),('kafkatopics','kaas-sbx-a-events','topic')]:
+  get(label,'/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/'+kind+'/'+name,lambda d:{'metadata':meta(d),'spec':d['spec'],'status':d.get('status')})
+ client=get('client-credential','/api/v1/namespaces/kaas-demo/secrets/kaas-sbx-a-producer',secret)
+ backend=get('backend-credential','/api/v1/namespaces/kaas-kafka/secrets/kaas-sbx-a-producer',secret)
+ first=base64.b64decode(client.get('data',{}).get('password',''));second=base64.b64decode(backend.get('data',{}).get('password',''))
+ credential={'both_nonempty':bool(first and second),'match':hmac.compare_digest(first,second),'client_UTF8_no_newline_NUL':False}
+ try: first.decode('utf-8');credential['client_UTF8_no_newline_NUL']=not any(c in first for c in [b'\n',b'\r',b'\x00'])
+ except UnicodeDecodeError:pass
+ (O/'credential-consistency.json').write_text(json.dumps(credential,indent=2)+'\n');observed['credential-consistency']=credential
+ del first,second,client,backend
+ ca=get('client-ca','/api/v1/namespaces/kaas-demo/configmaps/kaas-r2-cluster-ca',lambda d:{'metadata':meta(d),'keys':sorted(d.get('data',{})),'public_ca_PEM':d.get('data',{}).get('ca.crt')})
+ backend=get('backend-ca','/api/v1/namespaces/kaas-kafka/secrets/kaas-dev-cluster-ca-cert',lambda d:{'metadata':meta(d),'public_cert_keys':sorted(d.get('data',{}))})
+ ca_match={'client_ca_matches_backend':ca.get('data',{}).get('ca.crt','').encode()==base64.b64decode(backend.get('data',{}).get('ca.crt',''))}
+ (O/'CA-consistency.json').write_text(json.dumps(ca_match,indent=2)+'\n');observed['CA-consistency']=ca_match
+ for ns in ['kaas-demo','kaas-kafka']:
+  get('policies-'+ns,'/apis/networking.k8s.io/v1/namespaces/'+ns+'/networkpolicies?limit=100',lambda d:{'items':[{'metadata':meta(x),'spec':x['spec']} for x in d['items']]})
+ get('dns-pods','/api/v1/namespaces/openshift-dns/pods?labelSelector=dns.operator.openshift.io%2Fdaemonset-dns%3Ddefault&limit=100',lambda d:{'items':[{'metadata':meta(x),'labels':x['metadata'].get('labels'),'phase':x['status'].get('phase'),'conditions':x['status'].get('conditions')} for x in d['items']]})
+ get('namespace','/api/v1/namespaces/kaas-demo',lambda d:{'metadata':meta(d),'labels':d['metadata'].get('labels'),'SCC_annotations':{k:v for k,v in d['metadata'].get('annotations',{}).items() if k.startswith('openshift.io/sa.scc.')}})
+ get('serviceaccounts','/api/v1/namespaces/kaas-demo/serviceaccounts?limit=100',lambda d:{'items':[{'metadata':meta(x),'imagePullSecrets':x.get('imagePullSecrets'),'automountServiceAccountToken':x.get('automountServiceAccountToken')} for x in d['items']]})
+ get('rolebindings','/apis/rbac.authorization.k8s.io/v1/namespaces/kaas-demo/rolebindings?limit=100',lambda d:{'items':[{'metadata':meta(x),'subjects':x.get('subjects'),'roleRef':x['roleRef']} for x in d['items']]})
+ for resource in ['resourcequotas','limitranges']:
+  get(resource,'/api/v1/namespaces/kaas-demo/'+resource+'?limit=100',lambda d:{'items':[{'metadata':meta(x),'spec':x['spec'],'status':x.get('status')} for x in d['items']]})
+ get('restricted-scc','/apis/security.openshift.io/v1/securitycontextconstraints/restricted-v2',lambda d:{k:v for k,v in d.items() if k not in ['metadata','users','groups']})
+ get('image','/apis/image.openshift.io/v1/namespaces/kaas-demo/imagestreamimages/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a',lambda d:{'metadata':meta(d),'image':{'metadata':meta(d['image']),'dockerImageReference':d['image'].get('dockerImageReference'),'dockerImageLayers':d['image'].get('dockerImageLayers'),'dockerImageMetadata':{k:d['image'].get('dockerImageMetadata',{}).get(k) for k in ['Architecture','Id','Config']}}})
+ get('test-namespace-pods','/api/v1/namespaces/kaas-demo/pods?limit=100',lambda d:{'items':[pod(x) for x in d['items']]})
+ for name in ['kaas-demo-kafka','kaas-sbx-tenants-a','kaas-sbx-tenants-b']:
+  get('app-'+name,'/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/'+name,lambda d:{'metadata':meta(d),'spec':{'source':d['spec'].get('source'),'syncPolicy':d['spec'].get('syncPolicy')},'status':{k:d.get('status',{}).get(k) for k in ['health','sync','operationState']}})
+ get('proposed-probe-absent','/apis/batch/v1/namespaces/kaas-demo/jobs/kaas-r3-auth-proposed',lambda d:{'metadata':meta(d),'suspend':d['spec'].get('suspend'),'status':d.get('status')},True)
+ for ns in ['kaas-kafka','kaas-demo']:
+  get('rules-'+ns,'/apis/monitoring.coreos.com/v1/namespaces/'+ns+'/prometheusrules?limit=100',lambda d:{'items':[{'metadata':meta(x),'groups':[{'name':q['name'],'rules':[{'alert':a.get('alert'),'record':a.get('record')} for a in q.get('rules',[])]} for q in x.get('spec',{}).get('groups',[])]} for x in d['items']]})
+ get('alert-routing','/api/v1/namespaces/openshift-monitoring/secrets/alertmanager-main',monitoring)
+ status='COMPLETE_GET_ONLY';reason=None
+except Exception as error:
+ status='STOPPED';reason=str(error) if isinstance(error,RuntimeError) else type(error).__name__
+finally:
+ token='';result={'status':status,'reason':reason,'completed_UTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'elapsed_seconds':round(time.monotonic()-started,3),'requests':receipts,'HTTP_methods':['GET'],'resource_writes':0,'pod_exec_or_probe_runs':0,'credential_values_or_hashes_saved':False}
+ (O/'refresh-result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))

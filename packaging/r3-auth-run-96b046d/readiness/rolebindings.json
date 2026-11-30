@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "admin",
+        "namespace": "kaas-demo",
+        "uid": "0674b5f0-82e4-4350-8c99-8f70cfe1b807",
+        "resourceVersion": "103664",
+        "generation": null
+      },
+      "subjects": [
+        {
+          "kind": "User",
+          "apiGroup": "rbac.authorization.k8s.io",
+          "name": "admin"
+        }
+      ],
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "admin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "system:deployers",
+        "namespace": "kaas-demo",
+        "uid": "0ad374be-7795-4ad8-886c-837c3f1f6af6",
+        "resourceVersion": "103690",
+        "generation": null
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "deployer",
+          "namespace": "kaas-demo"
+        }
+      ],
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:deployer"
+      }
+    },
+    {
+      "metadata": {
+        "name": "system:image-builders",
+        "namespace": "kaas-demo",
+        "uid": "e6a96bb2-2638-4d52-8484-9f21f9599564",
+        "resourceVersion": "103688",
+        "generation": null
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "builder",
+          "namespace": "kaas-demo"
+        }
+      ],
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:image-builder"
+      }
+    },
+    {
+      "metadata": {
+        "name": "system:image-pullers",
+        "namespace": "kaas-demo",
+        "uid": "5c6eba2e-747e-407e-bd8c-e2ff8cd6f99c",
+        "resourceVersion": "103689",
+        "generation": null
+      },
+      "subjects": [
+        {
+          "kind": "Group",
+          "apiGroup": "rbac.authorization.k8s.io",
+          "name": "system:serviceaccounts:kaas-demo"
+        }
+      ],
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:image-puller"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "name": "alertmanager-main",
+    "namespace": "openshift-monitoring",
+    "uid": "eaa796f0-b031-4f94-b954-5ec9e68e6387",
+    "resourceVersion": "25756",
+    "generation": null
+  },
+  "receivers": [
+    {
+      "name": "Default",
+      "integration_counts": {}
+    },
+    {
+      "name": "Watchdog",
+      "integration_counts": {}
+    },
+    {
+      "name": "Critical",
+      "integration_counts": {}
+    }
+  ],
+  "SMTP_configured": false,
+  "external_delivery_integrations_total": 0
+}
