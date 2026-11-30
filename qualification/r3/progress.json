@@ -1,5 +1,5 @@
 {
-  "revision": "0.20",
+  "revision": "0.21",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -169,15 +169,17 @@
     },
     "R3-06": {
       "bounded_registry_2026_11_30": {
-        "status": "PARTIAL_PASS_NO_ROLE_AND_DELETE_GAPS",
+        "status": "FOUR_ROLE_AND_SCHEMA_CHECKS_PASS_DELETE_POLICY_DIAGNOSED_UNCHANGED",
         "evidence": "r3-06/registry-bounded-2026-11-30/summary.json",
-        "open": [
-          "R3-REG-01",
-          "R3-REG-02"
-        ],
+        "open": [],
         "all_four_client_jobs_suspended": true,
         "kafka_topic_data_sent": false,
-        "further_execution_enabled": false
+        "further_execution_enabled": false,
+        "followup_evidence": "r3-06/denied-delete-followup-2026-11-30/result.json",
+        "R3_REG_01": "CLOSED_LIVE_NO_ROLE_EIGHT_DENIALS_403",
+        "R3_REG_02": "ROOT_CAUSE_CLOSED_THREE_DELETION_FLAGS_FALSE_LIFECYCLE_ENABLEMENT_NOT_AUTHORIZED",
+        "deletion_policy": "OWNER_CONFIRMED_KEEP_DISABLED_2026_11_30",
+        "deletion_lifecycle": "EXCLUDED_FROM_BOUNDED_ACCEPTANCE_RETAIN_EXISTING_FIXTURES"
       }
     }
   },

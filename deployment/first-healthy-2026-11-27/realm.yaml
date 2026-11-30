@@ -163,6 +163,11 @@ spec:
         temporary: false
     - username: c5-denied
       enabled: true
+      # Synthetic fixture profile; avoids VERIFY_PROFILE on new realm imports.
+      firstName: C5
+      lastName: Denied
+      email: c5-denied@example.invalid
+      emailVerified: false
       realmRoles: []
       credentials:
       - type: password

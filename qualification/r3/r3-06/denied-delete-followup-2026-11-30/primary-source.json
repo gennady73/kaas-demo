@@ -1,0 +1,17 @@
+{
+  "upstream_tag": "3.3.4",
+  "inspected_date": "2026-11-30",
+  "files": [
+    {
+      "path": "app/src/main/java/io/apicurio/registry/rest/RestConfig.java",
+      "url": "https://github.com/Apicurio/apicurio-registry/blob/3.3.4/app/src/main/java/io/apicurio/registry/rest/RestConfig.java",
+      "sha256": "81e83c4c9f1e2e1ed9e66b7389c7fb51b553fb6892e3f463b52d4faec7544903"
+    },
+    {
+      "path": "app/src/main/java/io/apicurio/registry/rest/v3/impl/GroupsResourceImpl.java",
+      "url": "https://github.com/Apicurio/apicurio-registry/blob/3.3.4/app/src/main/java/io/apicurio/registry/rest/v3/impl/GroupsResourceImpl.java",
+      "sha256": "f170a60b1a34b1da5407057792424468b78af9aa597ab3e1b04877ccf53f2ea8"
+    }
+  ],
+  "comparison_scope": "Primary upstream version-specific source; vendor binary source equivalence not asserted. Effective installed-build dynamic properties corroborate behavior."
+}

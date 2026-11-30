@@ -1,5 +1,7 @@
 # Bounded Registry role and schema validation
 
+**Follow-up:** [No-role permissions resolved and deletion policy diagnosed](registry-denied-delete-followup-2026-11-30.md). The original dated results below remain historical.
+
 Result: **PARTIAL PASS**, 2026-11-30. Admin, writer and reader controls and the selected schema lifecycle/compatibility checks passed. Full four-role acceptance remains open for the no-role account. Deletion is unavailable under the effective server policy.
 
 User authorized Registry HTTP validation only. No producer/consumer workloads were run, no Kafka topic data was sent, no Kubernetes resources were changed, and external notifications were untouched. All four protected client Jobs were checked before/after every attempt: suspended, active=0, identical UIDs/resourceVersions. Kafka reported Ready before the main attempt. This does not measure data-plane traffic from unrelated existing components.
