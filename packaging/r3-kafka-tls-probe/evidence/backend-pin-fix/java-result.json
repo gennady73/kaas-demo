@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "runtime": "Red Hat Java21.0.12 from cached digest-verified base",
+  "command": [
+    "/tmp/kaas-tls-jdk21-root/usr/lib/jvm/java-21-openjdk-21.0.12.0.8-1.2.el9.x86_64/bin/java",
+    "-Xmx256m",
+    "-cp",
+    "/tmp/kaas-tls-loopback-3q7j1n06/classes",
+    "LoopbackTlsTests",
+    "/tmp/kaas-tls-loopback-3q7j1n06"
+  ],
+  "compile_command": [
+    "/tmp/kaas-tls-jdk21-root/usr/lib/jvm/java-21-openjdk-21.0.12.0.8-1.2.el9.x86_64/bin/javac",
+    "-proc:none",
+    "--release",
+    "17",
+    "-Xlint:all",
+    "-d",
+    "/tmp/kaas-tls-loopback-3q7j1n06/classes",
+    "/home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-kafka-tls-probe/source/TlsBoundaryProbe.java",
+    "/home/gunger/Projects/kaas-solution/kaas-demo/tests/kafka-tls-probe/LoopbackTlsTests.java"
+  ],
+  "test_source_sha256": "6fd2cc44673b5c64d2221534927db12497c08b7a9a19a3745a17a90a0605db7d",
+  "probe_source_sha256": "04562bd3614935cb5c8d8be86d9925cfc51f5553a397aca34a4406604ed6f0fe",
+  "passed_assertions": 39,
+  "network": "literal127.0.0.1 only; random local ports",
+  "live_cluster_requests": 0,
+  "Kafka_protocol_requests": 0,
+  "private_keys": "Temporary local synthetic PKCS12 fixtures, removed by TemporaryDirectory; not exported",
+  "limitations": "Production main fixed host not invoked; actual configure/trust/observe/classifier methods exercised. Client empty-SNI contract and successful server-session empty SNI asserted."
+}

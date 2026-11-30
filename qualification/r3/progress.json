@@ -1,5 +1,5 @@
 {
-  "revision": "0.27",
+  "revision": "0.28",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -196,7 +196,7 @@
       },
       "remaining_runtime_subcases": 9,
       "Kafka_TLS_preparation": {
-        "status": "OFFLINE_BEHAVIORAL_PASS_DEPLOYMENT_DISABLED",
+        "status": "FIXED_BACKEND_OFFLINE_REGRESSIONS_PASS_LIVE_DISABLED",
         "cases": [
           "R3-02-KCA",
           "R3-02-KHOST"
@@ -207,13 +207,13 @@
         "deployment_enabled": false,
         "execution_enabled": false,
         "compilation_performed": true,
-        "tests_run": 42,
+        "tests_run": 60,
         "cluster_access": false,
         "source_control_scope_delta": "C0 accepts narrow TLS-only fresh control scope; historical AUTH metadata retained; no new C6 concurrence",
         "runtime_qualification": "NOT_RUN; nine C6 gaps remain unqualified",
         "compile_evidence": "../../packaging/r3-kafka-tls-probe/evidence/compile-review/result.json",
-        "behavioral_evidence": "../../packaging/r3-kafka-tls-probe/evidence/behavioral/result.json",
-        "java_assertions": 22,
+        "behavioral_evidence": "../../packaging/r3-kafka-tls-probe/evidence/backend-pin-fix/result.json",
+        "java_assertions": 39,
         "live_tests_run": 0
       },
       "KCA_live": {
@@ -230,7 +230,13 @@
         "new_probe_job_suspended": true,
         "four_original_jobs_unchanged": true,
         "KHOST_started": false,
-        "further_execution_enabled": false
+        "further_execution_enabled": false,
+        "offline_correction": {
+          "finding": "R3-TLS-LIVE-01",
+          "status": "FIXED_OFFLINE_LIVE_REVALIDATION_PENDING",
+          "result": "../../packaging/r3-kafka-tls-probe/evidence/backend-pin-fix/result.json",
+          "live_retry_performed": false
+        }
       }
     },
     "R3-06": {
@@ -249,7 +255,7 @@
       }
     }
   },
-  "remaining_cases": "AUTH scoped pass; KCA single attempt inconclusive on peer-leaf change across bootstrap connections, no retry. Eight other unqualified cases plus KCA = nine C6 gaps; payload/quota add two (eleven area items). Fix deterministic backend selection offline before any later KCA/KHOST attempt. All existing Jobs suspended; deletion disabled.",
+  "remaining_cases": "AUTH scoped pass. Original KCA attempt remains inconclusive; R3-TLS-LIVE-01 is fixed offline with39Java assertions/60Python tests, live revalidation pending. Nine C6 boundaries plus payload/quota remain eleven acceptance items. No automatic retry or execution; deletion disabled and existing Jobs preserved.",
   "note": "Progress overlay supersedes pre-correction OPEN labels only for this exact offline source/result; does not arm any planned case",
   "coordination_sync": {
     "date": "2026-11-26",

@@ -109,6 +109,27 @@ class TlsBoundaryProbe {
       return new ObservingTrust((X509ExtendedTrustManager)manager,hostname);
     throw new IllegalArgumentException();
   }
+  static InetAddress backendAddress(String value) throws Exception {
+    if (!value.matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}")) throw new IllegalArgumentException();
+    String[] parts=value.split("\\.");byte[] bytes=new byte[4];
+    for (int i=0;i<4;i++) {
+      int n=Integer.parseInt(parts[i]);
+      if (n>255 || !Integer.toString(n).equals(parts[i])) throw new IllegalArgumentException();
+      bytes[i]=(byte)n;
+    }
+    InetAddress address=InetAddress.getByAddress(bytes); // Numeric only; never DNS.
+    if (!address.isSiteLocalAddress() || address.isLoopbackAddress() || address.isLinkLocalAddress() ||
+        address.isAnyLocalAddress() || address.isMulticastAddress()) throw new IllegalArgumentException();
+    return address;
+  }
+  static String connectPinned(Socket socket,InetAddress address,int port) throws Exception {
+    socket.connect(new InetSocketAddress(address,port),5000);
+    if (!socket.getInetAddress().equals(address)) throw new IllegalArgumentException();
+    return socket.getInetAddress().getHostAddress();
+  }
+  static boolean leafMatches(String expected,String actual) {
+    return expected.equals("none") || expected.equals(actual);
+  }
   // Package-private seams for loopback fixtures; main's endpoint/paths remain fixed.
   static void configureSocket(SSLSocket socket) throws SocketException {
     socket.setSoTimeout(5000);SSLParameters params=socket.getSSLParameters();
@@ -135,12 +156,12 @@ class TlsBoundaryProbe {
   }
   public static void main(String[] args) {
     String phase="invalid",kind="invalid",outcome="INPUT_INVALID";
-    ObservingTrust manager=null;int connections=0,code=21;
+    ObservingTrust manager=null;int connections=0,code=21;String peerIp="none";
     try {
-      if (args.length!=3 || !List.of("KCA","KHOST").contains(args[0]) ||
+      if (args.length!=4 || !List.of("KCA","KHOST").contains(args[0]) ||
           !List.of("positive_before","negative","positive_after").contains(args[1]) ||
           !(args[2].equals("none") || args[2].matches("[0-9a-f]{64}"))) throw new IllegalArgumentException();
-      kind=args[0];phase=args[1];
+      kind=args[0];phase=args[1];InetAddress backend=backendAddress(args[3]);
       if (Runtime.version().feature()!=21 || !System.getProperty("java.version").equals("21.0.12")) throw new IllegalArgumentException();
       var real=certificates(REAL_CA);var unrelated=certificates(WRONG_CA);
       if (unrelated.size()!=1 || unrelated.get(0).getBasicConstraints()<0) throw new IllegalArgumentException();
@@ -151,7 +172,7 @@ class TlsBoundaryProbe {
       manager=trust(kind.equals("KCA") && negative ? WRONG_CA : REAL_CA,verifyHost);
       SSLContext ctx=SSLContext.getInstance("TLS");ctx.init(null,new TrustManager[]{manager},null);
       try (Socket raw=new Socket()) {
-        connections=1;raw.connect(new InetSocketAddress(HOST,9093),5000);
+        connections=1;peerIp=connectPinned(raw,backend,9093);
         try (SSLSocket socket=(SSLSocket)ctx.getSocketFactory().createSocket(raw,verifyHost,9093,true)) {
           configureSocket(socket);
           outcome=observeSocket(socket,manager);
@@ -161,11 +182,11 @@ class TlsBoundaryProbe {
       outcome=classifyHandshake(e,manager,kind,phase);
     } catch (SocketTimeoutException e) {outcome="TIMEOUT_INCONCLUSIVE";}
     catch (Exception e) {outcome="LOCAL_OR_TRANSPORT_INCONCLUSIVE";}
-    if (manager!=null && !args[2].equals("none") && !manager.leaf.equals(args[2])) outcome="PEER_CERT_CHANGED_INCONCLUSIVE";
+    if (manager!=null && !args[2].equals("none") && !leafMatches(args[2],manager.leaf)) outcome="PEER_CERT_CHANGED_INCONCLUSIVE";
     code=outcome.equals("TLS_OK")?0:List.of("PKIX_CHAIN_REJECTED","ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN").contains(outcome)?20:21;
     System.out.println("{\"schema\":\"kaas-r3-tls-phase/v1\",\"phase\":\""+phase+"\",\"outcome\":\""+outcome+
         "\",\"leaf_sha256\":\""+(manager==null?"none":manager.leaf)+"\",\"connections\":"+connections+
-        ",\"chain_accepted\":"+(manager!=null&&manager.chainAccepted)+",\"kafka_protocol_requests\":0}");
+        ",\"peer_ip\":\""+peerIp+"\",\"chain_accepted\":"+(manager!=null&&manager.chainAccepted)+",\"kafka_protocol_requests\":0}");
     System.exit(code);
   }
 }

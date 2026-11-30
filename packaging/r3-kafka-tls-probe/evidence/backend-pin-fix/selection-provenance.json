@@ -1,0 +1,24 @@
+{
+  "status": "HISTORICAL_DISABLED_PROPOSAL_NOT_FRESH",
+  "selected": {
+    "address": "10.131.0.19",
+    "port": 9093,
+    "namespace": "kaas-kafka",
+    "pod_name": "kaas-dev-dual-role-0",
+    "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+    "service_name": "kaas-dev-kafka-bootstrap",
+    "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+    "endpoint_slice_name": "kaas-dev-kafka-bootstrap-4lt79",
+    "endpoint_slice_uid": "88c7ff2c-13ac-4cd6-a351-976d013e0d71",
+    "endpoint_slice_resource_version": "1479476",
+    "observed_epoch": 1796045731,
+    "snapshot_sha256": "fae648e52031a557a440d51b74b4115b5860f697e9f5145bebb79d01f3bf5eec"
+  },
+  "source_files": {
+    "qualification/r3/r3-02/kca-run-2026-11-30/bootstrap-endpoints.json": "0fc171d5c418a17ce8dc3e797cd8b1aa95f73e3aa11736783bfab7acc6596172",
+    "qualification/r3/r3-02/kca-run-2026-11-30/broker-readiness.json": "ee0838cbeec600528834bb8127ea770a671c50dfe6d5ff8f0de37ede0545023e",
+    "qualification/r3/r3-02/kca-run-2026-11-30/readiness-gates.json": "b0ede5026a833caf9cf755b77c636e5f76cb0db0ff4bdaea197e49b9788a8303"
+  },
+  "selection_rule": "lexicographic Ready Pod name, then numeric IPv4; no live API calls",
+  "activation_rule": "Generate from fresh read-only observations before arming; revalidate exact PodUID/address/serviceUID immediately before starting and after stopping. Never reselect within an armed run."
+}

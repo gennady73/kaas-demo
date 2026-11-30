@@ -1,15 +1,15 @@
 {
-  "status": "OFFLINE_BEHAVIORAL_PASS_LIVE_UNQUALIFIED",
+  "status": "BACKEND_PIN_FIX_OFFLINE_PASS_LIVE_UNQUALIFIED",
   "reviewer": "C0; no independent C3/C6 concurrence or reviewer claimed",
   "source_compiled": true,
-  "behavioral_tests_run": 42,
+  "behavioral_tests_run": 60,
   "live_tests_run": 0,
   "cluster_access": false,
   "deployment_enabled": false,
   "execution_enabled": false,
   "public_CA_fixture_generated_offline": true,
   "private_key_serialized": false,
-  "compile_result": "evidence/behavioral/java-result.json",
+  "compile_result": "evidence/backend-pin-fix/java-result.json",
   "findings": [
     {
       "id": "R3-TLS-SRC-01",
@@ -29,6 +29,13 @@
       "status": "CORRECTED_SOURCE_AND_COMPILE_ONLY",
       "problem": "Prefix comparison could accept a different Java patch version.",
       "correction": "Require exact java.version21.0.12 plus major21; image digest remains fixed."
+    },
+    {
+      "id": "R3-TLS-LIVE-01",
+      "status": "FIXED_OFFLINE_REGRESSIONS_PASS_LIVE_REVALIDATION_PENDING",
+      "correction": "One numeric Ready backend address passed unchanged to every child; TLS verification still uses fixed DNS name, same-leaf guard retained, connected peer IP exported and checked. No DNS/service fallback.",
+      "evidence": "evidence/backend-pin-fix/result.json",
+      "limit": "Historical live attribution not proved; selected Pod UID/address must be freshly checked before/after a later run."
     }
   ],
   "positive_control_contract": {
@@ -43,12 +50,13 @@
     "Unknown/generic/TLS/SNI/DNS/timeout/wrong-layer results fail closed; no retry or profile arming added"
   ],
   "open_before_live": [
-    "Publish/pin the exact tested source and immutable profile mapping",
-    "Explicit per-case run authority/window and applicable read-only sandbox readiness refresh",
-    "Target admission/mount/image/Job-watchdog/source-launcher behavior remains live evidence, not inferred from local tests"
+    "Publish/pin exact tested fixed-backend source",
+    "Explicit per-case authority/window; refresh and bind a currently Ready backend before arming, revalidate the same binding before start and after run",
+    "No live KCA/KHOST acceptance inferred from local tests"
   ],
   "notes": "Offline fixtures passed. Package-private seams exercise production methods without dialing the fixed sandbox host. No independent reviewer or live claim. See behavioral result limitations.",
-  "java_behavioral_assertions": 22,
-  "behavioral_result": "evidence/behavioral/result.json",
-  "initial_compile_result": "evidence/compile-review/result.json"
+  "java_behavioral_assertions": 39,
+  "behavioral_result": "evidence/backend-pin-fix/result.json",
+  "initial_compile_result": "evidence/compile-review/result.json",
+  "prior_behavioral_result": "evidence/behavioral/result.json"
 }

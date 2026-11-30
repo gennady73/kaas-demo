@@ -1,8 +1,8 @@
 {
   "schema": "kaas-r3-kafka-tls-profile/v1",
-  "status": "OFFLINE_BEHAVIORAL_PASS_LIVE_DISABLED",
+  "status": "BACKEND_PIN_FIX_OFFLINE_PASS_LIVE_DISABLED",
   "case": "R3-02-KCA",
-  "run_id": "r3-kca-v1-r1",
+  "run_id": "r3-kca-v2-r1",
   "execution_enabled": false,
   "deployment_enabled": false,
   "deletion_enabled": false,
@@ -20,7 +20,6 @@
     "positive_after"
   ],
   "transport_contract": {
-    "connect_host": "kaas-dev-kafka-bootstrap.kaas-kafka.svc",
     "port": 9093,
     "correct_verification_name": "kaas-dev-kafka-bootstrap.kaas-kafka.svc",
     "wrong_verification_name": "kaas-r3-hostname-mismatch.invalid",
@@ -29,7 +28,9 @@
     "positive_CA": "/trust/real/ca.crt",
     "wrong_CA": "/probe/wrong-ca.crt",
     "kafka_protocol_requests": 0,
-    "credentials": false
+    "credentials": false,
+    "bootstrap_service_name": "kaas-dev-kafka-bootstrap.kaas-kafka.svc",
+    "tcp_target": "PINNED_BACKEND_NUMERIC_IPV4"
   },
   "proposal_bounds": {
     "maximum_client_seconds": 90,
@@ -43,5 +44,19 @@
     "maximum_phase_stdout_bytes": 8192,
     "maximum_discarded_stderr_bytes": 65536,
     "maximum_result_bytes": 3000
+  },
+  "backend_pin": {
+    "address": "10.131.0.19",
+    "port": 9093,
+    "namespace": "kaas-kafka",
+    "pod_name": "kaas-dev-dual-role-0",
+    "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+    "service_name": "kaas-dev-kafka-bootstrap",
+    "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+    "endpoint_slice_name": "kaas-dev-kafka-bootstrap-4lt79",
+    "endpoint_slice_uid": "88c7ff2c-13ac-4cd6-a351-976d013e0d71",
+    "endpoint_slice_resource_version": "1479476",
+    "observed_epoch": 1796045731,
+    "snapshot_sha256": "fae648e52031a557a440d51b74b4115b5860f697e9f5145bebb79d01f3bf5eec"
   }
 }

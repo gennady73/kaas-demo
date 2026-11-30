@@ -1,5 +1,7 @@
 # Wrong-CA probe: one attempt, inconclusive
 
+**Offline follow-up:** [Fixed backend pinning and regressions](r3-tls-backend-pin-fix-2026-11-30.md). The original live/earlier test result below remains unchanged; no live rerun.
+
 **R3-02-KCA remains unqualified.** The single authorized run at `65738ed66c673d9843a085c9eebcd670e2832a99` stopped on a changed leaf certificate between the correct-CA control and negative connection. No retry, hostname probe or final positive connection was attempted. No Kafka protocol requests or topic data were sent.
 
 | Phase | Outcome | Chain accepted |

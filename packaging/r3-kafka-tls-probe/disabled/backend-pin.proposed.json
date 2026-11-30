@@ -1,0 +1,20 @@
+{
+  "status": "PROPOSED_DISABLED_PIN_REQUIRES_FRESH_READINESS",
+  "backend_pin": {
+    "address": "10.131.0.19",
+    "port": 9093,
+    "namespace": "kaas-kafka",
+    "pod_name": "kaas-dev-dual-role-0",
+    "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+    "service_name": "kaas-dev-kafka-bootstrap",
+    "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+    "endpoint_slice_name": "kaas-dev-kafka-bootstrap-4lt79",
+    "endpoint_slice_uid": "88c7ff2c-13ac-4cd6-a351-976d013e0d71",
+    "endpoint_slice_resource_version": "1479476",
+    "observed_epoch": 1796045731,
+    "snapshot_sha256": "fae648e52031a557a440d51b74b4115b5860f697e9f5145bebb79d01f3bf5eec"
+  },
+  "live_observation_performed": false,
+  "deployment_enabled": false,
+  "execution_enabled": false
+}

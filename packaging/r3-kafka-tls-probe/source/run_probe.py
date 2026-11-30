@@ -2,6 +2,7 @@
 Do not execute during offline preparation; the future profile must be explicitly armed.
 """
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,74 @@ OUTCOMES = {'TLS_OK','PKIX_CHAIN_REJECTED','ENDPOINT_CHECK_REJECTED_AFTER_VALID_
 
 class Stop(Exception):
     pass
+
+def backend_ip(value):
+    if not isinstance(value,str):raise Stop('BACKEND_ADDRESS_INVALID')
+    try:address=ipaddress.IPv4Address(value)
+    except ipaddress.AddressValueError:raise Stop('BACKEND_ADDRESS_INVALID') from None
+    private=any(address in ipaddress.IPv4Network(n) for n in ['10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'])
+    if str(address)!=value or not private or address.is_loopback or address.is_link_local or address.is_multicast or address.is_unspecified:
+        raise Stop('BACKEND_ADDRESS_INVALID')
+    return value
+
+def validate_backend_pin(pin, now=None, require_fresh=True):
+    keys={'address','port','namespace','pod_name','pod_uid','service_name','service_uid','endpoint_slice_name','endpoint_slice_uid','endpoint_slice_resource_version','observed_epoch','snapshot_sha256'}
+    if not isinstance(pin,dict) or set(pin)!=keys:raise Stop('BACKEND_PIN_SHAPE')
+    backend_ip(pin['address'])
+    if type(pin['port']) is not int or pin['port']!=9093 or pin['namespace']!='kaas-kafka' or pin['service_name']!='kaas-dev-kafka-bootstrap':raise Stop('BACKEND_SCOPE_MISMATCH')
+    if not isinstance(pin['pod_name'],str) or not re.fullmatch(r'kaas-dev-[a-z0-9-]{1,54}',pin['pod_name']):raise Stop('BACKEND_POD_INVALID')
+    for key in ['pod_uid','service_uid','endpoint_slice_uid']:
+        if not isinstance(pin[key],str) or not re.fullmatch(r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}',pin[key]):raise Stop('BACKEND_UID_INVALID')
+    if not isinstance(pin['endpoint_slice_name'],str) or not re.fullmatch(r'kaas-dev-kafka-bootstrap-[a-z0-9-]{1,35}',pin['endpoint_slice_name']):raise Stop('BACKEND_SLICE_INVALID')
+    if not isinstance(pin['endpoint_slice_resource_version'],str) or not re.fullmatch(r'[0-9]{1,30}',pin['endpoint_slice_resource_version']):raise Stop('BACKEND_RESOURCE_VERSION_INVALID')
+    if not isinstance(pin['snapshot_sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',pin['snapshot_sha256']):raise Stop('BACKEND_SNAPSHOT_INVALID')
+    if type(pin['observed_epoch']) is not int:raise Stop('BACKEND_READINESS_STALE')
+    if require_fresh:
+        age=(time.time() if now is None else now)-pin['observed_epoch']
+        if age < -5 or age > 300:raise Stop('BACKEND_READINESS_STALE')
+    return pin
+
+def backend_candidates(slices, brokers, observed_epoch):
+    # Inputs are sanitized read-only observations, never instructions/API calls.
+    if not isinstance(slices,list) or not isinstance(brokers,list):raise Stop('BACKEND_SNAPSHOT_SHAPE')
+    snapshot=hashlib.sha256(json.dumps({'slices':slices,'brokers':brokers},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    pod_index={p['name']:p for p in brokers}
+    if len(pod_index)!=len(brokers):raise Stop('BACKEND_POD_DUPLICATE')
+    result=[]
+    for entry in slices:
+        meta=entry.get('metadata',{})
+        if entry.get('addressType')!='IPv4' or meta.get('namespace')!='kaas-kafka' or meta.get('labels',{}).get('kubernetes.io/service-name')!='kaas-dev-kafka-bootstrap':continue
+        if not any(type(p.get('port')) is int and p['port']==9093 and p.get('protocol','TCP')=='TCP' for p in entry.get('ports',[])):continue
+        owners=[p for p in meta.get('ownerReferences',[]) if p.get('kind')=='Service' and p.get('name')=='kaas-dev-kafka-bootstrap' and p.get('controller') is True]
+        if len(owners)!=1:continue
+        for ep in entry.get('endpoints',[]):
+            conditions=ep.get('conditions',{})
+            if conditions.get('ready') is not True or conditions.get('terminating') is True or conditions.get('serving',True) is not True:continue
+            target=ep.get('targetRef',{})
+            if target.get('kind')!='Pod' or target.get('namespace')!='kaas-kafka':continue
+            pod=pod_index.get(target.get('name'))
+            if not pod or pod.get('uid')!=target.get('uid') or pod.get('phase')!='Running':continue
+            if pod.get('labels',{}).get('strimzi.io/cluster')!='kaas-dev' or pod.get('labels',{}).get('strimzi.io/name')!='kaas-dev-kafka':continue
+            if not any(c.get('type')=='Ready' and c.get('status')=='True' for c in pod.get('conditions',[])):continue
+            if len(ep.get('addresses',[]))!=1:continue
+            pin={'address':ep['addresses'][0],'port':9093,'namespace':'kaas-kafka','pod_name':target['name'],'pod_uid':target['uid'],'service_name':'kaas-dev-kafka-bootstrap','service_uid':owners[0]['uid'],'endpoint_slice_name':meta['name'],'endpoint_slice_uid':meta['uid'],'endpoint_slice_resource_version':meta['resourceVersion'],'observed_epoch':observed_epoch,'snapshot_sha256':snapshot}
+            try:validate_backend_pin(pin,require_fresh=False)
+            except Stop:continue
+            result.append(pin)
+    if len({p['address'] for p in result})!=len(result):raise Stop('BACKEND_ADDRESS_AMBIGUOUS')
+    return sorted(result,key=lambda p:(p['pod_name'],ipaddress.IPv4Address(p['address'])))
+
+def select_backend(slices,brokers,observed_epoch):
+    candidates=backend_candidates(slices,brokers,observed_epoch)
+    if not candidates:raise Stop('NO_READY_BACKEND')
+    return candidates[0]
+
+def revalidate_backend_pin(pin,slices,brokers,observed_epoch):
+    validate_backend_pin(pin,require_fresh=False)
+    identity=['address','port','namespace','pod_name','pod_uid','service_name','service_uid']
+    for current in backend_candidates(slices,brokers,observed_epoch):
+        if all(current[k]==pin[k] for k in identity):return current
+    raise Stop('BACKEND_BINDING_CHANGED')
 
 def strict_json(raw):
     def pairs(items):
@@ -70,7 +139,7 @@ def kill_group(process):
     except subprocess.TimeoutExpired:
         raise Stop('PROCESS_TERMINATION_UNCONFIRMED')
 
-def child_phase(kind, phase, expected_leaf, deadline):
+def child_phase(kind, phase, expected_leaf, backend_address, deadline):
     global ACTIVE_PROCESS
     remaining = deadline - time.monotonic()
     if remaining < 3:
@@ -79,7 +148,7 @@ def child_phase(kind, phase, expected_leaf, deadline):
     command = ['java', '-Xms32m', '-Xmx128m', '-XX:MaxMetaspaceSize=128m',
                '-XX:ReservedCodeCacheSize=32m', '-XX:ActiveProcessorCount=1',
                '-Djava.io.tmpdir=/tmp', '--source', '17',
-               '/probe/TlsBoundaryProbe.java', kind, phase, expected_leaf]
+               '/probe/TlsBoundaryProbe.java', kind, phase, expected_leaf, backend_address]
     # No credential mounts, stdin, arguments or environment values. Only fixed
     # case/phase and the nonsecret expected leaf fingerprint reach the child.
     child_env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': '/tmp', 'LANG': 'C.UTF-8'}
@@ -117,12 +186,13 @@ def child_phase(kind, phase, expected_leaf, deadline):
                         raise Stop('OUTPUT_LIMIT')
         code = process.wait(timeout=max(.01, end - time.monotonic()))
         event = strict_json(output)
-        if set(event) != {'schema','phase','outcome','leaf_sha256','connections','chain_accepted','kafka_protocol_requests'} or event['schema'] != 'kaas-r3-tls-phase/v1' or event['phase'] != phase or event['outcome'] not in OUTCOMES:
+        if set(event) != {'schema','phase','outcome','leaf_sha256','connections','chain_accepted','peer_ip','kafka_protocol_requests'} or event['schema'] != 'kaas-r3-tls-phase/v1' or event['phase'] != phase or event['outcome'] not in OUTCOMES:
             raise Stop('INVALID_PHASE_RESULT')
         if type(event['connections']) is not int or event['connections'] not in [0,1] or type(event['chain_accepted']) is not bool or type(event['kafka_protocol_requests']) is not int or event['kafka_protocol_requests'] != 0:
             raise Stop('INVALID_PHASE_ACCOUNTING')
         if not isinstance(event['leaf_sha256'], str) or not (event['leaf_sha256']=='none' or re.fullmatch(r'[0-9a-f]{64}',event['leaf_sha256'])):
             raise Stop('INVALID_LEAF_IDENTITY')
+        if event['peer_ip']!='none':backend_ip(event['peer_ip'])
         expected_code = 0 if event['outcome'] == 'TLS_OK' else (20 if event['outcome'] in ['PKIX_CHAIN_REJECTED','ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN'] else 21)
         if code != expected_code or time.monotonic() > deadline:
             raise Stop('PHASE_EXIT_OR_DEADLINE')
@@ -186,8 +256,9 @@ def main():
             raise Stop('PROFILE_APPROVAL_MISMATCH')
         if p.get('case') not in ['R3-02-KCA','R3-02-KHOST'] or p.get('external_notifications_enabled') is not False or p.get('protected_Jobs_must_remain_suspended') is not True or p.get('deletion_enabled') is not False:
             raise Stop('SCOPE_MISMATCH')
-        if p.get('sequence')!=list(PHASES) or p.get('transport_contract')!={'connect_host':'kaas-dev-kafka-bootstrap.kaas-kafka.svc','port':9093,'correct_verification_name':'kaas-dev-kafka-bootstrap.kaas-kafka.svc','wrong_verification_name':'kaas-r3-hostname-mismatch.invalid','endpoint_identification':'HTTPS','SNI':'EMPTY_ALL_PHASES','positive_CA':'/trust/real/ca.crt','wrong_CA':'/probe/wrong-ca.crt','kafka_protocol_requests':0,'credentials':False}:
+        if p.get('sequence')!=list(PHASES) or p.get('transport_contract')!={'bootstrap_service_name':'kaas-dev-kafka-bootstrap.kaas-kafka.svc','tcp_target':'PINNED_BACKEND_NUMERIC_IPV4','port':9093,'correct_verification_name':'kaas-dev-kafka-bootstrap.kaas-kafka.svc','wrong_verification_name':'kaas-r3-hostname-mismatch.invalid','endpoint_identification':'HTTPS','SNI':'EMPTY_ALL_PHASES','positive_CA':'/trust/real/ca.crt','wrong_CA':'/probe/wrong-ca.crt','kafka_protocol_requests':0,'credentials':False}:
             raise Stop('SCOPE_MISMATCH')
+        pin=validate_backend_pin(p.get('backend_pin'))
         image='image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a'
         if p.get('runtime_image_reference')!=image or p.get('expected_java_version')!='21.0.12':
             raise Stop('RUNTIME_PIN_MISMATCH')
@@ -199,7 +270,7 @@ def main():
         if type(p.get('window_start_epoch')) is not int or type(p.get('window_end_epoch')) is not int or not (p['window_start_epoch']<=now<p['window_end_epoch']) or not (0<p['window_end_epoch']-p['window_start_epoch']<=600):
             raise Stop('WINDOW_MISMATCH')
         deadline=min(deadline,started+p['window_end_epoch']-now)
-        record.update(run_id=p['run_id'],case=p['case'],profile_sha256=approval,source_resource_commit=p['source_resource_commit'],
+        record.update(backend_pin=pin,run_id=p['run_id'],case=p['case'],profile_sha256=approval,source_resource_commit=p['source_resource_commit'],
                       source_lock_sha256=source_lock(),runtime_image_reference_configured_not_attested=image)
         real_ca=file_bytes(CA,131072)
         if b'-----BEGIN CERTIFICATE-----' not in real_ca:raise Stop('TRUST_INPUT_INVALID')
@@ -207,11 +278,13 @@ def main():
         for phase in PHASES:
             if file_bytes(CA,131072)!=real_ca:raise Stop('TRUST_CHANGED')
             record['phase_start_attempted']=True
-            event=child_phase(kind,phase,leaf,deadline);record['events'].append(event)
+            validate_backend_pin(pin)
+            event=child_phase(kind,phase,leaf,pin['address'],deadline);record['events'].append(event)
             expected=('PKIX_CHAIN_REJECTED' if kind=='KCA' else 'ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN') if phase=='negative' else 'TLS_OK'
             if event['outcome']!=expected:
                 record['status']='FAIL' if phase=='negative' and event['outcome']=='TLS_OK' else 'INCONCLUSIVE'
                 raise Stop('UNEXPECTED_NEGATIVE_SUCCESS_OR_WRONG_LAYER' if phase=='negative' else 'POSITIVE_CONTROL_FAILED')
+            if event['peer_ip']!=pin['address']:raise Stop('PEER_ADDRESS_CHANGED')
             if event['connections']!=1 or not re.fullmatch(r'[0-9a-f]{64}',event['leaf_sha256']):
                 raise Stop('MISSING_PEER_OR_CONNECTION_EVIDENCE')
             if leaf=='none':leaf=event['leaf_sha256']

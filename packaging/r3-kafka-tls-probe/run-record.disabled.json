@@ -1,6 +1,6 @@
 {
   "schema": "kaas-r3-kafka-tls-run-record/v1",
-  "status": "OFFLINE_BEHAVIORAL_PASS_LIVE_DISABLED",
+  "status": "BACKEND_PIN_FIX_OFFLINE_PASS_LIVE_DISABLED",
   "cases": [
     "R3-02-KCA",
     "R3-02-KHOST"
@@ -53,7 +53,8 @@
     "kaas-r2-native-client-02e2e2f-r2",
     "kaas-r2-native-client-351528d-r2",
     "kaas-r2-native-client-05a3f2d-r2",
-    "kaas-r3-auth-96b046d-r1"
+    "kaas-r3-auth-96b046d-r1",
+    "kaas-r3-kca-v1-r1"
   ],
   "stop": "Suspend only the new case Job, confirm Pod/process termination, export sanitized status/log/termination. No retry, DNS/certificate/policy repair or verification bypass.",
   "stop_conditions": [
@@ -70,8 +71,10 @@
     "automatic_cleanup": false
   },
   "remaining_before_live": [
-    "Publish/pin exact tested source commit and disabled package",
-    "Explicit one-attempt/window authority per selected case, then applicable read-only readiness refresh"
+    "Publish/pin tested fixed-backend source",
+    "Under explicit one-attempt authority, refresh Ready endpoint/Pod snapshot, choose one backend, bind fresh witness and profile SHA",
+    "Revalidate same PodUID/IP/serviceUID immediately before start and after run; never retarget within a run"
   ],
-  "last_observed_protected_jobs": "AUTH closeout2026-11-30; not refreshed by this offline preparation"
+  "last_observed_protected_jobs": "AUTH closeout2026-11-30; not refreshed by this offline preparation",
+  "backend_pin_contract": "Private canonical numeric IPv4 only; zero DNS resolution/fallback. Real bootstrap DNS identity remains HTTPS verification name. Readiness age maximum300seconds, future skew maximum5seconds; stale pins fail before connecting."
 }

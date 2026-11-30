@@ -1,5 +1,7 @@
 # Offline TLS behavioral review
 
+**Offline follow-up:** [Fixed backend pinning and regressions](backend-pin-fix.md). The original live/earlier test result below remains unchanged; no live rerun.
+
 **PASS:22Java assertions and42Python tests; no live tests.** Both proposed case deployments remain disabled. These are different counts: Java assertions share a synthetic loopback fixture driver; Python has42unittest cases. No64-live-test or production qualification claim is made.
 
 [Structured result/source hashes](evidence/behavioral/result.json), [Java receipt](evidence/behavioral/java-result.json), [Python log](evidence/behavioral/python-tests.stderr), [test sources and commands](../../tests/kafka-tls-probe/README.md).
