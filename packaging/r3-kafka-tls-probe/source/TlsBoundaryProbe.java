@@ -1,4 +1,4 @@
-// Offline candidate only: not compiled, behavior-tested, deployed or authorized to run.
+// Offline TLS candidate. Compilation does not authorize behavior tests or deployment.
 import java.io.InputStream;
 import java.net.*;
 import java.nio.file.*;
@@ -30,6 +30,24 @@ class TlsBoundaryProbe {
       if (e instanceof CertPathBuilderException) return true;
       if (e instanceof CertPathValidatorException &&
           ((CertPathValidatorException)e).getReason()==PKIXReason.NO_TRUST_ANCHOR) return true;
+    }
+    return false;
+  }
+  static boolean nativeDnsMismatch(CertificateException error) {
+    // Exact JDK21.0.12 java.base bytecode inspected in compile-review evidence.
+    // Algorithm/path failures and generic SSL/CertificateException are not names.
+    if (error.getClass()!=CertificateException.class || error.getCause()!=null ||
+        error.getSuppressed().length!=0) return false;
+    StackTraceElement[] frames=error.getStackTrace();
+    if (frames.length==0 || frames.length>64) return false;
+    StackTraceElement origin=frames[0];
+    if (!"java.base".equals(origin.getModuleName()) ||
+        !"sun.security.util.HostnameChecker".equals(origin.getClassName()) ||
+        !"matchDNS".equals(origin.getMethodName())) return false;
+    for (StackTraceElement frame:frames) {
+      if ("java.base".equals(frame.getModuleName()) &&
+          "sun.security.ssl.X509TrustManagerImpl".equals(frame.getClassName()) &&
+          "checkIdentity".equals(frame.getMethodName())) return true;
     }
     return false;
   }
@@ -71,7 +89,7 @@ class TlsBoundaryProbe {
       try {delegate.checkServerTrusted(chain,auth,socket);}
       catch (CertificateException e) {
         endpointRejected=chainAccepted && verifyHost.equals(BAD_HOST) && hasGoodDns &&
-            !hasBadDns && !wildcardOrUnsupportedDns;
+            !hasBadDns && !wildcardOrUnsupportedDns && nativeDnsMismatch(e);
         throw e;
       }
     }
@@ -99,7 +117,7 @@ class TlsBoundaryProbe {
           !List.of("positive_before","negative","positive_after").contains(args[1]) ||
           !(args[2].equals("none") || args[2].matches("[0-9a-f]{64}"))) throw new IllegalArgumentException();
       kind=args[0];phase=args[1];
-      if (Runtime.version().feature()!=21 || !System.getProperty("java.version").startsWith("21.0.12")) throw new IllegalArgumentException();
+      if (Runtime.version().feature()!=21 || !System.getProperty("java.version").equals("21.0.12")) throw new IllegalArgumentException();
       var real=certificates(REAL_CA);var unrelated=certificates(WRONG_CA);
       if (unrelated.size()!=1 || unrelated.get(0).getBasicConstraints()<0) throw new IllegalArgumentException();
       unrelated.get(0).checkValidity();unrelated.get(0).verify(unrelated.get(0).getPublicKey());
@@ -123,7 +141,8 @@ class TlsBoundaryProbe {
         }
       }
     } catch (SSLHandshakeException e) {
-      if (manager!=null && kind.equals("KCA") && phase.equals("negative") && manager.chainRejected)
+      if (e.getSuppressed().length!=0) outcome="CLOSE_FAILED_INCONCLUSIVE";
+      else if (manager!=null && kind.equals("KCA") && phase.equals("negative") && manager.chainRejected)
         outcome="PKIX_CHAIN_REJECTED";
       else if (manager!=null && kind.equals("KHOST") && phase.equals("negative") && manager.endpointRejected)
         outcome="ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN";

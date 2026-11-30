@@ -20,5 +20,5 @@
     "New tokenless SA/Pod/image pull/mount readiness",
     "New no-SNI transport policy and trust-manager classifier behavior"
   ],
-  "positive_control_delta": "The C6 proposed matrix mentions fresh TLS plus own metadata. This candidate proposes fresh TLS-only bracketing controls and reuses historical AUTH own-topic metadata as supporting evidence. It does not claim new same-attempt SCRAM/metadata success. Record/review this narrowed acceptance before live use."
+  "positive_control_delta": "C0 accepts fresh TLS-only bracketing controls for this narrow TLS boundary claim. Historical AUTH own-topic metadata remains supporting evidence, not rerun or fresh metadata evidence. Original C6 proposal retained; no new C6 concurrence."
 }

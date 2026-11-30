@@ -1,5 +1,7 @@
 # Wrong-CA and hostname checks prepared offline
 
+**Follow-up:** [Offline compilation/source review](r3-kafka-tls-compile-review-2026-11-30.md) passed compilation and corrected the classifier. The original preparation description below is historical; no behavioral/live tests have run.
+
 **Two disabled candidates prepared; no compilation or tests run.** See [package and explicit open source-review items](../packaging/r3-kafka-tls-probe/README.md).
 
 - **R3-02-KCA:** valid Kafka CA / valid unrelated CA / valid Kafka CA. Require typed chain-path rejection with the same peer leaf and successful controls.

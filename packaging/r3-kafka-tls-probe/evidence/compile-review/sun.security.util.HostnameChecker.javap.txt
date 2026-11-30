@@ -1,0 +1,645 @@
+Compiled from "HostnameChecker.java"
+public class sun.security.util.HostnameChecker {
+  public static final byte TYPE_TLS;
+
+  private static final sun.security.util.HostnameChecker INSTANCE_TLS;
+
+  public static final byte TYPE_LDAP;
+
+  private static final sun.security.util.HostnameChecker INSTANCE_LDAP;
+
+  private static final int ALTNAME_DNS;
+
+  private static final int ALTNAME_IP;
+
+  private final byte checkType;
+
+  private sun.security.util.HostnameChecker(byte);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #7                  // Field checkType:B
+       9: return
+
+  public static sun.security.util.HostnameChecker getInstance(byte);
+    Code:
+       0: iload_0
+       1: iconst_1
+       2: if_icmpne     9
+       5: getstatic     #13                 // Field INSTANCE_TLS:Lsun/security/util/HostnameChecker;
+       8: areturn
+       9: iload_0
+      10: iconst_2
+      11: if_icmpne     18
+      14: getstatic     #17                 // Field INSTANCE_LDAP:Lsun/security/util/HostnameChecker;
+      17: areturn
+      18: new           #20                 // class java/lang/IllegalArgumentException
+      21: dup
+      22: new           #22                 // class java/lang/StringBuilder
+      25: dup
+      26: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+      29: ldc           #25                 // String Unknown check type:
+      31: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      34: iload_0
+      35: invokevirtual #31                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      38: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      41: invokespecial #38                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      44: athrow
+
+  public void match(java.lang.String, java.security.cert.X509Certificate, boolean) throws java.security.cert.CertificateException;
+    Code:
+       0: aload_1
+       1: ifnonnull     14
+       4: new           #41                 // class java/security/cert/CertificateException
+       7: dup
+       8: ldc           #43                 // String Hostname or IP address is undefined.
+      10: invokespecial #45                 // Method java/security/cert/CertificateException."<init>":(Ljava/lang/String;)V
+      13: athrow
+      14: aload_1
+      15: invokestatic  #46                 // Method isIpAddress:(Ljava/lang/String;)Z
+      18: ifeq          29
+      21: aload_1
+      22: aload_2
+      23: invokestatic  #50                 // Method matchIP:(Ljava/lang/String;Ljava/security/cert/X509Certificate;)V
+      26: goto          36
+      29: aload_0
+      30: aload_1
+      31: aload_2
+      32: iload_3
+      33: invokevirtual #54                 // Method matchDNS:(Ljava/lang/String;Ljava/security/cert/X509Certificate;Z)V
+      36: return
+
+  public void match(java.lang.String, java.security.cert.X509Certificate) throws java.security.cert.CertificateException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: iconst_0
+       4: invokevirtual #58                 // Method match:(Ljava/lang/String;Ljava/security/cert/X509Certificate;Z)V
+       7: return
+
+  private static boolean isIpAddress(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method sun/net/util/IPAddressUtil.isIPv4LiteralAddress:(Ljava/lang/String;)Z
+       4: ifne          14
+       7: aload_0
+       8: invokestatic  #66                 // Method sun/net/util/IPAddressUtil.isIPv6LiteralAddress:(Ljava/lang/String;)Z
+      11: ifeq          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ireturn
+
+  private static void matchIP(java.lang.String, java.security.cert.X509Certificate) throws java.security.cert.CertificateException;
+    Code:
+       0: aload_1
+       1: invokevirtual #69                 // Method java/security/cert/X509Certificate.getSubjectAlternativeNames:()Ljava/util/Collection;
+       4: astore_2
+       5: aload_2
+       6: ifnonnull     19
+       9: new           #41                 // class java/security/cert/CertificateException
+      12: dup
+      13: ldc           #75                 // String No subject alternative names present
+      15: invokespecial #45                 // Method java/security/cert/CertificateException."<init>":(Ljava/lang/String;)V
+      18: athrow
+      19: aload_2
+      20: invokeinterface #77,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      25: astore_3
+      26: aload_3
+      27: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      32: ifeq          112
+      35: aload_3
+      36: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      41: checkcast     #93                 // class java/util/List
+      44: astore        4
+      46: aload         4
+      48: iconst_0
+      49: invokeinterface #95,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      54: checkcast     #99                 // class java/lang/Integer
+      57: invokevirtual #101                // Method java/lang/Integer.intValue:()I
+      60: bipush        7
+      62: if_icmpne     109
+      65: aload         4
+      67: iconst_1
+      68: invokeinterface #95,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      73: checkcast     #105                // class java/lang/String
+      76: astore        5
+      78: aload_0
+      79: aload         5
+      81: invokevirtual #107                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      84: ifeq          88
+      87: return
+      88: aload_0
+      89: invokestatic  #110                // Method java/net/InetAddress.getByName:(Ljava/lang/String;)Ljava/net/InetAddress;
+      92: aload         5
+      94: invokestatic  #110                // Method java/net/InetAddress.getByName:(Ljava/lang/String;)Ljava/net/InetAddress;
+      97: invokevirtual #116                // Method java/net/InetAddress.equals:(Ljava/lang/Object;)Z
+     100: ifeq          104
+     103: return
+     104: goto          109
+     107: astore        6
+     109: goto          26
+     112: new           #41                 // class java/security/cert/CertificateException
+     115: dup
+     116: new           #22                 // class java/lang/StringBuilder
+     119: dup
+     120: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+     123: ldc           #124                // String No subject alternative names matching IP address
+     125: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     128: aload_0
+     129: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     132: ldc           #126                // String  found
+     134: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     137: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     140: invokespecial #45                 // Method java/security/cert/CertificateException."<init>":(Ljava/lang/String;)V
+     143: athrow
+    Exception table:
+       from    to  target type
+          88   103   107   Class java/net/UnknownHostException
+          88   103   107   Class java/lang/SecurityException
+
+  private void matchDNS(java.lang.String, java.security.cert.X509Certificate, boolean) throws java.security.cert.CertificateException;
+    Code:
+       0: new           #128                // class javax/net/ssl/SNIHostName
+       3: dup
+       4: aload_1
+       5: invokespecial #130                // Method javax/net/ssl/SNIHostName."<init>":(Ljava/lang/String;)V
+       8: astore        4
+      10: goto          44
+      13: astore        4
+      15: new           #41                 // class java/security/cert/CertificateException
+      18: dup
+      19: new           #22                 // class java/lang/StringBuilder
+      22: dup
+      23: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+      26: ldc           #131                // String Illegal given domain name:
+      28: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      31: aload_1
+      32: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      35: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      38: aload         4
+      40: invokespecial #133                // Method java/security/cert/CertificateException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      43: athrow
+      44: aload_2
+      45: invokevirtual #69                 // Method java/security/cert/X509Certificate.getSubjectAlternativeNames:()Ljava/util/Collection;
+      48: astore        4
+      50: aload         4
+      52: ifnull        175
+      55: iconst_0
+      56: istore        5
+      58: aload         4
+      60: invokeinterface #77,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      65: astore        6
+      67: aload         6
+      69: invokeinterface #83,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      74: ifeq          138
+      77: aload         6
+      79: invokeinterface #89,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      84: checkcast     #93                 // class java/util/List
+      87: astore        7
+      89: aload         7
+      91: iconst_0
+      92: invokeinterface #95,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      97: checkcast     #99                 // class java/lang/Integer
+     100: invokevirtual #101                // Method java/lang/Integer.intValue:()I
+     103: iconst_2
+     104: if_icmpne     135
+     107: iconst_1
+     108: istore        5
+     110: aload         7
+     112: iconst_1
+     113: invokeinterface #95,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     118: checkcast     #105                // class java/lang/String
+     121: astore        8
+     123: aload_0
+     124: aload_1
+     125: aload         8
+     127: iload_3
+     128: invokevirtual #136                // Method isMatched:(Ljava/lang/String;Ljava/lang/String;Z)Z
+     131: ifeq          135
+     134: return
+     135: goto          67
+     138: iload         5
+     140: ifeq          175
+     143: new           #41                 // class java/security/cert/CertificateException
+     146: dup
+     147: new           #22                 // class java/lang/StringBuilder
+     150: dup
+     151: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+     154: ldc           #140                // String No subject alternative DNS name matching
+     156: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     159: aload_1
+     160: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     163: ldc           #142                // String  found.
+     165: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     168: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     171: invokespecial #45                 // Method java/security/cert/CertificateException."<init>":(Ljava/lang/String;)V
+     174: athrow
+     175: aload_2
+     176: invokestatic  #144                // Method getSubjectX500Name:(Ljava/security/cert/X509Certificate;)Lsun/security/x509/X500Name;
+     179: astore        5
+     181: aload         5
+     183: getstatic     #148                // Field sun/security/x509/X500Name.commonName_oid:Lsun/security/util/ObjectIdentifier;
+     186: invokevirtual #154                // Method sun/security/x509/X500Name.findMostSpecificAttribute:(Lsun/security/util/ObjectIdentifier;)Lsun/security/util/DerValue;
+     189: astore        6
+     191: aload         6
+     193: ifnull        259
+     196: aload         6
+     198: invokevirtual #158                // Method sun/security/util/DerValue.getAsString:()Ljava/lang/String;
+     201: astore        7
+     203: aload         7
+     205: getstatic     #163                // Field java/text/Normalizer$Form.NFKC:Ljava/text/Normalizer$Form;
+     208: invokestatic  #169                // Method java/text/Normalizer.isNormalized:(Ljava/lang/CharSequence;Ljava/text/Normalizer$Form;)Z
+     211: ifne          242
+     214: new           #41                 // class java/security/cert/CertificateException
+     217: dup
+     218: new           #22                 // class java/lang/StringBuilder
+     221: dup
+     222: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+     225: ldc           #175                // String Not a formal name
+     227: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     230: aload         7
+     232: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     235: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     238: invokespecial #45                 // Method java/security/cert/CertificateException."<init>":(Ljava/lang/String;)V
+     241: athrow
+     242: aload_0
+     243: aload_1
+     244: aload         7
+     246: iload_3
+     247: invokevirtual #136                // Method isMatched:(Ljava/lang/String;Ljava/lang/String;Z)Z
+     250: ifeq          254
+     253: return
+     254: goto          259
+     257: astore        7
+     259: new           #22                 // class java/lang/StringBuilder
+     262: dup
+     263: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+     266: ldc           #179                // String No name matching
+     268: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     271: aload_1
+     272: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     275: ldc           #126                // String  found
+     277: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     280: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     283: astore        7
+     285: new           #41                 // class java/security/cert/CertificateException
+     288: dup
+     289: aload         7
+     291: invokespecial #45                 // Method java/security/cert/CertificateException."<init>":(Ljava/lang/String;)V
+     294: athrow
+    Exception table:
+       from    to  target type
+           0    10    13   Class java/lang/IllegalArgumentException
+         196   253   257   Class java/io/IOException
+
+  public static sun.security.x509.X500Name getSubjectX500Name(java.security.cert.X509Certificate) throws java.security.cert.CertificateParsingException;
+    Code:
+       0: aload_0
+       1: invokevirtual #181                // Method java/security/cert/X509Certificate.getSubjectDN:()Ljava/security/Principal;
+       4: astore_1
+       5: aload_1
+       6: instanceof    #149                // class sun/security/x509/X500Name
+       9: ifeq          17
+      12: aload_1
+      13: checkcast     #149                // class sun/security/x509/X500Name
+      16: areturn
+      17: aload_0
+      18: invokevirtual #185                // Method java/security/cert/X509Certificate.getSubjectX500Principal:()Ljavax/security/auth/x500/X500Principal;
+      21: astore_2
+      22: new           #149                // class sun/security/x509/X500Name
+      25: dup
+      26: aload_2
+      27: invokevirtual #189                // Method javax/security/auth/x500/X500Principal.getEncoded:()[B
+      30: invokespecial #195                // Method sun/security/x509/X500Name."<init>":([B)V
+      33: areturn
+      34: astore_1
+      35: new           #198                // class java/security/cert/CertificateParsingException
+      38: dup
+      39: aload_1
+      40: invokespecial #200                // Method java/security/cert/CertificateParsingException."<init>":(Ljava/lang/Throwable;)V
+      43: athrow
+    Exception table:
+       from    to  target type
+           0    16    34   Class java/io/IOException
+          17    33    34   Class java/io/IOException
+
+  public boolean isMatched(java.lang.String, java.lang.String, boolean);
+    Code:
+       0: aload_1
+       1: invokestatic  #203                // Method java/net/IDN.toASCII:(Ljava/lang/String;)Ljava/lang/String;
+       4: invokestatic  #209                // Method java/net/IDN.toUnicode:(Ljava/lang/String;)Ljava/lang/String;
+       7: astore_1
+       8: aload_2
+       9: invokestatic  #203                // Method java/net/IDN.toASCII:(Ljava/lang/String;)Ljava/lang/String;
+      12: invokestatic  #209                // Method java/net/IDN.toUnicode:(Ljava/lang/String;)Ljava/lang/String;
+      15: astore_2
+      16: goto          56
+      19: astore        4
+      21: getstatic     #214                // Field sun/security/ssl/SSLLogger.isOn:Z
+      24: ifeq          54
+      27: new           #22                 // class java/lang/StringBuilder
+      30: dup
+      31: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+      34: ldc           #220                // String Failed to normalize to Unicode:
+      36: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      39: aload         4
+      41: invokevirtual #222                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      44: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      47: iconst_0
+      48: anewarray     #2                  // class java/lang/Object
+      51: invokestatic  #225                // Method sun/security/ssl/SSLLogger.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+      54: iconst_0
+      55: ireturn
+      56: aload_2
+      57: iload_3
+      58: invokestatic  #229                // Method hasIllegalWildcard:(Ljava/lang/String;Z)Z
+      61: ifeq          66
+      64: iconst_0
+      65: ireturn
+      66: new           #128                // class javax/net/ssl/SNIHostName
+      69: dup
+      70: aload_2
+      71: bipush        42
+      73: bipush        122
+      75: invokevirtual #233                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+      78: invokespecial #130                // Method javax/net/ssl/SNIHostName."<init>":(Ljava/lang/String;)V
+      81: pop
+      82: goto          89
+      85: astore        4
+      87: iconst_0
+      88: ireturn
+      89: aload_0
+      90: getfield      #7                  // Field checkType:B
+      93: iconst_1
+      94: if_icmpeq     105
+      97: aload_0
+      98: getfield      #7                  // Field checkType:B
+     101: iconst_2
+     102: if_icmpne     111
+     105: aload_1
+     106: aload_2
+     107: invokestatic  #237                // Method matchLeftmostWildcard:(Ljava/lang/String;Ljava/lang/String;)Z
+     110: ireturn
+     111: iconst_0
+     112: ireturn
+    Exception table:
+       from    to  target type
+           0    16    19   Class java/lang/RuntimeException
+          66    82    85   Class java/lang/IllegalArgumentException
+
+  private static boolean hasIllegalWildcard(java.lang.String, boolean);
+    Code:
+       0: aload_0
+       1: ldc           #241                // String *
+       3: invokevirtual #243                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       6: ifne          18
+       9: aload_0
+      10: ldc           #244                // String *.
+      12: invokevirtual #243                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      15: ifeq          52
+      18: getstatic     #214                // Field sun/security/ssl/SSLLogger.isOn:Z
+      21: ifeq          50
+      24: new           #22                 // class java/lang/StringBuilder
+      27: dup
+      28: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+      31: ldc           #246                // String Certificate domain name has illegal single wildcard character:
+      33: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      36: aload_0
+      37: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      40: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      43: iconst_0
+      44: anewarray     #2                  // class java/lang/Object
+      47: invokestatic  #225                // Method sun/security/ssl/SSLLogger.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+      50: iconst_1
+      51: ireturn
+      52: aload_0
+      53: ldc           #241                // String *
+      55: invokevirtual #248                // Method java/lang/String.lastIndexOf:(Ljava/lang/String;)I
+      58: istore_2
+      59: iload_2
+      60: iconst_m1
+      61: if_icmpne     66
+      64: iconst_0
+      65: ireturn
+      66: aload_0
+      67: iload_2
+      68: invokevirtual #252                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      71: astore_3
+      72: aload_3
+      73: ldc_w         #256                // String .
+      76: invokevirtual #258                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+      79: istore        4
+      81: iload         4
+      83: iconst_m1
+      84: if_icmpne     122
+      87: getstatic     #214                // Field sun/security/ssl/SSLLogger.isOn:Z
+      90: ifeq          120
+      93: new           #22                 // class java/lang/StringBuilder
+      96: dup
+      97: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+     100: ldc_w         #261                // String Certificate domain name has illegal wildcard, no dot after wildcard character:
+     103: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     106: aload_0
+     107: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     110: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     113: iconst_0
+     114: anewarray     #2                  // class java/lang/Object
+     117: invokestatic  #225                // Method sun/security/ssl/SSLLogger.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     120: iconst_1
+     121: ireturn
+     122: iload_1
+     123: ifne          128
+     126: iconst_0
+     127: ireturn
+     128: aload_3
+     129: iload         4
+     131: iconst_1
+     132: iadd
+     133: invokevirtual #252                // Method java/lang/String.substring:(I)Ljava/lang/String;
+     136: astore        5
+     138: new           #22                 // class java/lang/StringBuilder
+     141: dup
+     142: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+     145: ldc_w         #263                // String z.
+     148: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     151: aload         5
+     153: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     156: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     159: invokestatic  #265                // InterfaceMethod sun/security/util/RegisteredDomain.from:(Ljava/lang/String;)Ljava/util/Optional;
+     162: invokedynamic #271,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+     167: invokevirtual #275                // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+     170: invokedynamic #281,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+     175: invokevirtual #285                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+     178: aconst_null
+     179: invokevirtual #289                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     182: checkcast     #105                // class java/lang/String
+     185: astore        6
+     187: aload         6
+     189: ifnonnull     194
+     192: iconst_0
+     193: ireturn
+     194: aload         5
+     196: aload         6
+     198: invokevirtual #107                // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+     201: ifeq          239
+     204: getstatic     #214                // Field sun/security/ssl/SSLLogger.isOn:Z
+     207: ifeq          237
+     210: new           #22                 // class java/lang/StringBuilder
+     213: dup
+     214: invokespecial #24                 // Method java/lang/StringBuilder."<init>":()V
+     217: ldc_w         #293                // String Certificate domain name has illegal wildcard for top-level public suffix:
+     220: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     223: aload_0
+     224: invokevirtual #27                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     227: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     230: iconst_0
+     231: anewarray     #2                  // class java/lang/Object
+     234: invokestatic  #225                // Method sun/security/ssl/SSLLogger.fine:(Ljava/lang/String;[Ljava/lang/Object;)V
+     237: iconst_1
+     238: ireturn
+     239: iconst_0
+     240: ireturn
+
+  private static boolean matchLeftmostWildcard(java.lang.String, java.lang.String);
+    Code:
+       0: aload_0
+       1: getstatic     #295                // Field java/util/Locale.ENGLISH:Ljava/util/Locale;
+       4: invokevirtual #301                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+       7: astore_0
+       8: aload_1
+       9: getstatic     #295                // Field java/util/Locale.ENGLISH:Ljava/util/Locale;
+      12: invokevirtual #301                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      15: astore_1
+      16: aload_1
+      17: ldc_w         #256                // String .
+      20: invokevirtual #258                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+      23: istore_2
+      24: aload_0
+      25: ldc_w         #256                // String .
+      28: invokevirtual #258                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+      31: istore_3
+      32: iload_2
+      33: iconst_m1
+      34: if_icmpne     42
+      37: aload_1
+      38: invokevirtual #305                // Method java/lang/String.length:()I
+      41: istore_2
+      42: iload_3
+      43: iconst_m1
+      44: if_icmpne     52
+      47: aload_0
+      48: invokevirtual #305                // Method java/lang/String.length:()I
+      51: istore_3
+      52: aload_0
+      53: iconst_0
+      54: iload_3
+      55: invokevirtual #308                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      58: aload_1
+      59: iconst_0
+      60: iload_2
+      61: invokevirtual #308                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      64: invokestatic  #311                // Method matchWildCards:(Ljava/lang/String;Ljava/lang/String;)Z
+      67: ifeq          84
+      70: aload_1
+      71: iload_2
+      72: invokevirtual #252                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      75: aload_0
+      76: iload_3
+      77: invokevirtual #252                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      80: invokevirtual #243                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      83: ireturn
+      84: iconst_0
+      85: ireturn
+
+  private static boolean matchWildCards(java.lang.String, java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #241                // String *
+       3: invokevirtual #258                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+       6: istore_2
+       7: iload_2
+       8: iconst_m1
+       9: if_icmpne     18
+      12: aload_0
+      13: aload_1
+      14: invokevirtual #243                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      17: ireturn
+      18: iconst_1
+      19: istore_3
+      20: aload_1
+      21: astore        5
+      23: iload_2
+      24: iconst_m1
+      25: if_icmpeq     98
+      28: aload         5
+      30: iconst_0
+      31: iload_2
+      32: invokevirtual #308                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      35: astore        4
+      37: aload         5
+      39: iload_2
+      40: iconst_1
+      41: iadd
+      42: invokevirtual #252                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      45: astore        5
+      47: aload_0
+      48: aload         4
+      50: invokevirtual #258                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+      53: istore        6
+      55: iload         6
+      57: iconst_m1
+      58: if_icmpeq     70
+      61: iload_3
+      62: ifeq          72
+      65: iload         6
+      67: ifeq          72
+      70: iconst_0
+      71: ireturn
+      72: iconst_0
+      73: istore_3
+      74: aload_0
+      75: iload         6
+      77: aload         4
+      79: invokevirtual #305                // Method java/lang/String.length:()I
+      82: iadd
+      83: invokevirtual #252                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      86: astore_0
+      87: aload         5
+      89: ldc           #241                // String *
+      91: invokevirtual #258                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+      94: istore_2
+      95: goto          23
+      98: aload_0
+      99: aload         5
+     101: invokevirtual #314                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+     104: ireturn
+
+  private static boolean lambda$hasIllegalWildcard$0(sun.security.util.RegisteredDomain);
+    Code:
+       0: aload_0
+       1: invokeinterface #317,  1          // InterfaceMethod sun/security/util/RegisteredDomain.type:()Lsun/security/util/RegisteredDomain$Type;
+       6: getstatic     #321                // Field sun/security/util/RegisteredDomain$Type.ICANN:Lsun/security/util/RegisteredDomain$Type;
+       9: if_acmpne     16
+      12: iconst_1
+      13: goto          17
+      16: iconst_0
+      17: ireturn
+
+  static {};
+    Code:
+       0: new           #8                  // class sun/security/util/HostnameChecker
+       3: dup
+       4: iconst_1
+       5: invokespecial #327                // Method "<init>":(B)V
+       8: putstatic     #13                 // Field INSTANCE_TLS:Lsun/security/util/HostnameChecker;
+      11: new           #8                  // class sun/security/util/HostnameChecker
+      14: dup
+      15: iconst_2
+      16: invokespecial #327                // Method "<init>":(B)V
+      19: putstatic     #17                 // Field INSTANCE_LDAP:Lsun/security/util/HostnameChecker;
+      22: return
+}

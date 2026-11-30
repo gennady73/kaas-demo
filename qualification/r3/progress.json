@@ -1,5 +1,5 @@
 {
-  "revision": "0.24",
+  "revision": "0.25",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -196,7 +196,7 @@
       },
       "remaining_runtime_subcases": 9,
       "Kafka_TLS_preparation": {
-        "status": "TWO_DISABLED_CANDIDATES_PREPARED_NOT_COMPILED_NOT_TESTED",
+        "status": "OFFLINE_COMPILE_PASS_SOURCE_CORRECTIONS_REVIEWED_BEHAVIOR_NOT_RUN",
         "cases": [
           "R3-02-KCA",
           "R3-02-KHOST"
@@ -206,11 +206,12 @@
         "reused_AUTH_evidence_commit": "bf261d4a164b726b7f626e533b4e97948fcb3f08",
         "deployment_enabled": false,
         "execution_enabled": false,
-        "compilation_performed": false,
+        "compilation_performed": true,
         "tests_run": 0,
         "cluster_access": false,
-        "source_control_scope_delta": "Proposed fresh TLS-only positives; historical AUTH own-metadata reused, not rerun",
-        "runtime_qualification": "NOT_RUN; nine reviewed gaps remain unqualified"
+        "source_control_scope_delta": "C0 accepts narrow TLS-only fresh control scope; historical AUTH metadata retained; no new C6 concurrence",
+        "runtime_qualification": "NOT_RUN; nine reviewed gaps remain unqualified",
+        "compile_evidence": "../../packaging/r3-kafka-tls-probe/evidence/compile-review/result.json"
       }
     },
     "R3-06": {

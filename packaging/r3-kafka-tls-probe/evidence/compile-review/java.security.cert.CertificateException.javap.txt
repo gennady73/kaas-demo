@@ -1,0 +1,32 @@
+Compiled from "CertificateException.java"
+public class java.security.cert.CertificateException extends java.security.GeneralSecurityException {
+  private static final long serialVersionUID;
+
+  public java.security.cert.CertificateException();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/security/GeneralSecurityException."<init>":()V
+       4: return
+
+  public java.security.cert.CertificateException(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #7                  // Method java/security/GeneralSecurityException."<init>":(Ljava/lang/String;)V
+       5: return
+
+  public java.security.cert.CertificateException(java.lang.String, java.lang.Throwable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #10                 // Method java/security/GeneralSecurityException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       6: return
+
+  public java.security.cert.CertificateException(java.lang.Throwable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #13                 // Method java/security/GeneralSecurityException."<init>":(Ljava/lang/Throwable;)V
+       5: return
+}

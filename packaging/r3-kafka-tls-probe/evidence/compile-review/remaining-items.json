@@ -1,0 +1,55 @@
+{
+  "scope": "Existing R3-02 security boundaries plus R3-04 payload and R3-05 quota; no new cases",
+  "remaining_qualification_items": 11,
+  "security_boundary_items": 9,
+  "payload_items": 1,
+  "quota_items": 1,
+  "items": [
+    {
+      "id": "R3-02-KCA",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-KHOST",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-HCA",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-HHOST",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-META",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-ADMIN",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-NET-K",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-NET-H",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-02-SECRET",
+      "status": "RUNTIME_UNQUALIFIED"
+    },
+    {
+      "id": "R3-04",
+      "status": "CURRENT_TENANT_PAYLOAD_UNQUALIFIED"
+    },
+    {
+      "id": "R3-05",
+      "status": "QUOTA_FAIRNESS_UNQUALIFIED"
+    }
+  ],
+  "closed_security_case": "R3-02-AUTH only, sealed runtime pass at bf261d4",
+  "note": "Acceptance items, not individual commands, approval turns or promised live run count. Compilation/source review does not close KCA/KHOST; both still require applicable behavioral/runtime evidence. Broader Registry, recovery, continuity and release are separate existing areas."
+}

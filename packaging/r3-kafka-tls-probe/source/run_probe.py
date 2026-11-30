@@ -1,4 +1,4 @@
-"""Disabled TLS-only candidate, adapted from the executed AUTH supervisor. Uncompiled/untested.
+"""Disabled TLS-only candidate, adapted from the executed AUTH supervisor. Behavior remains untested.
 Do not execute during offline preparation; the future profile must be explicitly armed.
 """
 import hashlib
@@ -18,7 +18,7 @@ ACTIVE_PROCESS = None
 PHASES = ('positive_before', 'negative', 'positive_after')
 OUTCOMES = {'TLS_OK','PKIX_CHAIN_REJECTED','ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN',
             'TLS_FAILURE_INCONCLUSIVE','TIMEOUT_INCONCLUSIVE','LOCAL_OR_TRANSPORT_INCONCLUSIVE',
-            'INPUT_INVALID','PEER_CERT_CHANGED_INCONCLUSIVE'}
+            'INPUT_INVALID','PEER_CERT_CHANGED_INCONCLUSIVE','CLOSE_FAILED_INCONCLUSIVE'}
 
 class Stop(Exception):
     pass

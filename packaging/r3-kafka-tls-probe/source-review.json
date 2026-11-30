@@ -1,7 +1,7 @@
 {
-  "status": "CANDIDATE_SOURCE_AND_DISABLED_PACKAGE_PREPARED",
-  "reviewer": "C0 source/document inspection only; no independent reviewer",
-  "source_compiled": false,
+  "status": "COMPILE_PASS_SOURCE_CORRECTIONS_REVIEWED_BEHAVIOR_UNTESTED",
+  "reviewer": "C0; no independent C3/C6 concurrence or reviewer claimed",
+  "source_compiled": true,
   "behavioral_tests_run": 0,
   "live_tests_run": 0,
   "cluster_access": false,
@@ -9,14 +9,43 @@
   "execution_enabled": false,
   "public_CA_fixture_generated_offline": true,
   "private_key_serialized": false,
-  "open_before_live": [
-    "Compile new Java/Python source under pinned Java21.0.12/Python3.9 runtime; no compile attempted here",
-    "Demonstrate typed PKIX rejection and wrong-host socket-aware endpoint rejection with valid-chain/same-leaf controls under exact JSSE runtime",
-    "Check socket-aware algorithm constraints cannot be mistaken for hostname mismatch; generic CertificateException alone is not independent proof",
-    "Demonstrate no-SNI same-endpoint behavior; a server SNI failure cannot pass",
-    "Behavioral cases must cover false success, parse/expiry, generic TLS/transport/timeouts, output and termination limits, redaction and disabled gates",
-    "Review TLS-only positive-control delta against the original C6 metadata wording before accepting the new bounded claim",
-    "Publish/pin exact new source/profile before any later authorized activation"
+  "compile_result": "evidence/compile-review/result.json",
+  "findings": [
+    {
+      "id": "R3-TLS-SRC-01",
+      "status": "CORRECTED_SOURCE_AND_COMPILE_ONLY",
+      "problem": "Any socket-aware CertificateException after a basic chain pass could be mistaken for hostname rejection, including algorithm constraints.",
+      "correction": "Require exact stock CertificateException without cause/suppressed errors, origin java.base HostnameChecker.matchDNS and java.base X509TrustManagerImpl.checkIdentity caller, valid chain, exact expected DNS SAN, no wildcard/bad SAN and fixed synthetic verification name. No exception-message matching.",
+      "evidence": "Version-specific cached JDK21.0.12 javap files; constructors use standard exception stack collection. New code not behaviorally tested."
+    },
+    {
+      "id": "R3-TLS-SRC-02",
+      "status": "CORRECTED_SOURCE_AND_COMPILE_ONLY",
+      "problem": "Handshake failure with suppressed close errors could still become a passing negative.",
+      "correction": "Suppressed close errors now yield CLOSE_FAILED_INCONCLUSIVE; supervisor admits it only as nonpassing."
+    },
+    {
+      "id": "R3-TLS-SRC-03",
+      "status": "CORRECTED_SOURCE_AND_COMPILE_ONLY",
+      "problem": "Prefix comparison could accept a different Java patch version.",
+      "correction": "Require exact java.version21.0.12 plus major21; image digest remains fixed."
+    }
   ],
-  "notes": "This file records preparation limitations, not a test result. AUTH source/evidence remain sealed and unchanged."
+  "positive_control_contract": {
+    "disposition": "C0_ACCEPTED_FOR_NARROW_TLS_ONLY_CANDIDATE_SCOPE",
+    "rationale": "Fresh bracketing TLS success directly controls the chain/name failure layer. Existing sealed AUTH metadata success remains supporting historical evidence only. No new SCRAM/metadata, Kafka client SDK mapping or private isolation claim follows.",
+    "original_C6_matrix": "Preserved unchanged; no new C6 concurrence inferred."
+  },
+  "source_inspection": [
+    "One fixed-address connection per child; HTTPS endpoint algorithm retained and SNI empty for all phases",
+    "Per-case real/unrelated CA comparison and same-leaf before/negative/after guard; no system trust fallback or credentials",
+    "Source/profile/image/authority/window locks, process-group deadlines/output bounds and zero Kafka application protocol calls",
+    "Unknown/generic/TLS/SNI/DNS/timeout/wrong-layer results fail closed; no retry or profile arming added"
+  ],
+  "open_before_live": [
+    "Offline behavioral validation of exact pinned JDK hostname/PKIX witnesses, no-SNI behavior and false-positive rejection",
+    "Behavioral redaction, schema/type/disabled-gate, deadline/late-exit/close/output/evidence-containment coverage for modified source",
+    "Publish/pin corrected source; later explicit per-case authority/window and read-only readiness refresh"
+  ],
+  "notes": "Compilation is syntax/API assurance only. Local compiler setup initially lacked cached tzdb.dat; restored from same cached image layer before compiling. No new runtime result or gap closure."
 }

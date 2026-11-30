@@ -15,5 +15,11 @@
   "cluster_access": false,
   "network_access": false,
   "runtime_result": "NOT_RUN",
-  "source_classifier_status": "UNVALIDATED_CANDIDATE; see source-review.json"
+  "source_classifier_status": "UNVALIDATED_CANDIDATE; see source-review.json",
+  "record_scope": "Original preparation observations; see subsequent compilation below",
+  "subsequent_compile_review": {
+    "status": "COMPILE_PASS_BEHAVIOR_NOT_RUN",
+    "result": "evidence/compile-review/result.json",
+    "review": "source-review.json"
+  }
 }
