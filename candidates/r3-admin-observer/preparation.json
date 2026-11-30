@@ -1,0 +1,18 @@
+{
+  "status": "DISCONNECTED_RESOURCE_PREPARED_NOT_DEPLOYED",
+  "registration_enabled": false,
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "runtime_source_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "KafkaUser": "kaas-r3-config-observer",
+  "namespace": "kaas-kafka",
+  "target_cluster": "kaas-dev",
+  "resource_sha256": "32badee18bb88bf2b18d6d943f0a3263994fc46877d9a5d76e6a009c9025a1ee",
+  "principal_scope": "literal own topic Describe and DescribeConfigs only; not key-scoped",
+  "new_Pods": 0,
+  "new_PVCs": 0,
+  "broker_rollout": false,
+  "tests_rerun": false
+}
