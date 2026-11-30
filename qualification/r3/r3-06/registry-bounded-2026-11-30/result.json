@@ -1,0 +1,333 @@
+{
+  "started_utc": "2026-11-30T09:03:52.187744+00:00",
+  "cases": [
+    {
+      "case": "versions_before_rejections",
+      "principal": "admin",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "compatible_v2_exact_readback",
+      "principal": "reader",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions/2/content",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "incompatible_rejected",
+      "principal": "writer",
+      "method": "POST",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions",
+      "expected": [
+        400
+      ],
+      "status": 400,
+      "pass": true,
+      "error_name": "RuleViolationException"
+    },
+    {
+      "case": "invalid_avro_rejected",
+      "principal": "writer",
+      "method": "POST",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions",
+      "expected": [
+        422
+      ],
+      "status": 422,
+      "pass": true,
+      "error_name": "UnprocessableSchemaException"
+    },
+    {
+      "case": "versions_after_rejections",
+      "principal": "admin",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "content_unchanged_after_rejections",
+      "principal": "reader",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions/2/content",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "writer_state_DEPRECATED",
+      "principal": "writer",
+      "method": "PUT",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions/2/state",
+      "expected": [
+        204
+      ],
+      "status": 204,
+      "pass": true
+    },
+    {
+      "case": "reader_state_DEPRECATED",
+      "principal": "reader",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions/2/state",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "writer_state_ENABLED",
+      "principal": "writer",
+      "method": "PUT",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions/2/state",
+      "expected": [
+        204
+      ],
+      "status": 204,
+      "pass": true
+    },
+    {
+      "case": "reader_state_ENABLED",
+      "principal": "reader",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema/versions/2/state",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "writer_delete_current_policy_writer",
+      "principal": "writer",
+      "method": "DELETE",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema",
+      "expected": [
+        405
+      ],
+      "status": 405,
+      "pass": true,
+      "error_name": "NotAllowedException"
+    },
+    {
+      "case": "artifact_retained_after_disabled_delete",
+      "principal": "admin",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "admin_delete_current_policy_writer",
+      "principal": "admin",
+      "method": "DELETE",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema",
+      "expected": [
+        405
+      ],
+      "status": 405,
+      "pass": true,
+      "error_name": "NotAllowedException"
+    },
+    {
+      "case": "artifact_retained_after_disabled_delete",
+      "principal": "admin",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "admin_delete_current_policy_admin",
+      "principal": "admin",
+      "method": "DELETE",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-admin/artifacts/schema",
+      "expected": [
+        405
+      ],
+      "status": 405,
+      "pass": true,
+      "error_name": "NotAllowedException"
+    },
+    {
+      "case": "artifact_retained_after_disabled_delete",
+      "principal": "admin",
+      "method": "GET",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-admin/artifacts/schema",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    },
+    {
+      "case": "admin_own_metadata_update",
+      "principal": "admin",
+      "method": "PUT",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-admin/artifacts/schema",
+      "expected": [
+        204
+      ],
+      "status": 204,
+      "pass": true
+    },
+    {
+      "case": "writer_own_retention_note",
+      "principal": "writer",
+      "method": "PUT",
+      "path": "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema",
+      "expected": [
+        204
+      ],
+      "status": 204,
+      "pass": true
+    },
+    {
+      "case": "global_rules_final",
+      "principal": "admin",
+      "method": "GET",
+      "path": "/admin/rules",
+      "expected": [
+        200
+      ],
+      "status": 200,
+      "pass": true
+    }
+  ],
+  "limits": {
+    "seconds": 900,
+    "http_requests": 180,
+    "response_bytes": 1048576
+  },
+  "kafka_requests": 0,
+  "cluster_writes": 0,
+  "run_id": "c0-r3-06-20261130-090210-0550",
+  "continuation_of": "attempt-05.json",
+  "uncovered": [
+    "no-role authenticated API permissions: VERIFY_PROFILE",
+    "delete lifecycle: server returns 405"
+  ],
+  "jobs_before": [
+    {
+      "name": "kaas-r2-native-client",
+      "uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+      "resourceVersion": "1077808",
+      "suspend": true,
+      "active": 0
+    },
+    {
+      "name": "kaas-r2-native-client-02e2e2f-r2",
+      "uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+      "resourceVersion": "1090643",
+      "suspend": true,
+      "active": 0
+    },
+    {
+      "name": "kaas-r2-native-client-351528d-r2",
+      "uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+      "resourceVersion": "1104106",
+      "suspend": true,
+      "active": 0
+    },
+    {
+      "name": "kaas-r2-native-client-05a3f2d-r2",
+      "uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+      "resourceVersion": "1116406",
+      "suspend": true,
+      "active": 0
+    }
+  ],
+  "authentication": [
+    {
+      "username": "c5-admin",
+      "registry_roles": [
+        "sr-admin"
+      ],
+      "audience_includes_api": true,
+      "flow": "authorization_code_PKCE_S256",
+      "claim_check": "decoded sanity check; Registry independently validates bearer"
+    },
+    {
+      "username": "c5-writer",
+      "registry_roles": [
+        "sr-developer"
+      ],
+      "audience_includes_api": true,
+      "flow": "authorization_code_PKCE_S256",
+      "claim_check": "decoded sanity check; Registry independently validates bearer"
+    },
+    {
+      "username": "c5-reader",
+      "registry_roles": [
+        "sr-readonly"
+      ],
+      "audience_includes_api": true,
+      "flow": "authorization_code_PKCE_S256",
+      "claim_check": "decoded sanity check; Registry independently validates bearer"
+    }
+  ],
+  "rejected_versions_absent": true,
+  "content_unchanged": true,
+  "retained_objects": [
+    "/groups/c0-r3-06-20261130-090210-0550-admin/artifacts/schema",
+    "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema"
+  ],
+  "global_rule_types": [],
+  "outcome": "PARTIAL_PASS_NO_ROLE_AND_DELETE_GAPS",
+  "jobs_after": [
+    {
+      "name": "kaas-r2-native-client",
+      "uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+      "resourceVersion": "1077808",
+      "suspend": true,
+      "active": 0
+    },
+    {
+      "name": "kaas-r2-native-client-02e2e2f-r2",
+      "uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+      "resourceVersion": "1090643",
+      "suspend": true,
+      "active": 0
+    },
+    {
+      "name": "kaas-r2-native-client-351528d-r2",
+      "uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+      "resourceVersion": "1104106",
+      "suspend": true,
+      "active": 0
+    },
+    {
+      "name": "kaas-r2-native-client-05a3f2d-r2",
+      "uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+      "resourceVersion": "1116406",
+      "suspend": true,
+      "active": 0
+    }
+  ],
+  "jobs_unchanged": true,
+  "http_requests": 37,
+  "elapsed_seconds": 24.91,
+  "finished_utc": "2026-11-30T09:04:17.102648+00:00"
+}

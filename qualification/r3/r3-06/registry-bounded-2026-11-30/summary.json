@@ -1,0 +1,58 @@
+{
+  "status": "PARTIAL_PASS_NO_ROLE_AND_DELETE_GAPS",
+  "date": "2026-11-30",
+  "baseline_commit": "2d09899aa0ada0f94c852dbcf1d654fcf9a0b4de",
+  "executed": "Registry HTTPS only; memory-only sandbox bearer and OIDC authorization-code/PKCE fixtures",
+  "unique_passing_case_labels": 40,
+  "evidence": [
+    "attempt-01.json",
+    "attempt-02.json",
+    "attempt-03.json",
+    "attempt-04.json",
+    "attempt-05.json",
+    "attempt-06.json",
+    "result.json"
+  ],
+  "passed": [
+    "admin own create/read/update",
+    "admin override update writer-owned artifact",
+    "writer own create/read/update/artifact-rule management",
+    "reader reads; create/update/delete/rule changes denied403",
+    "writer cross-owner metadata update/delete denied403",
+    "compatible Avro evolution accepted200",
+    "incompatible Avro rejected400 RuleViolationException",
+    "invalid Avro rejected422 UnprocessableSchemaException",
+    "rejected candidates absent; prior versions/content unchanged",
+    "DEPRECATED and ENABLED state changes with reader readback"
+  ],
+  "open": [
+    {
+      "id": "R3-REG-01",
+      "issue": "c5-denied redirects to VERIFY_PROFILE; no bearer issued; no authenticated no-role API assertion",
+      "next": "Complete the synthetic account profile through normal Keycloak login, retaining zero Registry roles; then check read/write denial."
+    },
+    {
+      "id": "R3-REG-02",
+      "issue": "Writer/admin artifact deletion and admin group deletion return405; disposable fixtures retained",
+      "next": "Decide whether disabled deletion is the intended service contract; retain fixtures if so, or separately authorize reviewed enablement and cleanup."
+    }
+  ],
+  "retained": [
+    "/groups/c0-r3-06-20261130-090210-0550-admin/artifacts/schema",
+    "/groups/c0-r3-06-20261130-090210-0550-writer/artifacts/schema"
+  ],
+  "retained_counts": {
+    "groups": 2,
+    "artifacts": 2,
+    "versions": 3
+  },
+  "jobs_unchanged": true,
+  "no_kafka_requests": true,
+  "no_cluster_writes": true,
+  "notifications_changed": false,
+  "source_api": {
+    "url": "https://raw.githubusercontent.com/Apicurio/apicurio-registry/3.3.4/common/src/main/resources/META-INF/openapi.json",
+    "sha256": "ff83e83c3e304bcfa053efb83e9955f24fead6b6d5e7694635806e5f58581531"
+  },
+  "limits": "No production/private-schema isolation, failover, restart, serde, throughput or persistence qualification. VALIDITY FULL configured; invalid candidate rejected during schema processing; validity rule independently isolated effect not proven."
+}
