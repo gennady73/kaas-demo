@@ -1,0 +1,5 @@
+# Independent service-account authority refresh
+
+Read-only authorization reviews for the newly created tokenless KCA probe service account, observed by the existing approved admin. Ten checked sensitive actions were denied; admin Secret-get/Pod-create authority and service-account nonsecret /version discovery were allowed positive controls. No Secret contents were read, no token issued, and no forbidden action attempted. This uses policy simulation under explicit impersonated identity; it is not runtime credential or admission enforcement proof.
+
+Full R3-02-SECRET remains OPEN. Select the intended unprivileged tenant principal and allowed workload/mount/admission contract before extending this scoped result to hostile tenant isolation. Existing R2 harness intentionally mounts multiple tenant credentials. Do not infer tenant isolation from automount=false or these access-review results. `observer.py` is historical stage source, not a standalone replay command. At least seven-day evidence retention and shared-workspace second copy apply.

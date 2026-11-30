@@ -1,0 +1,170 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T14:12:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "kaas-r3-khost-v2-r1-sw9bg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597631",
+        "uid": "a758936e-439a-423a-bea0-293d2acfefed"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T14:12:28Z",
+      "message": "Successfully assigned kaas-demo/kaas-r3-khost-v2-r1-sw9bg to ip-10-0-50-65.us-east-2.compute.internal",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T14:12:28Z",
+        "name": "kaas-r3-khost-v2-r1-sw9bg.18ecd817d63db814",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597636",
+        "uid": "2422bd6b-325c-4dce-b4e3-18f61ac6d9d0"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T14:12:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "kaas-r3-khost-v2-r1-sw9bg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597638",
+        "uid": "a758936e-439a-423a-bea0-293d2acfefed"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T14:12:28Z",
+      "message": "Add eth0 [10.128.2.25/23] from ovn-kubernetes",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T14:12:28Z",
+        "name": "kaas-r3-khost-v2-r1-sw9bg.18ecd817fb757a0d",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597641",
+        "uid": "06548a94-1708-4cb6-8c9c-314077cc532a"
+      },
+      "reason": "AddedInterface",
+      "reportingComponent": "multus",
+      "reportingInstance": "",
+      "source": {
+        "component": "multus"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T14:12:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{tls-probe}",
+        "kind": "Pod",
+        "name": "kaas-r3-khost-v2-r1-sw9bg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597633",
+        "uid": "a758936e-439a-423a-bea0-293d2acfefed"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T14:12:28Z",
+      "message": "Container image \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T14:12:28Z",
+        "name": "kaas-r3-khost-v2-r1-sw9bg.18ecd817fd0eb98b",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597643",
+        "uid": "b4480c6d-5236-44fa-8fa1-2e51bb6a27d7"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-0-50-65.us-east-2.compute.internal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-0-50-65.us-east-2.compute.internal"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T14:12:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{tls-probe}",
+        "kind": "Pod",
+        "name": "kaas-r3-khost-v2-r1-sw9bg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597633",
+        "uid": "a758936e-439a-423a-bea0-293d2acfefed"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T14:12:29Z",
+      "message": "Created container: tls-probe",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T14:12:29Z",
+        "name": "kaas-r3-khost-v2-r1-sw9bg.18ecd818021597cf",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597644",
+        "uid": "d84cc140-ce34-4e47-963c-6c5065e92467"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-0-50-65.us-east-2.compute.internal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-0-50-65.us-east-2.compute.internal"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-30T14:12:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{tls-probe}",
+        "kind": "Pod",
+        "name": "kaas-r3-khost-v2-r1-sw9bg",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597633",
+        "uid": "a758936e-439a-423a-bea0-293d2acfefed"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-30T14:12:29Z",
+      "message": "Started container tls-probe",
+      "metadata": {
+        "creationTimestamp": "2026-11-30T14:12:29Z",
+        "name": "kaas-r3-khost-v2-r1-sw9bg.18ecd81802b8f957",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597645",
+        "uid": "6c5390f8-02cb-4705-9737-a8a143a78543"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-0-50-65.us-east-2.compute.internal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-0-50-65.us-east-2.compute.internal"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "kaas-r3-kca-v2-r1",
+  "automountServiceAccountToken": false,
+  "imagePullSecret_names": [
+    "kaas-r3-kca-v2-r1-dockercfg-62gk9"
+  ]
+}

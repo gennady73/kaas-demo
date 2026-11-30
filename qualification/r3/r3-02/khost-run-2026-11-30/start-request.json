@@ -1,0 +1,27 @@
+{
+  "job": "kaas-r3-khost-v2-r1",
+  "patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "b5bfebd2-de5c-4c5e-8464-8a425975d4fe"
+    },
+    {
+      "op": "test",
+      "path": "/metadata/resourceVersion",
+      "value": "1597527"
+    },
+    {
+      "op": "test",
+      "path": "/spec/suspend",
+      "value": true
+    },
+    {
+      "op": "replace",
+      "path": "/spec/suspend",
+      "value": false
+    }
+  ],
+  "at_utc": "2026-11-30T14:12:27.597033+00:00",
+  "single_attempt": true
+}

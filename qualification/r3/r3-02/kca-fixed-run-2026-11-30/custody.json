@@ -1,0 +1,7 @@
+{
+  "exported_utc": "2026-11-30T14:10:54.360628+00:00",
+  "retain_until_at_least_utc": "2026-12-07T14:10:54.360628+00:00",
+  "sandbox": "Retain completed probe Job/Pod and scoped resources; no TTL/automatic cleanup",
+  "second_copy": "docs/reviews/r3-kca-v2-r1-2026-11-30/",
+  "secrets_exported": false
+}

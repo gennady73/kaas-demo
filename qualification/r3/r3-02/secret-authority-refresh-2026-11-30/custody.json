@@ -1,0 +1,7 @@
+{
+  "exported_utc": "2026-11-30T14:16:38.609951+00:00",
+  "retain_until_at_least_utc": "2026-12-07T14:16:38.609951+00:00",
+  "second_copy": "docs/reviews/r3-secret-authority-refresh-2026-11-30/",
+  "secrets_exported": false,
+  "sandbox": "Authorization decisions exported; no persistent review objects, no cleanup"
+}

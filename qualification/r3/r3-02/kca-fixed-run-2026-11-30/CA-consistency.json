@@ -1,0 +1,7 @@
+{
+  "client_CA_matches_operator_listener_CA": true,
+  "wrong_fixture_differs_from_real_CA": true,
+  "client_CA_der_sha256": "9997ed248b6fd5a0a3da0d9b3950346551fd09012f55881ca6f300afb23a3de6",
+  "wrong_CA_der_sha256": "790d2d93a446e6f5b5a78150685a004ab6bf37188e886ac8406fcad1d8ca2580",
+  "credential_Secret_reads": 0
+}

@@ -1,0 +1,66 @@
+{
+  "application_value_bytes": 0,
+  "backend_pin": {
+    "address": "10.131.0.19",
+    "endpoint_slice_name": "kaas-dev-kafka-bootstrap-4lt79",
+    "endpoint_slice_resource_version": "1479476",
+    "endpoint_slice_uid": "88c7ff2c-13ac-4cd6-a351-976d013e0d71",
+    "namespace": "kaas-kafka",
+    "observed_epoch": 1796047927,
+    "pod_name": "kaas-dev-dual-role-0",
+    "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+    "port": 9093,
+    "service_name": "kaas-dev-kafka-bootstrap",
+    "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+    "snapshot_sha256": "fae648e52031a557a440d51b74b4115b5860f697e9f5145bebb79d01f3bf5eec"
+  },
+  "case": "R3-02-KHOST",
+  "credential_mounts": 0,
+  "elapsed_ms": 19587,
+  "events": [
+    {
+      "chain_accepted": true,
+      "connections": 1,
+      "kafka_protocol_requests": 0,
+      "leaf_sha256": "6dbba28f67b73a3450e135f90259e77799b32263ba35e51e4c61a7db38a5d9e1",
+      "outcome": "TLS_OK",
+      "peer_ip": "10.131.0.19",
+      "phase": "positive_before",
+      "schema": "kaas-r3-tls-phase/v1",
+      "stderr_bytes_discarded": 0
+    },
+    {
+      "chain_accepted": true,
+      "connections": 1,
+      "kafka_protocol_requests": 0,
+      "leaf_sha256": "6dbba28f67b73a3450e135f90259e77799b32263ba35e51e4c61a7db38a5d9e1",
+      "outcome": "ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN",
+      "peer_ip": "10.131.0.19",
+      "phase": "negative",
+      "schema": "kaas-r3-tls-phase/v1",
+      "stderr_bytes_discarded": 0
+    },
+    {
+      "chain_accepted": true,
+      "connections": 1,
+      "kafka_protocol_requests": 0,
+      "leaf_sha256": "6dbba28f67b73a3450e135f90259e77799b32263ba35e51e4c61a7db38a5d9e1",
+      "outcome": "TLS_OK",
+      "peer_ip": "10.131.0.19",
+      "phase": "positive_after",
+      "schema": "kaas-r3-tls-phase/v1",
+      "stderr_bytes_discarded": 0
+    }
+  ],
+  "external_notifications": false,
+  "kafka_protocol_requests": 0,
+  "phase_start_attempted": true,
+  "profile_sha256": "7483c0e36d0f591e4057bc3b6f2c512cc20927a98adc8eb50bcab1edbb7dc7b5",
+  "reason": "PAIRED_CONTROLS_AND_TYPED_BOUNDARY_REJECTION",
+  "run_id": "r3-khost-v2-r1",
+  "runtime_image_reference_configured_not_attested": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+  "schema": "kaas-r3-tls-result/v1",
+  "source_lock_sha256": "c12e65ca6ca90f1935dd150936c2adb13ea29efb27b1e51789236246bd0d9f5d",
+  "source_resource_commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191",
+  "status": "TLS_BOUNDARY_OBSERVED"
+}

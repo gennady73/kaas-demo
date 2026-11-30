@@ -1,0 +1,11 @@
+{
+  "status": "SEALED",
+  "source_commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191",
+  "sealed_utc": "2026-11-30T14:17:24.364665+00:00",
+  "files": {
+    "README.md": "0dae7bf8a949617afde06f7c4d0af9ebc242c01bc5a90b07ae0c5f817a6ef360",
+    "custody.json": "9f5cf2369b106a756cdffd1574e5281093f6b9c0f43e30bd7a37852dd1efe3dd",
+    "observer.py": "2cdbfeaf891c2942d5d821a6c735f09a9f920f95dd76ac7eef2867db4b42299d",
+    "result.json": "1765bb64a1cedf692caa359ba0d91de140b4aaf3fc143ee90160933626057c50"
+  }
+}

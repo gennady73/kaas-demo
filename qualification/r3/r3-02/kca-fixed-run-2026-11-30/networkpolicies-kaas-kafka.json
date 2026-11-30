@@ -1,0 +1,314 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:33:32Z",
+        "generation": 1,
+        "labels": {
+          "app.kubernetes.io/instance": "kaas-dev",
+          "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+          "app.kubernetes.io/name": "entity-operator",
+          "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+          "strimzi.io/cluster": "kaas-dev",
+          "strimzi.io/component-type": "entity-operator",
+          "strimzi.io/kind": "Kafka",
+          "strimzi.io/name": "kaas-dev-entity-operator"
+        },
+        "name": "kaas-dev-entity-operator",
+        "namespace": "kaas-kafka",
+        "ownerReferences": [
+          {
+            "apiVersion": "kafka.strimzi.io/v1beta2",
+            "blockOwnerDeletion": true,
+            "controller": false,
+            "kind": "Kafka",
+            "name": "kaas-dev",
+            "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d"
+          }
+        ],
+        "resourceVersion": "422548",
+        "uid": "e48e71cb-2cee-46b7-b4e7-00d80a4c53fe"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 8081,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "strimzi.io/cluster": "kaas-dev",
+            "strimzi.io/kind": "Kafka",
+            "strimzi.io/name": "kaas-dev-entity-operator"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T13:36:58Z",
+        "generation": 1,
+        "labels": {
+          "app.kubernetes.io/instance": "kaas-dev",
+          "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+          "app.kubernetes.io/name": "cruise-control",
+          "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+          "strimzi.io/cluster": "kaas-dev",
+          "strimzi.io/component-type": "cruise-control",
+          "strimzi.io/kind": "Kafka",
+          "strimzi.io/name": "kaas-dev-cruise-control"
+        },
+        "name": "kaas-dev-network-policy-cruise-control",
+        "namespace": "kaas-kafka",
+        "ownerReferences": [
+          {
+            "apiVersion": "kafka.strimzi.io/v1beta2",
+            "blockOwnerDeletion": true,
+            "controller": false,
+            "kind": "Kafka",
+            "name": "kaas-dev",
+            "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d"
+          }
+        ],
+        "resourceVersion": "1354983",
+        "uid": "43ff789a-caa2-4a0a-aecb-aff15ecc951a"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {},
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/kind": "cluster-operator"
+                  }
+                }
+              },
+              {
+                "namespaceSelector": {},
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/name": "kaas-dev-entity-operator"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 9090,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "strimzi.io/cluster": "kaas-dev",
+            "strimzi.io/kind": "Kafka",
+            "strimzi.io/name": "kaas-dev-cruise-control"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:32:41Z",
+        "generation": 2,
+        "labels": {
+          "app.kubernetes.io/instance": "kaas-dev",
+          "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+          "app.kubernetes.io/name": "kafka",
+          "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+          "strimzi.io/cluster": "kaas-dev",
+          "strimzi.io/component-type": "kafka",
+          "strimzi.io/kind": "Kafka",
+          "strimzi.io/name": "kaas-dev-kafka"
+        },
+        "name": "kaas-dev-network-policy-kafka",
+        "namespace": "kaas-kafka",
+        "ownerReferences": [
+          {
+            "apiVersion": "kafka.strimzi.io/v1beta2",
+            "blockOwnerDeletion": true,
+            "controller": false,
+            "kind": "Kafka",
+            "name": "kaas-dev",
+            "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d"
+          }
+        ],
+        "resourceVersion": "1242060",
+        "uid": "c56aaf5c-9592-467c-8d94-31bfae9a39c1"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/cluster": "kaas-dev",
+                    "strimzi.io/kind": "Kafka",
+                    "strimzi.io/name": "kaas-dev-kafka"
+                  }
+                }
+              },
+              {
+                "namespaceSelector": {},
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/kind": "cluster-operator"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 9090,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "from": [
+              {
+                "namespaceSelector": {},
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/kind": "cluster-operator"
+                  }
+                }
+              },
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/cluster": "kaas-dev",
+                    "strimzi.io/kind": "Kafka",
+                    "strimzi.io/name": "kaas-dev-kafka"
+                  }
+                }
+              },
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/name": "kaas-dev-entity-operator"
+                  }
+                }
+              },
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/name": "kaas-dev-kafka-exporter"
+                  }
+                }
+              },
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/name": "kaas-dev-cruise-control"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 9091,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "from": [
+              {
+                "namespaceSelector": {},
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/kind": "cluster-operator"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8443,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-kafka"
+                  }
+                }
+              },
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-demo"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 9093,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 9404,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "strimzi.io/cluster": "kaas-dev",
+            "strimzi.io/kind": "Kafka",
+            "strimzi.io/name": "kaas-dev-kafka"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

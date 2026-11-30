@@ -1,0 +1,1 @@
+Historical observer-stage sources for this completed attempt. These require the original memory-only session globals; they are not reusable activation commands. No credentials are included. Do not replay the armed manifest/profile. Published disabled source remains the execution baseline.

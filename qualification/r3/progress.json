@@ -1,5 +1,5 @@
 {
-  "revision": "0.28",
+  "revision": "0.29",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -123,7 +123,7 @@
       "status": "OFFLINE_C6_REVIEW_CONCURRENCE_AND_GAP_TABLE_ACCEPTED",
       "result": "r3-02/result.json",
       "uncovered_subcases": 10,
-      "runtime_security_qualification": "AUTH_SCOPED_PASS_OTHER_NINE_REVIEWED_GAPS_UNQUALIFIED",
+      "runtime_security_qualification": "AUTH_KCA_KHOST_SCOPED_PASS_OTHER_SEVEN_REVIEWED_GAPS_UNQUALIFIED",
       "execution_enabled": false,
       "deployment_enabled": false,
       "workloads_enabled": false,
@@ -194,7 +194,7 @@
         "deletion_policy_changed": false,
         "further_execution_enabled": false
       },
-      "remaining_runtime_subcases": 9,
+      "remaining_runtime_subcases": 7,
       "Kafka_TLS_preparation": {
         "status": "FIXED_BACKEND_OFFLINE_REGRESSIONS_PASS_LIVE_DISABLED",
         "cases": [
@@ -210,11 +210,11 @@
         "tests_run": 60,
         "cluster_access": false,
         "source_control_scope_delta": "C0 accepts narrow TLS-only fresh control scope; historical AUTH metadata retained; no new C6 concurrence",
-        "runtime_qualification": "NOT_RUN; nine C6 gaps remain unqualified",
+        "runtime_qualification": "KCA_AND_KHOST_FIXED_BACKEND_SCOPED_LIVE_PASS",
         "compile_evidence": "../../packaging/r3-kafka-tls-probe/evidence/compile-review/result.json",
         "behavioral_evidence": "../../packaging/r3-kafka-tls-probe/evidence/backend-pin-fix/result.json",
         "java_assertions": 39,
-        "live_tests_run": 0
+        "live_tests_run": 2
       },
       "KCA_live": {
         "status": "INCONCLUSIVE_PEER_CERT_CHANGED",
@@ -233,10 +233,42 @@
         "further_execution_enabled": false,
         "offline_correction": {
           "finding": "R3-TLS-LIVE-01",
-          "status": "FIXED_OFFLINE_LIVE_REVALIDATION_PENDING",
+          "status": "LIVE_FIXED_BACKEND_REVALIDATION_PASS",
           "result": "../../packaging/r3-kafka-tls-probe/evidence/backend-pin-fix/result.json",
-          "live_retry_performed": false
+          "live_retry_performed": true,
+          "new_attempt_result": "r3-02/kca-fixed-run-2026-11-30/conclusion.json"
         }
+      },
+      "KCA_fixed_backend_live": {
+        "status": "PASS_SCOPED_KCA",
+        "source_commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191",
+        "result": "r3-02/kca-fixed-run-2026-11-30/conclusion.json",
+        "attempts": 1,
+        "automatic_retries": 0,
+        "TLS_connections": 3,
+        "Kafka_protocol_requests": 0,
+        "application_value_bytes": 0,
+        "new_probe_job_suspended": true,
+        "further_execution_enabled": false
+      },
+      "KHOST_fixed_backend_live": {
+        "status": "PASS_SCOPED_KHOST",
+        "source_commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191",
+        "result": "r3-02/khost-run-2026-11-30/conclusion.json",
+        "attempts": 1,
+        "automatic_retries": 0,
+        "TLS_connections": 3,
+        "Kafka_protocol_requests": 0,
+        "application_value_bytes": 0,
+        "new_probe_job_suspended": true,
+        "further_execution_enabled": false
+      },
+      "SECRET_scoped_authority_refresh": {
+        "status": "SCOPED_SA_AUTHORIZATION_PASS_FULL_CASE_OPEN",
+        "result": "r3-02/secret-authority-refresh-2026-11-30/result.json",
+        "negative_checks_denied": 10,
+        "positive_controls_passed": 3,
+        "forbidden_resource_operations": 0
       }
     },
     "R3-06": {
@@ -255,8 +287,8 @@
       }
     }
   },
-  "remaining_cases": "AUTH scoped pass. Original KCA attempt remains inconclusive; R3-TLS-LIVE-01 is fixed offline with39Java assertions/60Python tests, live revalidation pending. Nine C6 boundaries plus payload/quota remain eleven acceptance items. No automatic retry or execution; deletion disabled and existing Jobs preserved.",
-  "note": "Progress overlay supersedes pre-correction OPEN labels only for this exact offline source/result; does not arm any planned case",
+  "remaining_cases": "AUTH, corrected fixed-backend KCA and KHOST scoped live pass. Earlier KCA remains inconclusive historical evidence. Seven C6 boundaries plus payload/quota remain nine acceptance items. Scoped probe-SA access reviews advanced only; full tenant Secret/admission boundary stays open. No retry or further execution enabled; deletion disabled and all eight existing Jobs suspended.",
+  "note": "Later completed-run overlays supersede historical OPEN labels only for their exact scope/source/evidence; disabled source packages do not arm any next case.",
   "coordination_sync": {
     "date": "2026-11-26",
     "status": "C0_SYNC_COMPLETE_FIVE_OFFLINE_DELIVERIES_ACCEPTED_ONE_AUTHORITY_HOLD",

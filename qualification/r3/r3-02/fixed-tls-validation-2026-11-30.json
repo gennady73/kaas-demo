@@ -1,0 +1,36 @@
+{
+  "published_disabled_package_fingerprints_verified": 56,
+  "disabled_package_flags_preserved": true,
+  "auth-run-2026-11-30_historical_seal_files_verified": 73,
+  "kca-run-2026-11-30_historical_seal_files_verified": 52,
+  "eight_Jobs_suspended_active0_original_six_UID_RV_unchanged": true,
+  "KCA_runtime_acceptance": "PASS",
+  "KHOST_runtime_acceptance": "PASS",
+  "scoped_SA_10_denials_3_positive_controls": "PASS",
+  "sanitized_export_pattern_scan": "PASS_WITH_PUBLIC_CA_PEM_EXPECTED",
+  "second_copy_receipts": [
+    {
+      "source": "kaas-demo/qualification/r3/r3-02/kca-fixed-run-2026-11-30",
+      "second_copy": "docs/reviews/r3-kca-v2-r1-2026-11-30",
+      "files_including_manifest": 52,
+      "artifact_manifest_sha256": "e93349fdb534927c4c030277dab653cae2c95b82681d01e4fce29b6f5c11c267",
+      "status": "ALL_FILES_BYTE_IDENTICAL"
+    },
+    {
+      "source": "kaas-demo/qualification/r3/r3-02/khost-run-2026-11-30",
+      "second_copy": "docs/reviews/r3-khost-v2-r1-2026-11-30",
+      "files_including_manifest": 55,
+      "artifact_manifest_sha256": "71b6ddfe598fc325b8f84fba343ae4b17797365e0b79456d52ff662732581bbe",
+      "status": "ALL_FILES_BYTE_IDENTICAL"
+    },
+    {
+      "source": "kaas-demo/qualification/r3/r3-02/secret-authority-refresh-2026-11-30",
+      "second_copy": "docs/reviews/r3-secret-authority-refresh-2026-11-30",
+      "files_including_manifest": 5,
+      "artifact_manifest_sha256": "b14b92ce3b9b3de9b610480e95c826dba50d950d2ae624d14712bc117df7a31e",
+      "status": "ALL_FILES_BYTE_IDENTICAL"
+    }
+  ],
+  "status": "PASS_ARTIFACT_AND_PRESERVATION_CHECKS",
+  "runtime_rerun_during_validation": false
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS_READ_ONLY_PRECONDITIONS",
+  "at_utc": "2026-11-30T14:08:07.340896+00:00",
+  "source_package_commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191",
+  "broker_ready_count": 3,
+  "ready_TLS_endpoints": 3,
+  "operator_CA_equals_mounted_public_CA": true,
+  "fixture_CA_distinct": true,
+  "no_credential_reads": true,
+  "resource_names_available": true,
+  "scoped_permissions": true,
+  "four_R2_plus_AUTH_Jobs_suspended": true,
+  "deletion_policy": "No Registry API or config changes; prior same-day false flags retained",
+  "target_in_Pod_behavior": "NOT_YET_RUN"
+}

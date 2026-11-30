@@ -1,0 +1,7 @@
+{
+  "name": "kaas-r3-khost-v2-r1",
+  "automountServiceAccountToken": false,
+  "imagePullSecret_names": [
+    "kaas-r3-khost-v2-r1-dockercfg-hmt7k"
+  ]
+}

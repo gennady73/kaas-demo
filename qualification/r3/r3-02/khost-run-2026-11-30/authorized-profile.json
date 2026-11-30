@@ -1,0 +1,62 @@
+{
+  "schema": "kaas-r3-kafka-tls-profile/v1",
+  "status": "AUTHORIZED_SINGLE_HOSTNAME_ATTEMPT",
+  "case": "R3-02-KHOST",
+  "run_id": "r3-khost-v2-r1",
+  "execution_enabled": true,
+  "deployment_enabled": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "protected_Jobs_must_remain_suspended": true,
+  "source_resource_commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191",
+  "authorization_reference": "user-2026-11-30-other-independent-items-KHOST-from-ca940ed",
+  "window_start_epoch": 1796047925,
+  "window_end_epoch": 1796048525,
+  "runtime_image_reference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+  "expected_java_version": "21.0.12",
+  "sequence": [
+    "positive_before",
+    "negative",
+    "positive_after"
+  ],
+  "transport_contract": {
+    "port": 9093,
+    "correct_verification_name": "kaas-dev-kafka-bootstrap.kaas-kafka.svc",
+    "wrong_verification_name": "kaas-r3-hostname-mismatch.invalid",
+    "endpoint_identification": "HTTPS",
+    "SNI": "EMPTY_ALL_PHASES",
+    "positive_CA": "/trust/real/ca.crt",
+    "wrong_CA": "/probe/wrong-ca.crt",
+    "kafka_protocol_requests": 0,
+    "credentials": false,
+    "bootstrap_service_name": "kaas-dev-kafka-bootstrap.kaas-kafka.svc",
+    "tcp_target": "PINNED_BACKEND_NUMERIC_IPV4"
+  },
+  "proposal_bounds": {
+    "maximum_client_seconds": 90,
+    "maximum_phase_seconds": 20,
+    "Job_activeDeadlineSeconds": 120,
+    "maximum_connections": 3,
+    "maximum_negative_connections": 1,
+    "maximum_Kafka_protocol_requests": 0,
+    "application_value_bytes": 0,
+    "automatic_retries": 0,
+    "maximum_phase_stdout_bytes": 8192,
+    "maximum_discarded_stderr_bytes": 65536,
+    "maximum_result_bytes": 3000
+  },
+  "backend_pin": {
+    "address": "10.131.0.19",
+    "port": 9093,
+    "namespace": "kaas-kafka",
+    "pod_name": "kaas-dev-dual-role-0",
+    "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+    "service_name": "kaas-dev-kafka-bootstrap",
+    "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+    "endpoint_slice_name": "kaas-dev-kafka-bootstrap-4lt79",
+    "endpoint_slice_uid": "88c7ff2c-13ac-4cd6-a351-976d013e0d71",
+    "endpoint_slice_resource_version": "1479476",
+    "observed_epoch": 1796047927,
+    "snapshot_sha256": "fae648e52031a557a440d51b74b4115b5860f697e9f5145bebb79d01f3bf5eec"
+  }
+}
