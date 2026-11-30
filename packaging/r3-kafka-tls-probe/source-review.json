@@ -1,26 +1,26 @@
 {
-  "status": "COMPILE_PASS_SOURCE_CORRECTIONS_REVIEWED_BEHAVIOR_UNTESTED",
+  "status": "OFFLINE_BEHAVIORAL_PASS_LIVE_UNQUALIFIED",
   "reviewer": "C0; no independent C3/C6 concurrence or reviewer claimed",
   "source_compiled": true,
-  "behavioral_tests_run": 0,
+  "behavioral_tests_run": 42,
   "live_tests_run": 0,
   "cluster_access": false,
   "deployment_enabled": false,
   "execution_enabled": false,
   "public_CA_fixture_generated_offline": true,
   "private_key_serialized": false,
-  "compile_result": "evidence/compile-review/result.json",
+  "compile_result": "evidence/behavioral/java-result.json",
   "findings": [
     {
       "id": "R3-TLS-SRC-01",
-      "status": "CORRECTED_SOURCE_AND_COMPILE_ONLY",
+      "status": "CORRECTED_AND_OFFLINE_REGRESSIONS_PASS",
       "problem": "Any socket-aware CertificateException after a basic chain pass could be mistaken for hostname rejection, including algorithm constraints.",
       "correction": "Require exact stock CertificateException without cause/suppressed errors, origin java.base HostnameChecker.matchDNS and java.base X509TrustManagerImpl.checkIdentity caller, valid chain, exact expected DNS SAN, no wildcard/bad SAN and fixed synthetic verification name. No exception-message matching.",
       "evidence": "Version-specific cached JDK21.0.12 javap files; constructors use standard exception stack collection. New code not behaviorally tested."
     },
     {
       "id": "R3-TLS-SRC-02",
-      "status": "CORRECTED_SOURCE_AND_COMPILE_ONLY",
+      "status": "CORRECTED_AND_OFFLINE_REGRESSIONS_PASS",
       "problem": "Handshake failure with suppressed close errors could still become a passing negative.",
       "correction": "Suppressed close errors now yield CLOSE_FAILED_INCONCLUSIVE; supervisor admits it only as nonpassing."
     },
@@ -43,9 +43,12 @@
     "Unknown/generic/TLS/SNI/DNS/timeout/wrong-layer results fail closed; no retry or profile arming added"
   ],
   "open_before_live": [
-    "Offline behavioral validation of exact pinned JDK hostname/PKIX witnesses, no-SNI behavior and false-positive rejection",
-    "Behavioral redaction, schema/type/disabled-gate, deadline/late-exit/close/output/evidence-containment coverage for modified source",
-    "Publish/pin corrected source; later explicit per-case authority/window and read-only readiness refresh"
+    "Publish/pin the exact tested source and immutable profile mapping",
+    "Explicit per-case run authority/window and applicable read-only sandbox readiness refresh",
+    "Target admission/mount/image/Job-watchdog/source-launcher behavior remains live evidence, not inferred from local tests"
   ],
-  "notes": "Compilation is syntax/API assurance only. Local compiler setup initially lacked cached tzdb.dat; restored from same cached image layer before compiling. No new runtime result or gap closure."
+  "notes": "Offline fixtures passed. Package-private seams exercise production methods without dialing the fixed sandbox host. No independent reviewer or live claim. See behavioral result limitations.",
+  "java_behavioral_assertions": 22,
+  "behavioral_result": "evidence/behavioral/result.json",
+  "initial_compile_result": "evidence/compile-review/result.json"
 }

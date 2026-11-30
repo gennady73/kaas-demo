@@ -1,4 +1,4 @@
-"""Disabled TLS-only candidate, adapted from the executed AUTH supervisor. Behavior remains untested.
+"""Disabled TLS-only supervisor, adapted from AUTH. Offline fixtures do not qualify live behavior.
 Do not execute during offline preparation; the future profile must be explicitly armed.
 """
 import hashlib

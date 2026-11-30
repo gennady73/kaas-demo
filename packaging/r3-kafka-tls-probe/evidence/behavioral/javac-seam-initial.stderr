@@ -1,0 +1,4 @@
+/home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-kafka-tls-probe/source/TlsBoundaryProbe.java:114: error: unreported exception SocketException; must be caught or declared to be thrown
+    socket.setSoTimeout(5000);SSLParameters params=socket.getSSLParameters();
+                       ^
+1 error

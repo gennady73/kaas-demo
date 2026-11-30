@@ -1,5 +1,7 @@
 # Offline compilation and source review
 
+**Follow-up:** [Offline behavioral coverage now passed](behavioral-review.md). Earlier compilation-only findings below are the historical snapshot; live deployment remains disabled.
+
 **Java and Python compilation passed. No tests or probes ran.** Deployment and execution remain disabled, both new Jobs remain suspended, and all source-commit/authority/window/approval fields remain unset. Deletion and existing client Jobs were not touched; no cluster or external network access occurred.
 
 ## Commands and environment

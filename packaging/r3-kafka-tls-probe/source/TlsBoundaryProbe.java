@@ -109,6 +109,30 @@ class TlsBoundaryProbe {
       return new ObservingTrust((X509ExtendedTrustManager)manager,hostname);
     throw new IllegalArgumentException();
   }
+  // Package-private seams for loopback fixtures; main's endpoint/paths remain fixed.
+  static void configureSocket(SSLSocket socket) throws SocketException {
+    socket.setSoTimeout(5000);SSLParameters params=socket.getSSLParameters();
+    params.setEndpointIdentificationAlgorithm("HTTPS");
+    // Empty SNI in all phases prevents the correct SNI name from overriding
+    // the deliberate peer-name mismatch; HTTPS verification remains enabled.
+    params.setServerNames(Collections.emptyList());socket.setSSLParameters(params);
+    if (!"HTTPS".equals(socket.getSSLParameters().getEndpointIdentificationAlgorithm()))
+      throw new IllegalArgumentException();
+  }
+  static String observeSocket(SSLSocket socket,ObservingTrust manager) throws Exception {
+    socket.startHandshake();
+    if (!manager.chainAccepted || !manager.hasGoodDns || manager.wildcardOrUnsupportedDns)
+      throw new IllegalArgumentException();
+    return "TLS_OK";
+  }
+  static String classifyHandshake(SSLHandshakeException error,ObservingTrust manager,String kind,String phase) {
+    if (error.getSuppressed().length!=0) return "CLOSE_FAILED_INCONCLUSIVE";
+    if (manager!=null && kind.equals("KCA") && phase.equals("negative") && manager.chainRejected)
+      return "PKIX_CHAIN_REJECTED";
+    if (manager!=null && kind.equals("KHOST") && phase.equals("negative") && manager.endpointRejected)
+      return "ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN";
+    return "TLS_FAILURE_INCONCLUSIVE";
+  }
   public static void main(String[] args) {
     String phase="invalid",kind="invalid",outcome="INPUT_INVALID";
     ObservingTrust manager=null;int connections=0,code=21;
@@ -129,24 +153,12 @@ class TlsBoundaryProbe {
       try (Socket raw=new Socket()) {
         connections=1;raw.connect(new InetSocketAddress(HOST,9093),5000);
         try (SSLSocket socket=(SSLSocket)ctx.getSocketFactory().createSocket(raw,verifyHost,9093,true)) {
-          socket.setSoTimeout(5000);SSLParameters params=socket.getSSLParameters();
-          params.setEndpointIdentificationAlgorithm("HTTPS");
-          // Avoid SNI's name overriding the deliberately mismatched peer name.
-          // All controls use the same direct internal endpoint and no SNI.
-          params.setServerNames(Collections.emptyList());socket.setSSLParameters(params);
-          if (!"HTTPS".equals(socket.getSSLParameters().getEndpointIdentificationAlgorithm())) throw new IllegalArgumentException();
-          socket.startHandshake();
-          if (!manager.chainAccepted || !manager.hasGoodDns || manager.wildcardOrUnsupportedDns) throw new IllegalArgumentException();
-          outcome="TLS_OK";
+          configureSocket(socket);
+          outcome=observeSocket(socket,manager);
         }
       }
     } catch (SSLHandshakeException e) {
-      if (e.getSuppressed().length!=0) outcome="CLOSE_FAILED_INCONCLUSIVE";
-      else if (manager!=null && kind.equals("KCA") && phase.equals("negative") && manager.chainRejected)
-        outcome="PKIX_CHAIN_REJECTED";
-      else if (manager!=null && kind.equals("KHOST") && phase.equals("negative") && manager.endpointRejected)
-        outcome="ENDPOINT_CHECK_REJECTED_AFTER_VALID_CHAIN";
-      else outcome="TLS_FAILURE_INCONCLUSIVE";
+      outcome=classifyHandshake(e,manager,kind,phase);
     } catch (SocketTimeoutException e) {outcome="TIMEOUT_INCONCLUSIVE";}
     catch (Exception e) {outcome="LOCAL_OR_TRANSPORT_INCONCLUSIVE";}
     if (manager!=null && !args[2].equals("none") && !manager.leaf.equals(args[2])) outcome="PEER_CERT_CHANGED_INCONCLUSIVE";

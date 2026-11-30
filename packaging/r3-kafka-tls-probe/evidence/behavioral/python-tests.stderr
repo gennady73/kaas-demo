@@ -1,0 +1,47 @@
+test_SIGTERM_resistant_process_group_killed (__main__.ChildContainmentTests) ... ok
+test_child_boolean_connection_rejected (__main__.ChildContainmentTests) ... ok
+test_child_exit_mismatch_rejected (__main__.ChildContainmentTests) ... ok
+test_child_extra_field_rejected (__main__.ChildContainmentTests) ... ok
+test_child_kafka_RPC_nonzero_rejected (__main__.ChildContainmentTests) ... ok
+test_child_stderr_redacted_and_environment_scrubbed (__main__.ChildContainmentTests) ... ok
+test_child_unknown_outcome_rejected (__main__.ChildContainmentTests) ... ok
+test_child_wrong_phase_rejected (__main__.ChildContainmentTests) ... ok
+test_descendant_process_group_terminated (__main__.ChildContainmentTests) ... ok
+test_late_success_terminated_nonpassing (__main__.ChildContainmentTests) ... ok
+test_stderr_overflow_terminates_child (__main__.ChildContainmentTests) ... ok
+test_stdout_overflow_terminates_child (__main__.ChildContainmentTests) ... ok
+test_streams_closed_but_process_live_nonpassing (__main__.ChildContainmentTests) ... ok
+test_SIGTERM_during_first_phase_reaps_child_and_records_inconclusive (__main__.ExternalSignalTests) ... ok
+test_atomic_symlink_refused (__main__.SupervisorTests) ... ok
+test_boolean_window_prevents_child (__main__.SupervisorTests) ... ok
+test_ca_drift_nonpassing (__main__.SupervisorTests) ... ok
+test_disabled_gate_prevents_child (__main__.SupervisorTests) ... ok
+test_duplicate_profile_key_prevents_child (__main__.SupervisorTests) ... ok
+test_expired_window_prevents_child (__main__.SupervisorTests) ... ok
+test_failed_after_control_nonpassing (__main__.SupervisorTests) ... ok
+test_failed_first_positive_stops (__main__.SupervisorTests) ... ok
+test_final_deadline_no_pass_even_if_provisional_file_exists (__main__.SupervisorTests) ... ok
+test_first_phase_external_stop_is_inconclusive (__main__.SupervisorTests) ... ok
+test_hash_mismatch_prevents_child (__main__.SupervisorTests) ... ok
+test_kca_pair_and_evidence_channels (__main__.SupervisorTests) ... ok
+test_khost_pair (__main__.SupervisorTests) ... ok
+test_leaf_change_nonpassing (__main__.SupervisorTests) ... ok
+test_missing_leaf_nonpassing (__main__.SupervisorTests) ... ok
+test_missing_source_commit_prevents_child (__main__.SupervisorTests) ... ok
+test_nan_profile_prevents_child (__main__.SupervisorTests) ... ok
+test_negative_success_stops_without_after_control (__main__.SupervisorTests) ... ok
+test_overall_deadline_no_pass (__main__.SupervisorTests) ... ok
+test_provider_exception_text_redacted (__main__.SupervisorTests) ... ok
+test_result_write_failure_no_pass (__main__.SupervisorTests) ... ok
+test_source_drift_prevents_child (__main__.SupervisorTests) ... ok
+test_termination_symlink_refused (__main__.SupervisorTests) ... ok
+test_termination_write_failure_no_pass (__main__.SupervisorTests) ... ok
+test_wrong_chain_stage_nonpassing (__main__.SupervisorTests) ... ok
+test_wrong_layer_negative_nonpassing (__main__.SupervisorTests) ... ok
+test_wrong_scope_prevents_child (__main__.SupervisorTests) ... ok
+test_zero_connection_nonpassing (__main__.SupervisorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 10.830s
+
+OK

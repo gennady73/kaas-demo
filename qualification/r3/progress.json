@@ -1,5 +1,5 @@
 {
-  "revision": "0.25",
+  "revision": "0.26",
   "date": "2026-11-30",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -196,7 +196,7 @@
       },
       "remaining_runtime_subcases": 9,
       "Kafka_TLS_preparation": {
-        "status": "OFFLINE_COMPILE_PASS_SOURCE_CORRECTIONS_REVIEWED_BEHAVIOR_NOT_RUN",
+        "status": "OFFLINE_BEHAVIORAL_PASS_DEPLOYMENT_DISABLED",
         "cases": [
           "R3-02-KCA",
           "R3-02-KHOST"
@@ -207,11 +207,14 @@
         "deployment_enabled": false,
         "execution_enabled": false,
         "compilation_performed": true,
-        "tests_run": 0,
+        "tests_run": 42,
         "cluster_access": false,
         "source_control_scope_delta": "C0 accepts narrow TLS-only fresh control scope; historical AUTH metadata retained; no new C6 concurrence",
-        "runtime_qualification": "NOT_RUN; nine reviewed gaps remain unqualified",
-        "compile_evidence": "../../packaging/r3-kafka-tls-probe/evidence/compile-review/result.json"
+        "runtime_qualification": "NOT_RUN; nine C6 gaps remain unqualified",
+        "compile_evidence": "../../packaging/r3-kafka-tls-probe/evidence/compile-review/result.json",
+        "behavioral_evidence": "../../packaging/r3-kafka-tls-probe/evidence/behavioral/result.json",
+        "java_assertions": 22,
+        "live_tests_run": 0
       }
     },
     "R3-06": {

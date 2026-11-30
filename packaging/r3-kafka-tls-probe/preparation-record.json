@@ -21,5 +21,12 @@
     "status": "COMPILE_PASS_BEHAVIOR_NOT_RUN",
     "result": "evidence/compile-review/result.json",
     "review": "source-review.json"
+  },
+  "subsequent_behavioral_review": {
+    "status": "OFFLINE_BEHAVIORAL_PASS",
+    "java_assertions": 22,
+    "python_tests": 42,
+    "result": "evidence/behavioral/result.json",
+    "live_tests_run": 0
   }
 }

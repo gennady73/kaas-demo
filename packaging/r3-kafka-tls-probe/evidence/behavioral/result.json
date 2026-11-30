@@ -1,0 +1,67 @@
+{
+  "status": "OFFLINE_BEHAVIORAL_PASS_LIVE_DISABLED",
+  "date_utc": "2026-11-30T13:26:27.055890+00:00",
+  "source_base_commit": "058e9c8da9f86b87b8064ef980dcebc16a95fa95",
+  "java": {
+    "runtime": "Cached Red Hat Java21.0.12",
+    "passed_assertions": 22,
+    "exit_code": 0,
+    "fixture": "Real127.0.0.1 TLS servers; ephemeral synthetic certificates/keys; no production main invocation",
+    "receipt": "java-result.json"
+  },
+  "python": {
+    "runtime": "Python3.9.25",
+    "passed_tests": 42,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "command": [
+      "/usr/bin/python3.9",
+      "-I",
+      "tests/kafka-tls-probe/test_supervisor.py"
+    ],
+    "fixture": "Temporary mock profiles and local child processes; supervisor main exercised with fake phases; no Java sandbox connection",
+    "log": "python-tests.stderr"
+  },
+  "source_sha256": {
+    "TlsBoundaryProbe.java": "ec0cce685db205d0ad6611c00ce20441babe05488257e432865cde33f3e6cc2a",
+    "run_probe.py": "3e61e54d033139cdf54d19a056df3ece2aeb9ea3fe9b8648c5682bffe25e637d"
+  },
+  "test_sources": {
+    "tests/kafka-tls-probe/LoopbackTlsTests.java": "408bc55f6cdc7c804e8c2f3c5e04a892a6be3c0f8738b34b2221c1237e239523",
+    "tests/kafka-tls-probe/test_supervisor.py": "969571206282e137bfc53ec498889a2a5bd0c7156a50ad7caf01a76f1c99ad0b",
+    "tests/kafka-tls-probe/run_loopback.py": "f19f7c5576bbc47338e529defe3fe8dac078e13ed1b358c06135dd6b823b6ab6"
+  },
+  "coverage": [
+    "Typed PKIX and actual DNS-hostname mismatch rejection with valid-chain/same-leaf controls",
+    "Algorithm constraint, error-text spoof, expired/missing/wildcard/bad SAN, empty-stack and wrong-phase failure rejection",
+    "Same production trust/socket/classifier methods exercised via package-private loopback seams",
+    "Strict profile/approval/authority/window/source/cert/leaf/stage result rejection",
+    "Provider text and inherited environment redaction; malformed result and output overflows",
+    "Phase/global/final deadlines, late success, streams-closed-but-process-live, SIGTERM-resistant children",
+    "Descendant process-group termination and actual SIGTERM during first phase => INCONCLUSIVE",
+    "Evidence-write/symlink rejection and failed/final-deadline outcomes never accepted from provisional files alone"
+  ],
+  "corrections": [
+    "Refactored existing Java socket observation and classification into package-private methods for exact-code loopback fixtures; main fixed endpoint and CLI unchanged",
+    "Initial seam compilation missed SocketException declaration; corrected and retained diagnostic; no probe runtime failure hidden"
+  ],
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "cluster_requests": 0,
+  "external_network_requests": 0,
+  "network_scope": "Local127.0.0.1 loopback TLS only",
+  "Kafka_protocol_requests": 0,
+  "application_value_bytes": 0,
+  "existing_Jobs_changed": false,
+  "limitations": [
+    "No sandbox Pod/admission/image pull/secret or CA mount verification",
+    "No source-launcher/container Job watchdog end-to-end qualification",
+    "No inference of hostile tenant or production isolation",
+    "Real result-file independent durability not established; provisional result may precede final error; matching channels and normal timely exit remain mandatory"
+  ],
+  "remaining_live_cases": "KCA and KHOST still unqualified; nine C6 gaps and eleven security/payload/quota acceptance items unchanged",
+  "independent_review": "None; C0 implementation and execution only"
+}

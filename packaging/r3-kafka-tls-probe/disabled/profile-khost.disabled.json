@@ -1,6 +1,6 @@
 {
   "schema": "kaas-r3-kafka-tls-profile/v1",
-  "status": "OFFLINE_COMPILE_PASS_BEHAVIOR_NOT_TESTED",
+  "status": "OFFLINE_BEHAVIORAL_PASS_LIVE_DISABLED",
   "case": "R3-02-KHOST",
   "run_id": "r3-khost-v1-r1",
   "execution_enabled": false,
