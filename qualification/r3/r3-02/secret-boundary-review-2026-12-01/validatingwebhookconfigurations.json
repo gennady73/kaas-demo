@@ -1,0 +1,602 @@
+[
+  {
+    "metadata": {
+      "name": "alertmanagerconfigs.openshift.io",
+      "uid": "001a39b3-8f7f-4387-921f-816a776cf6cb",
+      "resourceVersion": "10255",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "alertmanagerconfigs.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "monitoring.coreos.com"
+            ],
+            "apiVersions": [
+              "v1alpha1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "alertmanagerconfigs"
+            ],
+            "scope": "Namespaced"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "prometheus-operator-admission-webhook",
+          "namespace": "openshift-monitoring",
+          "path": "/admission-alertmanagerconfigs/validate",
+          "port": 8443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "autoscaling.openshift.io",
+      "uid": "5390b522-9664-4c67-8931-dae08e7a0737",
+      "resourceVersion": "1611873",
+      "generation": 24
+    },
+    "webhooks": [
+      {
+        "name": "clusterautoscalers.autoscaling.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "autoscaling.openshift.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "clusterautoscalers"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "cluster-autoscaler-operator",
+          "namespace": "openshift-machine-api",
+          "path": "/validate-clusterautoscalers",
+          "port": 443
+        },
+        "external_URL_present": false
+      },
+      {
+        "name": "machineautoscalers.autoscaling.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "autoscaling.openshift.io"
+            ],
+            "apiVersions": [
+              "v1beta1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "machineautoscalers"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "cluster-autoscaler-operator",
+          "namespace": "openshift-machine-api",
+          "path": "/validate-machineautoscalers",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "cert-manager-webhook",
+      "uid": "f6a3acf7-c340-4e92-b55f-fedd14d3c78f",
+      "resourceVersion": "1612798",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "webhook.cert-manager.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "cert-manager.io",
+              "acme.cert-manager.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "*/*"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {
+          "matchExpressions": [
+            {
+              "key": "cert-manager.io/disable-validation",
+              "operator": "NotIn",
+              "values": [
+                "true"
+              ]
+            }
+          ]
+        },
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Fail",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "cert-manager-webhook",
+          "namespace": "cert-manager",
+          "path": "/validate",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "cluster-baremetal-validating-webhook-configuration",
+      "uid": "030fe1ad-b28b-4bd7-87d0-5a7aa2e5ee10",
+      "resourceVersion": "7862",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "vprovisioning.kb.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "metal3.io"
+            ],
+            "apiVersions": [
+              "v1alpha1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "provisionings"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "cluster-baremetal-webhook-service",
+          "namespace": "openshift-machine-api",
+          "path": "/validate-metal3-io-v1alpha1-provisioning",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "controlplanemachineset.machine.openshift.io",
+      "uid": "031bd554-7e64-47a5-9fd0-64765c274b96",
+      "resourceVersion": "11620",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "controlplanemachineset.machine.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "machine.openshift.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "controlplanemachinesets"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Fail",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "control-plane-machine-set-operator",
+          "namespace": "openshift-machine-api",
+          "path": "/validate-machine-openshift-io-v1-controlplanemachineset",
+          "port": 9443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "machine-api",
+      "uid": "04d4affa-874d-4adb-a7ce-acf4aa87aedc",
+      "resourceVersion": "8811",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "validation.machine.machine.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "machine.openshift.io"
+            ],
+            "apiVersions": [
+              "v1beta1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "machines"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "machine-api-operator-webhook",
+          "namespace": "openshift-machine-api",
+          "path": "/validate-machine-openshift-io-v1beta1-machine",
+          "port": 443
+        },
+        "external_URL_present": false
+      },
+      {
+        "name": "validation.machineset.machine.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "machine.openshift.io"
+            ],
+            "apiVersions": [
+              "v1beta1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "machinesets"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "machine-api-operator-webhook",
+          "namespace": "openshift-machine-api",
+          "path": "/validate-machine-openshift-io-v1beta1-machineset",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "monitoringconfigmaps.openshift.io",
+      "uid": "4cd80d17-4e62-4c02-9573-76309faa3212",
+      "resourceVersion": "27161",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "monitoringconfigmaps.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "configmaps"
+            ],
+            "scope": "Namespaced"
+          }
+        ],
+        "namespaceSelector": {
+          "matchExpressions": [
+            {
+              "key": "kubernetes.io/metadata.name",
+              "operator": "In",
+              "values": [
+                "openshift-monitoring",
+                "openshift-user-workload-monitoring"
+              ]
+            }
+          ]
+        },
+        "objectSelector": {},
+        "matchConditions": [
+          {
+            "expression": "(request.namespace == \"openshift-monitoring\" && request.name == \"cluster-monitoring-config\") || (request.namespace == \"openshift-user-workload-monitoring\" && request.name == \"user-workload-monitoring-config\")",
+            "name": "monitoringconfigmaps"
+          },
+          {
+            "expression": "!has(object.metadata.labels) || !(\"monitoringconfigmaps.openshift.io/skip-validate-webhook\" in object.metadata.labels) || object.metadata.labels[\"monitoringconfigmaps.openshift.io/skip-validate-webhook\"] != \"true\"",
+            "name": "not-skipped"
+          }
+        ],
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "cluster-monitoring-operator",
+          "namespace": "openshift-monitoring",
+          "path": "/validate-webhook/monitoringconfigmaps",
+          "port": 8443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "multus.openshift.io",
+      "uid": "830d90e5-237b-4263-a826-0047706dc3dc",
+      "resourceVersion": "5579",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "multus-validating-config.k8s.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "k8s.cni.cncf.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "network-attachment-definitions"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": [
+          {
+            "expression": "oldObject == null || object == null || has(object.spec) != has(oldObject.spec) || (has(object.spec) && object.spec != oldObject.spec)",
+            "name": "CreateDeleteOrUpdatedSpec"
+          },
+          {
+            "expression": "object == null || object.metadata.namespace != \"openshift-ovn-kubernetes\" || object.metadata.name != \"default\"",
+            "name": "IgnoreDefaultOVNKubernetesNAD"
+          }
+        ],
+        "failurePolicy": "Fail",
+        "sideEffects": "NoneOnDryRun",
+        "service_reference": {
+          "name": "multus-admission-controller",
+          "namespace": "openshift-multus",
+          "path": "/validate",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "network-node-identity.openshift.io",
+      "uid": "e94fadd8-1284-435c-a2c7-22f3a9af72ab",
+      "resourceVersion": "21302",
+      "generation": 1
+    },
+    "webhooks": [
+      {
+        "name": "node.network-node-identity.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "*"
+            ],
+            "apiVersions": [
+              "*"
+            ],
+            "operations": [
+              "UPDATE"
+            ],
+            "resources": [
+              "nodes/status"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Fail",
+        "sideEffects": "None",
+        "service_reference": null,
+        "external_URL_present": true
+      },
+      {
+        "name": "pod.network-node-identity.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "*"
+            ],
+            "apiVersions": [
+              "*"
+            ],
+            "operations": [
+              "UPDATE"
+            ],
+            "resources": [
+              "pods/status"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Fail",
+        "sideEffects": "None",
+        "service_reference": null,
+        "external_URL_present": true
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "performance-addon-operator",
+      "uid": "98775774-bc96-4b48-9943-104f07a6f295",
+      "resourceVersion": "5578",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "vwb.performance.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "performance.openshift.io"
+            ],
+            "apiVersions": [
+              "v2"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "performanceprofiles"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "performance-addon-operator-service",
+          "namespace": "openshift-cluster-node-tuning-operator",
+          "path": "/validate-performance-openshift-io-v2-performanceprofile",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "prometheusrules.openshift.io",
+      "uid": "796d74bd-2e1e-4df6-b128-1cea598400ef",
+      "resourceVersion": "10252",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "prometheusrules.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "monitoring.coreos.com"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "prometheusrules"
+            ],
+            "scope": "Namespaced"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "prometheus-operator-admission-webhook",
+          "namespace": "openshift-monitoring",
+          "path": "/admission-prometheusrules/validate",
+          "port": 8443
+        },
+        "external_URL_present": false
+      }
+    ]
+  }
+]

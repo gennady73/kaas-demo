@@ -1,0 +1,4201 @@
+[
+  {
+    "at_utc": "2026-12-01T10:33:13.458732+00:00",
+    "args": [
+      "whoami"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:33:15.151719+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:33:15.737653+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:15.635494+00:00",
+    "args": [
+      "get",
+      "--raw",
+      "/version"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:16.229187+00:00",
+    "args": [
+      "auth",
+      "whoami",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:16.814552+00:00",
+    "args": [
+      "get",
+      "namespace",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:17.584061+00:00",
+    "args": [
+      "get",
+      "serviceaccounts",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:18.168633+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:18.760489+00:00",
+    "args": [
+      "get",
+      "roles",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:19.589656+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:20.343180+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:20.923867+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:21.516821+00:00",
+    "args": [
+      "get",
+      "daemonsets",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:22.108812+00:00",
+    "args": [
+      "get",
+      "cronjobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:23.149614+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:23.744156+00:00",
+    "args": [
+      "get",
+      "namespace",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:24.501889+00:00",
+    "args": [
+      "get",
+      "serviceaccounts",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:25.282919+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:26.027123+00:00",
+    "args": [
+      "get",
+      "roles",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:26.621834+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:27.376107+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:27.974864+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:28.564439+00:00",
+    "args": [
+      "get",
+      "daemonsets",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:29.170982+00:00",
+    "args": [
+      "get",
+      "cronjobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:30.106838+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:30.868687+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:31.462266+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "kafka-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:32.319866+00:00",
+    "args": [
+      "get",
+      "clusterrolebindings",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:33.645252+00:00",
+    "args": [
+      "get",
+      "clusterroles",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:35.449205+00:00",
+    "args": [
+      "get",
+      "validatingadmissionpolicies.admissionregistration.k8s.io",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:37.035329+00:00",
+    "args": [
+      "get",
+      "validatingadmissionpolicybindings.admissionregistration.k8s.io",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:37.942161+00:00",
+    "args": [
+      "get",
+      "validatingwebhookconfigurations",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:38.706180+00:00",
+    "args": [
+      "get",
+      "mutatingwebhookconfigurations",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:40.318007+00:00",
+    "args": [
+      "get",
+      "securitycontextconstraints.security.openshift.io",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:41.185842+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:34:41.780248+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:12.368122+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "/version",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:14.339485+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "imagestreams.image.openshift.io/kaas-r2-runner-05a3f2d",
+      "-n",
+      "kaas-demo",
+      "--subresource=layers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:15.106329+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:15.859585+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:16.631638+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:17.381124+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:18.131344+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:18.942313+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:19.704402+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-owner",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:20.482761+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-writer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:21.260602+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-sink-tls",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:22.022571+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-consumer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:22.799407+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-producer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:23.570440+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-consumer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:24.349339+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-producer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:25.123184+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:25.900763+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:26.632598+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:27.374826+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:28.135480+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:28.877963+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:29.655498+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:30.399715+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=log",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:31.156076+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=portforward",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:31.926563+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=proxy",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:32.701860+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:33.471900+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:34.215085+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:34.958602+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:35.706132+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:36.465643+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:37.212780+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:37.967826+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:38.741364+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-owner",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:39.519221+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-writer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:40.272270+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-sink-tls",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:41.031116+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-consumer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:42.348064+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-producer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:43.121666+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-consumer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:43.868674+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-producer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:44.639575+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:45.387470+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:46.159650+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:46.932279+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:47.703641+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:48.457721+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:49.218838+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:49.954972+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=log",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:50.707232+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=portforward",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:51.513784+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=proxy",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:52.292265+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:53.056583+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:53.812835+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "jobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:54.586289+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "jobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:55.363754+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "jobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:56.104132+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "cronjobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:56.841318+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "cronjobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:57.567963+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "cronjobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:58.313395+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "deployments.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:59.089238+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "deployments.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:36:59.852108+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "deployments.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:00.602922+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "statefulsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:01.349161+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "statefulsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:02.101663+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "statefulsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:02.836250+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "daemonsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:03.574041+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "daemonsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:04.337589+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "daemonsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:05.110502+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "replicasets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:05.874873+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "replicasets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:06.685784+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "replicasets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:07.451802+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "replicationcontrollers",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:08.204294+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "replicationcontrollers",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:08.988248+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "replicationcontrollers",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:09.754563+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/default",
+      "-n",
+      "kaas-demo",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:10.544954+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/kaas-r2-evidence",
+      "-n",
+      "kaas-demo",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:11.312842+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/kaas-r2-harness",
+      "-n",
+      "kaas-demo",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:12.057196+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/openshift-gitops-argocd-application-controller",
+      "-n",
+      "openshift-gitops",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:14.189270+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:16.002775+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:17.740678+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:19.439849+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "rolebindings.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:21.222904+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "rolebindings.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:23.115299+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "rolebindings.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:24.868977+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:26.619368+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "clusterroles.rbac.authorization.k8s.io/admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:28.421146+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "clusterroles.rbac.authorization.k8s.io/edit",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:30.165516+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "clusterroles.rbac.authorization.k8s.io/cluster-admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:31.937120+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:33.714443+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "clusterroles.rbac.authorization.k8s.io/admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:35.482506+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "clusterroles.rbac.authorization.k8s.io/edit",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:37.252801+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "clusterroles.rbac.authorization.k8s.io/cluster-admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:38.025130+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "users/admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:38.805030+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "groups/system:masters",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:39.584828+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "serviceaccounts/kaas-r2-harness",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:40.352052+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "serviceaccounts/openshift-gitops-argocd-application-controller",
+      "-n",
+      "openshift-gitops",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:42.099000+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/privileged",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:44.016900+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/anyuid",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:45.724194+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/hostaccess",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:47.650811+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/hostnetwork",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-harness",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:48.228627+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "/version",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:49.928634+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "imagestreams.image.openshift.io/kaas-r2-runner-05a3f2d",
+      "-n",
+      "kaas-demo",
+      "--subresource=layers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:50.686437+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:51.444859+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:52.195595+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:52.950757+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:53.741015+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:54.526520+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:55.295387+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-owner",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:56.044019+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-writer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:56.795844+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-sink-tls",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:57.631541+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-consumer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:58.384713+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-producer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:59.137659+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-consumer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:37:59.901864+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-producer",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:00.660797+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:01.422622+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:02.181876+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:02.956311+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:03.724402+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:04.518095+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:05.261279+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:05.996194+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=log",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:06.780695+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=portforward",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:07.563642+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=proxy",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:08.339506+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:09.140937+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:10.051652+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:10.811652+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:11.567159+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:12.301097+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:13.130942+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:13.896046+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:14.667866+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-owner",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:15.397723+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-evidence-writer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:16.143551+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-r2-sink-tls",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:16.894657+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-consumer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:17.666513+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-producer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:18.445913+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-consumer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:19.208888+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-b-producer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:19.986647+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:20.757756+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:21.514020+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:22.269371+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:23.033289+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=exec",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:23.818311+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:24.580558+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=attach",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:25.351078+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=log",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:26.095234+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=portforward",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:26.836643+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=proxy",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:27.593171+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:28.342899+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "--subresource=ephemeralcontainers",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:29.097228+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "jobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:29.864079+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "jobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:30.615071+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "jobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:31.365893+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "cronjobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:32.143451+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "cronjobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:32.901934+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "cronjobs.batch",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:33.663086+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "deployments.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:34.432792+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "deployments.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:35.192466+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "deployments.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:35.958241+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "statefulsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:36.759129+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "statefulsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:37.522422+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "statefulsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:38.266063+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "daemonsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:39.013516+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "daemonsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:39.771623+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "daemonsets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:40.523316+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "replicasets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:41.281295+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "replicasets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:42.079928+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "replicasets.apps",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:42.838347+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "replicationcontrollers",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:43.601451+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "replicationcontrollers",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:44.382243+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "replicationcontrollers",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:45.141228+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/default",
+      "-n",
+      "kaas-demo",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:45.904898+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/kaas-r2-evidence",
+      "-n",
+      "kaas-demo",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:46.665872+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/kaas-r2-harness",
+      "-n",
+      "kaas-demo",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:47.437719+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "serviceaccounts/openshift-gitops-argocd-application-controller",
+      "-n",
+      "openshift-gitops",
+      "--subresource=token",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:49.185751+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:51.091031+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:53.334320+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:55.131744+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "rolebindings.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:56.843452+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "rolebindings.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:38:58.566463+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "rolebindings.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:00.360811+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:02.118272+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "clusterroles.rbac.authorization.k8s.io/admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:03.880288+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "clusterroles.rbac.authorization.k8s.io/edit",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:05.672960+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "bind",
+      "clusterroles.rbac.authorization.k8s.io/cluster-admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:07.618821+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "roles.rbac.authorization.k8s.io",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:09.516370+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "clusterroles.rbac.authorization.k8s.io/admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:11.451053+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "clusterroles.rbac.authorization.k8s.io/edit",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:13.200310+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "escalate",
+      "clusterroles.rbac.authorization.k8s.io/cluster-admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:14.029837+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "users/admin",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:14.828334+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "groups/system:masters",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:15.559888+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "serviceaccounts/kaas-r2-harness",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:16.307755+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "impersonate",
+      "serviceaccounts/openshift-gitops-argocd-application-controller",
+      "-n",
+      "openshift-gitops",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:18.037139+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/privileged",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:19.789677+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/anyuid",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:21.562053+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/hostaccess",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:23.810705+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "use",
+      "securitycontextconstraints.security.openshift.io/hostnetwork",
+      "--as=system:serviceaccount:kaas-demo:kaas-r2-evidence",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-demo",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:24.622133+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:25.201468+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:26.042764+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:26.647752+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:41.779909+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:openshift-gitops",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:42.542442+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:openshift-gitops",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:43.318793+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "secrets",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:openshift-gitops",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:44.056210+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:openshift-gitops",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:44.818526+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:openshift-gitops",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:45.564734+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:openshift-gitops",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:46.323732+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-kafka:kaas-dev-entity-operator",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-kafka",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:47.106581+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-kafka:kaas-dev-entity-operator",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-kafka",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:47.869648+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "secrets",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-kafka:kaas-dev-entity-operator",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-kafka",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:48.642773+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-kafka:kaas-dev-kafka",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-kafka",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:49.400935+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "secrets/kaas-sbx-a-producer",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:kaas-kafka:kaas-dev-kafka",
+      "--as-group=system:serviceaccounts",
+      "--as-group=system:serviceaccounts:kaas-kafka",
+      "--as-group=system:authenticated"
+    ],
+    "exit_code": 1,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:50.225539+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:39:50.811006+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:36.169251+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:36.757232+00:00",
+    "args": [
+      "get",
+      "roles",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:37.520926+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:38.276715+00:00",
+    "args": [
+      "get",
+      "roles",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:38.858971+00:00",
+    "args": [
+      "get",
+      "serviceaccount",
+      "kaas-r2-harness",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:39.440382+00:00",
+    "args": [
+      "get",
+      "serviceaccount",
+      "kaas-r2-evidence",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:40.277014+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:41:40.885921+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:42:09.837453+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:42:10.436201+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  }
+]

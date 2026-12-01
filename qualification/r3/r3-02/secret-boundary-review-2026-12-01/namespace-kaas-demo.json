@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "name": "kaas-demo",
+    "uid": "81f97217-b70d-48e3-8ada-94a0a51a52b4",
+    "resourceVersion": "103687"
+  },
+  "labels": {
+    "kubernetes.io/metadata.name": "kaas-demo",
+    "pod-security.kubernetes.io/audit": "restricted",
+    "pod-security.kubernetes.io/audit-version": "latest",
+    "pod-security.kubernetes.io/warn": "restricted",
+    "pod-security.kubernetes.io/warn-version": "latest"
+  },
+  "SCC_allocation_annotations": {
+    "openshift.io/sa.scc.mcs": "s0:c28,c7",
+    "openshift.io/sa.scc.supplemental-groups": "1000770000/10000",
+    "openshift.io/sa.scc.uid-range": "1000770000/10000"
+  }
+}

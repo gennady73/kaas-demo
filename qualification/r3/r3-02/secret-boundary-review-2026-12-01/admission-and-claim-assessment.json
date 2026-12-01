@@ -1,0 +1,21 @@
+{
+  "status": "READ_ONLY_CONFIGURATION_ASSESSMENT_NOT_ADMISSION_EXECUTION",
+  "Kubernetes_version": "v1.34.9",
+  "inspected_policy_inventory": "VAP/VAPBinding, validating and mutating webhook public rules/selectors, SCC and namespace labels; no server dryrun",
+  "restricted_v2_allows_secret_and_projected_volume_types": true,
+  "restricted_v2_is_not_a_per_tenant_Secret_or_ServiceAccount_name_allowlist": true,
+  "workload_creator_Secret_and_SA_selection_caveat": "Per Kubernetes1.34 RBAC guidance; Pod/controller creation can grant same-namespace mounted-resource/SA capabilities unless applicable admission policy constrains it. No hostile object attempted.",
+  "tenant_specific_mount_or_SA_ownership_policy_identified": false,
+  "webhook_implementation_or_all_bypass_paths_exercised": false,
+  "actual_new_tenant_Kubernetes_subject_selected": false,
+  "Kafka_SCRAM_principal_is_not_Kubernetes_subject": true,
+  "existing_owner_run_harness_contract_preserved": true,
+  "broader_hostile_tenant_SECRET_isolation": "NOT_QUALIFIED_NOT_CLAIMED_FOR_ACCEPTED_OWNER_RUN_SANDBOX",
+  "no_requirement_cancelled": true,
+  "no_additional_input_for_current_review": true,
+  "later_input_only_if_broadening_claim": [
+    "Actual tenant Kubernetes user/SA and namespace",
+    "Allowed workload creation/Secret-mount/ServiceAccount selection/admission contract, including who can edit trusted labels",
+    "Tenant/workload trust separation from current operator-owned multi-credential harness"
+  ]
+}

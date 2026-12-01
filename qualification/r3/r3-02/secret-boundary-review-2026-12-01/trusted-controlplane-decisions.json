@@ -1,0 +1,112 @@
+[
+  {
+    "role": "existing_Argo_controller_TCB",
+    "subject": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "verb": "get",
+    "resource": "secrets",
+    "namespace": "kaas-demo",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_Argo_controller_TCB",
+    "subject": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "verb": "list",
+    "resource": "secrets",
+    "namespace": "kaas-demo",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_Argo_controller_TCB",
+    "subject": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "verb": "watch",
+    "resource": "secrets",
+    "namespace": "kaas-demo",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_Argo_controller_TCB",
+    "subject": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "verb": "get",
+    "resource": "secrets",
+    "namespace": "kaas-kafka",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_Argo_controller_TCB",
+    "subject": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "verb": "list",
+    "resource": "secrets",
+    "namespace": "kaas-kafka",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_Argo_controller_TCB",
+    "subject": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "verb": "watch",
+    "resource": "secrets",
+    "namespace": "kaas-kafka",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_User_Operator_TCB",
+    "subject": "system:serviceaccount:kaas-kafka:kaas-dev-entity-operator",
+    "verb": "get",
+    "resource": "secrets",
+    "namespace": "kaas-kafka",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_User_Operator_TCB",
+    "subject": "system:serviceaccount:kaas-kafka:kaas-dev-entity-operator",
+    "verb": "list",
+    "resource": "secrets",
+    "namespace": "kaas-kafka",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_User_Operator_TCB",
+    "subject": "system:serviceaccount:kaas-kafka:kaas-dev-entity-operator",
+    "verb": "watch",
+    "resource": "secrets",
+    "namespace": "kaas-kafka",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_broker_named_TLS_credential",
+    "subject": "system:serviceaccount:kaas-kafka:kaas-dev-kafka",
+    "verb": "get",
+    "resource": "secrets/kaas-dev-dual-role-0",
+    "namespace": "kaas-kafka",
+    "allowed": true,
+    "expected_from_installed_RBAC": true,
+    "match": true
+  },
+  {
+    "role": "existing_broker_cannot_read_tenant_credential_via_API",
+    "subject": "system:serviceaccount:kaas-kafka:kaas-dev-kafka",
+    "verb": "get",
+    "resource": "secrets/kaas-sbx-a-producer",
+    "namespace": "kaas-kafka",
+    "allowed": false,
+    "expected_from_installed_RBAC": false,
+    "match": true
+  }
+]

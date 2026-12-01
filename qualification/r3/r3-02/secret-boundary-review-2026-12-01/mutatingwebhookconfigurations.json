@@ -1,0 +1,218 @@
+[
+  {
+    "metadata": {
+      "name": "catalogd-mutating-webhook-configuration",
+      "uid": "7ccff311-f280-48d4-9e7b-30d9d32d50d6",
+      "resourceVersion": "6643",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "inject-metadata-name.olm.operatorframework.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "olm.operatorframework.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "clustercatalogs"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": [
+          {
+            "expression": "'name' in object.metadata && (!has(object.metadata.labels) || !('olm.operatorframework.io/metadata.name' in object.metadata.labels) || object.metadata.labels['olm.operatorframework.io/metadata.name'] != object.metadata.name)",
+            "name": "MissingOrIncorrectMetadataNameLabel"
+          }
+        ],
+        "failurePolicy": "Fail",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "catalogd-service",
+          "namespace": "openshift-catalogd",
+          "path": "/mutate-olm-operatorframework-io-v1-clustercatalog",
+          "port": 9443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "cert-manager-webhook",
+      "uid": "e9fc6364-9944-4fb2-b773-53baceee33d0",
+      "resourceVersion": "1612797",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "webhook.cert-manager.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "cert-manager.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE"
+            ],
+            "resources": [
+              "certificaterequests"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Fail",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "cert-manager-webhook",
+          "namespace": "cert-manager",
+          "path": "/mutate",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "machine-api",
+      "uid": "f433184a-9eb9-4188-a688-d51bf823df54",
+      "resourceVersion": "8817",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "default.machine.machine.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "machine.openshift.io"
+            ],
+            "apiVersions": [
+              "v1beta1"
+            ],
+            "operations": [
+              "CREATE"
+            ],
+            "resources": [
+              "machines"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "machine-api-operator-webhook",
+          "namespace": "openshift-machine-api",
+          "path": "/mutate-machine-openshift-io-v1beta1-machine",
+          "port": 443
+        },
+        "external_URL_present": false
+      },
+      {
+        "name": "default.machineset.machine.openshift.io",
+        "rules": [
+          {
+            "apiGroups": [
+              "machine.openshift.io"
+            ],
+            "apiVersions": [
+              "v1beta1"
+            ],
+            "operations": [
+              "CREATE"
+            ],
+            "resources": [
+              "machinesets"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "machine-api-operator-webhook",
+          "namespace": "openshift-machine-api",
+          "path": "/mutate-machine-openshift-io-v1beta1-machineset",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "pod-identity-webhook",
+      "uid": "5b78610c-e68e-49ed-bb4f-258e97e9032f",
+      "resourceVersion": "20579",
+      "generation": 2
+    },
+    "webhooks": [
+      {
+        "name": "pod-identity-webhook.aws.mutate.io",
+        "rules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE"
+            ],
+            "resources": [
+              "pods"
+            ],
+            "scope": "*"
+          }
+        ],
+        "namespaceSelector": {
+          "matchExpressions": [
+            {
+              "key": "openshift.io/run-level",
+              "operator": "NotIn",
+              "values": [
+                "0"
+              ]
+            }
+          ]
+        },
+        "objectSelector": {},
+        "matchConditions": null,
+        "failurePolicy": "Ignore",
+        "sideEffects": "None",
+        "service_reference": {
+          "name": "pod-identity-webhook",
+          "namespace": "openshift-cloud-credential-operator",
+          "path": "/mutate",
+          "port": 443
+        },
+        "external_URL_present": false
+      }
+    ]
+  }
+]

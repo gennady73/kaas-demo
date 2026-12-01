@@ -1,0 +1,9 @@
+{
+  "username": "admin",
+  "groups": [
+    "kaas-sandbox-argocd-admins",
+    "system:authenticated:oauth",
+    "system:authenticated"
+  ],
+  "extra_fields_discarded": true
+}

@@ -1,0 +1,601 @@
+[
+  {
+    "metadata": {
+      "name": "amqstreams.v3.2.1-10-str-8ayC58VkXRU9FdLsdNqY0kg7VDuRXkmkVP7ywF",
+      "namespace": "kaas-kafka",
+      "uid": "a11e9d4e-14d4-4636-b7b7-6f5eea87da5d",
+      "resourceVersion": "290642"
+    },
+    "rules": [
+      {
+        "apiGroups": [
+          "rbac.authorization.k8s.io"
+        ],
+        "resources": [
+          "rolebindings"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "rbac.authorization.k8s.io"
+        ],
+        "resources": [
+          "roles"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          ""
+        ],
+        "resources": [
+          "pods",
+          "serviceaccounts",
+          "configmaps",
+          "services",
+          "endpoints",
+          "secrets",
+          "persistentvolumeclaims"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "apps"
+        ],
+        "resources": [
+          "deployments",
+          "replicasets"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "apps"
+        ],
+        "resources": [
+          "deployments/scale"
+        ],
+        "verbs": [
+          "get",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "events.k8s.io"
+        ],
+        "resources": [
+          "events"
+        ],
+        "verbs": [
+          "create"
+        ]
+      },
+      {
+        "apiGroups": [
+          "build.openshift.io"
+        ],
+        "resources": [
+          "buildconfigs",
+          "buildconfigs/instantiate",
+          "builds"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "networking.k8s.io"
+        ],
+        "resources": [
+          "networkpolicies",
+          "ingresses"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "route.openshift.io"
+        ],
+        "resources": [
+          "routes",
+          "routes/custom-host"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "image.openshift.io"
+        ],
+        "resources": [
+          "imagestreams"
+        ],
+        "verbs": [
+          "get"
+        ]
+      },
+      {
+        "apiGroups": [
+          "policy"
+        ],
+        "resources": [
+          "poddisruptionbudgets"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "coordination.k8s.io"
+        ],
+        "resources": [
+          "leases"
+        ],
+        "verbs": [
+          "create"
+        ]
+      },
+      {
+        "apiGroups": [
+          "coordination.k8s.io"
+        ],
+        "resourceNames": [
+          "strimzi-cluster-operator"
+        ],
+        "resources": [
+          "leases"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          ""
+        ],
+        "resources": [
+          "pods"
+        ],
+        "verbs": [
+          "watch",
+          "list"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkas",
+          "kafkanodepools",
+          "kafkaconnects",
+          "kafkaconnectors",
+          "kafkabridges",
+          "kafkamirrormaker2s",
+          "kafkarebalances"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkas/status",
+          "kafkanodepools/status",
+          "kafkaconnects/status",
+          "kafkaconnectors/status",
+          "kafkabridges/status",
+          "kafkamirrormaker2s/status",
+          "kafkarebalances/status"
+        ],
+        "verbs": [
+          "get",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkas/finalizers",
+          "kafkanodepools/finalizers",
+          "kafkaconnects/finalizers",
+          "kafkaconnectors/finalizers",
+          "kafkabridges/finalizers",
+          "kafkamirrormaker2s/finalizers",
+          "kafkarebalances/finalizers"
+        ],
+        "verbs": [
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "core.strimzi.io"
+        ],
+        "resources": [
+          "strimzipodsets"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "core.strimzi.io"
+        ],
+        "resources": [
+          "strimzipodsets/status"
+        ],
+        "verbs": [
+          "get",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "core.strimzi.io"
+        ],
+        "resources": [
+          "strimzipodsets/finalizers"
+        ],
+        "verbs": [
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkarebalances"
+        ],
+        "verbs": [
+          "delete"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkatopics"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "patch",
+          "update",
+          "delete"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkausers"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkatopics/status",
+          "kafkausers/status"
+        ],
+        "verbs": [
+          "get",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkatopics/finalizers",
+          "kafkausers/finalizers"
+        ],
+        "verbs": [
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          ""
+        ],
+        "resources": [
+          "secrets"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-entity-operator",
+      "namespace": "kaas-kafka",
+      "uid": "47cff3ac-402b-4c80-bd58-cea2ece5b112",
+      "resourceVersion": "422547"
+    },
+    "rules": [
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkatopics"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "patch",
+          "update",
+          "delete"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkausers"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkatopics/status",
+          "kafkausers/status"
+        ],
+        "verbs": [
+          "get",
+          "patch",
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkatopics/finalizers",
+          "kafkausers/finalizers"
+        ],
+        "verbs": [
+          "update"
+        ]
+      },
+      {
+        "apiGroups": [
+          ""
+        ],
+        "resources": [
+          "secrets"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "delete",
+          "patch",
+          "update"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-kafka",
+      "namespace": "kaas-kafka",
+      "uid": "cd3407e6-f211-44e4-a3f6-120a585f1acd",
+      "resourceVersion": "422055"
+    },
+    "rules": [
+      {
+        "apiGroups": [
+          ""
+        ],
+        "resourceNames": [
+          "kaas-dev-dual-role-0",
+          "kaas-dev-trustbundle",
+          "kaas-dev-dual-role-2",
+          "kaas-dev-dual-role-1",
+          "kaas-dev-cluster-ca-cert"
+        ],
+        "resources": [
+          "secrets"
+        ],
+        "verbs": [
+          "get"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-kafka-gitops",
+      "namespace": "kaas-kafka",
+      "uid": "728f61d1-9d80-4a01-b640-53285907da9a",
+      "resourceVersion": "421482"
+    },
+    "rules": [
+      {
+        "apiGroups": [
+          "kafka.strimzi.io"
+        ],
+        "resources": [
+          "kafkas",
+          "kafkanodepools",
+          "kafkatopics",
+          "kafkausers"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch",
+          "create",
+          "update",
+          "patch"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-broker-monitor-writer",
+      "namespace": "kaas-kafka",
+      "uid": "f6c1a834-b3b6-4975-a06a-08b25f40a220",
+      "resourceVersion": "1239665"
+    },
+    "rules": [
+      {
+        "apiGroups": [
+          "monitoring.coreos.com"
+        ],
+        "resources": [
+          "podmonitors"
+        ],
+        "verbs": [
+          "create"
+        ]
+      },
+      {
+        "apiGroups": [
+          "monitoring.coreos.com"
+        ],
+        "resourceNames": [
+          "kaas-dev-broker-metrics"
+        ],
+        "resources": [
+          "podmonitors"
+        ],
+        "verbs": [
+          "update",
+          "patch"
+        ]
+      }
+    ]
+  }
+]

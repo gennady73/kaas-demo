@@ -1,0 +1,15 @@
+{
+  "major": "1",
+  "minor": "34",
+  "emulationMajor": "1",
+  "emulationMinor": "34",
+  "minCompatibilityMajor": "1",
+  "minCompatibilityMinor": "33",
+  "gitVersion": "v1.34.9",
+  "gitCommit": "9fe8b2601a1b8c540009c2101f96f8f38970526c",
+  "gitTreeState": "clean",
+  "buildDate": "2026-11-03T13:33:01Z",
+  "goVersion": "go1.24.13 (Red Hat 1.24.13-15.el9) X:strictfipsruntime",
+  "compiler": "gc",
+  "platform": "linux/amd64"
+}

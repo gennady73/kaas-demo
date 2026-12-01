@@ -1,0 +1,8 @@
+{
+  "document-seal.py": "44d3f7d84f4f51618c3b38973d1b02ff0852527b54ecc3b0e9b17638ac87c625",
+  "final.py": "1ae1527c5f901cc61a7eed846257e58b8215cadcd4eb6e7a9507e881bb528d30",
+  "inventory.py": "cc56a5f928a581e3cdd1d5f2efd8a5893b3eb936a677b1cbe00d403a2ca78aec",
+  "permissions.py": "d983d15e3fdb9c599eb9f7be57bcc9b69bf48b69e225a728c4695f5604184a50",
+  "session.py": "ea5a4e953e358f61bcfbe9ea00a57d316e5bf66761807ed468531d145f328249",
+  "trusted-authority.py": "c862651c515093e51fa8684e4511a6161a0fabe741a900cf46871b12a60814cc"
+}

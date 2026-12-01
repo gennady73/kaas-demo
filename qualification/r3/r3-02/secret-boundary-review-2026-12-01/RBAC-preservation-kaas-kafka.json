@@ -1,0 +1,6 @@
+{
+  "existing_RoleBinding_RV_and_subjects_unchanged": true,
+  "existing_Role_RV_and_rules_unchanged": true,
+  "rolebindings": 9,
+  "roles": 5
+}

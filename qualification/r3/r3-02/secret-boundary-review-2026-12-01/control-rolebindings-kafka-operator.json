@@ -1,0 +1,105 @@
+[
+  {
+    "metadata": {
+      "name": "amqstreams.v3.2.1-10",
+      "namespace": "kafka-operator",
+      "uid": "8a6c38d8-1bdf-49b3-b856-6afd31bbcf50",
+      "resourceVersion": "290553"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "amqstreams.v3.2.1-10"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "strimzi-cluster-operator"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "strimzi-cluster-operator"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "amqstreams.v3.2.1-10-str-8ayC58VkXRU9FdLsdNqY0kg7VDuRXkmkVP7ywF",
+      "namespace": "kafka-operator",
+      "uid": "563760a3-56c6-49d1-9b86-0a6c2af14251",
+      "resourceVersion": "290698"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "amqstreams.v3.2.1-10-str-8ayC58VkXRU9FdLsdNqY0kg7VDuRXkmkVP7ywF"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "strimzi-cluster-operator",
+        "namespace": "kafka-operator"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:deployers",
+      "namespace": "kafka-operator",
+      "uid": "5303704b-1487-48db-a359-b87e492bee39",
+      "resourceVersion": "285164"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:deployer"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "deployer",
+        "namespace": "kafka-operator"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:image-builders",
+      "namespace": "kafka-operator",
+      "uid": "dc00a140-75c1-4050-822b-01415d95bce5",
+      "resourceVersion": "285162"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:image-builder"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "builder",
+        "namespace": "kafka-operator"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:image-pullers",
+      "namespace": "kafka-operator",
+      "uid": "90c3e960-6e0c-4f78-9ff4-555c878890d5",
+      "resourceVersion": "285163"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:image-puller"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:serviceaccounts:kafka-operator"
+      }
+    ]
+  }
+]

@@ -1,0 +1,712 @@
+[
+  {
+    "metadata": {
+      "name": "anyuid",
+      "uid": "752a2105-4fce-4eb7-a587-e19332186dec",
+      "resourceVersion": "347",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "RunAsAny"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [
+      "system:cluster-admins"
+    ],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "MKNOD"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "hostaccess",
+      "uid": "5a7a54dc-37c8-49a6-b812-123a3be5b75a",
+      "resourceVersion": "348",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": true,
+    "allowHostPID": true,
+    "allowHostIPC": true,
+    "allowHostDirVolumePlugin": true,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "hostPath",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsRange"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "KILL",
+      "MKNOD",
+      "SETUID",
+      "SETGID"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "hostmount-anyuid",
+      "uid": "00fc1e4f-e632-44e6-9579-ee7d43bc584e",
+      "resourceVersion": "350",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": true,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "hostPath",
+      "image",
+      "nfs",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "RunAsAny"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [
+      "system:serviceaccount:openshift-infra:pv-recycler-controller"
+    ],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "MKNOD"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "hostmount-anyuid-v2",
+      "uid": "cf8e1095-9e24-4564-8931-dcf9b9de408e",
+      "resourceVersion": "349",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": true,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "hostPath",
+      "image",
+      "nfs",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "RunAsAny"
+    },
+    "seLinuxContext": {
+      "type": "RunAsAny"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "MKNOD"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "hostnetwork",
+      "uid": "dffce2b0-f65a-4b39-89c2-129620396b3e",
+      "resourceVersion": "353",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": true,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsRange"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "type": "MustRunAs"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "KILL",
+      "MKNOD",
+      "SETUID",
+      "SETGID"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "hostnetwork-v2",
+      "uid": "fdf83dd9-3b4d-4f0d-9f1e-99d08543f4cb",
+      "resourceVersion": "1878",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": true,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsRange"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "type": "MustRunAs"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": [
+      "NET_BIND_SERVICE"
+    ],
+    "requiredDropCapabilities": [
+      "ALL"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "insights-runtime-extractor-scc",
+      "uid": "d391d861-4c1a-4436-af8f-8fefcb334415",
+      "resourceVersion": "2282",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": true,
+    "allowHostNetwork": false,
+    "allowHostPID": true,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": true,
+    "volumes": [
+      "*"
+    ],
+    "runAsUser": {
+      "type": "RunAsAny"
+    },
+    "seLinuxContext": {
+      "type": "RunAsAny"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": [
+      "CAP_SYS_ADMIN"
+    ],
+    "requiredDropCapabilities": null
+  },
+  {
+    "metadata": {
+      "name": "machine-api-termination-handler",
+      "uid": "e811de2a-315f-4416-88a4-c70e812e4c28",
+      "resourceVersion": "2413",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": true,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": true,
+    "volumes": [
+      "downwardAPI",
+      "hostPath"
+    ],
+    "runAsUser": {
+      "type": "RunAsAny"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "type": "MustRunAs"
+    },
+    "users": [
+      "system:serviceaccount:openshift-machine-api:machine-api-termination-handler"
+    ],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "KILL",
+      "MKNOD",
+      "SETUID",
+      "SETGID"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "nested-container",
+      "uid": "71fd1399-7a18-493b-9748-ffae0995593e",
+      "resourceVersion": "1945",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsRange",
+      "uidRangeMax": 65534,
+      "uidRangeMin": 0
+    },
+    "seLinuxContext": {
+      "seLinuxOptions": {
+        "type": "container_engine_t"
+      },
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "ranges": [
+        {
+          "max": 65534
+        }
+      ],
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "ranges": [
+        {
+          "max": 65534
+        }
+      ],
+      "type": "MustRunAs"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": [
+      "SETUID",
+      "SETGID"
+    ],
+    "requiredDropCapabilities": null
+  },
+  {
+    "metadata": {
+      "name": "node-exporter",
+      "uid": "35ac67f5-7aa0-46a7-a7f2-943acf8a9e6f",
+      "resourceVersion": "11102",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": true,
+    "allowHostNetwork": true,
+    "allowHostPID": true,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": true,
+    "volumes": [
+      "*"
+    ],
+    "runAsUser": {
+      "type": "RunAsAny"
+    },
+    "seLinuxContext": {
+      "type": "RunAsAny"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": null
+  },
+  {
+    "metadata": {
+      "name": "nonroot",
+      "uid": "cb799ffa-f563-4352-8651-8ab952265dcc",
+      "resourceVersion": "356",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsNonRoot"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "KILL",
+      "MKNOD",
+      "SETUID",
+      "SETGID"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "nonroot-v2",
+      "uid": "6e1a65b5-27eb-422d-bd7d-673241df3434",
+      "resourceVersion": "1981",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsNonRoot"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": [
+      "NET_BIND_SERVICE"
+    ],
+    "requiredDropCapabilities": [
+      "ALL"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "privileged",
+      "uid": "c16118b4-67f6-42b5-ae14-f37c2ec344d4",
+      "resourceVersion": "357",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": true,
+    "allowHostNetwork": true,
+    "allowHostPID": true,
+    "allowHostIPC": true,
+    "allowHostDirVolumePlugin": true,
+    "volumes": [
+      "*"
+    ],
+    "runAsUser": {
+      "type": "RunAsAny"
+    },
+    "seLinuxContext": {
+      "type": "RunAsAny"
+    },
+    "fsGroup": {
+      "type": "RunAsAny"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [
+      "system:admin",
+      "system:serviceaccount:openshift-infra:build-controller"
+    ],
+    "groups": [
+      "system:cluster-admins",
+      "system:nodes",
+      "system:masters"
+    ],
+    "allowedCapabilities": [
+      "*"
+    ],
+    "requiredDropCapabilities": null
+  },
+  {
+    "metadata": {
+      "name": "restricted",
+      "uid": "b0c1b8fe-e912-46aa-a2c6-951fe6f3b489",
+      "resourceVersion": "361",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsRange"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": null,
+    "requiredDropCapabilities": [
+      "KILL",
+      "MKNOD",
+      "SETUID",
+      "SETGID"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "restricted-v2",
+      "uid": "f6695e00-74ab-4e12-86fe-8ee56edb495a",
+      "resourceVersion": "2047",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsRange"
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "type": "RunAsAny"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": [
+      "NET_BIND_SERVICE"
+    ],
+    "requiredDropCapabilities": [
+      "ALL"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "restricted-v3",
+      "uid": "99404943-33f3-42bf-9b09-7d1d0c093c79",
+      "resourceVersion": "2071",
+      "generation": 1
+    },
+    "allowPrivilegedContainer": false,
+    "allowHostNetwork": false,
+    "allowHostPID": false,
+    "allowHostIPC": false,
+    "allowHostDirVolumePlugin": false,
+    "volumes": [
+      "configMap",
+      "csi",
+      "downwardAPI",
+      "emptyDir",
+      "ephemeral",
+      "image",
+      "persistentVolumeClaim",
+      "projected",
+      "secret"
+    ],
+    "runAsUser": {
+      "type": "MustRunAsRange",
+      "uidRangeMax": 65534,
+      "uidRangeMin": 1000
+    },
+    "seLinuxContext": {
+      "type": "MustRunAs"
+    },
+    "fsGroup": {
+      "ranges": [
+        {
+          "max": 65534,
+          "min": 1000
+        }
+      ],
+      "type": "MustRunAs"
+    },
+    "supplementalGroups": {
+      "ranges": [
+        {
+          "max": 65534,
+          "min": 1000
+        }
+      ],
+      "type": "MustRunAs"
+    },
+    "users": [],
+    "groups": [],
+    "allowedCapabilities": [
+      "NET_BIND_SERVICE"
+    ],
+    "requiredDropCapabilities": [
+      "ALL"
+    ]
+  }
+]

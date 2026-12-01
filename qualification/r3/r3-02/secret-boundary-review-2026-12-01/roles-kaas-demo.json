@@ -1,0 +1,26 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-r3-negative-peer-image-pull",
+      "namespace": "kaas-demo",
+      "uid": "2d7027ba-a1fd-4e78-bdac-82e67855bfd7",
+      "resourceVersion": "1641733"
+    },
+    "rules": [
+      {
+        "apiGroups": [
+          "image.openshift.io"
+        ],
+        "resourceNames": [
+          "kaas-r2-runner-05a3f2d"
+        ],
+        "resources": [
+          "imagestreams/layers"
+        ],
+        "verbs": [
+          "get"
+        ]
+      }
+    ]
+  }
+]

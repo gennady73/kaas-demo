@@ -1,0 +1,12 @@
+{
+  "status": "EXISTING_TRUSTED_CONTROLPLANE_CAPABILITIES_CONFIRMED",
+  "decisions": 11,
+  "all_match_installed_role_binding_inventory": true,
+  "Argo_wildcard_cluster_read_includes_Secrets": true,
+  "UserOperator_Secret_management_TCB": true,
+  "broker_named_TLS_get_does_not_imply_tenant_password_get": true,
+  "Secret_API_reads": 0,
+  "RBAC_changes": 0,
+  "least_privilege_controller_claim": false,
+  "tenant_controller_isolation_claim": false
+}

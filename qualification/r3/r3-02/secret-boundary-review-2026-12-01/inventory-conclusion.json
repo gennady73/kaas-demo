@@ -1,0 +1,23 @@
+{
+  "status": "READ_ONLY_PUBLIC_METADATA_INVENTORY_COMPLETE",
+  "actual_subjects": [
+    {
+      "role": "trusted_operator_client_harness",
+      "namespace": "kaas-demo",
+      "SA_name": "kaas-r2-harness",
+      "SA_UID": "1b71a9ed-4480-4388-9d11-fc6518a53506"
+    },
+    {
+      "role": "evidence_sink_workload",
+      "namespace": "kaas-demo",
+      "SA_name": "kaas-r2-evidence",
+      "SA_UID": "ed7a85d1-9c59-49e2-b0a7-7d4ba59c3a99"
+    }
+  ],
+  "tenant_Kafka_principals_are_not_Kubernetes_SAs": true,
+  "Secret_API_calls": 0,
+  "Secret_contents_saved": false,
+  "workloads_or_tokens_created": 0,
+  "protected21Jobs_unchanged_suspended": true,
+  "next": "Review exact actual subject capabilities, including named-resource grants and workload/SCC escalation; no hostile isolation claim from absence of tenant mapping."
+}

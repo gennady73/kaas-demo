@@ -1,0 +1,14 @@
+[
+  {
+    "role": "trusted_operator_client_harness",
+    "namespace": "kaas-demo",
+    "SA_name": "kaas-r2-harness",
+    "SA_UID": "1b71a9ed-4480-4388-9d11-fc6518a53506"
+  },
+  {
+    "role": "evidence_sink_workload",
+    "namespace": "kaas-demo",
+    "SA_name": "kaas-r2-evidence",
+    "SA_UID": "ed7a85d1-9c59-49e2-b0a7-7d4ba59c3a99"
+  }
+]

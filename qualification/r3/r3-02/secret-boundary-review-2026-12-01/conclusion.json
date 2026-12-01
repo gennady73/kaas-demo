@@ -1,0 +1,41 @@
+{
+  "status": "READ_ONLY_SECRET_BOUNDARY_REVIEW_COMPLETE_SCOPED_AUTHORITY_PASS",
+  "source_commit": "f5fe242bf24aa27322add7c1b04d91067cf752b8",
+  "actual_subjects": [
+    {
+      "role": "trusted_operator_client_harness",
+      "namespace": "kaas-demo",
+      "SA_name": "kaas-r2-harness",
+      "SA_UID": "1b71a9ed-4480-4388-9d11-fc6518a53506"
+    },
+    {
+      "role": "evidence_sink_workload",
+      "namespace": "kaas-demo",
+      "SA_name": "kaas-r2-evidence",
+      "SA_UID": "ed7a85d1-9c59-49e2-b0a7-7d4ba59c3a99"
+    }
+  ],
+  "workload_subject_permission_reviews": 198,
+  "sensitive_expected_denials": 194,
+  "nonsecret_positive_controls": 4,
+  "trusted_controlplane_reviews": 11,
+  "unexpected_decisions": 0,
+  "Secret_API_calls": 0,
+  "credential_values_read": 0,
+  "tokens_minted": 0,
+  "workload_or_hostile_objects_created": 0,
+  "server_side_dryrun_or_exec_or_log_reads": 0,
+  "Kubernetes_resource_mutations": 0,
+  "Kafka_protocol_requests": 0,
+  "topic_value_bytes": 0,
+  "all_twenty_one_named_Jobs_suspended_active0": true,
+  "all_four_R2_client_Jobs_unchanged_suspended": true,
+  "protected_twenty_one_UID_RV_unchanged": true,
+  "existing_namespace_RoleBinding_and_Role_RV_rules_unchanged": true,
+  "deletion_policy_changed": false,
+  "broader_SECRET_tenant_workload_isolation_pass": false,
+  "broader_SECRET_claim": "NOT_CLAIMED_FOR_EXISTING_TRUSTED_OWNER_SCOPE_REMAINS_OPEN_FOR_HOSTILE_TENANT_REQUIREMENT",
+  "current_owner_run_contract_changed": false,
+  "new_user_input_needed_for_this_review": false,
+  "next_case_enabled": false
+}

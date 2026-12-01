@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "url": "https://v1-34.docs.kubernetes.io/docs/concepts/security/rbac-good-practices/",
+      "version": "Kubernetes1.34",
+      "checked_date": "2026-12-01",
+      "applies_to": "Observed Kubernetesv1.34.9",
+      "claim": "Workload creation can confer same-namespace mounted-resource/SA access; API Secret deny and token automount are distinct from mount/Pod authority."
+    },
+    {
+      "url": "https://v1-34.docs.kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/",
+      "version": "Kubernetes1.34",
+      "checked_date": "2026-12-01",
+      "claim": "Service-account canonical username/groups used in exact impersonated policy review; no token issuance/TokenReview executed."
+    },
+    {
+      "url": "https://v1-34.docs.kubernetes.io/docs/reference/access-authn-authz/authorization/",
+      "version": "Kubernetes1.34",
+      "checked_date": "2026-12-01",
+      "claim": "auth can-i/access review evaluates authorization; no forbidden resource operation is required or proves all admission paths."
+    },
+    {
+      "url": "https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html-single/authentication_and_authorization/index",
+      "version": "OpenShift4.21",
+      "checked_date": "2026-12-01",
+      "claim": "SCC controls privileges and volume types; inspect actual restricted-v2 configuration rather than infer per-Secret ownership isolation."
+    }
+  ],
+  "cluster_API_version_reference": "API-version.json",
+  "local_versioned_contracts": {
+    "qualification/r3/r3-01/service-contract.json": "cbc962b19d359b4e65415fae4aee1f8d331df778406b9f18f46e47821c732068",
+    "qualification/r3/r3-01/mount-contract-reconciliation.md": "38776016e7d76b2cfeac7856343dcc5fcc30d9873a8dc8cb27699ea532522b4c",
+    "environments/sandbox-tenants/a/resources.yaml": "bdc9f7a3b69ec182acb8933aa4f2fddc94fd95c0c7f035c0a9ee75c69ebd9923",
+    "environments/sandbox-tenants/b/resources.yaml": "abf4d52179899de35fd71ee11918365e198c5a6c327c961446b2ed7cbfb9b7e5"
+  },
+  "implementation_baseline": "f5fe242bf24aa27322add7c1b04d91067cf752b8",
+  "independent_reviewer": false
+}

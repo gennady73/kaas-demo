@@ -1,0 +1,525 @@
+[
+  {
+    "metadata": {
+      "name": "amqstreams.v3.2.1-10-6L4DgJNb9e5loyZcJhNARsHj43yn6jKgnWz7vN",
+      "uid": "16c4035a-9290-4b30-a168-eb2cfba7c793",
+      "resourceVersion": "290699"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "amqstreams.v3.2.1-10-6L4DgJNb9e5loyZcJhNARsHj43yn6jKgnWz7vN"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "strimzi-cluster-operator",
+        "namespace": "kafka-operator"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "basic-users",
+      "uid": "2a012cb1-41d5-4d9a-802d-2dd553596cf5",
+      "resourceVersion": "9660"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "basic-user"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "cluster-status-binding",
+      "uid": "932b8b59-f75a-4654-9d57-19bada1349f8",
+      "resourceVersion": "9664"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cluster-status"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "console-extensions-reader",
+      "uid": "7055542b-9370-4791-a8e6-4b85c0d16e03",
+      "resourceVersion": "2241"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "console-extensions-reader"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "gitops-service-cluster",
+      "uid": "f603732f-8ed1-465e-9ae5-2c3bcfe407f0",
+      "resourceVersion": "184553"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "gitops-service-cluster"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "gitops-service-cluster",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "helm-chartrepos-view",
+      "uid": "47d9dd42-7e54-4f5e-bb36-eb48454e18aa",
+      "resourceVersion": "2324"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "helm-chartrepos-viewer"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "keycloak-sso-user:admin:cluster-admin",
+      "uid": "c63b67b4-5a54-4596-980e-07b3da36588a",
+      "resourceVersion": "38173"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cluster-admin"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "User",
+        "name": "admin"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-openshift-gitops-argocd-application-controller",
+      "uid": "f8db88ab-3470-46f8-ba1a-07179440a909",
+      "resourceVersion": "184812"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "openshift-gitops-openshift-gitops-argocd-application-controller"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-application-controller",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-openshift-gitops-argocd-applicationset-controller",
+      "uid": "d0f9deaf-e1a8-41e1-8ffd-67f5819de836",
+      "resourceVersion": "185088"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "openshift-gitops-openshift-gitops-argocd-applicationset-controller"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-applicationset-controller",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-openshift-gitops-argocd-server",
+      "uid": "f6426c56-5f52-47d3-a8a8-c0d14b23734f",
+      "resourceVersion": "184818"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "openshift-gitops-openshift-gitops-argocd-server"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-server",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "self-access-reviewers",
+      "uid": "b335192e-cb67-4dda-987d-5926a1af26a3",
+      "resourceVersion": "9661"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "self-access-reviewer"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "self-provisioners",
+      "uid": "25f2eb57-95bb-4841-a527-aa33ccab507a",
+      "resourceVersion": "9662"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "self-provisioner"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated:oauth"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:basic-user",
+      "uid": "fd4d99db-aecf-478c-9260-9a78ccbf5086",
+      "resourceVersion": "156"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:basic-user"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:build-strategy-docker-binding",
+      "uid": "66e3935e-dce9-44eb-a4b1-98e178f505e3",
+      "resourceVersion": "9669"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:build-strategy-docker"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:build-strategy-jenkinspipeline-binding",
+      "uid": "63271180-8c8e-4219-9103-315d295b0fd0",
+      "resourceVersion": "9671"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:build-strategy-jenkinspipeline"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:build-strategy-source-binding",
+      "uid": "8dd813ae-c19c-4792-9a61-6db23e14ffa7",
+      "resourceVersion": "9670"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:build-strategy-source"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:discovery",
+      "uid": "5ffceb32-1e1c-4f7b-8063-cc7c8234fa91",
+      "resourceVersion": "155"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:discovery"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:oauth-token-deleters",
+      "uid": "981f218d-a99f-4ac6-8163-033ad176811b",
+      "resourceVersion": "9663"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:oauth-token-deleter"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:openshift:discovery",
+      "uid": "22d51054-4a2e-451d-8d6b-8c4ea7b95adf",
+      "resourceVersion": "9668"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:openshift:discovery"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:openshift:public-info-viewer",
+      "uid": "05bcee95-d8d0-45ef-82de-f00a8b867272",
+      "resourceVersion": "158"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:openshift:public-info-viewer"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      },
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:unauthenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:openshift:scc:restricted-v2",
+      "uid": "3d10b035-119c-4343-bffd-ad5c16b479df",
+      "resourceVersion": "1749"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:openshift:scc:restricted-v2"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:openshift:scc:restricted-v3",
+      "uid": "493d5187-509a-4781-b9c1-37e62117f1d8",
+      "resourceVersion": "1778"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:openshift:scc:restricted-v3"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:openshift:useroauthaccesstoken-manager",
+      "uid": "da89a210-d57e-410c-8bdc-d583e0a4d6c5",
+      "resourceVersion": "7088"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:openshift:useroauthaccesstoken-manager"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated:oauth"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:public-info-viewer",
+      "uid": "a0754ef2-c4dc-4cd5-bf96-ff3e007ebf43",
+      "resourceVersion": "157"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:public-info-viewer"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      },
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:unauthenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:scope-impersonation",
+      "uid": "ee3f652e-a9d5-4395-a1e2-4e0313ad2f8f",
+      "resourceVersion": "9673"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:scope-impersonation"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:service-account-issuer-discovery",
+      "uid": "eb1995ab-f35a-4a25-af02-523f894c8b0c",
+      "resourceVersion": "165"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:service-account-issuer-discovery"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:serviceaccounts"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:webhooks",
+      "uid": "a6da162b-df67-4ded-a404-32f2989130ae",
+      "resourceVersion": "9667"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:webhook"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:authenticated"
+      }
+    ]
+  }
+]

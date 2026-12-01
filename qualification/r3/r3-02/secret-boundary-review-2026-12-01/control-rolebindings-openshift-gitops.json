@@ -1,0 +1,202 @@
+[
+  {
+    "metadata": {
+      "name": "openshift-gitops-applicationset-controller",
+      "namespace": "openshift-gitops",
+      "uid": "74433294-26f3-40a4-9b81-121697bdbe76",
+      "resourceVersion": "185075"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "openshift-gitops-applicationset-controller"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-applicationset-controller",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-argocd-application-controller",
+      "namespace": "openshift-gitops",
+      "uid": "f56d67d9-8746-477b-adf6-f59567a48078",
+      "resourceVersion": "184657"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "openshift-gitops-argocd-application-controller"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-application-controller",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-argocd-dex-server",
+      "namespace": "openshift-gitops",
+      "uid": "db64d562-fdda-422c-9ac2-13a5c4132e03",
+      "resourceVersion": "184600"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "openshift-gitops-argocd-dex-server"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-dex-server",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-argocd-redis",
+      "namespace": "openshift-gitops",
+      "uid": "71d35a12-55c6-4a08-89ab-fc78fd1f43c3",
+      "resourceVersion": "184788"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "openshift-gitops-argocd-redis"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-redis",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-argocd-redis-ha",
+      "namespace": "openshift-gitops",
+      "uid": "f98b7f43-e4f2-42eb-97e9-2168d7111a75",
+      "resourceVersion": "184738"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "openshift-gitops-argocd-redis-ha"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-redis-ha",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-argocd-server",
+      "namespace": "openshift-gitops",
+      "uid": "2343fde6-2b9b-4995-bdc5-b91cadbec48f",
+      "resourceVersion": "184702"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "openshift-gitops-argocd-server"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-server",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-prometheus-k8s-read-binding",
+      "namespace": "openshift-gitops",
+      "uid": "00b1551b-9853-4abb-a1e3-c3a307cadff4",
+      "resourceVersion": "184554"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "openshift-gitops-read"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "prometheus-k8s",
+        "namespace": "openshift-monitoring"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:deployers",
+      "namespace": "openshift-gitops",
+      "uid": "4cb4a2b2-a4d3-48d0-b7b1-2c681de3c9f7",
+      "resourceVersion": "184450"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:deployer"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "deployer",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:image-builders",
+      "namespace": "openshift-gitops",
+      "uid": "663efdca-b592-4591-aff8-944b01ab8282",
+      "resourceVersion": "184451"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:image-builder"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "builder",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:image-pullers",
+      "namespace": "openshift-gitops",
+      "uid": "697021a4-0def-4357-9c2a-fa4ae8d7a7d9",
+      "resourceVersion": "184452"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:image-puller"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:serviceaccounts:openshift-gitops"
+      }
+    ]
+  }
+]

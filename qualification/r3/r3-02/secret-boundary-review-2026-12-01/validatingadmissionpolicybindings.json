@@ -1,0 +1,199 @@
+[
+  {
+    "metadata": {
+      "name": "custom-machine-config-pool-selector-binding",
+      "uid": "d102edc8-646a-4d04-bbd5-122d128f8b0b",
+      "resourceVersion": "8029",
+      "generation": 1
+    },
+    "spec": {
+      "policyName": "custom-machine-config-pool-selector",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "default-network-annotation-binding",
+      "uid": "9ccc4c4a-f068-4fab-aab9-1c159326d53d",
+      "resourceVersion": "3507",
+      "generation": 1
+    },
+    "spec": {
+      "matchResources": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "UPDATE"
+            ],
+            "resources": [
+              "pods"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "policyName": "default-network-annotation",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "machine-configuration-guards-binding",
+      "uid": "b6101be3-deb2-45fd-af46-15fe29954f75",
+      "resourceVersion": "8006",
+      "generation": 1
+    },
+    "spec": {
+      "policyName": "machine-configuration-guards",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "managed-bootimages-platform-check-binding",
+      "uid": "3541b970-b583-4b87-bce6-6b676e3a3cd2",
+      "resourceVersion": "8017",
+      "generation": 1
+    },
+    "spec": {
+      "paramRef": {
+        "name": "cluster",
+        "parameterNotFoundAction": "Deny"
+      },
+      "policyName": "managed-bootimages-platform-check",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "mcn-guards-binding",
+      "uid": "8bc696ce-cfc8-4ccb-9767-591c4442ba90",
+      "resourceVersion": "5555",
+      "generation": 1
+    },
+    "spec": {
+      "policyName": "mcn-guards",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "openshift-ingress-operator-gatewayapi-crd-admission",
+      "uid": "29cd84bc-4b8b-488c-9ec9-66db3521176d",
+      "resourceVersion": "2073",
+      "generation": 1
+    },
+    "spec": {
+      "policyName": "openshift-ingress-operator-gatewayapi-crd-admission",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "openshift-storage-policy-validation-binding",
+      "uid": "5bb04a97-738c-4163-9f12-d5a8a6316099",
+      "resourceVersion": "11271",
+      "generation": 1
+    },
+    "spec": {
+      "matchResources": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "namespaces"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "policyName": "openshift-storage-policy-validation",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "servicecidrs-binding",
+      "uid": "8196365b-ac12-4c08-838d-5451e6d9f784",
+      "resourceVersion": "3798",
+      "generation": 1
+    },
+    "spec": {
+      "policyName": "servicecidrs.openshift.io",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "user-defined-networks-namespace-label-binding",
+      "uid": "25fa0a05-9dba-4099-a10f-52c539831eba",
+      "resourceVersion": "3609",
+      "generation": 1
+    },
+    "spec": {
+      "matchResources": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "UPDATE"
+            ],
+            "resources": [
+              "namespaces"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "policyName": "user-defined-networks-namespace-label",
+      "validationActions": [
+        "Deny"
+      ]
+    }
+  }
+]

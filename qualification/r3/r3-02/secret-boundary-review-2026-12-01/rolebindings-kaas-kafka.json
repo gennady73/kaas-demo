@@ -1,0 +1,182 @@
+[
+  {
+    "metadata": {
+      "name": "amqstreams.v3.2.1-10-str-8ayC58VkXRU9FdLsdNqY0kg7VDuRXkmkVP7ywF",
+      "namespace": "kaas-kafka",
+      "uid": "3d99a521-f566-4daa-823f-59515389bd59",
+      "resourceVersion": "290648"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "amqstreams.v3.2.1-10-str-8ayC58VkXRU9FdLsdNqY0kg7VDuRXkmkVP7ywF"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "strimzi-cluster-operator",
+        "namespace": "kafka-operator"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-entity-topic-operator-role",
+      "namespace": "kaas-kafka",
+      "uid": "c1fbb360-24b3-4c41-a630-d4b4835b5f5b",
+      "resourceVersion": "422554"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "kaas-dev-entity-operator"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "kaas-dev-entity-operator",
+        "namespace": "kaas-kafka"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-entity-user-operator-role",
+      "namespace": "kaas-kafka",
+      "uid": "ed10141d-6bc7-4cec-a218-07b9e43981e5",
+      "resourceVersion": "422556"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "kaas-dev-entity-operator"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "kaas-dev-entity-operator",
+        "namespace": "kaas-kafka"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-kafka-role",
+      "namespace": "kaas-kafka",
+      "uid": "1e692cf3-744b-4d1b-93e5-f3984d3cdbdc",
+      "resourceVersion": "422057"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "kaas-dev-kafka"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "kaas-dev-kafka",
+        "namespace": "kaas-kafka"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-kafka-gitops",
+      "namespace": "kaas-kafka",
+      "uid": "1df58874-71c1-4fb8-a287-1eeb84c9b057",
+      "resourceVersion": "421491"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "kaas-kafka-gitops"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-application-controller",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-broker-monitor-writer",
+      "namespace": "kaas-kafka",
+      "uid": "d6657318-de13-4e54-8450-27fd01e0b7ab",
+      "resourceVersion": "1239670"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "kaas-r3-broker-monitor-writer"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "openshift-gitops-argocd-application-controller",
+        "namespace": "openshift-gitops"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:deployers",
+      "namespace": "kaas-kafka",
+      "uid": "ffa53f25-4369-4b52-8d74-a81592c69e1a",
+      "resourceVersion": "285194"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:deployer"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "deployer",
+        "namespace": "kaas-kafka"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:image-builders",
+      "namespace": "kaas-kafka",
+      "uid": "9c19f747-8bb6-4dac-830e-a98c74b1c779",
+      "resourceVersion": "285193"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:image-builder"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "builder",
+        "namespace": "kaas-kafka"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "system:image-pullers",
+      "namespace": "kaas-kafka",
+      "uid": "84c2b872-7f8a-41bc-b436-9adfa9ba908a",
+      "resourceVersion": "285192"
+    },
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "system:image-puller"
+    },
+    "subjects": [
+      {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Group",
+        "name": "system:serviceaccounts:kaas-kafka"
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_HARNESS_AND_SINK_POLICY_REVIEW_PASS_SCOPED",
+  "authorization_reviews": 198,
+  "sensitive_denials": 194,
+  "nonsecret_positive_controls": 4,
+  "all_expected_decisions": true,
+  "actual_subjects": [
+    {
+      "role": "trusted_operator_client_harness",
+      "namespace": "kaas-demo",
+      "SA_name": "kaas-r2-harness",
+      "SA_UID": "1b71a9ed-4480-4388-9d11-fc6518a53506"
+    },
+    {
+      "role": "evidence_sink_workload",
+      "namespace": "kaas-demo",
+      "SA_name": "kaas-r2-evidence",
+      "SA_UID": "ed7a85d1-9c59-49e2-b0a7-7d4ba59c3a99"
+    }
+  ],
+  "Secret_API_calls": 0,
+  "credential_or_token_reads": 0,
+  "tokens_issued": 0,
+  "workloads_started": 0,
+  "resource_changes": 0,
+  "Kafka_topic_data_bytes": 0,
+  "not_runtime_admission_or_stolen_credential_proof": true,
+  "broader_tenant_SECRET_claim": "NOT_QUALIFIED_NO_SELECTED_TENANT_KUBERNETES_PRINCIPAL"
+}

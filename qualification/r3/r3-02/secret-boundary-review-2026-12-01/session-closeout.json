@@ -1,0 +1,12 @@
+{
+  "status": "READ_ONLY_REVIEW_COMPLETE",
+  "all21namedJobs_suspended_active0": true,
+  "all21UID_RV_unchanged": true,
+  "four_client_Job_mutations": 0,
+  "explicit_deletes": 0,
+  "Secret_API_calls": 0,
+  "Kafka_topic_data_bytes": 0,
+  "workloads_created": 0,
+  "external_notifications": false,
+  "next_case_enabled": false
+}

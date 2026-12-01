@@ -1,0 +1,12 @@
+{
+  "status": "CHECKED_AUTHORITY_DENIED_WITH_POSITIVE_CONTROLS",
+  "subject": "system:serviceaccount:kaas-demo:kaas-r2-evidence",
+  "checked_decisions": 99,
+  "mount_reference_names": [
+    "kaas-r2-evidence-owner",
+    "kaas-r2-evidence-writer",
+    "kaas-r2-sink-tls"
+  ],
+  "runtime_credential_content_or_mount_access_tested": false,
+  "tenant_principal": false
+}

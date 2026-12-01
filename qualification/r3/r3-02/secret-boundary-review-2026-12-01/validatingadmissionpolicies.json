@@ -1,0 +1,420 @@
+[
+  {
+    "metadata": {
+      "name": "custom-machine-config-pool-selector",
+      "uid": "4bd44af3-43e8-4a36-af09-d061f6ce2d23",
+      "resourceVersion": "7995",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              "machineconfiguration.openshift.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "machineconfigpools"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "( has(object.spec.machineConfigSelector.matchLabels) && ( (object.spec.machineConfigSelector.matchLabels[\"machineconfiguration.openshift.io/role\"] == \"master\") || (object.spec.machineConfigSelector.matchLabels[\"machineconfiguration.openshift.io/role\"] == \"worker\") || (object.spec.machineConfigSelector.matchLabels[\"machineconfiguration.openshift.io/role\"] == \"arbiter\") ) ) || ( has(object.spec.machineConfigSelector.matchExpressions) && ( (object.spec.machineConfigSelector.matchExpressions.exists( e, e.key == \"machineconfiguration.openshift.io/role\" && e.operator == \"In\" && \"worker\" in e.values) ) || (object.spec.machineConfigSelector.matchExpressions.exists( e, e.key == \"machineconfiguration.openshift.io/role\" && e.operator == \"NotIn\" && !(\"worker\" in e.values)) ) ) )",
+          "message": "All custom MachineConfigPools must inherit from the worker pool and must have a machineConfigSelector that matches for a 'machineconfiguration.openshift.io/role: worker' label"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "default-network-annotation",
+      "uid": "cafe1ae6-f894-4b62-ae24-54a4ae0175c7",
+      "resourceVersion": "4521",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "UPDATE"
+            ],
+            "resources": [
+              "pods"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "!has(object.metadata.annotations) || !has(oldObject.metadata.annotations) || (('v1.multus-cni.io/default-network' in oldObject.metadata.annotations) ? ('v1.multus-cni.io/default-network' in object.metadata.annotations) && oldObject.metadata.annotations['v1.multus-cni.io/default-network'] == object.metadata.annotations['v1.multus-cni.io/default-network'] : !('v1.multus-cni.io/default-network' in object.metadata.annotations))\n",
+          "message": "The 'v1.multus-cni.io/default-network' annotation cannot be changed after the pod was created"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "machine-configuration-guards",
+      "uid": "55f41f17-5625-4248-bb46-c4be132714a6",
+      "resourceVersion": "7994",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              "operator.openshift.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "machineconfigurations"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "object.metadata.name=='cluster'",
+          "message": "Only a single object of MachineConfiguration is allowed and it must be named cluster."
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "managed-bootimages-platform-check",
+      "uid": "1b91ea0f-7e20-4fff-b2f0-eccfa12f191d",
+      "resourceVersion": "7997",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              "operator.openshift.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "machineconfigurations"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "paramKind": {
+        "apiVersion": "config.openshift.io/v1",
+        "kind": "Infrastructure"
+      },
+      "validations": [
+        {
+          "expression": "!has(object.spec.managedBootImages) || (has(object.spec.managedBootImages) && params.status.platformStatus.type in ['GCP','AWS','VSphere','Azure'])",
+          "message": "This feature is only supported on these platforms: GCP, AWS, VSphere, Azure"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "mcn-guards",
+      "uid": "9e8f4732-53ca-494d-945d-e7a97b4c644d",
+      "resourceVersion": "5537",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConditions": [
+        {
+          "expression": "request.userInfo.username == 'system:serviceaccount:openshift-machine-config-operator:machine-config-daemon'",
+          "name": "check-only-machine-config-daemon-requests"
+        }
+      ],
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              "machineconfiguration.openshift.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "machineconfignodes/status",
+              "machineconfignodes"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "has(request.userInfo.extra) && ('authentication.kubernetes.io/node-name' in request.userInfo.extra)",
+          "message": "this user must have a \"authentication.kubernetes.io/node-name\" claim"
+        },
+        {
+          "expression": "object.metadata.name == request.userInfo.extra[\"authentication.kubernetes.io/node-name\"][0]",
+          "messageExpression": "'updates to MCN ' + string(object.metadata.name) + ' can only be done from the MCN\\'s owner node'"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "openshift-ingress-operator-gatewayapi-crd-admission",
+      "uid": "3ae239ab-1c7e-4bab-b221-e3b8c6074ecb",
+      "resourceVersion": "2097",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConditions": [
+        {
+          "expression": "(request.operation == 'DELETE' ? oldObject : object).spec.group == 'gateway.networking.k8s.io'",
+          "name": "check-only-gateway-api-crds"
+        }
+      ],
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              "apiextensions.k8s.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE",
+              "DELETE"
+            ],
+            "resources": [
+              "customresourcedefinitions"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "has(request.userInfo.username) && (request.userInfo.username == 'system:serviceaccount:openshift-ingress-operator:ingress-operator')",
+          "message": "Gateway API Custom Resource Definitions are managed by the Ingress Operator and may not be modified",
+          "reason": "Forbidden"
+        },
+        {
+          "expression": "has(request.userInfo.extra) && ('authentication.kubernetes.io/node-name' in request.userInfo.extra) && ('authentication.kubernetes.io/pod-name' in request.userInfo.extra)",
+          "message": "this user must have both \"authentication.kubernetes.io/node-name\" and \"authentication.kubernetes.io/pod-name\" claims",
+          "reason": "Forbidden"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "openshift-storage-policy-validation",
+      "uid": "bf48757e-3078-456e-a42b-9b92cf28cdf1",
+      "resourceVersion": "11273",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "namespaces"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "variables.hasFsGroupPolicyLabel ? variables.fsGroupPolicy in variables.validFsGroupPolicies : true\n",
+          "messageExpression": "\"Invalid value '\" + variables.fsGroupPolicy + \"' for label storage.openshift.io/fsgroup-change-policy. Valid values are: \" +\nvariables.validFsGroupPolicies.join(\", \")\n",
+          "reason": "Invalid"
+        },
+        {
+          "expression": "variables.hasSeLinuxPolicyLabel ? variables.seLinuxPolicy in variables.validSeLinuxPolicies : true\n",
+          "messageExpression": "\"Invalid value '\" + variables.seLinuxPolicy + \"' for label storage.openshift.io/selinux-change-policy. Valid values are: \" +\nvariables.validSeLinuxPolicies.join(\", \")\n",
+          "reason": "Invalid"
+        }
+      ],
+      "variables": [
+        {
+          "expression": "has(object.metadata.labels) && \"storage.openshift.io/fsgroup-change-policy\" in object.metadata.labels\n",
+          "name": "hasFsGroupPolicyLabel"
+        },
+        {
+          "expression": "variables.hasFsGroupPolicyLabel ?\nobject.metadata.labels[\"storage.openshift.io/fsgroup-change-policy\"] : \"\"\n",
+          "name": "fsGroupPolicy"
+        },
+        {
+          "expression": "has(object.metadata.labels) && \"storage.openshift.io/selinux-change-policy\" in object.metadata.labels\n",
+          "name": "hasSeLinuxPolicyLabel"
+        },
+        {
+          "expression": "variables.hasSeLinuxPolicyLabel ?\nobject.metadata.labels[\"storage.openshift.io/selinux-change-policy\"] : \"\"\n",
+          "name": "seLinuxPolicy"
+        },
+        {
+          "expression": "[\"Always\", \"OnRootMismatch\"]",
+          "name": "validFsGroupPolicies"
+        },
+        {
+          "expression": "[\"Recursive\", \"MountOption\"]",
+          "name": "validSeLinuxPolicies"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "servicecidrs.openshift.io",
+      "uid": "abee8d14-de39-4ca1-9710-7d92071cfc63",
+      "resourceVersion": "5778",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              "networking.k8s.io"
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "CREATE",
+              "UPDATE"
+            ],
+            "resources": [
+              "servicecidrs"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "request.userInfo.username == 'system:apiserver' && 'system:masters' in request.userInfo.groups",
+          "message": "changing service CIDRs in a running cluster is not supported"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "user-defined-networks-namespace-label",
+      "uid": "d06c6fe5-1f83-48a5-8c04-98e84d317153",
+      "resourceVersion": "4664",
+      "generation": 1
+    },
+    "spec": {
+      "failurePolicy": "Fail",
+      "matchConstraints": {
+        "matchPolicy": "Equivalent",
+        "namespaceSelector": {},
+        "objectSelector": {},
+        "resourceRules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "apiVersions": [
+              "v1"
+            ],
+            "operations": [
+              "UPDATE"
+            ],
+            "resources": [
+              "namespaces"
+            ],
+            "scope": "*"
+          }
+        ]
+      },
+      "validations": [
+        {
+          "expression": "('k8s.ovn.org/primary-user-defined-network' in oldObject.metadata.labels) == ('k8s.ovn.org/primary-user-defined-network' in object.metadata.labels)",
+          "message": "The 'k8s.ovn.org/primary-user-defined-network' label cannot be added/removed after the namespace was created"
+        }
+      ]
+    }
+  }
+]

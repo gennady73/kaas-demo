@@ -1,5 +1,5 @@
 {
-  "revision": "0.41",
+  "revision": "0.42",
   "date": "2026-12-01",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -488,6 +488,26 @@
         "all_four_client_Jobs_unchanged": true,
         "deletion_enabled": false,
         "further_execution_enabled": false
+      },
+      "SECRET_boundary_review": {
+        "status": "READ_ONLY_REVIEW_COMPLETE_ACTUAL_WORKLOAD_AUTHORITY_PASS_BROADER_CLAIM_OPEN",
+        "result": "r3-02/secret-boundary-review-2026-12-01/conclusion.json",
+        "source_commit": "f5fe242bf24aa27322add7c1b04d91067cf752b8",
+        "actual_subjects": [
+          "kaas-demo/kaas-r2-harness",
+          "kaas-demo/kaas-r2-evidence"
+        ],
+        "sensitive_denials": 194,
+        "nonsecret_controls": 4,
+        "trusted_controlplane_decisions": 11,
+        "Secret_API_reads": 0,
+        "workloads_started": 0,
+        "all21namedJobs_unchanged_suspended": true,
+        "broad_SECRET_pass": false,
+        "accepted_owner_contract_changed": false,
+        "broader_claim": "NOT_CLAIMED_FOR_EXISTING_OWNER_RUN_SCOPE_REMAINS_OPEN_FOR_HOSTILE_TENANTS",
+        "new_input_needed_for_this_review": false,
+        "further_execution_enabled": false
       }
     },
     "R3-06": {
@@ -506,7 +526,7 @@
       }
     }
   },
-  "remaining_cases": "Three security/payload/quota area items remain: broader SECRET boundary, payload R3-04, quota R3-05. NET-H v2 scoped PASS, previous inconclusive attempt preserved; all21namedJobs suspended, original18UID/RV unchanged. Broader recovery/continuity/capacity/operationalrelease separate.",
+  "remaining_cases": "SECRET read-only review completed for actual harness/sink: expected API denials and mount/controller/admission trust boundary documented. Broader hostile-tenant SECRET claim remains unqualified/not claimed for accepted owner scope; not cancelled. Payload R3-04 and quota R3-05 require topic-data scope. Recovery/continuity/capacity/operationalrelease separate.",
   "note": "Later completed-run overlays supersede historical OPEN labels only for their exact scope/source/evidence; disabled source packages do not arm any next case.",
   "coordination_sync": {
     "date": "2026-11-26",
@@ -540,12 +560,11 @@
   },
   "remaining_review": "../../docs/r3-qualification-status-2026-12-01.md",
   "current_environment_access": {
-    "status": "NET_H_V2_TLS_ADMIN_SESSION_CLOSED",
-    "reference": "r3-02/net-h-v2-run-2026-12-01/session-closeout.json",
-    "sink_health": "READY_BINDING_SPEC_GENERATION_UNCHANGED",
-    "current_Job_health": "ALL21NAMED_SUSPENDED_ACTIVE0_ORIGINAL18UNCHANGED",
-    "Kafka_health": "NOT_REFRESHED_BY_SINK_ONLY_CASE",
-    "memory_only_session": "CLOSED"
+    "status": "TLS_ADMIN_READ_ONLY_SECRET_REVIEW_SESSION_CLOSED",
+    "reference": "r3-02/secret-boundary-review-2026-12-01/session-closeout.json",
+    "current_Job_health": "ALL21NAMED_SUSPENDED_ACTIVE0_UID_RV_UNCHANGED",
+    "memory_only_session": "CLOSED",
+    "Kafka_health": "NOT_REFRESHED_BY_SECRET_AUTHORITY_REVIEW"
   },
   "offline_closure_review": "offline-closure-2026-11-30/closure-plan.md",
   "unattended_closeout": "offline-closure-2026-11-30/closeout.json",
