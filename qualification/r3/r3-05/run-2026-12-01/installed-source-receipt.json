@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "name": "kaas-r305-run-20261201a",
+    "namespace": "kaas-demo",
+    "uid": "8e94047a-56e1-4d70-be41-a74d5639c308",
+    "resourceVersion": "1890030"
+  },
+  "data_sha256": {
+    "Topology.java": "b68727a02ddd1eafbc28532189afcd323d9124116d90831acdf090506ff42fb6",
+    "core.mjs": "b3af402e094eafb6b1802dd0d565be65bbc39cad58412b1303637b6dd9441dba",
+    "launcher.py": "ad82dedc0ab8205c7e4bb78908e4607dc92a70e775f7cb3db46a89dabdf92893",
+    "log4j2.properties": "da852de93f47c369d4ab4481276a6b417be7b1459c097d3d77ae57956e78fe25",
+    "plan.json": "06ec4a332b863d84dd5e01270a54048fc065f502e65b9b373d8c06702e4d1d26",
+    "quota.js": "5ece45d904888f63c7ff1bbb34e22ec2ed30a29027c3f814c7da11b0c687894d",
+    "runtime.json": "6e9b864c11e959240d4de907b680325bd2333a266d8f20bf2b8f24ca43d0e433",
+    "sources.json": "e4b6016c1c28ea8b00a7d4142ef5b64c3f862dc45b44c6679c2e004aa23bd612"
+  },
+  "source_exactly_matches_approved_bounded_input": true
+}

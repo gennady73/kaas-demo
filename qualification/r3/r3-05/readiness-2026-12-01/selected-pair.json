@@ -1,0 +1,32 @@
+{
+  "A": {
+    "topic": "kaas-sbx-a-events",
+    "partition": 0,
+    "leader": 0,
+    "replicas": [
+      0,
+      1
+    ],
+    "ISR": [
+      0,
+      1
+    ],
+    "UTC": "2026-12-01T20:57:20.333562161Z"
+  },
+  "B": {
+    "topic": "kaas-sbx-b-events",
+    "partition": 0,
+    "leader": 0,
+    "replicas": [
+      0,
+      1
+    ],
+    "ISR": [
+      0,
+      1
+    ],
+    "UTC": "2026-12-01T20:57:20.722189163Z"
+  },
+  "shared_broker": 0,
+  "reassignment": false
+}

@@ -1,0 +1,15 @@
+TAP version 13
+# Subtest: /home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-quota/test-core.mjs
+ok 1 - /home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-quota/test-core.mjs
+  ---
+  duration_ms: 194.338098
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 204.329538

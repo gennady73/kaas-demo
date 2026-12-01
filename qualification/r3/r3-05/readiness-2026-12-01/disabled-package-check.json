@@ -1,0 +1,10 @@
+{
+  "status": "DISABLED_SOURCE_AND_3993000_BYTE_BUDGET_MATCHED",
+  "canonical_suspended": true,
+  "new_PVCs": 0,
+  "framework_scenarios": 5,
+  "principal_producer_quota": 65536,
+  "principal_consumer_quota": 262144,
+  "protocol": "SASL_SSL/SCRAM unchanged",
+  "not_live_evidence": true
+}

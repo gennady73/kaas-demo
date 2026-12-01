@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "checked_files": 79,
+  "credential_patterns_found": 0,
+  "scope": "Token/bearer/private-key/literal-password patterns; source and exported metadata, no secret values intentionally read"
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "r305-plan/v1",
+  "run_id": "r3-payload-q05-20261201a",
+  "topic_A": "kaas-sbx-a-events",
+  "topic_B": "kaas-sbx-b-events",
+  "broker": 0,
+  "baseline_A": 12,
+  "baseline_B": 12,
+  "producer_quota": 65536,
+  "consumer_quota": 262144,
+  "request_percentage": 5,
+  "value_bytes": 1000,
+  "maximum_original_bytes": 4000000,
+  "planned_maximum_original_bytes": 3993000,
+  "maximum_seconds": 300,
+  "application_retries": 0,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "producer_A": {
+    "instances": 2,
+    "principal": "kaas-sbx-a-producer",
+    "maximum_records_each": 1500,
+    "candidate_slots_each": 2949,
+    "offer_start_ms": 65000,
+    "offer_end_ms": 125000,
+    "per_slot_phase_offsets": [
+      0.25,
+      0.75
+    ],
+    "candidate_rate_total_original_Bps": 98300,
+    "late_skip_tolerance_ms": 5
+  },
+  "producer_B": {
+    "principal": "kaas-sbx-b-producer",
+    "maximum_records": 993,
+    "phases": [
+      [
+        "baseline",
+        45000,
+        65000,
+        163
+      ],
+      [
+        "producer",
+        65000,
+        125000,
+        245
+      ],
+      [
+        "recovery",
+        125000,
+        145000,
+        163
+      ],
+      [
+        "consumer",
+        145000,
+        175000,
+        245
+      ],
+      [
+        "post",
+        175000,
+        200000,
+        96
+      ],
+      [
+        "tail",
+        200000,
+        240000,
+        81
+      ]
+    ],
+    "late_skip_tolerance_ms": 5
+  },
+  "consumer_A": {
+    "principal": "kaas-sbx-a-consumer",
+    "subscribe_not_before_ms": 145000,
+    "expected_backlog_upper_bound": 3000,
+    "minimum_inter_receipt_wait_ms": 3
+  },
+  "consumer_B": {
+    "principal": "kaas-sbx-b-consumer",
+    "subscribe_not_before_ms": 30000,
+    "finish_snapshot_not_before_ms": 245000
+  },
+  "criterion": {
+    "kind": "COORDINATOR_SELECTED_BOUNDED_DIAGNOSTIC_USING_EXISTING_PROPOSAL_NOT_PRODUCTION_SLO",
+    "B_errors_or_missing": 0,
+    "minimum_samples_per_compared_phase": 30,
+    "B_E2E_p95_limit": "max(2*baseline_p95,1000ms)",
+    "B_hard_observed_latency_stop_ms": 5000,
+    "all_ACKs_reconciled_before_scope_PASS": true,
+    "no_throttle_sample": "INCONCLUSIVE_NOT_ZERO",
+    "shared_broker_checks": "Before/after metadata and matching SDK broker samples; no continuous leader-churn attestation"
+  },
+  "attribution_limit": "Installed broker exporter has health rules only. SDK throttle is combined broker response throttling and cannot isolate byte quota versus requestPercentage5; no broker rollout/rule change authorized or performed.",
+  "sdk_client_id": "rdkafka default from inspectedlibrdkafka2.14config/source; not wire-captured",
+  "budget_accounting": "Only admitted original value bytes count as ingestion; replay/consumption/protocol/replication separate; skipped candidate slots are not attempted Kafka records"
+}

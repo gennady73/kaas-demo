@@ -1,0 +1,57 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-r305-topology-before-20261201",
+      "namespace": "kaas-demo",
+      "uid": "c1569d40-d267-4581-8b49-9400b64a3b26",
+      "resourceVersion": "1894353",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r305-offset-before-20261201",
+      "namespace": "kaas-demo",
+      "uid": "7ec3eb98-0c30-46d0-a55d-4ceac24c582e",
+      "resourceVersion": "1894359",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r305-quota-20261201a",
+      "namespace": "kaas-demo",
+      "uid": "5ef2ec9c-434a-42b5-9721-d1352e238214",
+      "resourceVersion": "1894376",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r305-metadata-after-20261201",
+      "namespace": "kaas-demo",
+      "uid": "9c1254e3-06b8-4732-a245-1fa77cb654d1",
+      "resourceVersion": "1894385",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r305-metadata-after-v2-20261201",
+      "namespace": "kaas-demo",
+      "uid": "b62c42f8-5d6f-45b1-8ae9-040b95bd9565",
+      "resourceVersion": "1894396",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  }
+]

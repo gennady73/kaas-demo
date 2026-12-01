@@ -1,0 +1,9 @@
+j=get('job','kaas-demo',R305_JOB);assert j.get('status',{}).get('active',0)==0 and any(c['type']in ['Complete','Failed']and c['status']=='True'for c in j.get('status',{}).get('conditions',[]))
+# Post-run metadata only: same source as before plus the frozen offset observer.
+base=list(yaml.safe_load_all((O/'topology-before.yaml').read_text()));job=base[1];job['metadata']['name']='kaas-r305-metadata-after-20261201';job['spec']['activeDeadlineSeconds']=100;pod=job['spec']['template']['spec'];c=pod['containers'][0]
+cmdJ=c['command'][6:]
+# Use explicit reviewed JVM command, never a shell or credentials in arguments.
+cmdJ=['java','-Xms32m','-Xmx128m','-XX:MaxMetaspaceSize=128m','-XX:ReservedCodeCacheSize=32m','-XX:ActiveProcessorCount=1','-Dlog4j2.configurationFile=/topology/log4j2.properties','--source','17','--class-path','/opt/kafka/libs/*','/topology/Topology.java']
+code='import subprocess,sys\ncommands='+repr([cmdJ,['/opt/r3/k6','run','--address=127.0.0.1:0','/observer/observe.js']])+'\nfor cmd in commands:\n p=subprocess.run(cmd,capture_output=True,timeout=40);sys.stdout.buffer.write(p.stdout);sys.stdout.flush()\n if p.returncode:sys.exit(2)\n'
+c['command']=['/usr/bin/timeout','--signal=TERM','--kill-after=5s','85s','python3','-c',code];c['volumeMounts'].append({'name':'observer','mountPath':'/observer','readOnly':True});pod['volumes'].append({'name':'observer','configMap':{'name':'kaas-r304-metadata-20261201'}})
+raw=yaml.safe_dump(job,sort_keys=False).encode();(E/'metadata-after.yaml').write_bytes(raw);p=subprocess.run(['/home/gunger/.local/bin/oc','--request-timeout=20s','create','-f','-','-o','name'],input=raw,env=ENV,capture_output=True,pass_fds=(fd,),timeout=30);assert p.returncode==0;R305_POST_JOB=job['metadata']['name'];save('metadata-after-created',{'name':R305_POST_JOB,'output':p.stdout.decode()});print('R305_POST_METADATA_SUBMITTED',flush=True)

@@ -1,0 +1,7 @@
+# R3-05 partial-checkpoint publication — December 1, 2026
+
+This checkpoint publishes the bounded quota/fairness scripts, disabled package, regression tests, sanitized evidence and [result report](r3-05-bounded-result-2026-12-01.md). It is **partial**, not full R3-05 acceptance: 3,983 originals reconcile with zero lag and B p95 12 ms, but the producer-pressure guard was not met and SDK throttling does not isolate byte versus request quotas.
+
+Publication verification is static only: all 65 sealed fingerprints and the exact shared copy match, all five executed source hashes match, and canonical runtime flags remain false. The previous 16 core and eight auditor test results are reused; tests are not rerun. No image is rebuilt, sandbox command executed, live pin changed or workload armed. All original and new client Jobs remain held by the last recorded suspension; this publication makes no fresh live-health claim. Deletion and external notifications remain disabled.
+
+Source/image provenance remains the execution capsule's content-hashed source over base34d5064 and the reused verified image02c732c. Historical capsule local/publication flags describe execution time and are preserved to protect seals. Current publication state is separate in `qualification/r3/progress.json`. Unrelated Gravitino and first-deployment overlays are excluded and preserved locally. The post-push commit/blob verification receipt is stored in the coordinator workspace under `docs/reviews/r3-05-publication-2026-12-01`.

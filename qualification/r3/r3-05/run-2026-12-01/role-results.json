@@ -1,0 +1,112 @@
+[
+  {
+    "schema": "r305-role-result/v1",
+    "role": "A1",
+    "run_id": "r3-payload-q05-20261201a-A1",
+    "status": "ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT",
+    "stage": "complete",
+    "admitted": 1500,
+    "acknowledged": 1500,
+    "received": 0,
+    "committed": 0,
+    "skipped_slots": 1026,
+    "pressure_start_ms": 65009,
+    "pressure_end_ms": 116390,
+    "elapsed_ms": 130187,
+    "close_complete": true,
+    "journal_seal": {
+      "events": 3000,
+      "bytes": 1636233,
+      "sha256": "d1566347ffeb7c15914274d10c4860668b0d10c2967ded9c6a84a0d6b5e523c7"
+    },
+    "release_qualified": false
+  },
+  {
+    "schema": "r305-role-result/v1",
+    "role": "A2",
+    "run_id": "r3-payload-q05-20261201a-A2",
+    "status": "ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT",
+    "stage": "complete",
+    "admitted": 1500,
+    "acknowledged": 1500,
+    "received": 0,
+    "committed": 0,
+    "skipped_slots": 1027,
+    "pressure_start_ms": 65019,
+    "pressure_end_ms": 116420,
+    "elapsed_ms": 130287,
+    "close_complete": true,
+    "journal_seal": {
+      "events": 3000,
+      "bytes": 1636228,
+      "sha256": "19619a87adeabbcf9178ddb78bbe8c5b62fd305f00ca7826138e48c41e1a8e2b"
+    },
+    "release_qualified": false
+  },
+  {
+    "schema": "r305-role-result/v1",
+    "role": "Ac",
+    "run_id": "r3-payload-q05-20261201a-Ac",
+    "status": "ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT",
+    "stage": "complete",
+    "admitted": 0,
+    "acknowledged": 0,
+    "received": 3000,
+    "committed": 3000,
+    "skipped_slots": 0,
+    "pressure_start_ms": 145097,
+    "pressure_end_ms": 184050,
+    "elapsed_ms": 184061,
+    "close_complete": true,
+    "journal_seal": {
+      "events": 6000,
+      "bytes": 3552398,
+      "sha256": "79e5113dc67172e826317ca936b084d61c58f8187e49d5b059d2714c92cf2c57"
+    },
+    "release_qualified": false
+  },
+  {
+    "schema": "r305-role-result/v1",
+    "role": "Bp",
+    "run_id": "r3-payload-q05-20261201a-Bp",
+    "status": "ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT",
+    "stage": "complete",
+    "admitted": 983,
+    "acknowledged": 983,
+    "received": 0,
+    "committed": 0,
+    "skipped_slots": 10,
+    "pressure_start_ms": 45065,
+    "pressure_end_ms": 239765,
+    "elapsed_ms": 239867,
+    "close_complete": true,
+    "journal_seal": {
+      "events": 1966,
+      "bytes": 1071777,
+      "sha256": "d39907c842b2f8e3b01165ed1bc022bef0590e78a283283e6bf31e13aa55e211"
+    },
+    "release_qualified": false
+  },
+  {
+    "schema": "r305-role-result/v1",
+    "role": "Bc",
+    "run_id": "r3-payload-q05-20261201a-Bc",
+    "status": "ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT",
+    "stage": "complete",
+    "admitted": 0,
+    "acknowledged": 0,
+    "received": 983,
+    "committed": 983,
+    "skipped_slots": 0,
+    "pressure_start_ms": 30002,
+    "pressure_end_ms": 239773,
+    "elapsed_ms": 246217,
+    "close_complete": true,
+    "journal_seal": {
+      "events": 1966,
+      "bytes": 1161143,
+      "sha256": "f68103e26a59a16a82511c01aa9ba5a519a8d064c7e7522ef40c739f5d40bd1b"
+    },
+    "release_qualified": false
+  }
+]

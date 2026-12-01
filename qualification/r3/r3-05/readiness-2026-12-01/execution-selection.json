@@ -1,0 +1,28 @@
+{
+  "authority": "User requested bounded sandbox R3-05 tests using correctedconsumerlimits, keepingoriginalfourJobsheld andapprovalbeforedisruptivechanges/budgetincreases",
+  "criterion": "Coordinator selected the existing proposed max(2x own baseline p95,1000ms),zero B errors/missing and30samplefloor as diagnosticcriterion; not separately acceptedproductionSLO",
+  "limits": {
+    "whole_client_seconds": 300,
+    "producer_original_value_bytes": 4000000,
+    "actual_plan_maximum_bytes": 3993000,
+    "A_max_records": 3000,
+    "B_max_records": 993,
+    "value_bytes": 1000,
+    "one_client_Pod": true,
+    "maximum_initial_attempts": 1,
+    "no_automatic_retest": true
+  },
+  "existing_resources": {
+    "image": "kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+    "CPU_limit": "1",
+    "RAM_limit": "1Gi",
+    "evidence_PVC": "kaas-r2-native-evidence",
+    "new_PVC": false,
+    "broker_rollout": false
+  },
+  "metadata_pair": "kaas-sbx-a-events and kaas-sbx-b-events,both leader0/fullISR",
+  "metrics_limit": "SDK combined quota throttle; exporterhashealthrulesonly,typedbyte-vs-requestattributionwillnotbeclaimed",
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "canonical_disabled": true
+}

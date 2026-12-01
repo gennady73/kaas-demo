@@ -1,0 +1,4 @@
+R305_TOPOLOGY {"topic":"kaas-sbx-a-events","partition":0,"leader":0,"replicas":[0, 1],"ISR":[0, 1],"UTC":"2026-12-01T20:57:20.333562161Z"}
+R305_TOPOLOGY {"topic":"kaas-sbx-a-audit","partition":0,"leader":1,"replicas":[1, 2],"ISR":[1, 2],"UTC":"2026-12-01T20:57:20.339312428Z"}
+R305_TOPOLOGY {"topic":"kaas-sbx-b-audit","partition":0,"leader":2,"replicas":[2, 0],"ISR":[0, 2],"UTC":"2026-12-01T20:57:20.721957880Z"}
+R305_TOPOLOGY {"topic":"kaas-sbx-b-events","partition":0,"leader":0,"replicas":[0, 1],"ISR":[0, 1],"UTC":"2026-12-01T20:57:20.722189163Z"}

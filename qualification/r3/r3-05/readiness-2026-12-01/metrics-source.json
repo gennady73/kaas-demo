@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "name": "kaas-dev-r3-jmx-metrics",
+    "namespace": "kaas-kafka",
+    "uid": "a7abfe2d-ece7-42ac-9e0b-66393912813e",
+    "resourceVersion": "1241862"
+  },
+  "key": "metrics.yml",
+  "value": "lowercaseOutputName: true\nrules:\n- pattern: kafka.server<type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|OfflineReplicaCount)><>Value\n  name: kafka_server_replicamanager_$1\n  type: GAUGE\n- pattern: kafka.controller<type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount)><>Value\n  name: kafka_controller_kafkacontroller_$1\n  type: GAUGE\n"
+}

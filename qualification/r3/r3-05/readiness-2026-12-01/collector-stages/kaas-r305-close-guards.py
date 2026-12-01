@@ -1,0 +1,12 @@
+assert jobs()==json.loads((O/'four-Jobs-before.json').read_text())
+names=['kaas-r305-topology-before-20261201','kaas-r305-offset-before-20261201',R305_JOB,'kaas-r305-metadata-after-20261201',R305_POST_JOB];closed=[]
+for name in names:
+ j=get('job','kaas-demo',name);assert j.get('status',{}).get('active',0)==0 and any(c['type']in ['Complete','Failed']and c['status']=='True'for c in j.get('status',{}).get('conditions',[]));patch={'metadata':{'resourceVersion':j['metadata']['resourceVersion']},'spec':{'suspend':True}}
+ p=subprocess.run(['/home/gunger/.local/bin/oc','--request-timeout=15s','patch','job',name,'-n','kaas-demo','--type=merge','-p',json.dumps(patch),'-o','json'],env=ENV,capture_output=True,pass_fds=(fd,),timeout=20);assert p.returncode==0;a=json.loads(p.stdout);assert a['metadata']['uid']==j['metadata']['uid']and a['spec']['suspend']is True;closed.append({'metadata':meta(a),'suspend':True,'active':a.get('status',{}).get('active',0)})
+(E/'all-new-Jobs-stopped.json').write_text(json.dumps(closed,indent=2)+'\n');current=jobs();assert current==json.loads((O/'four-Jobs-before.json').read_text());(E/'original-four-Jobs-final.json').write_text(json.dumps(current,indent=2)+'\n')
+before=json.loads((O/'Kafka-before.json').read_text());k=get('kafka','kaas-kafka','kaas-dev');assert k['spec']==before['spec']and k['metadata']['generation']==before['metadata']['generation']and any(c['type']=='Ready'and c['status']=='True'for c in k['status']['conditions'])
+oldpods={x['metadata']['name']:x['metadata']['uid']for x in json.loads((O/'broker-Pods-before.json').read_text())};after={p['metadata']['name']:p['metadata']['uid']for p in get('pods','kaas-kafka')['items']if p['metadata']['name']in oldpods};assert oldpods==after
+beforeusers=json.loads((O/'tenant-users-before.json').read_text());users=get('kafkausers','kaas-kafka')['items']
+for u in beforeusers:
+ a=next(x for x in users if x['metadata']['name']==u['metadata']['name']);assert a['spec']==u['spec']and a['metadata']['uid']==u['metadata']['uid']
+(E/'preservation.json').write_text(json.dumps({'original_four_Jobs_exact_UID_RV_unchanged_suspended':True,'all_five_new_Jobs_suspended':True,'Kafka_spec_generation_and_broker_Pod_UIDs_unchanged':True,'all_four_tenant_user_specs_UIDs_unchanged':True,'producer_quota_Bps':65536,'consumer_quota_Bps':262144,'requestPercentage':5,'new_resource_budget':False,'deletion_enabled':False,'external_notifications_enabled':False,'next_workload_armed':False},indent=2)+'\n');print('R305_FINAL_PRESERVATION_GUARDS_PASS',flush=True)

@@ -1,0 +1,183 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r305-topology-20261201
+  namespace: kaas-demo
+immutable: true
+data:
+  Topology.java: "import java.util.*;\nimport java.nio.file.*;\nimport java.time.*;\n\
+    import java.util.concurrent.*;\nimport org.apache.kafka.clients.admin.*;\nclass\
+    \ Topology {\n static String q(String s){return \"\\\"\"+s.replace(\"\\\\\",\"\
+    \\\\\\\\\").replace(\"\\\"\",\"\\\\\\\"\")+\"\\\"\";}\n public static void main(String[]\
+    \ args){\n  try {\n   for(String tenant:List.of(\"a\",\"b\")){\n    String user=\"\
+    kaas-sbx-\"+tenant+\"-producer\",password=Files.readString(Path.of(\"/credentials/\"\
+    +user+\"/password\"));\n    if(password.isEmpty()||password.indexOf('\\n')>=0||password.indexOf('\\\
+    r')>=0||password.indexOf(0)>=0)throw new IllegalStateException();\n    Properties\
+    \ p=new Properties();p.put(\"bootstrap.servers\",\"kaas-dev-kafka-bootstrap.kaas-kafka.svc:9093\"\
+    );p.put(\"security.protocol\",\"SASL_SSL\");p.put(\"sasl.mechanism\",\"SCRAM-SHA-512\"\
+    );p.put(\"sasl.jaas.config\",\"org.apache.kafka.common.security.scram.ScramLoginModule\
+    \ required username=\"+q(user)+\" password=\"+q(password)+\";\");p.put(\"ssl.truststore.type\"\
+    ,\"PEM\");p.put(\"ssl.truststore.certificates\",Files.readString(Path.of(\"/credentials/cluster-ca/ca.crt\"\
+    )));p.put(\"ssl.endpoint.identification.algorithm\",\"https\");p.put(\"default.api.timeout.ms\"\
+    ,\"8000\");p.put(\"request.timeout.ms\",\"5000\");p.put(\"retries\",\"0\");p.put(\"\
+    client.id\",\"r305-topology-\"+tenant);\n    try(Admin admin=Admin.create(p)){\n\
+    \     var result=admin.describeTopics(List.of(\"kaas-sbx-\"+tenant+\"-events\"\
+    ,\"kaas-sbx-\"+tenant+\"-audit\")).allTopicNames().get(10,TimeUnit.SECONDS);\n\
+    \     for(var entry:result.entrySet())for(var part:entry.getValue().partitions()){\n\
+    \      if(part.leader()==null)throw new IllegalStateException();\n      System.out.println(\"\
+    R305_TOPOLOGY {\\\"topic\\\":\"+q(entry.getKey())+\",\\\"partition\\\":\"+part.partition()+\"\
+    ,\\\"leader\\\":\"+part.leader().id()+\",\\\"replicas\\\":\"+part.replicas().stream().map(n->n.id()).toList()+\"\
+    ,\\\"ISR\\\":\"+part.isr().stream().map(n->n.id()).toList()+\",\\\"UTC\\\":\"\
+    +q(Instant.now().toString())+\"}\");\n     }\n    }\n   }\n  }catch(Throwable\
+    \ error){System.out.println(\"R305_TOPOLOGY_FAILED\");System.exit(2);}\n }\n}\n"
+  log4j2.properties: 'status=off
+
+    rootLogger.level=off
+
+    '
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r305-topology-before-20261201
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-04
+    kaas.example.com/purpose: metadata-only-r305-topology
+spec:
+  suspend: false
+  backoffLimit: 0
+  activeDeadlineSeconds: 90
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r2-component: client
+        kaas.example.com/r2-runner: trusted
+        kaas.example.com/r3-case: R3-05
+    spec:
+      serviceAccountName: kaas-r2-harness
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 0
+      containers:
+      - name: observer
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: K6_NO_USAGE_REPORT
+          value: 'true'
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        volumeMounts:
+        - name: cluster-ca
+          mountPath: /credentials/cluster-ca
+          readOnly: true
+        - name: credential-0
+          mountPath: /credentials/kaas-sbx-a-producer
+          readOnly: true
+        - name: credential-1
+          mountPath: /credentials/kaas-sbx-a-consumer
+          readOnly: true
+        - name: credential-2
+          mountPath: /credentials/kaas-sbx-b-producer
+          readOnly: true
+        - name: credential-3
+          mountPath: /credentials/kaas-sbx-b-consumer
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: topology
+          mountPath: /topology
+          readOnly: true
+        command:
+        - /usr/bin/timeout
+        - --signal=TERM
+        - --kill-after=5s
+        - 65s
+        - java
+        - -Xms32m
+        - -Xmx128m
+        - -XX:MaxMetaspaceSize=128m
+        - -XX:ReservedCodeCacheSize=32m
+        - -XX:ActiveProcessorCount=1
+        - -Dlog4j2.configurationFile=/topology/log4j2.properties
+        - --source
+        - '17'
+        - --class-path
+        - /opt/kafka/libs/*
+        - /topology/Topology.java
+      volumes:
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: credential-0
+        secret:
+          secretName: kaas-sbx-a-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-1
+        secret:
+          secretName: kaas-sbx-a-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-2
+        secret:
+          secretName: kaas-sbx-b-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-3
+        secret:
+          secretName: kaas-sbx-b-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: tmp
+        emptyDir:
+          sizeLimit: 16Mi
+      - name: topology
+        configMap:
+          name: kaas-r305-topology-20261201
+      nodeSelector:
+        kubernetes.io/os: linux
+        kubernetes.io/arch: amd64
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000770000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                kaas.example.com/r2-component: evidence
+            topologyKey: kubernetes.io/hostname

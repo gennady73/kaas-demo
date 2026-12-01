@@ -1,5 +1,7 @@
 # Qualification status — December 1, 2026
 
+**R3-05 partial checkpoint:** [bounded result](r3-05-bounded-result-2026-12-01.md): 3,983 originals fully reconciled, zero final lag; tenant B p95 12 ms throughout A throttling. Full quota-pressure qualification remains inconclusive. Canonical profiles remain disabled and all client Jobs were suspended at closeout. This publication performs no tests or sandbox operations.
+
 **Latest R3-04 result:** [PASS for selected2MiBtenantpath](r3-04-qualified-2026-12-01.md):8ACK/8verifiedreceipts/8commits,zero final lag,33.309s whole-client bound. Prior four pending values reconciled separately; earlier incomplete run preserved. Quota fix publishedf0d4bb7; all clients suspended.
 
 

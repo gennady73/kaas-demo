@@ -1,0 +1,32 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+      "resourceVersion": "1742322",
+      "generation": 1
+    },
+    "node": "ip-10-0-29-133.us-east-2.compute.internal"
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "a37dd96a-ff4d-48a0-892c-809bdd145120",
+      "resourceVersion": "1740352",
+      "generation": 1
+    },
+    "node": "ip-10-0-38-189.us-east-2.compute.internal"
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "eb01d080-79d4-405c-b956-a2733de42f28",
+      "resourceVersion": "1740397",
+      "generation": 1
+    },
+    "node": "ip-10-0-89-147.us-east-2.compute.internal"
+  }
+]

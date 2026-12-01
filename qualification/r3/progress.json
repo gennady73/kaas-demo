@@ -670,13 +670,14 @@
       "workloads_enabled": false
     },
     "R3-05": {
-      "current_disposition": "CONFIGURATION_PRESENT_ENFORCEMENT_FAIRNESS_NOT_QUALIFIED",
-      "qualified_scope": "Current tenant quotas include approved consumerByteRate262144 for two consumer principals; payload-envelope flow proven. Fairness/enforcement/load qualification remains open.",
+      "current_disposition": "PARTIAL_MESSAGE_INTEGRITY_AND_BOUNDED_FAIRNESS_MATCHED_QUOTA_PRESSURE_INCONCLUSIVE",
+      "qualified_scope": "All3983 admitted records reconciled; B p95 12ms throughout bounded shared-broker diagnostic; producer/fetch SDK throttle observed",
       "evidence": [
-        "qualification/launch/2026-12-01/Tenant-kafkausers.json",
-        "qualification/r3/offline-closure-2026-11-30/quota-proposal.disabled.json"
+        "qualification/r3/r3-05/result.json",
+        "qualification/r3/r3-05/run-2026-12-01/audit.json",
+        "docs/r3-05-bounded-result-2026-12-01.md"
       ],
-      "remaining": "Select same-broker/leader and measurable offered-load/fairness scope; implement capable bounded adapter and run only when data scope is authorized.",
+      "remaining": "Producer dispatch pressure guard not met; byte-vs-request attribution and arbitraryclientID aggregation remain unqualified",
       "execution_enabled": false,
       "workloads_enabled": false
     },
@@ -846,5 +847,54 @@
     "deletion_enabled": false,
     "external_notifications_enabled": false,
     "historical_capsules_preserved": true
+  },
+  "r3_05_bounded_run_2026_12_01": {
+    "status": "PARTIAL_MESSAGE_INTEGRITY_AND_BOUNDED_FAIRNESS_MATCHED_QUOTA_PRESSURE_INCONCLUSIVE",
+    "date": "2026-12-01",
+    "live_data_attempts": 1,
+    "metadata_only_jobs": 4,
+    "audit": "run-2026-12-01/audit.json",
+    "preservation": "run-2026-12-01/preservation.json",
+    "report": "../../../docs/r3-05-bounded-result-2026-12-01.md",
+    "original_records": 3983,
+    "original_value_bytes": 3983000,
+    "missing_duplicate_checksum_mismatches": 0,
+    "final_group_lag": 0,
+    "B_each_phase_p95_ms": 12,
+    "quota_limits_changed": false,
+    "resource_budget_increased": false,
+    "all_original_four_Jobs_unchanged_suspended": true,
+    "all_five_new_Jobs_suspended": true,
+    "canonical_profiles_disabled": true,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "next_workload_armed": false,
+    "release_qualified": false,
+    "remaining": [
+      "Measured A dispatch value-byte envelope below conservative producer pressure guard; original-value bytes are not broker-charged protocol bytes.",
+      "SDK throttle combines byte and request quotas; installed exporter lacks type-specific quota series.",
+      "Arbitrary distinct client.id aggregation and continuous leader placement not qualified."
+    ],
+    "offline_checks": {
+      "core_cases": 16,
+      "auditor_cases": 8,
+      "disabled_package_check": "PASS"
+    },
+    "publication": "LOCAL_NOT_COMMITTED_OR_PUSHED"
+  },
+  "r3_05_publication_2026_12_01": {
+    "status": "INCLUDED_IN_OWNING_PARTIAL_CHECKPOINT_COMMIT",
+    "scope": "R3-05 scripts, eight auditor and sixteen core regression cases, sanitized sealed evidence and documentation",
+    "qualification": "PARTIAL; producer pressure and separate byte/request attribution remain unqualified",
+    "static_sealed_fingerprints_checked": 65,
+    "exact_shared_copy": true,
+    "source_hashes_checked": 5,
+    "tests_rerun": false,
+    "sandbox_commands_executed": false,
+    "live_configuration_changed": false,
+    "canonical_profiles_enabled": false,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "historical_execution_source_state_preserved": true
   }
 }

@@ -1,5 +1,7 @@
 # Implementation status
 
+**R3-05 partial checkpoint:** [bounded result](r3-05-bounded-result-2026-12-01.md): 3,983 originals fully reconciled, zero final lag; tenant B p95 12 ms throughout A throttling. Full quota-pressure qualification remains inconclusive. Canonical profiles remain disabled and all client Jobs were suspended at closeout. This publication performs no tests or sandbox operations.
+
 **Latest R3-04 result — December 1:** [PASS for the selected 2 MiB sandbox tenant path](r3-04-qualified-2026-12-01.md). One fresh retest completed all eight ACK/receipt/commit joins with zero lag in 33.309 seconds; the original pending records were reconciled separately. The quota correction is live at pinned source f0d4bb7. This follow-up publishes the matching runtime/build sources, regression tests and sanitized results without changing the live pin, Job states, deletion or notification settings. No tests are repeated.
 
 ## Current execution overlay — December 1, 2026

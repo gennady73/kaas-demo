@@ -1,0 +1,13 @@
+{
+  "original_four_Jobs_exact_UID_RV_unchanged_suspended": true,
+  "all_five_new_Jobs_suspended": true,
+  "Kafka_spec_generation_and_broker_Pod_UIDs_unchanged": true,
+  "all_four_tenant_user_specs_UIDs_unchanged": true,
+  "producer_quota_Bps": 65536,
+  "consumer_quota_Bps": 262144,
+  "requestPercentage": 5,
+  "new_resource_budget": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "next_workload_armed": false
+}

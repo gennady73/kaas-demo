@@ -1,0 +1,33 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /observer/observe.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 1m10s max duration (incl. graceful stop):
+              * metadata: 1 iterations shared among 1 VUs (maxDuration: 1m10s)
+
+time="2026-12-01T21:10:55Z" level=info msg="R304_METADATA {\"kaas-sbx-a-events\":{\"log_start\":8,\"log_end\":12,\"committed\":12,\"members\":0},\"kaas-sbx-a-audit\":{\"log_start\":8,\"log_end\":12,\"committed\":12,\"members\":0},\"kaas-sbx-b-events\":{\"log_start\":8,\"log_end\":12,\"committed\":12,\"members\":0},\"kaas-sbx-b-audit\":{\"log_start\":8,\"log_end\":12,\"committed\":12,\"members\":0}}" source=console
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=797.64ms min=797.64ms med=797.64ms max=797.64ms p(90)=797.64ms p(95)=797.64ms
+    iterations...........: 1   1.2535/s
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (0m00.8s), 0/1 VUs, 1 complete and 0 interrupted iterations
+metadata ✓ [ 100% ] 1 VUs  0m00.8s/1m10s  1/1 shared iters

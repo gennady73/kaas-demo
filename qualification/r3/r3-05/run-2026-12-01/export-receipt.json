@@ -1,0 +1,15 @@
+{
+  "export_UTC": "2026-12-01T21:30:50.847985+00:00",
+  "existing_sink": {
+    "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+    "namespace": "kaas-demo",
+    "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+    "resourceVersion": "1751576",
+    "generation": 1
+  },
+  "archive_sha256": "b8775875799e71e5f2cdde498ee5537b277c26ccd915779fa187cdb150e6a926",
+  "archive_bytes": 1875481,
+  "method": "one read-only exec; metadata journals only",
+  "minimum_sandbox_retention_days": 7,
+  "raw_message_values_exported": false
+}

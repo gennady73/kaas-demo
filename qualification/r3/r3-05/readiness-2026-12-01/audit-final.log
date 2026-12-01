@@ -1,0 +1,13 @@
+test_checksum_binds_the_full_ID_and_plan (test_audit.AuditPrimitives.test_checksum_binds_the_full_ID_and_plan) ... ok
+test_nearest_rank_and_nonfinite (test_audit.AuditPrimitives.test_nearest_rank_and_nonfinite) ... ok
+test_offer_window_is_measured_not_declared (test_audit.AuditPrimitives.test_offer_window_is_measured_not_declared) ... ok
+test_strict_record_bounds (test_audit.AuditPrimitives.test_strict_record_bounds) ... ok
+test_missing_delivery_trace_rejected (test_capsule.CapsuleRegression.test_missing_delivery_trace_rejected) ... ok
+test_nonzero_final_lag_rejected (test_capsule.CapsuleRegression.test_nonzero_final_lag_rejected) ... ok
+test_positive_throttle_not_invented_from_declared_load (test_capsule.CapsuleRegression.test_positive_throttle_not_invented_from_declared_load) ... ok
+test_reconciled_fairness_does_not_close_unmet_pressure (test_capsule.CapsuleRegression.test_reconciled_fairness_does_not_close_unmet_pressure) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.554s
+
+OK

@@ -1,0 +1,37 @@
+R305_TOPOLOGY {"topic":"kaas-sbx-a-events","partition":0,"leader":0,"replicas":[0, 1],"ISR":[0, 1],"UTC":"2026-12-01T21:35:27.119494379Z"}
+R305_TOPOLOGY {"topic":"kaas-sbx-a-audit","partition":0,"leader":1,"replicas":[1, 2],"ISR":[1, 2],"UTC":"2026-12-01T21:35:27.125551908Z"}
+R305_TOPOLOGY {"topic":"kaas-sbx-b-audit","partition":0,"leader":2,"replicas":[2, 0],"ISR":[0, 2],"UTC":"2026-12-01T21:35:27.512757718Z"}
+R305_TOPOLOGY {"topic":"kaas-sbx-b-events","partition":0,"leader":0,"replicas":[0, 1],"ISR":[0, 1],"UTC":"2026-12-01T21:35:27.512946369Z"}
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /observer/observe.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 1m10s max duration (incl. graceful stop):
+              * metadata: 1 iterations shared among 1 VUs (maxDuration: 1m10s)
+
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=779.13ms min=779.13ms med=779.13ms max=779.13ms p(90)=779.13ms p(95)=779.13ms
+    iterations...........: 1   1.283126/s
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (0m00.8s), 0/1 VUs, 1 complete and 0 interrupted iterations
+metadata ✓ [ 100% ] 1 VUs  0m00.8s/1m10s  1/1 shared iters
+time="2026-12-01T21:35:28Z" level=info msg="R304_METADATA {\"kaas-sbx-a-events\":{\"log_start\":8,\"log_end\":3012,\"committed\":3012,\"members\":0},\"kaas-sbx-a-audit\":{\"log_start\":8,\"log_end\":12,\"committed\":12,\"members\":0},\"kaas-sbx-b-events\":{\"log_start\":8,\"log_end\":995,\"committed\":995,\"members\":0},\"kaas-sbx-b-audit\":{\"log_start\":8,\"log_end\":12,\"committed\":12,\"members\":0}}" source=console
