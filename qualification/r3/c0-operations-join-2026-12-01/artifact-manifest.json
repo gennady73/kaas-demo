@@ -1,0 +1,15 @@
+{
+  "status": "SEALED_LOCAL_DOCUMENT_JOIN_OPEN_NOT_RELEASE_APPROVAL",
+  "files": {
+    "README.md": "48bed6f6b65f7927263dc3b49e76ade86557200e239cfc367e5d44e36612c411",
+    "custody-check.json": "23737868a0d2c664c9dc1e423a3061f69662dfd45a66730aa70475514fc6207b",
+    "custody-record.json": "413bbfcf5b00a13ec9e87a83bd2ac502ba7c96e935c7107ef1119ccdf67234fc",
+    "incident-check.json": "9f4fc3ba1bcc5597bb71716ec7f62127a1f004b2d6afaa9c15ce067f4436a6ad",
+    "incident-record.json": "1a685c4dd1892d235cc3cba99717684ad0a88a35913f02083435756818b9cef7",
+    "monitoring-check.json": "e5909db7158d7b265b164a8f13c9865df7111c9d6e6cc99204218c7e29fc3cc4",
+    "monitoring-record.json": "2d4572b1a9369677211c8c2ddcd0f75831121aaca3b22442ebb543423f089297",
+    "record-validation.json": "e30f809ba5a3e001ca26e810010239da021afcc73e312eb0c4e2a30a1efc3562",
+    "support-check.json": "3da41a690ef449feb08d277e2c6a830719ae9af3687c28fb4d6acbdd396bf9df",
+    "support-record.json": "5db24c888eff529a1ea25cc6ddde354b7598704f72f437372dcbec10a5ad0539"
+  }
+}

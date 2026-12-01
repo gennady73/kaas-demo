@@ -1,5 +1,5 @@
 {
-  "revision": "0.36",
+  "revision": "0.40",
   "date": "2026-12-01",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -117,13 +117,21 @@
         "producer_consumer_tests_run": false,
         "notification_qualification": "DEFERRED_NOT_PASSED",
         "publication": "INCLUDED_IN_OWNING_RESULT_PUBLICATION_COMMIT_NO_NEW_LIVE_EXECUTION"
+      },
+      "read_only_refresh_2026_12_01": {
+        "status": "THREE_TARGETS_FRESH_15_GAUGES_24HCONFIG_4PVC24Gi_NO_ALERT_RULE_CHANGE",
+        "record": "r3-02/autonomous-readonly-2026-12-01/monitoring-query-conclusion.json",
+        "gauge_record": "r3-02/autonomous-readonly-2026-12-01/monitoring-five-family-conclusion.json",
+        "history": "r3-02/autonomous-readonly-2026-12-01/monitoring-history-gap-conclusion.json",
+        "no_24h_continuity_claim": true,
+        "alert_notification_qualification": "DEFERRED_NOT_PASSED"
       }
     },
     "R3-02": {
       "status": "OFFLINE_C6_REVIEW_CONCURRENCE_AND_GAP_TABLE_ACCEPTED",
       "result": "r3-02/result.json",
       "uncovered_subcases": 10,
-      "runtime_security_qualification": "AUTH_KCA_KHOST_META_ADMIN_HCA_HHOST_SCOPED_PASS_OTHER_THREE_REVIEWED_GAPS_UNQUALIFIED",
+      "runtime_security_qualification": "AUTH_KCA_KHOST_META_ADMIN_HCA_HHOST_NET_K_SCOPED_PASS_NET_H_AND_SECRET_OPEN",
       "execution_enabled": false,
       "deployment_enabled": false,
       "workloads_enabled": false,
@@ -194,7 +202,7 @@
         "deletion_policy_changed": false,
         "further_execution_enabled": false
       },
-      "remaining_runtime_subcases": 3,
+      "remaining_runtime_subcases": 2,
       "Kafka_TLS_preparation": {
         "status": "FIXED_BACKEND_OFFLINE_REGRESSIONS_PASS_LIVE_DISABLED",
         "cases": [
@@ -381,6 +389,75 @@
         "deletion_policy_changed": false,
         "HCA_repeated": false,
         "further_execution_enabled": false
+      },
+      "NET_H_live": {
+        "status": "INCONCLUSIVE_COLLECTOR_STOP_NO_CANONICAL_CONTROL_RESULT",
+        "result": "r3-02/net-h-run-2026-12-01/conclusion.json",
+        "source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+        "case_sequence_attempts": 1,
+        "phase_Job_start_attempts": 1,
+        "negative_started": false,
+        "positive_after_started": false,
+        "automatic_retries": 0,
+        "qualification": "NOT_ESTABLISHED",
+        "original_twelve_UID_RV_unchanged": true,
+        "all_four_client_Jobs_suspended": true,
+        "new_three_Jobs_suspended": true,
+        "deletion_policy_changed": false,
+        "controller_removed_stopped_source_Pod": true,
+        "source_observe_py_changed": false,
+        "collector_new_offline_regressions_pass": 7,
+        "further_execution_enabled": false
+      },
+      "NET_K_live": {
+        "status": "PASS_SCOPED_NET_K",
+        "source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+        "case_sequence_attempts": 1,
+        "phase_starts": 3,
+        "automatic_retries": 0,
+        "phase_outcomes": [
+          {
+            "role": "positive_before",
+            "outcome": "CONNECTED",
+            "client_elapsed_ms": 3
+          },
+          {
+            "role": "negative",
+            "outcome": "TIMEOUT",
+            "client_elapsed_ms": 5006
+          },
+          {
+            "role": "positive_after",
+            "outcome": "CONNECTED",
+            "client_elapsed_ms": 93
+          }
+        ],
+        "Kafka_protocol_requests": 0,
+        "topic_value_bytes": 0,
+        "original_fifteen_UID_RV_unchanged": true,
+        "all_four_client_Jobs_suspended": true,
+        "all_eighteen_Jobs_suspended_active0": true,
+        "deletion_policy_changed": false,
+        "NET_H_retried": false,
+        "result": "r3-02/net-k-run-2026-12-01/conclusion.json",
+        "enforcement_join": "r3-02/net-k-run-2026-12-01/enforcement-join.json",
+        "further_execution_enabled": false
+      },
+      "SECRET_new_source_review": {
+        "status": "SCOPED_NEW_NETWORK_SOURCE_DENIALS_PASS_FULL_TENANT_SECRET_OPEN",
+        "result": "r3-02/autonomous-readonly-2026-12-01/authority-conclusion.json",
+        "new_denied_decisions": 17,
+        "actual_principal": "system:serviceaccount:kaas-r3-negative-peer:kaas-r3-net-k-negative-v1",
+        "new_Secret_reads": 0,
+        "tokens_minted": 0,
+        "full_SECRET_case_closed": false
+      },
+      "NET_H_revised_preparation": {
+        "status": "PREPARED_DISABLED_NO_RESTART",
+        "record": "../../packaging/r3-net-h-v2/README.md",
+        "original_attempt_preserved": true,
+        "execution_enabled": false,
+        "deployment_enabled": false
       }
     },
     "R3-06": {
@@ -399,7 +476,7 @@
       }
     }
   },
-  "remaining_cases": "Five runtime area items remain: NET-K, NET-H, SECRET, payload R3-04 and quota R3-05. Single HHOST passed paired controls and typed1311 rejection, zero Kafka/data/credentials, eleven prior Jobs unchanged and all twelve suspended. HCA and prior suites not repeated. No further case armed; broader recovery/continuity/release remain open.",
+  "remaining_cases": "Four runtime area items remain: NET-H (collector-stop inconclusive, not retried), SECRET, payload R3-04 and quota R3-05. First NET-K actual connected/timeout/connected plus intended installed ingress-drop join passed; all18Jobs suspended, original15UID/RV unchanged, no application writes/Kafka/topicdata/credentials. Broader recovery/continuity/release open.",
   "note": "Later completed-run overlays supersede historical OPEN labels only for their exact scope/source/evidence; disabled source packages do not arm any next case.",
   "coordination_sync": {
     "date": "2026-11-26",
@@ -433,16 +510,27 @@
   },
   "remaining_review": "../../docs/r3-qualification-status-2026-12-01.md",
   "current_environment_access": {
-    "status": "VERIFIED_TLS_ADMIN_READINESS_SINGLE_HHOST_CLOSED",
-    "observed_UTC": "2026-12-01T08:40:06.193220+00:00",
+    "status": "VERIFIED_TLS_ADMIN_READ_ONLY_REFRESH_CLOSED",
+    "observed_UTC": "2026-12-01T09:29:30.232789+00:00",
     "identity_refresh": "admin",
-    "sink_health": "READY_BEFORE_AND_AFTER_BINDING_TRUST_SOURCE_UNCHANGED",
-    "Kafka_health": "NOT_REFRESHED_BY_HTTP_CASE",
-    "current_Job_health": "ALL_TWELVE_SUSPENDED_ACTIVE0_ORIGINAL_ELEVEN_UID_RV_UNCHANGED",
-    "reference": "r3-02/hhost-run-2026-12-01/session-closeout.json",
+    "Kafka_health": "READY_CURRENT_GENERATION",
+    "Apps": "TEN_SYNCHED_HEALTHY_AUTO_OFF",
+    "monitoring": "THREE_TARGETS_FRESH_15_GAUGES",
+    "current_Job_health": "ALL18NAMED_SUSPENDED_ACTIVE0_UID_RV_UNCHANGED",
+    "reference": "r3-02/autonomous-readonly-2026-12-01/session-closeout.json",
     "memory_only_session": "CLOSED_AFTER_FINAL_JOB_CHECK",
     "historical_outage": "offline-closure-2026-11-30/closeout.json"
   },
   "offline_closure_review": "offline-closure-2026-11-30/closure-plan.md",
-  "unattended_closeout": "offline-closure-2026-11-30/closeout.json"
+  "unattended_closeout": "offline-closure-2026-11-30/closeout.json",
+  "autonomous_checkpoint_2026_12_01": {
+    "status": "CHECKPOINT_PUBLICATION_NO_NEW_EXECUTION",
+    "record": "../../docs/r3-autonomous-checkpoint-2026-12-01.md",
+    "operations_join": "c0-operations-join-2026-12-01/record-validation.json",
+    "new_offline_regressions": 10,
+    "existing_suites_repeated": false,
+    "all_eighteen_named_Jobs_suspended": true,
+    "Kafka_topic_data_sent": false,
+    "background_execution_armed": false
+  }
 }

@@ -1,0 +1,29 @@
+[
+  {
+    "role": "positive_before",
+    "name": "kaas-r3-net-k-positive-before-v1",
+    "namespace": "kaas-demo",
+    "UID": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+    "resourceVersion": "1642969",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "role": "negative",
+    "name": "kaas-r3-net-k-negative-v1",
+    "namespace": "kaas-r3-negative-peer",
+    "UID": "71a03fd7-09d6-4f21-822c-afcc663be5eb",
+    "resourceVersion": "1643704",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "role": "positive_after",
+    "name": "kaas-r3-net-k-positive-after-v1",
+    "namespace": "kaas-demo",
+    "UID": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+    "resourceVersion": "1644011",
+    "suspend": true,
+    "active": 0
+  }
+]

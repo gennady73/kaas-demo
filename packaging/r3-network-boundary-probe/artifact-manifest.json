@@ -1,7 +1,7 @@
 {
-  "status": "DISABLED_INCOMPLETE_RUNTIME_QUALIFICATION",
+  "status": "NET_K_SCOPED_PASS_NET_H_INCONCLUSIVE_CORRECTED_PACKET_DISABLED",
   "files": {
-    "README.md": "081349f5050fd2f8df46724a995ada3fb92429214b39a9ba70a1755db7ddcbf0",
+    "README.md": "338d305bcf8dbcd9031b79574f955dcd86739be8c3ca3793f8c4ba450c2d960a",
     "disabled/profile-net-h-negative.json": "04bfabafe00957d0eda3cc8fe9a68ccc28ea47ab70e5079a83961e3c21910456",
     "disabled/profile-net-h-positive_after.json": "f4014d119d5d8688207d47a14e4aa68be640aa0482daedba222409a292e6f174",
     "disabled/profile-net-h-positive_before.json": "3f53cbd70243c35afc061672577c13d5857ea6a316314950444949d9c649c481",
@@ -15,11 +15,18 @@
     "disabled/resources-net-k-negative.yaml.disabled": "bc2ac5a6b163424280914b379fc2559fd132a8bc024fa0ee4d9758439ee7162e",
     "disabled/resources-net-k-positive_after.yaml.disabled": "f86bebcf79af07b43fd997cb3507047b77cb768f4e6d8a8f8bc87b5f90bf7c49",
     "disabled/resources-net-k-positive_before.yaml.disabled": "33f0b92418aa16e9e6dc87b6a361b45025a7925cad16bacf0218dba5a769aad5",
+    "evidence/collector-fixes-2026-12-01/result.json": "6008d3b687b1c82c14d377ba936eca4ae5ef9d18e97b1de15c5c49adb2d61403",
+    "evidence/collector-fixes-2026-12-01/stderr.txt": "965bc973d98b22acf886ef5ffa660563c286529a87612ee4785e4e621fd580b0",
+    "evidence/collector-fixes-2026-12-01/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "evidence/first-observer.json": "7c4e9a428359a985953abce7e8b0b191cc727e312d66b7cf718ba0e61946cde8",
     "evidence/first-observer.stderr.txt": "326e1d9a5931b1987ceb4b04be6419051bf99ed8cf9f8eb70de514b68dc9a550",
     "evidence/review.json": "334012a829f3cf8bed75e56790adb4ba05615ed9c056901c85ae7f35aac6953d",
+    "evidence/stage-hint-fix-2026-12-01/result.json": "571ffa7aece67f68b0f7137052f7320d1fbb6a833facee0c2b86af093586b460",
+    "evidence/stage-hint-fix-2026-12-01/stderr.txt": "9d1eb0204a06f4eb09f6067e4d64d9fa639c0a212fa115314dba1ec0aae08e57",
+    "evidence/stage-hint-fix-2026-12-01/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source/observe.py": "519f9541fc511e181afc98f3a813772ac38da38ef8ed14913632498e75353e92",
     "source/source-lock.json": "85f90b4f09de5196f11653583b5b625b7d7824920a73f9022b06eaff8fb66d3e",
-    "tools/render_disabled.py": "b8782c1747c0bdc099c8588aa123c4ee638bf22bad3aaa8b47536fcab8e55f9b"
+    "tools/render_disabled.py": "b8782c1747c0bdc099c8588aa123c4ee638bf22bad3aaa8b47536fcab8e55f9b",
+    "tools/validate_source_pod.py": "98a0eb1d894e826ec34acd0dad4808762320a07ab94727eda043c73bd44bb2a2"
   }
 }

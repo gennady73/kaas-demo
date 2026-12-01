@@ -1,0 +1,11 @@
+{
+  "kind": "Job",
+  "metadata": {
+    "name": "kaas-r3-net-h-positive-before-v1",
+    "namespace": "kaas-demo",
+    "uid": "3217b929-46bb-4138-b840-adf40b1127a2",
+    "resourceVersion": "1638442"
+  },
+  "suspend": true,
+  "immutable": null
+}

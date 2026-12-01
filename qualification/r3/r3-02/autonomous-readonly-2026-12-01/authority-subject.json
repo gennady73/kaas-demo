@@ -1,0 +1,12 @@
+{
+  "username": "system:serviceaccount:kaas-r3-negative-peer:kaas-r3-net-k-negative-v1",
+  "namespace": "kaas-r3-negative-peer",
+  "SA_UID": "152a517f-5c91-4e7a-b545-a63922318215",
+  "canonical_groups": [
+    "system:serviceaccounts",
+    "system:serviceaccounts:kaas-r3-negative-peer",
+    "system:authenticated"
+  ],
+  "mounted_API_token": false,
+  "purpose": "Actual newly created NET-K probe SA; not an invented tenant principal"
+}

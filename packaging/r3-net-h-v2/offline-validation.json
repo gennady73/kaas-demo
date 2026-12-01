@@ -1,0 +1,12 @@
+{
+  "status": "PASS_STATIC_DISABLED_PACKET_PREPARATION",
+  "source_runtime_unchanged": true,
+  "case_profiles_disabled": 3,
+  "new_v2_names_disjoint_from_original": true,
+  "template_source_embedding_matches4086809": true,
+  "collector_guard_matches_current_new_regressions": true,
+  "behavioral_tests_executed_by_preparation": 0,
+  "cluster_access": false,
+  "NET_H_restarted": false,
+  "publication": "LOCAL_UNPUBLISHED"
+}

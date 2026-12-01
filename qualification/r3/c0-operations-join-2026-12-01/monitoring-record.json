@@ -1,0 +1,98 @@
+{
+  "template_revision": "0.1",
+  "record_status": "DRAFT",
+  "execution_enabled": false,
+  "record_id": "c0-monitoring-20261201",
+  "environment_id": "sandbox3088",
+  "tenancy_mode": "shared-existing-kaas-dev-owner-run",
+  "prepared_by": "C0 coordinator (technical assessment, not independent reviewer)",
+  "prepared_at_utc": "2026-12-01T09:52:46.518054+00:00",
+  "reviewer": null,
+  "reviewed_at_utc": null,
+  "conclusion": "OPEN",
+  "limitations": [
+    "New copied C7 form, original templates/owner records unchanged.",
+    "Known fields filled from accepted selections and new saved observations; unknowns remain null/OPEN.",
+    "No new execution/release authority or independent concurrence is conferred by this document or checker.",
+    "Deletion/external notifications remain disabled; all18trackedJobs suspended and original clientJobs unchanged."
+  ],
+  "unresolved_inputs": [
+    {
+      "id": "ALERTING",
+      "status": "OPEN_NOT_CLAIMED",
+      "required_artifact": "Selected rule evaluation/actionable-signal evidence; no email requirement added while SMTP deferred."
+    },
+    {
+      "id": "HISTORY",
+      "status": "OBSERVABILITY_GAP_RECORDED",
+      "required_artifact": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/monitoring-history-gap-conclusion.json; not a24hworkload or maintenance-cause claim."
+    }
+  ],
+  "record_type": "monitoring-evidence",
+  "procedure_reference": "docs/operations/monitoring-and-overload.md",
+  "stack_versions_reference": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/monitoring-Pods-openshift-user-workload-monitoring.json",
+  "configuration_revision": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/user-workload-Prometheus.json",
+  "monitoring_owner": "User: accepted primary responder/custodian, no backup",
+  "coverage": [
+    {
+      "coverage_id": "R3-03-collection-health",
+      "requirement_claim_ids": [
+        "R3-03"
+      ],
+      "tenant_deployment_scope": "kaas-kafka/kaas-dev, three broker logical targets",
+      "signal_source_exporter": "Existing broker JMX/PodMonitor -> UWM Prometheus -> Thanos",
+      "actual_query": {
+        "up": "up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}",
+        "freshness": "time() - timestamp(up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"})",
+        "minimum_5m": "min_over_time(up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}[5m])",
+        "samples_5m": "count_over_time(up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}[5m])"
+      },
+      "unit": "gauge/count/seconds",
+      "label_mapping": {
+        "namespace": "kaas-kafka",
+        "kaas_cluster": "kaas-dev",
+        "kaas_component": "broker"
+      },
+      "scrape_interval_seconds": 30,
+      "evaluation_window_seconds": 300,
+      "threshold": "Observation guard:3up/age<=75seconds; not an alert/fairness SLO",
+      "missing_series_behavior": "Do not infer zero/healthy from absence; current rule alerting not qualified",
+      "receiver_escalation_reference": "Owner chose email deferred; no backup; no delivery test",
+      "acknowledgement_owner": "User",
+      "metrics_retention_reference": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/monitoring-storage-conclusion.json",
+      "rule_configuration_reference": null,
+      "query_result_reference": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/monitoring-five-family-conclusion.json",
+      "alert_delivery_execution_reference": null,
+      "observed_delivery_latency_seconds": null,
+      "coverage_status": "COLLECTION_OBSERVED_ALERTING_NOT_CLAIMED"
+    }
+  ],
+  "overload": {
+    "admission_control_reference": null,
+    "warning_critical_hysteresis_reference": null,
+    "authorized_response_owner": "User",
+    "tenant_aggregate_accounting_reference": null,
+    "stop_retry_buffer_contract_reference": null,
+    "recovery_execution_reference": null
+  },
+  "limits": {
+    "cardinality_budget_reference": null,
+    "evidence_access_reference": "Owner-selected7day/project workspace custody",
+    "active_run_protection_reference": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/session-closeout.json"
+  },
+  "evidence": [
+    {
+      "evidence_id": "RO-20261201",
+      "requirement_or_claim_id": "R3-03/R3-09",
+      "evidence_type": "OBSERVED_SCOPED_AND_SEALED_REFERENCE",
+      "source_reference": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/artifact-manifest.json",
+      "source_version": "current read-only API/HTTPS snapshots",
+      "observed_at_utc": "2026-12-01T09:46:03.095849+00:00",
+      "environment_id": "sandbox3088",
+      "acceptance_criterion": "Use only exact inspected source/result scope; preserve nonpassing and unavailable evidence.",
+      "review_status": "C0_TECHNICAL_ASSESSMENT_ONLY",
+      "reviewer": "C0 (not independent)",
+      "limitation": "No alert/fault/load/continuity or production acceptance."
+    }
+  ]
+}

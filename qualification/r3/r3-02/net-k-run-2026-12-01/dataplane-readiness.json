@@ -1,0 +1,7 @@
+{
+  "status": "READ_ONLY_INSTALLED_OVN_CONFIGURATION_ACCESSIBLE",
+  "OVN_Pod": "ovnkube-node-hc7bn",
+  "target_node": "ip-10-0-29-133.us-east-2.compute.internal",
+  "intended_enforcement": "Broker9093 ingress policy plus namespace default deny; actual runtime source/flow join pending",
+  "no_data_packets_generated": true
+}

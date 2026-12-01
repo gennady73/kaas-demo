@@ -1,0 +1,16 @@
+[
+  {
+    "name": "kaas-continuity-collector-data",
+    "UID": "6885cc99-edd2-4a16-a0cf-f8e6bbd7c955",
+    "storage": "2Gi",
+    "phase": "Bound",
+    "storageClass": "gp3-csi"
+  },
+  {
+    "name": "kaas-r2-native-evidence",
+    "UID": "d2cd40eb-6e4b-48d2-a2af-d4b5d10879a2",
+    "storage": "1Gi",
+    "phase": "Bound",
+    "storageClass": "gp3-csi"
+  }
+]

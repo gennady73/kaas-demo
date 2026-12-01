@@ -1,0 +1,13 @@
+{
+  "status": "NARROW_NAMESPACE_AND_SINGLE_IMAGE_GET_ONLY_READY",
+  "source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+  "new_namespace": "kaas-r3-negative-peer",
+  "new_roles": 1,
+  "new_rolebindings": 1,
+  "new_source_SAs": 1,
+  "Secret_grants": 0,
+  "cross_namespace_single_image_pull_review": "allowed exactrunner; denied otherimage; canonical SA groups used",
+  "existing_policy_or_Job_changes": false,
+  "Kafka_protocol_requests": 0,
+  "topic_value_bytes": 0
+}

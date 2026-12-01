@@ -1,0 +1,23 @@
+[
+  {
+    "name": "data-kaas-dev-dual-role-0",
+    "UID": "c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+    "storage": "20Gi",
+    "phase": "Bound",
+    "storageClass": "gp3-csi"
+  },
+  {
+    "name": "data-kaas-dev-dual-role-1",
+    "UID": "c2bd7c96-78d0-442a-a4be-4559c943aa69",
+    "storage": "20Gi",
+    "phase": "Bound",
+    "storageClass": "gp3-csi"
+  },
+  {
+    "name": "data-kaas-dev-dual-role-2",
+    "UID": "75b00ccd-d16b-4c33-922d-2993dfab4352",
+    "storage": "20Gi",
+    "phase": "Bound",
+    "storageClass": "gp3-csi"
+  }
+]

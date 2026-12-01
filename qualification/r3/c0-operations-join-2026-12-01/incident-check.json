@@ -1,0 +1,33 @@
+{
+  "scope": "LOCAL_DOCUMENT_CONSISTENCY_ONLY",
+  "release_qualified": false,
+  "execution_ready": false,
+  "status": "OPEN",
+  "reported_conclusion": "INCONCLUSIVE",
+  "errors": [],
+  "unresolved_fields": [
+    "$.accounting.acknowledged_ids_reference",
+    "$.accounting.ambiguous_ids_reference",
+    "$.accounting.attempted_ids_reference",
+    "$.accounting.committed_offsets_reference",
+    "$.accounting.durable_business_effects_reference",
+    "$.accounting.missing_acknowledged_count",
+    "$.accounting.planned_ids_reference",
+    "$.accounting.received_ids_reference",
+    "$.accounting.replayed_or_duplicate_count",
+    "$.accounting.unsent_count",
+    "$.identities.collector_pod_uid",
+    "$.identities.observer_job_uid",
+    "$.reviewed_at_utc",
+    "$.reviewer",
+    "$.timeline.last_success_utc",
+    "$.timeline.restored_utc",
+    "$.unresolved_inputs: empty collection; meaning requires review",
+    "$.versions.argocd_server",
+    "$.versions.kafka_metadata_features"
+  ],
+  "limitations": [
+    "Evidence references are not opened, authenticated or verified.",
+    "No completeness, approval, no-loss, recovery or release acceptance is granted."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "address": "10.131.0.19",
+  "port": 9093,
+  "namespace": "kaas-kafka",
+  "pod_name": "kaas-dev-dual-role-0",
+  "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+  "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+  "observed_epoch": 1796116418
+}

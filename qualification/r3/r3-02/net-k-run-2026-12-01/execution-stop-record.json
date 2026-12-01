@@ -1,0 +1,39 @@
+{
+  "case": "R3-02-NET-K",
+  "source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+  "authority": "user-2026-12-01-two-hour-independent-NET-K",
+  "roles": [
+    "positive_before",
+    "negative",
+    "positive_after"
+  ],
+  "per_role_connect_attempts": 1,
+  "total_connect_attempts_max": 3,
+  "automatic_retries": 0,
+  "per_role_connect_seconds": 5,
+  "per_role_observer_seconds": 12,
+  "outer_timeout_seconds": 15,
+  "Job_seconds": 30,
+  "external_role_watch_seconds": 45,
+  "overall_sequence_seconds_max": 240,
+  "post_observation_Pod_hold_seconds": 8,
+  "hold_purpose": "Read-only installed logical-port/flow capture after client exit; within15second outer and30second Job caps, no extra connect",
+  "same_worker_as_sink": "ip-10-0-29-133.us-east-2.compute.internal",
+  "new_resources": {
+    "ServiceAccount": 3,
+    "immutable_ConfigMap": 3,
+    "NetworkPolicy": 3,
+    "suspended_Job": 3
+  },
+  "Kafka_requests": 0,
+  "HTTP_requests": 0,
+  "application_write_calls": 0,
+  "topic_value_bytes": 0,
+  "credential_mounts": 0,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "protected_fifteen_Jobs": "UID/RV unchanged;suspendtrue/active0",
+  "stop": "Unexpected negative CONNECTED stops batch; missing/failed allowed control, wrong-layer transport, drift/deadline/evidence is nonpassing. Suspend new named Job only; no retries/cleanup/deletion/other-case follow-on.",
+  "security_PASS_requires": "Paired actual permitted TCP controls, negative observation, fresh same destination/source policy and actual installed OVN/OpenFlow corroboration; timeout alone never PASS.",
+  "custody": "At least7days in sandbox and byte-identical shared-workspace export"
+}

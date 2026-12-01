@@ -1,0 +1,24 @@
+{
+  "status": "FRESH_THREE_BROKER_COLLECTION_PASS",
+  "target_count": 3,
+  "all_up": true,
+  "max_sample_age_seconds": 22.841000080108643,
+  "five_minute_min_up": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "five_minute_sample_counts": [
+    10.0,
+    10.0,
+    10.0
+  ],
+  "gauge_series": 9,
+  "metrics_retention": "24h from currentPrometheusCR",
+  "query_scope": "Fresh readiness and existing 5min history, not a replayed load or fault/stability campaign",
+  "live_KaaS_alert_rules": 0,
+  "external_notifications_sent": false,
+  "config_changes": false,
+  "Kafka_topic_data": false,
+  "tokens_saved": false
+}

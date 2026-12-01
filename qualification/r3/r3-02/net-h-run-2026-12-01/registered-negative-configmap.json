@@ -1,0 +1,11 @@
+{
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "kaas-r3-net-h-negative-v1-armed-20261201",
+    "namespace": "kaas-demo",
+    "uid": "a92c3938-62d5-4911-a67a-92ea113ffb04",
+    "resourceVersion": "1638469"
+  },
+  "suspend": null,
+  "immutable": true
+}

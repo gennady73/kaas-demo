@@ -1,0 +1,134 @@
+{
+  "template_revision": "0.1",
+  "record_status": "DRAFT",
+  "execution_enabled": false,
+  "record_id": "c0-custody-20261201",
+  "environment_id": "sandbox3088",
+  "tenancy_mode": "shared-existing-kaas-dev-owner-run",
+  "prepared_by": "C0 coordinator (technical assessment, not independent reviewer)",
+  "prepared_at_utc": "2026-12-01T09:52:46.518054+00:00",
+  "reviewer": null,
+  "reviewed_at_utc": null,
+  "conclusion": "OPEN",
+  "limitations": [
+    "New copied C7 form, original templates/owner records unchanged.",
+    "Known fields filled from accepted selections and new saved observations; unknowns remain null/OPEN.",
+    "No new execution/release authority or independent concurrence is conferred by this document or checker.",
+    "Deletion/external notifications remain disabled; all18trackedJobs suspended and original clientJobs unchanged."
+  ],
+  "unresolved_inputs": [],
+  "record_type": "evidence-custody",
+  "procedure_reference": "docs/operations/incident-and-evidence.md",
+  "run_or_incident_id": "r3-autonomy-20261201",
+  "custodian": "User (accepted primary)",
+  "classification_policy_reference": "Existing sanitized KaaS project evidence policy; no credential publication",
+  "artifacts": [
+    {
+      "artifact_id": "NET-H-inconclusive-manifest",
+      "role": "SHA256 manifest of saved capsule, not a signature",
+      "original_source_uid_path": "qualification/r3/r3-02/net-h-run-2026-12-01/artifact-manifest.json",
+      "local_or_store_reference": "qualification/r3/r3-02/net-h-run-2026-12-01/artifact-manifest.json",
+      "acquired_at_utc": "2026-12-01T09:02:51.597168+00:00",
+      "snapshot_or_export_method": "Read-only API/log export and exact local copy after memfd-session closure",
+      "byte_count": 9281,
+      "sha256": "effe5cee3d653c357444486a26f66b3595f367384cb0c9da7aa2a9c90e630cf0",
+      "complete": false,
+      "sanitization_reference": "Shared coordinator docs/reviews scoped artifact validation; pattern scan and no Secret API data",
+      "access_policy_reference": "Owner-approved shared workspace; publication is a separate action"
+    },
+    {
+      "artifact_id": "NET-K-pass-manifest",
+      "role": "SHA256 manifest of saved capsule, not a signature",
+      "original_source_uid_path": "qualification/r3/r3-02/net-k-run-2026-12-01/artifact-manifest.json",
+      "local_or_store_reference": "qualification/r3/r3-02/net-k-run-2026-12-01/artifact-manifest.json",
+      "acquired_at_utc": "2026-12-01T09:17:46.353851+00:00",
+      "snapshot_or_export_method": "Read-only API/log export and exact local copy after memfd-session closure",
+      "byte_count": 16034,
+      "sha256": "8e568b88e1888d9b32d872812d48055a68956cdc7b620a52040a6de05fd4c9c1",
+      "complete": true,
+      "sanitization_reference": "Shared coordinator docs/reviews scoped artifact validation; pattern scan and no Secret API data",
+      "access_policy_reference": "Owner-approved shared workspace; publication is a separate action"
+    },
+    {
+      "artifact_id": "readonly-refresh-manifest",
+      "role": "SHA256 manifest of saved capsule, not a signature",
+      "original_source_uid_path": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/artifact-manifest.json",
+      "local_or_store_reference": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/artifact-manifest.json",
+      "acquired_at_utc": "2026-12-01T09:46:03.095849+00:00",
+      "snapshot_or_export_method": "Read-only API/log export and exact local copy after memfd-session closure",
+      "byte_count": 6595,
+      "sha256": "e62670f50f0b08e85d970ce6cb0bde52d2ebcfc8622e199bdd9183421a7e396d",
+      "complete": true,
+      "sanitization_reference": "Shared coordinator docs/reviews scoped artifact validation; pattern scan and no Secret API data",
+      "access_policy_reference": "Owner-approved shared workspace; publication is a separate action"
+    }
+  ],
+  "storage": {
+    "primary_destination_reference": "kaas-demo/qualification/r3/r3-02/",
+    "second_copy_destination_reference": "Shared coordinator docs/reviews/r3-net-h-inconclusive-2026-12-01/,r3-net-k-pass-2026-12-01/,r3-autonomous-readonly-2026-12-01/",
+    "separate_failure_domain_reference": null,
+    "quota_bytes": null,
+    "free_bytes": 123518808064,
+    "capacity_observed_at_utc": "2026-12-01T09:52:46.518054+00:00",
+    "peak_db_wal_export_audit_budget_reference": "No new evidence DB workload; sealed capsule file manifests/observed bytes only"
+  },
+  "verification": {
+    "original_hash_manifest_reference": "Per-artifact saved SHA256 manifests",
+    "second_copy_hash_check_reference": "Coordinator artifact-validation receipts for each capsule",
+    "restore_readability_check_reference": "JSON/hash and byte-copy reads performed; no storage restore campaign",
+    "verified_by": "C0 technical artifact assessment",
+    "verified_at_utc": "2026-12-01T09:52:46.518054+00:00"
+  },
+  "disposition": {
+    "retention_owner": "User",
+    "retention_duration_or_end": "At least7days from each capsule custody timestamp",
+    "retention_policy_reference": "User-selected7day sandbox plus shared workspace export",
+    "legal_hold_status": "OPEN",
+    "deletion_authority": "Disabled; no automatic delete/prune/cleanup",
+    "disposition_authorization_reference": null,
+    "disposition_receipt_reference": null
+  },
+  "raw_negative_outcomes_preserved": true,
+  "consistency_limitations": "NET-H collector stop lost the first control canonical result; no fake completion. Negative/after did not run. NET-K exact negative and readonly-trace errors preserved. Same-workspace copy is not claimed as independent failure-domain backup.",
+  "evidence": [
+    {
+      "evidence_id": "NET-K-20261201",
+      "requirement_or_claim_id": "R3-02-NET-K",
+      "evidence_type": "OBSERVED_SCOPED_AND_SEALED_REFERENCE",
+      "source_reference": "qualification/r3/r3-02/net-k-run-2026-12-01/artifact-manifest.json",
+      "source_version": "40868097f633d2b095ae87448e5c6042f8043d26",
+      "observed_at_utc": "2026-12-01T09:17:46.353851+00:00",
+      "environment_id": "sandbox3088",
+      "acceptance_criterion": "Use only exact inspected source/result scope; preserve nonpassing and unavailable evidence.",
+      "review_status": "C0_TECHNICAL_ASSESSMENT_ONLY",
+      "reviewer": "C0 (not independent)",
+      "limitation": "Actual paired sockets plus installed-flow replay, no packet capture/privileged/external/multinetwork tenant claim."
+    },
+    {
+      "evidence_id": "RO-20261201",
+      "requirement_or_claim_id": "R3-03/R3-09",
+      "evidence_type": "OBSERVED_SCOPED_AND_SEALED_REFERENCE",
+      "source_reference": "qualification/r3/r3-02/autonomous-readonly-2026-12-01/artifact-manifest.json",
+      "source_version": "current read-only API/HTTPS snapshots",
+      "observed_at_utc": "2026-12-01T09:46:03.095849+00:00",
+      "environment_id": "sandbox3088",
+      "acceptance_criterion": "Use only exact inspected source/result scope; preserve nonpassing and unavailable evidence.",
+      "review_status": "C0_TECHNICAL_ASSESSMENT_ONLY",
+      "reviewer": "C0 (not independent)",
+      "limitation": "No alert/fault/load/continuity or production acceptance."
+    },
+    {
+      "evidence_id": "NET-H-INC-20261201",
+      "requirement_or_claim_id": "R3-02-NET-H",
+      "evidence_type": "OBSERVED_SCOPED_AND_SEALED_REFERENCE",
+      "source_reference": "qualification/r3/r3-02/net-h-run-2026-12-01/artifact-manifest.json",
+      "source_version": "40868097f633d2b095ae87448e5c6042f8043d26",
+      "observed_at_utc": "2026-12-01T09:02:51.597168+00:00",
+      "environment_id": "sandbox3088",
+      "acceptance_criterion": "Use only exact inspected source/result scope; preserve nonpassing and unavailable evidence.",
+      "review_status": "C0_TECHNICAL_ASSESSMENT_ONLY",
+      "reviewer": "C0 (not independent)",
+      "limitation": "Collector-stopped first control; canonical result missing; negative/after not started; no restart or PASS."
+    }
+  ]
+}

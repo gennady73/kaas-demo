@@ -1,0 +1,8 @@
+{
+  "at_UTC": "2026-12-01T09:13:49.920222+00:00",
+  "source_Pod_UID": "fffe70c2-94d8-480c-86b1-7eade8fb7868",
+  "ofport": "28",
+  "flow": "in_port=28,tcp,dl_src=0a:58:0a:83:00:18,dl_dst=0a:58:0a:83:00:13,nw_src=10.131.0.24,nw_dst=10.131.0.19,nw_ttl=64,tp_src=45000,tp_dst=9093,tcp_flags=0x002",
+  "exit_code": 0,
+  "synthetic_readonly_no_generated_or_packet_argument": true
+}

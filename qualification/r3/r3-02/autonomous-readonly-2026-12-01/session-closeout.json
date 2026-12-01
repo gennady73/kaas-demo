@@ -1,0 +1,17 @@
+{
+  "status": "PASS_READ_ONLY_PRESERVATION",
+  "all_eighteen_named_Jobs_suspended_active0": true,
+  "all_UID_RV_unchanged": true,
+  "four_R2_client_Job_changes": 0,
+  "persistent_resource_changes": 0,
+  "new_workloads_or_tests": 0,
+  "Kafka_topic_data": false,
+  "Secret_API_reads": 0,
+  "tokens_issued": 0,
+  "tests_or_emails_sent": false,
+  "additional_authority_decisions": 17,
+  "full_SECRET_case": "OPEN_NO_TENANT_PRINCIPAL_SELECTED",
+  "monitoring": "Current3targets15gauges/4Bound24GiPVCs24hconfiguration observed; no alert/routing test or deployment",
+  "ArgoCD": "10recordedKaaSAppsSyncedHealthyAutoSyncOff",
+  "limited_release": "EVIDENCE_JOIN_ONLY_NOT_FULL_SERVICE_SIGNOFF"
+}

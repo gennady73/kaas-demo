@@ -1,0 +1,68 @@
+ovn-trace: OVN trace utility
+usage: ovn-trace [OPTIONS] [DATAPATH] MICROFLOW
+       ovn-trace [OPTIONS] --detach
+
+Output format options:
+  --detailed              table-by-table "backtrace" (default)
+  --summary               less detailed, more parseable
+  --minimal               minimum to explain externally visible behavior
+  --all                   provide all forms of output
+Output style options:
+  --no-friendly-names     do not substitute human friendly names for UUIDs
+
+Daemon options:
+  --detach                run in background as daemon
+  --monitor               creates a process to monitor this daemon
+  --user=username[:group] changes the effective daemon user:group
+  --no-chdir              do not chdir to '/'
+  --pidfile[=FILE]        create pidfile (default: /var/run/openvswitch/ovn-trace.pid)
+  --overwrite-pidfile     with --pidfile, start even if already running
+
+Logging options:
+  -vSPEC, --verbose=SPEC   set logging levels
+  -v, --verbose            set maximum verbosity level
+  --log-file[=FILE]        enable logging to specified FILE
+                           (default: /var/log/openvswitch/ovn-trace.log)
+  --syslog-method=(libc|unix:file|udp:ip:port)
+                           specify how to send messages to syslog daemon
+  --syslog-target=HOST:PORT  also send syslog msgs to HOST:PORT via UDP
+
+Other options:
+  --db=DATABASE           connect to DATABASE
+                          (default: unix:/var/run/ovn/ovnsb_db.sock)
+  --no-leader-only        accept any cluster member, not just the leader
+  --ovs[=REMOTE]          obtain corresponding OpenFlow flows from REMOTE
+                          (default: unix:/var/run/openvswitch/br-int.mgmt)
+  --unixctl=SOCKET        set control socket name
+  -h, --help              display this help message
+  -V, --version           display version information
+
+Active database connection methods:
+  tcp:HOST:PORT           PORT at remote HOST
+  ssl:HOST:PORT           SSL/TLS PORT at remote HOST
+  unix:FILE               Unix domain socket named FILE
+Passive database connection methods:
+  ptcp:PORT[:IP]          listen to TCP PORT on IP
+  pssl:PORT[:IP]          listen for SSL/TLS on PORT on IP
+  punix:FILE              listen on Unix domain socket FILE
+PKI configuration (required to use SSL/TLS):
+  -p, --private-key=FILE  file with private key
+  -c, --certificate=FILE  file with certificate for private key
+  -C, --ca-cert=FILE      file with peer CA certificate
+SSL/TLS options:
+  --ssl-protocols=PROTOS    range of SSL/TLS protocols to enable
+  --ssl-ciphers=CIPHERS     list of SSL/TLS ciphers to enable
+                            with TLSv1.2
+  --ssl-ciphersuites=SUITES list of SSL/TLS ciphersuites to
+                            enable with TLSv1.3 and later
+  --ssl-server-name=NAME    server name for TLS Server Name
+                            Indication (SNI)
+
+Active OpenFlow connection methods:
+  tcp:HOST[:PORT]         PORT (default: 6653) at remote HOST
+  ssl:HOST[:PORT]         SSL/TLS PORT (default: 6653) at remote HOST
+  unix:FILE               Unix domain socket named FILE
+PKI configuration (required to use SSL/TLS):
+  -p, --private-key=FILE  file with private key
+  -c, --certificate=FILE  file with certificate for private key
+  -C, --ca-cert=FILE      file with peer CA certificate

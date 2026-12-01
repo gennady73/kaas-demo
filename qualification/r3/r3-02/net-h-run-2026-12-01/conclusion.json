@@ -1,0 +1,34 @@
+{
+  "status": "INCONCLUSIVE_COLLECTOR_STOP_NO_CANONICAL_CONTROL_RESULT",
+  "case": "R3-02-NET-H",
+  "source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+  "started_roles": [
+    "positive_before"
+  ],
+  "phase_Job_start_attempts": 1,
+  "case_sequence_attempts": 1,
+  "automatic_retries": 0,
+  "positive_before": "New Job was stopped by collector; canonical observer result not recovered",
+  "negative": "NOT_STARTED",
+  "positive_after": "NOT_STARTED",
+  "findings": [
+    "NET-H-COLLECTOR-01_OVSDB_SINGLETON_ENCODING_RESOLVED_BEFORE_START",
+    "NET-H-COLLECTOR-02_OMITTED_FALSE_API_FIELD"
+  ],
+  "known_mutation": "Only new positive-before Job was unsuspended once then suspended after collector KeyError; Job controller removed its active Pod",
+  "explicit_delete_commands": 0,
+  "deletion_policy_changed": false,
+  "old_twelve_UID_RV_unchanged": true,
+  "all_four_client_Jobs_suspended": true,
+  "all_fifteen_Jobs_suspended_active0": true,
+  "sink_Ready_binding_and_deployment_unchanged": true,
+  "existing_policy_specs_and_RV_unchanged": true,
+  "application_write_calls_contract": 0,
+  "Kafka_requests_contract": 0,
+  "HTTP_requests_contract": 0,
+  "actual_network_connects": "NOT_RECONCILED_NO_CANONICAL_RESULT",
+  "qualification": "NOT_ESTABLISHED",
+  "further_execution_enabled": false,
+  "collector_source_correction": "New pure metadata/OVSDB helpers,7new regression cases pass; prior15observer checks not repeated",
+  "NET_H_restarted": false
+}

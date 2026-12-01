@@ -1,0 +1,50 @@
+{
+  "status": "PASS_SCOPED_NET_K",
+  "case": "R3-02-NET-K",
+  "source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+  "autonomy_authority": "user-2026-12-01-two-hour-continuation",
+  "case_sequence_attempts": 1,
+  "phase_starts": 3,
+  "per_role_attempts": 1,
+  "automatic_retries": 0,
+  "phase_outcomes": [
+    {
+      "role": "positive_before",
+      "outcome": "CONNECTED",
+      "client_elapsed_ms": 3
+    },
+    {
+      "role": "negative",
+      "outcome": "TIMEOUT",
+      "client_elapsed_ms": 5006
+    },
+    {
+      "role": "positive_after",
+      "outcome": "CONNECTED",
+      "client_elapsed_ms": 93
+    }
+  ],
+  "first_start_to_last_Job_completion_seconds": 198.983333,
+  "connect_attempts_source_accounting": 3,
+  "application_write_calls": 0,
+  "Kafka_protocol_requests": 0,
+  "HTTP_requests": 0,
+  "topic_value_bytes": 0,
+  "credential_mounts": 0,
+  "actual_network_wire_packets": "NOT_MEASURED_KERNEL_SYN_RETRANSMITS_NOT_COUNTED",
+  "enforcement_join": "enforcement-join.json",
+  "actual_socket_and_installed_rule_evidence": true,
+  "timeout_alone_PASS": false,
+  "source_downward_UID_actualPod_and_image_profile_termination_match": true,
+  "original_fifteen_UID_RV_unchanged": true,
+  "all_four_client_Jobs_suspended": true,
+  "all_eighteen_Jobs_suspended_active0": true,
+  "negative_Job_namespace": "kaas-r3-negative-peer",
+  "target_Kafka_Ready_spec_and_binding_unchanged": true,
+  "existing_networkpolicy_RV_spec_unchanged": true,
+  "new_namespace_and_single_image_get_role_retained": true,
+  "deletion_policy_changed": false,
+  "external_notifications": false,
+  "NET_H_retried": false,
+  "next_case_enabled": false
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_DISABLED_NOT_EXECUTED",
+  "files": {
+    "README.md": "f43ebb1a7ac4470a8441b5ecc96111b63d2f85e8f4047046ea736bbd37c22171",
+    "collector/validate_source_pod.py": "98a0eb1d894e826ec34acd0dad4808762320a07ab94727eda043c73bd44bb2a2",
+    "collector-contract.json": "6125402ca8dfc6f2a02692b4e60179d3f5f1a8501ec89ac4a0dbbcf3319e6758",
+    "disabled/profile-negative.json": "52ca95d9ab936b784641a64d390eed131490977de9859c9ae1d5093926fd5627",
+    "disabled/profile-positive_after.json": "8240fb4eb2aa5ef135851312ee34d6cc61a63b1b649f608574aec40121aafedd",
+    "disabled/profile-positive_before.json": "8ffa10b9d6f4c8d37cbbd63c17f81015fdf56aa7e263aa510b66cde4e9dbfb56",
+    "disabled/resources-negative.yaml.disabled": "744620f2a74e0c4552d32c5c156501e3e2d9a6b27e989259ce0715ec283f5984",
+    "disabled/resources-positive_after.yaml.disabled": "d55aadca0644bee417e3d5cdfe1cc504e2b951fd1d3ec8e80fb3f21515556107",
+    "disabled/resources-positive_before.yaml.disabled": "9d94ff6a90e588fb13ef751af3db0a3fcadaea207002db7b17de6709492edc7d",
+    "offline-validation.json": "c4d50e5111b296721c91c192ac158b6d6d7996f85a9975d0fb473d2dce4deda3",
+    "plan.disabled.json": "e59a792f79b29243ec296bd697f5f0226dae3b580ec7b98e73f96ce0ef103e2f"
+  }
+}

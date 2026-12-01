@@ -1,0 +1,35 @@
+{
+  "sink_policy": "kaas-r2-evidence",
+  "phase_sources": [
+    {
+      "role": "positive_before",
+      "source_labels": {
+        "kaas.example.com/r3-probe": "kaas-r3-net-h-positive-before-v1",
+        "kaas.example.com/r2-evidence-owner": "true"
+      },
+      "existing_source_egress_policies": [],
+      "new_egress_explicitly_allows_sink8443": true,
+      "sink_ingress_expected_allow": true
+    },
+    {
+      "role": "negative",
+      "source_labels": {
+        "kaas.example.com/r3-probe": "kaas-r3-net-h-negative-v1"
+      },
+      "existing_source_egress_policies": [],
+      "new_egress_explicitly_allows_sink8443": true,
+      "sink_ingress_expected_allow": false
+    },
+    {
+      "role": "positive_after",
+      "source_labels": {
+        "kaas.example.com/r3-probe": "kaas-r3-net-h-positive-after-v1",
+        "kaas.example.com/r2-evidence-owner": "true"
+      },
+      "existing_source_egress_policies": [],
+      "new_egress_explicitly_allows_sink8443": true,
+      "sink_ingress_expected_allow": true
+    }
+  ],
+  "actual_packet_enforcement": "PENDING_NOT_DERIVED_FROM_POLICY_SPEC"
+}

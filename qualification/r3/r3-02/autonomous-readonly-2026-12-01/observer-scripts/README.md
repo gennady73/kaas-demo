@@ -1,0 +1,5 @@
+# Read-only authority/monitoring/release refresh
+
+Exact credential-free December1 session/stages. API bearer entered getpass/Linuxmemfd only; metrics HTTPS requests used it in memory with verified API/publicingress CA, explicit expected Thanos host, disabled redirects/proxies, no log/header export. No cluster-resource writes, Secret API, tokens, workloads, Kafka topic data or notifications. auth can-i performs nonpersistent authorization reviews, not a real Secret operation or hostile-workload enforcement test.
+
+The metrics queries are passive current/historical TSDB reads, not a24hproducer/consumer test or repeated fault/load campaign. Initial gauge query covered3of5desired families; a separate query fetched only the2omitted families, reusing prior responses rather than repeating them. The final passive24hhistory gap query uses60secondevaluationsteps; sampleabsence is not assigned a maintenance/power/data-loss cause. App auto-sync interpretation treats emptyautomated object as enabled unlessenabled:false; all10actualKaaSApps haveautooff. Scope is existing protected18namedJobs, not all clusterJobs. Session/descriptor closed after final preservation read.

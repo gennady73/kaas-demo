@@ -1,0 +1,442 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "annotations": {
+      "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.131.0.19/23\"],\"mac_address\":\"0a:58:0a:83:00:13\",\"gateway_ips\":[\"10.131.0.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.131.0.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.131.0.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.131.0.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.131.0.1\"}],\"ip_address\":\"10.131.0.19/23\",\"gateway_ip\":\"10.131.0.1\",\"role\":\"primary\"}}",
+      "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.131.0.19\"\n    ],\n    \"mac\": \"0a:58:0a:83:00:13\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+      "openshift.io/scc": "restricted-v2",
+      "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+      "security.openshift.io/validated-scc-subject-type": "user",
+      "strimzi.io/clients-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-key-generation": "0",
+      "strimzi.io/configuration-hash": "3703df93",
+      "strimzi.io/kafka-version": "4.2.0",
+      "strimzi.io/revision": "dd08d8d1",
+      "strimzi.io/server-cert-hash": "1c9168a655b407055566129de7a839d84eb0dae0"
+    },
+    "creationTimestamp": "2026-11-29T13:35:53Z",
+    "generation": 1,
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "kafka",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "com.company": "Red_Hat",
+      "rht.comp": "AMQ_Streams",
+      "rht.comp_ver": "3.2.1",
+      "rht.prod_name": "Red_Hat_Application_Foundations",
+      "rht.prod_ver": "2026.Q3",
+      "rht.subcomp": "kafka-broker",
+      "rht.subcomp_t": "application",
+      "strimzi.io/broker-role": "true",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "kafka",
+      "strimzi.io/controller": "strimzipodset",
+      "strimzi.io/controller-name": "kaas-dev-dual-role",
+      "strimzi.io/controller-role": "true",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka",
+      "strimzi.io/pod-name": "kaas-dev-dual-role-0",
+      "strimzi.io/pool-name": "dual-role"
+    },
+    "name": "kaas-dev-dual-role-0",
+    "namespace": "kaas-kafka",
+    "ownerReferences": [
+      {
+        "apiVersion": "core.strimzi.io/v1beta2",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StrimziPodSet",
+        "name": "kaas-dev-dual-role",
+        "uid": "a7ddec1d-6207-43b4-8e03-dc63272798cc"
+      }
+    ],
+    "resourceVersion": "1610695",
+    "uid": "256b20a4-c4a8-4858-b787-760e8074ea96"
+  },
+  "spec": {
+    "affinity": {
+      "podAntiAffinity": {
+        "requiredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "labelSelector": {
+              "matchLabels": {
+                "strimzi.io/name": "kaas-dev-kafka"
+              }
+            },
+            "topologyKey": "kubernetes.io/hostname"
+          }
+        ]
+      }
+    },
+    "containers": [
+      {
+        "args": [
+          "/opt/kafka/kafka_run.sh"
+        ],
+        "env": [
+          {
+            "name": "KAFKA_JMX_EXPORTER_ENABLED",
+            "value": "true"
+          },
+          {
+            "name": "STRIMZI_KAFKA_GC_LOG_ENABLED",
+            "value": "false"
+          },
+          {
+            "name": "KAFKA_CLUSTER_NAME",
+            "value": "kaas-dev"
+          },
+          {
+            "name": "KAFKA_HEAP_OPTS",
+            "value": "-Xms512m -Xmx1g"
+          }
+        ],
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+        "imagePullPolicy": "IfNotPresent",
+        "livenessProbe": {
+          "exec": {
+            "command": [
+              "/opt/kafka/kafka_liveness.sh"
+            ]
+          },
+          "failureThreshold": 3,
+          "initialDelaySeconds": 15,
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 5
+        },
+        "name": "kafka",
+        "ports": [
+          {
+            "containerPort": 8443,
+            "name": "tcp-kafkaagent",
+            "protocol": "TCP"
+          },
+          {
+            "containerPort": 9090,
+            "name": "tcp-ctrlplane",
+            "protocol": "TCP"
+          },
+          {
+            "containerPort": 9091,
+            "name": "tcp-replication",
+            "protocol": "TCP"
+          },
+          {
+            "containerPort": 9093,
+            "name": "tcp-clientstls",
+            "protocol": "TCP"
+          },
+          {
+            "containerPort": 9404,
+            "name": "tcp-prometheus",
+            "protocol": "TCP"
+          }
+        ],
+        "readinessProbe": {
+          "exec": {
+            "command": [
+              "/opt/kafka/kafka_readiness.sh"
+            ]
+          },
+          "failureThreshold": 3,
+          "initialDelaySeconds": 15,
+          "periodSeconds": 10,
+          "successThreshold": 1,
+          "timeoutSeconds": 5
+        },
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "requests": {
+            "cpu": "500m",
+            "memory": "2Gi"
+          }
+        },
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "runAsNonRoot": true,
+          "runAsUser": 1000800000
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/var/lib/kafka/data",
+            "name": "data"
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "strimzi-tmp"
+          },
+          {
+            "mountPath": "/opt/kafka/custom-config/",
+            "name": "kafka-metrics-and-logging"
+          },
+          {
+            "mountPath": "/var/opt/kafka",
+            "name": "ready-files"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-jxv68",
+            "readOnly": true
+          }
+        ]
+      }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "hostname": "kaas-dev-dual-role-0",
+    "imagePullSecrets": [
+      {
+        "name": "kaas-dev-kafka-dockercfg-f6bz9"
+      }
+    ],
+    "nodeName": "ip-10-0-29-133.us-east-2.compute.internal",
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+      "fsGroup": 1000800000,
+      "seLinuxOptions": {
+        "level": "s0:c28,c22"
+      },
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      }
+    },
+    "serviceAccount": "kaas-dev-kafka",
+    "serviceAccountName": "kaas-dev-kafka",
+    "subdomain": "kaas-dev-kafka-brokers",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoSchedule",
+        "key": "node.kubernetes.io/memory-pressure",
+        "operator": "Exists"
+      }
+    ],
+    "volumes": [
+      {
+        "name": "data",
+        "persistentVolumeClaim": {
+          "claimName": "data-kaas-dev-dual-role-0"
+        }
+      },
+      {
+        "emptyDir": {
+          "medium": "Memory",
+          "sizeLimit": "5Mi"
+        },
+        "name": "strimzi-tmp"
+      },
+      {
+        "configMap": {
+          "defaultMode": 420,
+          "name": "kaas-dev-dual-role-0"
+        },
+        "name": "kafka-metrics-and-logging"
+      },
+      {
+        "emptyDir": {
+          "medium": "Memory",
+          "sizeLimit": "1Ki"
+        },
+        "name": "ready-files"
+      },
+      {
+        "name": "kube-api-access-jxv68",
+        "projected": {
+          "defaultMode": 420,
+          "sources": [
+            {
+              "serviceAccountToken": {
+                "expirationSeconds": 3607,
+                "path": "token"
+              }
+            },
+            {
+              "configMap": {
+                "items": [
+                  {
+                    "key": "ca.crt",
+                    "path": "ca.crt"
+                  }
+                ],
+                "name": "kube-root-ca.crt"
+              }
+            },
+            {
+              "downwardAPI": {
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    },
+                    "path": "namespace"
+                  }
+                ]
+              }
+            },
+            {
+              "configMap": {
+                "items": [
+                  {
+                    "key": "service-ca.crt",
+                    "path": "service-ca.crt"
+                  }
+                ],
+                "name": "openshift-service-ca.crt"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:14Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-29T13:35:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-29T13:35:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "500m",
+          "memory": "2Gi"
+        },
+        "containerID": "cri-o://f1e4d4ac384c23a17d15bd2480f505aa7154f2e29b964b35e1418f92743119ec",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "lastState": {},
+        "name": "kafka",
+        "ready": true,
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "requests": {
+            "cpu": "500m",
+            "memory": "2Gi"
+          }
+        },
+        "restartCount": 2,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:37:14Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0,
+              1000800000
+            ],
+            "uid": 1000800000
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/var/lib/kafka/data",
+            "name": "data"
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "strimzi-tmp"
+          },
+          {
+            "mountPath": "/opt/kafka/custom-config/",
+            "name": "kafka-metrics-and-logging"
+          },
+          {
+            "mountPath": "/var/opt/kafka",
+            "name": "ready-files"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-jxv68",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ],
+    "hostIP": "10.0.29.133",
+    "hostIPs": [
+      {
+        "ip": "10.0.29.133"
+      }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.131.0.19",
+    "podIPs": [
+      {
+        "ip": "10.131.0.19"
+      }
+    ],
+    "qosClass": "Burstable",
+    "startTime": "2026-11-29T13:35:53Z"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "new_regression_tests": 3,
+  "prior_7_metadata_and_15_observer_tests_repeated": false,
+  "network_requests": 0,
+  "purpose": "Observed SB8char stagehint must map uniquely to actual NB fullUUID, reject collision/short/missing",
+  "runtime_source_changed": false
+}

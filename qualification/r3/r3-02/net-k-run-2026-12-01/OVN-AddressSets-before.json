@@ -1,0 +1,266 @@
+[
+  {
+    "_uuid": [
+      "uuid",
+      "2b50fc23-2712-4cf6-a79e-c5444a645b10"
+    ],
+    "name": "a4422688390228544586",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:LS{ML:{kubernetes.io/metadata.name: kaas-kafka,},}_LS{ML:{strimzi.io/name: kaas-dev-kafka,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "LS{ML:{kubernetes.io/metadata.name: kaas-kafka,},}_LS{ML:{strimzi.io/name: kaas-dev-kafka,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      [
+        "10.128.0.45",
+        "10.130.0.16",
+        "10.131.0.19"
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "0125fda7-fc46-412e-b9b6-3feb7ab371c9"
+    ],
+    "name": "a1510579327088317191",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:kaas-kafka_LS{ML:{strimzi.io/name: kaas-dev-kafka-exporter,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka_LS{ML:{strimzi.io/name: kaas-dev-kafka-exporter,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      []
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "32f80228-ef47-4d60-ace1-f8bb2d129d3b"
+    ],
+    "name": "a17376262558935351471",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:kaas-kafka_LS{ML:{strimzi.io/name: kaas-dev-entity-operator,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka_LS{ML:{strimzi.io/name: kaas-dev-entity-operator,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": "10.131.0.20"
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "947e108f-0eba-46f3-adcd-a2ab547b4309"
+    ],
+    "name": "a3006155046853049841",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:kaas-kafka_LS{ML:{strimzi.io/cluster: kaas-dev,strimzi.io/kind: Kafka,strimzi.io/name: kaas-dev-kafka,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka_LS{ML:{strimzi.io/cluster: kaas-dev,strimzi.io/kind: Kafka,strimzi.io/name: kaas-dev-kafka,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      [
+        "10.128.0.45",
+        "10.130.0.16",
+        "10.131.0.19"
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "a1487a97-1dc7-4524-ba4a-f4caf6c08441"
+    ],
+    "name": "a8427911241573262946",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:LS{ML:{kubernetes.io/metadata.name: kaas-kafka,},}_LS{}_LNM:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "LS{ML:{kubernetes.io/metadata.name: kaas-kafka,},}_LS{}_LNM"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      [
+        "10.128.0.45",
+        "10.130.0.16",
+        "10.131.0.19",
+        "10.131.0.20",
+        "10.131.0.21"
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "0990a97a-e3b7-4265-afe3-dc24b31f14e7"
+    ],
+    "name": "a1132143921682609253",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:LS{ML:{kubernetes.io/metadata.name: kaas-kafka,},}_LS{ML:{strimzi.io/cluster: kaas-dev,strimzi.io/name: kaas-dev-kafka,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "LS{ML:{kubernetes.io/metadata.name: kaas-kafka,},}_LS{ML:{strimzi.io/cluster: kaas-dev,strimzi.io/name: kaas-dev-kafka,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      [
+        "10.128.0.45",
+        "10.130.0.16",
+        "10.131.0.19"
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "828b807c-9a82-4eb2-82d5-382612168180"
+    ],
+    "name": "a3784123355632468606",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:kaas-kafka_LS{ML:{strimzi.io/name: kaas-dev-cruise-control,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka_LS{ML:{strimzi.io/name: kaas-dev-cruise-control,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": "10.131.0.21"
+  }
+]

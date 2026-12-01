@@ -1,0 +1,8 @@
+test_collision_or_missing_hint_never_joins (__main__.StageHint.test_collision_or_missing_hint_never_joins) ... ok
+test_short_or_malformed_hint_never_joins (__main__.StageHint.test_short_or_malformed_hint_never_joins) ... ok
+test_unique_actual_eight_character_hint_and_full_uuid (__main__.StageHint.test_unique_actual_eight_character_hint_and_full_uuid) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

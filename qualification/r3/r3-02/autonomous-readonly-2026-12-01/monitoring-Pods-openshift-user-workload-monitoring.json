@@ -1,0 +1,425 @@
+[
+  {
+    "name": "prometheus-operator-7f8c7c8654-5c2h8",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:31Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:40Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:31Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:31Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:40Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus-operator",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:02aa9fd5ad7cdd1094039833d238e2e376ba2d04c366942139ca6450f06f83ed"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "prometheus-operator",
+        "ready": true,
+        "restartCount": 3
+      }
+    ]
+  },
+  {
+    "name": "prometheus-user-workload-0",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:14Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:15Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:45Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "thanos-sidecar",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-federate",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-federate",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "prometheus",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "thanos-sidecar",
+        "ready": true,
+        "restartCount": 3
+      }
+    ]
+  },
+  {
+    "name": "prometheus-user-workload-1",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:48Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-29T13:24:05Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:56Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:56Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:45Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "thanos-sidecar",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-federate",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-federate",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "prometheus",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "thanos-sidecar",
+        "ready": true,
+        "restartCount": 3
+      }
+    ]
+  },
+  {
+    "name": "thanos-ruler-user-workload-0",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:15Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:46Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:15Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:15Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:46Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "thanos-ruler",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "thanos-ruler",
+        "ready": true,
+        "restartCount": 3
+      }
+    ]
+  },
+  {
+    "name": "thanos-ruler-user-workload-1",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:11Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:46Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:11Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:11Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:46Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "thanos-ruler",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "thanos-ruler",
+        "ready": true,
+        "restartCount": 3
+      }
+    ]
+  }
+]

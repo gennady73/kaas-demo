@@ -1,0 +1,558 @@
+[
+  {
+    "_uuid": [
+      "uuid",
+      "fbd41f81-6a56-4e93-bf68-324f7ea9fde7"
+    ],
+    "name": "NP:kaas-kafka:Ingress",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-kafka:Ingress:arpAllow"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ],
+        [
+          "type",
+          "arpAllow"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "outport == @a1483071339411526481 && (arp || nd)",
+    "action": "allow",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "120be80c-1b48-455c-a679-546281b53ff4"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:4",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "4"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:4:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4 && tcp && tcp.dst==9404 && outport == @a2459224223761835112",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "f3ede992-d970-4467-b0a7-aba5f5707f80"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-entity-operator:Ingress:0",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "0"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-entity-operator:Ingress:0:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-entity-operator"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4 && tcp && tcp.dst==8080 && outport == @a8831157593968499586",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "af14dc9a-472e-4754-b76b-c8af3bb69049"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:0",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "0"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:0:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4.src == {$a17372308697767999306, $a3006155046853049841} && tcp && tcp.dst==9090 && outport == @a2459224223761835112",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "33ff1a9b-87f0-40a9-ba9c-fb47d06f7c7b"
+    ],
+    "name": "NP:kaas-kafka:Egress",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Egress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-kafka:Egress:arpAllow"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ],
+        [
+          "type",
+          "arpAllow"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "from-lport",
+    "match": "inport == @a6904841161950446857 && (arp || nd)",
+    "action": "allow",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "d51e421e-0341-4e39-8f72-02947843d2e9"
+    ],
+    "name": "NP:kaas-kafka:Ingress",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-kafka:Ingress:defaultDeny"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ],
+        [
+          "type",
+          "defaultDeny"
+        ]
+      ]
+    ],
+    "priority": 1000,
+    "direction": "to-lport",
+    "match": "outport == @a1483071339411526481",
+    "action": "drop",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "befd3825-4a3c-4f8b-b492-b22788efa47d"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:1",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "1"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:1:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4.src == {$a1510579327088317191, $a17372308697767999306, $a17376262558935351471, $a3006155046853049841, $a3784123355632468606} && tcp && tcp.dst==9091 && outport == @a2459224223761835112",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "882f6cad-9d4c-48f0-8e70-27ba21087f72"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-network-policy-cruise-control:Ingress:0",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "0"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-cruise-control:Ingress:0:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-cruise-control"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4.src == {$a17372308697767999306, $a550340429657807833} && tcp && tcp.dst==9090 && outport == @a14837888591126901777",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "ef1d77bc-c211-4496-9e78-7dc8f759745c"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:3",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "3"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:3:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4.src == {$a1827984596712963535, $a8427911241573262946} && tcp && tcp.dst==9093 && outport == @a2459224223761835112",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "7a096b4b-2ff0-4586-97bf-4247d54c5819"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:2",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "2"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-kafka:Ingress:2:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4.src == {$a17372308697767999306} && tcp && tcp.dst==8443 && outport == @a2459224223761835112",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "d8f3a9d8-5d97-4d46-a6b3-9754ea956491"
+    ],
+    "name": "NP:kaas-kafka:kaas-dev-entity-operator:Ingress:1",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "gress-index",
+          "1"
+        ],
+        [
+          "ip-block-index",
+          "-1"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-entity-operator:Ingress:1:tcp:-1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-entity-operator"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ],
+        [
+          "port-policy-protocol",
+          "tcp"
+        ]
+      ]
+    ],
+    "priority": 1001,
+    "direction": "to-lport",
+    "match": "ip4 && tcp && tcp.dst==8081 && outport == @a8831157593968499586",
+    "action": "allow-related",
+    "tier": 2
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "0b7eef79-9fa5-43c4-98dc-20c3b10acd3d"
+    ],
+    "name": "NP:kaas-kafka:Egress",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Egress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-kafka:Egress:defaultDeny"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ],
+        [
+          "type",
+          "defaultDeny"
+        ]
+      ]
+    ],
+    "priority": 1000,
+    "direction": "from-lport",
+    "match": "inport == @a6904841161950446857",
+    "action": "drop",
+    "tier": 2
+  }
+]

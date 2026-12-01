@@ -1,0 +1,189 @@
+# tcp,reg14=0x1f,vlan_tci=0x0000,dl_src=0a:58:0a:83:00:18,dl_dst=0a:58:0a:83:00:13,nw_src=10.131.0.24,nw_dst=10.131.0.19,nw_tos=0,nw_ecn=0,nw_ttl=64,nw_frag=no,tp_src=45000,tp_dst=9093,tcp_flags=syn
+
+ingress(dp="ip-10-0-29-133.us-east-2.compute.internal", inport="kaas-demo_kaas-r3-net-k-positive-after-v1-w9jd6")
+-----------------------------------------------------------------------------------------------------------------
+ 0. ls_in_check_port_sec (northd.c:10414): 1, priority 50, uuid ee9d8975
+    cookie=0xee9d8975, duration=5805.256s, table=8, n_packets=0, n_bytes=0, idle_age=5805, priority=50,metadata=0xff0003 actions=set_field:0/0x1000->reg10,resubmit(,73),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,9)
+    cookie=0xee9d8975, duration=5805.235s, table=8, n_packets=0, n_bytes=0, idle_age=5805, priority=50,metadata=0x2 actions=set_field:0/0x1000->reg10,resubmit(,73),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,9)
+    cookie=0xee9d8975, duration=5805.236s, table=8, n_packets=491801, n_bytes=125864482, idle_age=0, priority=50,metadata=0x3 actions=set_field:0/0x1000->reg10,resubmit(,73),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,9)
+    cookie=0xee9d8975, duration=5805.237s, table=8, n_packets=115086, n_bytes=219310113, idle_age=0, priority=50,metadata=0x4 actions=set_field:0/0x1000->reg10,resubmit(,73),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,9)
+    reg0[15] = check_in_port_sec();
+    next;
+ 5. ls_in_pre_acl (northd.c:6656): ip, priority 100, uuid 9c79f27d
+    cookie=0x9c79f27d, duration=5805.243s, table=13, n_packets=490007, n_bytes=125778526, idle_age=0, priority=100,ip,metadata=0x3 actions=set_field:0x1000000000000000000000000/0x1000000000000000000000000->xxreg0,resubmit(,14)
+    cookie=0x9c79f27d, duration=5805.231s, table=13, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,metadata=0x3 actions=set_field:0x1000000000000000000000000/0x1000000000000000000000000->xxreg0,resubmit(,14)
+    reg0[0] = 1;
+    next;
+ 6. ls_in_pre_lb (northd.c:6881): ip, priority 100, uuid 04335249
+    cookie=0x4335249, duration=5805.251s, table=14, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,metadata=0x3 actions=set_field:0x4000000000000000000000000/0x4000000000000000000000000->xxreg0,resubmit(,15)
+    cookie=0x4335249, duration=5805.236s, table=14, n_packets=490007, n_bytes=125778526, idle_age=0, priority=100,ip,metadata=0x3 actions=set_field:0x4000000000000000000000000/0x4000000000000000000000000->xxreg0,resubmit(,15)
+    reg0[2] = 1;
+    next;
+ 7. ls_in_pre_stateful (northd.c:6911): reg0[2] == 1, priority 110, uuid a69d4dca
+    cookie=0xa69d4dca, duration=5805.256s, table=15, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0x2 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xa69d4dca, duration=5805.228s, table=15, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0x4 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xa69d4dca, duration=5805.237s, table=15, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ip,reg0=0x4/0x4,metadata=0x2 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xa69d4dca, duration=5805.240s, table=15, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0xff0003 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xa69d4dca, duration=5805.241s, table=15, n_packets=410561, n_bytes=102293081, idle_age=0, priority=110,ip,reg0=0x4/0x4,metadata=0x3 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xa69d4dca, duration=5805.246s, table=15, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ip,reg0=0x4/0x4,metadata=0x4 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xa69d4dca, duration=5805.246s, table=15, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ip,reg0=0x4/0x4,metadata=0xff0003 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xa69d4dca, duration=5805.255s, table=15, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0x3 actions=ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    ct_lb_mark;
+
+ct_lb_mark
+----------
+ 8. ls_in_acl_hint (northd.c:6980): ct.new && !ct.est, priority 7, uuid a6e4d944
+    cookie=0xa6e4d944, duration=5805.237s, table=16, n_packets=17485, n_bytes=1688619, idle_age=0, priority=7,ct_state=+new-est+trk,metadata=0x3 actions=set_field:0x80000000000000000000000000/0x80000000000000000000000000->xxreg0,set_field:0x200000000000000000000000000/0x200000000000000000000000000->xxreg0,set_field:0x2000000000000000000000000/0x2000000000000000000000000->xxreg0,resubmit(,17)
+    reg0[7] = 1;
+    reg0[9] = 1;
+    reg0[1] = 1;
+    next;
+ 9. ls_in_acl_eval (northd.c:8163): ip && !ct.est, priority 1, uuid 4a53312b
+    cookie=0x4a53312b, duration=5805.256s, table=17, n_packets=0, n_bytes=0, idle_age=5805, priority=1,ct_state=-est+trk,ipv6,metadata=0x3 actions=resubmit(,18)
+    cookie=0x4a53312b, duration=5805.230s, table=17, n_packets=17485, n_bytes=1688619, idle_age=0, priority=1,ct_state=-est+trk,ip,metadata=0x3 actions=resubmit(,18)
+    next;
+11. ls_in_acl_action (northd.c:7964): 1, priority 0, uuid d2bc82fa
+    cookie=0xd2bc82fa, duration=5805.240s, table=19, n_packets=654736, n_bytes=366002165, idle_age=0, priority=0,metadata=0x3 actions=set_field:0/0x1000000000000->xreg4,set_field:0/0x2000000000000->xreg4,set_field:0/0x4000000000000->xreg4,resubmit(,20)
+    reg8[16] = 0;
+    reg8[17] = 0;
+    reg8[18] = 0;
+    next;
+13. ls_in_ct_extract (northd.c:19022): ct.new && ip, priority 100, uuid 9f07c525
+    cookie=0x9f07c525, duration=5805.253s, table=21, n_packets=17485, n_bytes=1688619, idle_age=0, priority=100,ct_state=+new+trk,ip,metadata=0x3 actions=push:NXM_NX_XXREG1[0..7],set_field:0/0xff->xxreg1,resubmit(,86),move:NXM_NX_XXREG1[0..7]->NXM_NX_XXREG0[80..87],pop:NXM_NX_XXREG1[0..7],push:NXM_NX_XXREG1[0..15],set_field:0/0xffff->xxreg1,resubmit(,83),move:NXM_NX_XXREG1[0..15]->NXM_NX_XXREG0[64..79],pop:NXM_NX_XXREG1[0..15],resubmit(,22)
+    cookie=0x9f07c525, duration=5805.237s, table=21, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ct_state=+new+trk,ipv6,metadata=0x3 actions=push:NXM_NX_XXREG1[0..7],set_field:0/0xff->xxreg1,resubmit(,86),move:NXM_NX_XXREG1[0..7]->NXM_NX_XXREG0[80..87],pop:NXM_NX_XXREG1[0..7],push:NXM_NX_XXREG1[0..15],set_field:0/0xffff->xxreg1,resubmit(,83),move:NXM_NX_XXREG1[0..15]->NXM_NX_XXREG0[64..79],pop:NXM_NX_XXREG1[0..15],resubmit(,22)
+    reg1[16..23] = ct_proto();
+    reg1[0..15] = ct_tp_dst();
+    next;
+17. ls_in_pre_hairpin (northd.c:9332): ip && ct.trk, priority 100, uuid 39c61d5f
+    cookie=0x39c61d5f, duration=5805.253s, table=25, n_packets=490450, n_bytes=125787594, idle_age=0, priority=100,ct_state=+trk,ip,metadata=0x3 actions=set_field:0/0x80->reg10,resubmit(,68),move:NXM_NX_REG10[7]->NXM_NX_XXREG0[102],set_field:0/0x80->reg10,resubmit(,69),move:NXM_NX_REG10[7]->NXM_NX_XXREG0[108],resubmit(,26)
+    cookie=0x39c61d5f, duration=5805.237s, table=25, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ct_state=+trk,ipv6,metadata=0x3 actions=set_field:0/0x80->reg10,resubmit(,68),move:NXM_NX_REG10[7]->NXM_NX_XXREG0[102],set_field:0/0x80->reg10,resubmit(,69),move:NXM_NX_REG10[7]->NXM_NX_XXREG0[108],resubmit(,26)
+    reg0[6] = chk_lb_hairpin();
+    reg0[12] = chk_lb_hairpin_reply();
+    next;
+22. ls_in_acl_after_lb_action (northd.c:7975): reg8[30..31] == 0, priority 500, uuid 01052ed1
+    cookie=0x1052ed1, duration=5805.247s, table=30, n_packets=654685, n_bytes=365978629, idle_age=0, priority=500,reg8=0/0xc0000000,metadata=0x3 actions=set_field:0x4000000000000000/0xc000000000000000->xreg4,resubmit(,28)
+    reg8[30..31] = 1;
+    next(20);
+22. ls_in_acl_after_lb_action (northd.c:7975): reg8[30..31] == 1, priority 500, uuid a8000190
+    cookie=0xa8000190, duration=5805.246s, table=30, n_packets=654685, n_bytes=365978629, idle_age=0, priority=500,reg8=0x40000000/0xc0000000,metadata=0x3 actions=set_field:0x8000000000000000/0xc000000000000000->xreg4,resubmit(,28)
+    reg8[30..31] = 2;
+    next(20);
+20. ls_in_acl_after_lb_eval (northd.c:7714): reg8[30..31] == 2 && reg0[7] == 1 && (ip4.dst == {$a4422688390228544586} && tcp && tcp.dst==9093 && inport == @a15630204800885595351), priority 2001, uuid 5a214618
+    cookie=0x5a214618, duration=4.693s, table=28, n_packets=0, n_bytes=0, idle_age=4, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg14=0x1f,metadata=0x3,nw_dst=10.130.0.16,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,29)
+    cookie=0x5a214618, duration=4.693s, table=28, n_packets=1, n_bytes=74, idle_age=3, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg14=0x1f,metadata=0x3,nw_dst=10.131.0.19,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,29)
+    cookie=0x5a214618, duration=4.693s, table=28, n_packets=0, n_bytes=0, idle_age=4, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg14=0x1f,metadata=0x3,nw_dst=10.128.0.45,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,29)
+    reg8[16] = 1;
+    next;
+22. ls_in_acl_after_lb_action (northd.c:7942): reg8[16] == 1, priority 1000, uuid 7af7408a
+    cookie=0x7af7408a, duration=5805.246s, table=30, n_packets=193915, n_bytes=73676364, idle_age=0, priority=1000,reg8=0x10000/0x10000,metadata=0x3 actions=set_field:0/0x1000000000000->xreg4,set_field:0/0x2000000000000->xreg4,set_field:0/0x4000000000000->xreg4,set_field:0/0xc000000000000000->xreg4,resubmit(,31)
+    reg8[16] = 0;
+    reg8[17] = 0;
+    reg8[18] = 0;
+    reg8[30..31] = 0;
+    next;
+24. ls_in_stateful (northd.c:9219): reg0[1] == 1 && reg0[13] == 0, priority 100, uuid e66203e9
+    cookie=0xe66203e9, duration=5805.256s, table=32, n_packets=17434, n_bytes=1665083, idle_age=0, priority=100,ip,reg0=0x2/0x2002,metadata=0x3 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    cookie=0xe66203e9, duration=5805.231s, table=32, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0x3 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    cookie=0xe66203e9, duration=5805.233s, table=32, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0xff0003 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    cookie=0xe66203e9, duration=5805.236s, table=32, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ip,reg0=0x2/0x2002,metadata=0xff0003 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    cookie=0xe66203e9, duration=5805.242s, table=32, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ip,reg0=0x2/0x2002,metadata=0x4 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    cookie=0xe66203e9, duration=5805.242s, table=32, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0x2 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    cookie=0xe66203e9, duration=5805.245s, table=32, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0x4 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    cookie=0xe66203e9, duration=5805.253s, table=32, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ip,reg0=0x2/0x2002,metadata=0x2 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,33)
+    ct_commit { ct_mark.blocked = 0; ct_mark.allow_established = reg0[20]; ct_label.acl_id = reg2[16..31]; ct_label.nf = 0; ct_label.nf_id = 0; };
+    next;
+32. ls_in_l2_lkup (northd.c:11451): eth.dst == 0a:58:0a:83:00:13, priority 50, uuid 35af91b3
+    cookie=0x35af91b3, duration=5805.245s, table=40, n_packets=159761, n_bytes=23054475, idle_age=0, priority=50,metadata=0x3,dl_dst=0a:58:0a:83:00:13 actions=set_field:0x14->reg15,resubmit(,42)
+    outport = "kaas-kafka_kaas-dev-dual-role-0";
+    output;
+
+egress(dp="ip-10-0-29-133.us-east-2.compute.internal", inport="kaas-demo_kaas-r3-net-k-positive-after-v1-w9jd6", outport="kaas-kafka_kaas-dev-dual-role-0")
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ 2. ls_out_pre_acl (northd.c:6659): ip, priority 100, uuid bb3a7f08
+    cookie=0xbb3a7f08, duration=5805.248s, table=50, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,metadata=0x3 actions=set_field:0x1000000000000000000000000/0x1000000000000000000000000->xxreg0,resubmit(,51)
+    cookie=0xbb3a7f08, duration=5805.231s, table=50, n_packets=539805, n_bytes=342845910, idle_age=0, priority=100,ip,metadata=0x3 actions=set_field:0x1000000000000000000000000/0x1000000000000000000000000->xxreg0,resubmit(,51)
+    reg0[0] = 1;
+    next;
+ 3. ls_out_pre_lb (northd.c:6884): ip, priority 100, uuid f4106f0d
+    cookie=0xf4106f0d, duration=5805.259s, table=51, n_packets=539805, n_bytes=342845910, idle_age=0, priority=100,ip,metadata=0x3 actions=set_field:0x4000000000000000000000000/0x4000000000000000000000000->xxreg0,resubmit(,52)
+    cookie=0xf4106f0d, duration=5805.247s, table=51, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,metadata=0x3 actions=set_field:0x4000000000000000000000000/0x4000000000000000000000000->xxreg0,resubmit(,52)
+    reg0[2] = 1;
+    next;
+ 4. ls_out_pre_stateful (northd.c:6915): reg0[2] == 1, priority 110, uuid bb96a140
+    cookie=0xbb96a140, duration=5805.258s, table=52, n_packets=539805, n_bytes=342845910, idle_age=0, priority=110,ip,reg0=0x4/0x4,metadata=0x3 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xbb96a140, duration=5805.234s, table=52, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0x4 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xbb96a140, duration=5805.237s, table=52, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0xff0003 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xbb96a140, duration=5805.243s, table=52, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ip,reg0=0x4/0x4,metadata=0x4 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xbb96a140, duration=5805.247s, table=52, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ip,reg0=0x4/0x4,metadata=0x2 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xbb96a140, duration=5805.256s, table=52, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0x2 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xbb96a140, duration=5805.256s, table=52, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ipv6,reg0=0x4/0x4,metadata=0x3 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    cookie=0xbb96a140, duration=5805.257s, table=52, n_packets=0, n_bytes=0, idle_age=5805, priority=110,ip,reg0=0x4/0x4,metadata=0xff0003 actions=ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    ct_lb_mark;
+
+ct_lb_mark
+----------
+ 5. ls_out_acl_hint (northd.c:6980): ct.new && !ct.est, priority 7, uuid e32b18d4
+    cookie=0xe32b18d4, duration=5805.232s, table=53, n_packets=26649, n_bytes=2352727, idle_age=0, priority=7,ct_state=+new-est+trk,metadata=0x3 actions=set_field:0x80000000000000000000000000/0x80000000000000000000000000->xxreg0,set_field:0x200000000000000000000000000/0x200000000000000000000000000->xxreg0,set_field:0x2000000000000000000000000/0x2000000000000000000000000->xxreg0,resubmit(,54)
+    reg0[7] = 1;
+    reg0[9] = 1;
+    reg0[1] = 1;
+    next;
+ 6. ls_out_acl_eval (northd.c:8165): ip && !ct.est, priority 1, uuid e2a8c10b
+    cookie=0xe2a8c10b, duration=5805.238s, table=54, n_packets=0, n_bytes=0, idle_age=5805, priority=1,ct_state=-est+trk,ipv6,metadata=0x3 actions=resubmit(,55)
+    cookie=0xe2a8c10b, duration=5805.231s, table=54, n_packets=67278, n_bytes=6120675, idle_age=0, priority=1,ct_state=-est+trk,ip,metadata=0x3 actions=resubmit(,55)
+    next;
+ 8. ls_out_acl_action (northd.c:7975): reg8[30..31] == 0, priority 500, uuid 4c27ee05
+    cookie=0x4c27ee05, duration=5805.238s, table=56, n_packets=410637, n_bytes=69993124, idle_age=0, priority=500,reg8=0/0xc0000000,metadata=0x3 actions=set_field:0x4000000000000000/0xc000000000000000->xreg4,resubmit(,54)
+    reg8[30..31] = 1;
+    next(6);
+ 6. ls_out_acl_eval (northd.c:8165): ip && !ct.est, priority 1, uuid e2a8c10b
+    cookie=0xe2a8c10b, duration=5805.239s, table=54, n_packets=0, n_bytes=0, idle_age=5805, priority=1,ct_state=-est+trk,ipv6,metadata=0x3 actions=resubmit(,55)
+    cookie=0xe2a8c10b, duration=5805.232s, table=54, n_packets=67278, n_bytes=6120675, idle_age=0, priority=1,ct_state=-est+trk,ip,metadata=0x3 actions=resubmit(,55)
+    next;
+ 8. ls_out_acl_action (northd.c:7975): reg8[30..31] == 1, priority 500, uuid c09b2234
+    cookie=0xc09b2234, duration=5805.254s, table=56, n_packets=410637, n_bytes=69993124, idle_age=0, priority=500,reg8=0x40000000/0xc0000000,metadata=0x3 actions=set_field:0x8000000000000000/0xc000000000000000->xreg4,resubmit(,54)
+    reg8[30..31] = 2;
+    next(6);
+ 6. ls_out_acl_eval (northd.c:7714): reg8[30..31] == 2 && reg0[7] == 1 && (ip4.src == {$a1827984596712963535, $a8427911241573262946} && tcp && tcp.dst==9093 && outport == @a2459224223761835112), priority 2001, uuid 3e200448
+    cookie=0x3e200448, duration=5791.548s, table=54, n_packets=0, n_bytes=0, idle_age=5791, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.131.0.21,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    cookie=0x3e200448, duration=5.139s, table=54, n_packets=1, n_bytes=74, idle_age=3, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.131.0.24,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    cookie=0x3e200448, duration=5791.548s, table=54, n_packets=0, n_bytes=0, idle_age=5791, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.130.0.16,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    cookie=0x3e200448, duration=5791.548s, table=54, n_packets=0, n_bytes=0, idle_age=5791, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.128.2.31,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    cookie=0x3e200448, duration=5791.548s, table=54, n_packets=0, n_bytes=0, idle_age=5791, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.131.0.19,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    cookie=0x3e200448, duration=5791.548s, table=54, n_packets=0, n_bytes=0, idle_age=5791, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.128.2.22,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    cookie=0x3e200448, duration=5791.548s, table=54, n_packets=0, n_bytes=0, idle_age=5791, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.128.0.45,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    cookie=0x3e200448, duration=5791.548s, table=54, n_packets=0, n_bytes=0, idle_age=5791, priority=2001,tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x14,metadata=0x3,nw_src=10.131.0.20,tp_dst=9093 actions=set_field:0x1000000000000/0x1000000000000->xreg4,resubmit(,55)
+    reg8[16] = 1;
+    next;
+ 8. ls_out_acl_action (northd.c:7942): reg8[16] == 1, priority 1000, uuid fa486675
+    cookie=0xfa486675, duration=5805.244s, table=56, n_packets=544509, n_bytes=383632060, idle_age=0, priority=1000,reg8=0x10000/0x10000,metadata=0x3 actions=set_field:0/0x1000000000000->xreg4,set_field:0/0x2000000000000->xreg4,set_field:0/0x4000000000000->xreg4,set_field:0/0xc000000000000000->xreg4,resubmit(,57)
+    reg8[16] = 0;
+    reg8[17] = 0;
+    reg8[18] = 0;
+    reg8[30..31] = 0;
+    next;
+12. ls_out_stateful (northd.c:9224): reg0[1] == 1 && reg0[13] == 0, priority 100, uuid 589af0d0
+    cookie=0x589af0d0, duration=5805.260s, table=60, n_packets=26646, n_bytes=2352505, idle_age=0, priority=100,ip,reg0=0x2/0x2002,metadata=0x3 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    cookie=0x589af0d0, duration=5805.234s, table=60, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ip,reg0=0x2/0x2002,metadata=0x2 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    cookie=0x589af0d0, duration=5805.235s, table=60, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0x3 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    cookie=0x589af0d0, duration=5805.236s, table=60, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0x4 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    cookie=0x589af0d0, duration=5805.236s, table=60, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0x2 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    cookie=0x589af0d0, duration=5805.238s, table=60, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ipv6,reg0=0x2/0x2002,metadata=0xff0003 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    cookie=0x589af0d0, duration=5805.238s, table=60, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ip,reg0=0x2/0x2002,metadata=0xff0003 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    cookie=0x589af0d0, duration=5805.250s, table=60, n_packets=0, n_bytes=0, idle_age=5805, priority=100,ip,reg0=0x2/0x2002,metadata=0x4 actions=ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label)),resubmit(,61)
+    ct_commit { ct_mark.blocked = 0; ct_mark.allow_established = reg0[20]; ct_label.acl_id = reg2[16..31]; ct_label.nf = 0; ct_label.nf_id = 0; };
+    next;
+14. ls_out_check_port_sec (northd.c:6432): 1, priority 0, uuid 2ebd7704
+    cookie=0x2ebd7704, duration=5805.259s, table=62, n_packets=123835, n_bytes=104388345, idle_age=0, priority=0,metadata=0x2 actions=set_field:0/0x1000->reg10,resubmit(,75),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,63)
+    cookie=0x2ebd7704, duration=5805.238s, table=62, n_packets=135766, n_bytes=108786779, idle_age=0, priority=0,metadata=0x4 actions=set_field:0/0x1000->reg10,resubmit(,75),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,63)
+    cookie=0x2ebd7704, duration=5805.257s, table=62, n_packets=834222, n_bytes=438000702, idle_age=0, priority=0,metadata=0x3 actions=set_field:0/0x1000->reg10,resubmit(,75),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,63)
+    cookie=0x2ebd7704, duration=5805.258s, table=62, n_packets=268270, n_bytes=227888410, idle_age=0, priority=0,metadata=0xff0003 actions=set_field:0/0x1000->reg10,resubmit(,75),move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111],resubmit(,63)
+    reg0[15] = check_out_port_sec();
+    next;
+15. ls_out_apply_port_sec (northd.c:6439): 1, priority 0, uuid 14351b06
+    cookie=0x14351b06, duration=5805.262s, table=63, n_packets=834414, n_bytes=438013326, idle_age=0, priority=0,metadata=0x3 actions=resubmit(,64)
+    cookie=0x14351b06, duration=5805.245s, table=63, n_packets=268270, n_bytes=227888410, idle_age=0, priority=0,metadata=0xff0003 actions=resubmit(,64)
+    cookie=0x14351b06, duration=5805.253s, table=63, n_packets=135968, n_bytes=108795383, idle_age=0, priority=0,metadata=0x4 actions=resubmit(,64)
+    cookie=0x14351b06, duration=5805.257s, table=63, n_packets=123835, n_bytes=104388345, idle_age=0, priority=0,metadata=0x2 actions=resubmit(,64)
+    output;
+    /* output to "kaas-kafka_kaas-dev-dual-role-0", type "" */

@@ -1,0 +1,8 @@
+{
+  "status": "STATIC_CURRENT_POLICY_EXPECTATIONS_CONFIRMED",
+  "target_ingress_policy": "kaas-dev-network-policy-kafka",
+  "source_egress_only": "Three new explicit9093to broker policies; no pre-existing source egress selection",
+  "negative_namespace": "kaas-r3-negative-peer",
+  "permitted_namespace": "kaas-demo",
+  "actual_runtime_and_dataplane_join": "PENDING_NOT_IMPLIED"
+}

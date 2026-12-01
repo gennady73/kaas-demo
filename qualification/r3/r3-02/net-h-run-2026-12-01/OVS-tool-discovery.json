@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "/usr/bin/ovs-vsctl\n/usr/bin/ovs-appctl\n/usr/bin/ovs-ofctl\novs-vsctl (Open vSwitch) 3.5.2-72.el9fdp.3\nDB Schema 8.8.0\n",
+  "stderr": ""
+}

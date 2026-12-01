@@ -1,0 +1,45 @@
+{
+  "data": [
+    [
+      [
+        "uuid",
+        "8ee4f59b-aac3-4d1b-989a-25d6e34c4ac8"
+      ],
+      "kaas-demo_kaas-r2-evidence-68fbdb6467-dkjbh",
+      "0a:58:0a:80:02:1f 10.128.2.31",
+      [
+        "map",
+        [
+          [
+            "iface-id-ver",
+            "db320382-cda8-4a4b-8ea0-957e75cb9ec6"
+          ],
+          [
+            "requested-chassis",
+            "aa029bca-0d0b-4380-b537-f6ce144d7b73"
+          ]
+        ]
+      ],
+      [
+        "map",
+        [
+          [
+            "namespace",
+            "kaas-demo"
+          ],
+          [
+            "pod",
+            "true"
+          ]
+        ]
+      ]
+    ]
+  ],
+  "headings": [
+    "_uuid",
+    "name",
+    "addresses",
+    "options",
+    "external_ids"
+  ]
+}

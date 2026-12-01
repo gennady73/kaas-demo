@@ -1,0 +1,11 @@
+{
+  "status": "PASS_PRESERVATION_NOT_NETWORK_QUALIFICATION",
+  "all_fifteen_Jobs_suspended_active0": true,
+  "original_twelve_UID_RV_unchanged": true,
+  "client_Job_mutations": 0,
+  "explicit_delete_commands": 0,
+  "Secret_API_operations": 0,
+  "case_sequence_attempts": 1,
+  "negative_and_after_started": false,
+  "next_case_enabled": false
+}

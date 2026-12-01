@@ -1,0 +1,1568 @@
+[
+  {
+    "name": "alertmanager-main-0",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:55Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-30T08:23:45Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:19Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:19Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:36:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "alertmanager",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:17a34c0756588d878a0c1de6ab548f3a90f6bd80f7bffafd130bed5f47880252"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metric",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "alertmanager",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-metric",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "prom-label-proxy",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "alertmanager-main-1",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:57Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-29T13:24:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:25Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:25Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:36:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "alertmanager",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:17a34c0756588d878a0c1de6ab548f3a90f6bd80f7bffafd130bed5f47880252"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metric",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "alertmanager",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-metric",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "prom-label-proxy",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "cluster-monitoring-operator-68f54fd848-wz47d",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:35Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:18:12Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:35Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:35Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:18:12Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "cluster-monitoring-operator",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4aae77bd4739acfa0dfa1689a24cd86b44a36787772c3495df82a6c44b30ad4f"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "cluster-monitoring-operator",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "kube-state-metrics-55bb8b68fc-bh7c5",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "kube-state-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6c51524ae1741787a1005052323edb18a27dd5b504322baef9ad746c6329dabf"
+      },
+      {
+        "name": "kube-rbac-proxy-main",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-self",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy-main",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-self",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-state-metrics",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "metrics-server-5ddc9f48dc-dqkgg",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:09Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-26T17:13:47Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:30Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:30Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-26T17:13:47Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "metrics-server",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4690c296d5ed381266951876cd258eafef77c337a0ad9d53e035caa2c6267efc"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "metrics-server",
+        "ready": true,
+        "restartCount": 4
+      }
+    ]
+  },
+  {
+    "name": "metrics-server-5ddc9f48dc-xx268",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:48Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-19T09:50:26Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:09Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:09Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-19T09:50:26Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "metrics-server",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4690c296d5ed381266951876cd258eafef77c337a0ad9d53e035caa2c6267efc"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "metrics-server",
+        "ready": true,
+        "restartCount": 9
+      }
+    ]
+  },
+  {
+    "name": "monitoring-plugin-5b69bbd4b5-n2v9z",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:18Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:18Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:18Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "monitoring-plugin",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9594009e4030254765fd14c35d7ce23fd3260d52bfaed6fc66b05298ed5832c6"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "monitoring-plugin",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "monitoring-plugin-5b69bbd4b5-wbfqd",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:50Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:34Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:51Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:51Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "monitoring-plugin",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9594009e4030254765fd14c35d7ce23fd3260d52bfaed6fc66b05298ed5832c6"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "monitoring-plugin",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "node-exporter-8dbl5",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:43Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T18:00:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:44Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:44Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T18:00:05Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "node-exporter",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "node-exporter-dwrdp",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:37Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:52Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T18:03:41Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "node-exporter",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "node-exporter-hrtfm",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:46Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-22T07:52:05Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:48Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:48Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "node-exporter",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "node-exporter-p8zct",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:44Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:37Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:45Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:45Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "node-exporter",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "node-exporter-qtscw",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:47Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:48Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:49Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:36:49Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "node-exporter",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "openshift-state-metrics-7ff9d687d9-nhmz5",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:29Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "kube-rbac-proxy-main",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-self",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "openshift-state-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a1b57bb826bcbd2a0c9cbb781f78070552ba1de961e6748bc45134aa271a4549"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy-main",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-self",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "openshift-state-metrics",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "prometheus-k8s-0",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:19Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:20Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:17Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:17Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:36:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "thanos-sidecar",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "prometheus",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "thanos-sidecar",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "prometheus-k8s-1",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:19Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:16Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:38:16Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:36:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "thanos-sidecar",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "prometheus",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "thanos-sidecar",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "prometheus-operator-79f655b55b-4sg7r",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:39Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:07Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:39Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:39Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:19:07Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus-operator",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:02aa9fd5ad7cdd1094039833d238e2e376ba2d04c366942139ca6450f06f83ed"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "prometheus-operator",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "prometheus-operator-admission-webhook-64c8f56485-9cvll",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:18Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:18:58Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:19Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:19Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:18:58Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus-operator-admission-webhook",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6093ddd62894cf5f07af20002338f36c97e0bc1d86ee75274a7ae83a8fa3b4dd"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "prometheus-operator-admission-webhook",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "prometheus-operator-admission-webhook-64c8f56485-rl6jk",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:23Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:18:58Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:25Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:25Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:18:58Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "prometheus-operator-admission-webhook",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6093ddd62894cf5f07af20002338f36c97e0bc1d86ee75274a7ae83a8fa3b4dd"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "prometheus-operator-admission-webhook",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "telemeter-client-8487fcdcdb-c7cjr",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:36:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:21Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-17T17:36:33Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "telemeter-client",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5a14581f838850399c4fed3d1b730ee909d3513d99368f29c7cb311a11adc5c8"
+      },
+      {
+        "name": "reload",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "reload",
+        "ready": true,
+        "restartCount": 11
+      },
+      {
+        "name": "telemeter-client",
+        "ready": true,
+        "restartCount": 11
+      }
+    ]
+  },
+  {
+    "name": "thanos-querier-68db7cc4c5-bwggg",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:15Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:42Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:22Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:22Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:42Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "thanos-query",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      },
+      {
+        "name": "kube-rbac-proxy-rules",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-rules",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "prom-label-proxy",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "thanos-query",
+        "ready": true,
+        "restartCount": 3
+      }
+    ]
+  },
+  {
+    "name": "thanos-querier-68db7cc4c5-vrp7v",
+    "phase": "Running",
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:50Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:42Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:57Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T07:37:57Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-11-27T06:46:42Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containers": [
+      {
+        "name": "thanos-query",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      },
+      {
+        "name": "kube-rbac-proxy-rules",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-rules",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "prom-label-proxy",
+        "ready": true,
+        "restartCount": 3
+      },
+      {
+        "name": "thanos-query",
+        "ready": true,
+        "restartCount": 3
+      }
+    ]
+  }
+]

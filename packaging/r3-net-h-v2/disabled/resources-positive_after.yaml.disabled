@@ -1,0 +1,231 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaas-r3-net-h-positive-after-v2
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: kaas-r3-net-h-positive-after-v2
+  annotations:
+    kaas.example.com/activation: disabled-revised-NET-H-no-retry-authorized
+    kaas.example.com/runtime-source-commit: 40868097f633d2b095ae87448e5c6042f8043d26
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+immutable: true
+metadata:
+  name: kaas-r3-net-h-positive-after-v2-disabled
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: kaas-r3-net-h-positive-after-v2
+  annotations:
+    kaas.example.com/activation: disabled-revised-NET-H-no-retry-authorized
+    kaas.example.com/runtime-source-commit: 40868097f633d2b095ae87448e5c6042f8043d26
+data:
+  profile.json: "{\n  \"schema\": \"kaas-r3-network-profile/v1\",\n  \"status\": \"\
+    REVISED_COLLECTOR_OFFLINE_CHECKED_NO_RESTART_AUTHORIZED\",\n  \"case\": \"R3-02-NET-H\"\
+    ,\n  \"role\": \"positive_after\",\n  \"run_id\": null,\n  \"execution_enabled\"\
+    : false,\n  \"deployment_enabled\": false,\n  \"deletion_enabled\": false,\n \
+    \ \"external_notifications_enabled\": false,\n  \"protected_jobs_suspended\":\
+    \ true,\n  \"source_resource_commit\": null,\n  \"authorization_reference\": null,\n\
+    \  \"window_start_epoch\": null,\n  \"window_end_epoch\": null,\n  \"target_pin\"\
+    : null,\n  \"runtime_image_reference\": \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\"\
+    ,\n  \"bounds\": {\n    \"connect_start_attempts\": 1,\n    \"application_write_calls\"\
+    : 0,\n    \"connect_seconds\": 5,\n    \"client_seconds\": 12,\n    \"outer_timeout_seconds\"\
+    : 15,\n    \"Job_seconds\": 30,\n    \"Kafka_requests\": 0,\n    \"HTTP_requests\"\
+    : 0,\n    \"credentials\": false,\n    \"automatic_retry\": false\n  },\n  \"\
+    qualification\": \"Never derive a security PASS from this observation alone; join\
+    \ permitted controls, complete effective policy/source-egress/CNI-route and intended-layer\
+    \ dataplane evidence.\"\n}\n"
+  observe.py: "\"\"\"Candidate: one bounded TCP connect, no application bytes, no\
+    \ Kubernetes API.\nA failed connection is an observation, NEVER sufficient isolation\
+    \ qualification.\n\"\"\"\nimport errno,hashlib,ipaddress,json,os,re,signal,socket,time\n\
+    from pathlib import Path\nROOT=Path('/probe');OUT=Path('/evidence');SOCKET=None\n\
+    IMAGE='image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a'\n\
+    class Stop(Exception):pass\n\ndef strict(raw):\n def pairs(items):\n  d={}\n \
+    \ for k,v in items:\n   if k in d:raise Stop('DUPLICATE_KEY')\n   d[k]=v\n  return\
+    \ d\n return json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda _:(_\
+    \ for _ in ()).throw(Stop('JSON_CONSTANT')))\n\ndef read(p,limit):\n with p.open('rb')\
+    \ as f:r=f.read(limit+1)\n if len(r)>limit:raise Stop('INPUT_SIZE')\n return r\n\
+    \ndef check(p,approval):\n if p.get('execution_enabled') is not True or p.get('deployment_enabled')\
+    \ is not True:raise Stop('DISABLED')\n if not re.fullmatch(r'[a-f0-9]{64}',approval):raise\
+    \ Stop('APPROVAL')\n if p.get('runtime_image_reference')!=IMAGE:raise Stop('IMAGE_PIN')\n\
+    \ if p.get('case') not in ['R3-02-NET-K','R3-02-NET-H'] or p.get('role') not in\
+    \ ['positive_before','negative','positive_after']:raise Stop('SCOPE')\n if p.get('deletion_enabled')\
+    \ is not False or p.get('external_notifications_enabled') is not False or p.get('protected_jobs_suspended')\
+    \ is not True:raise Stop('SCOPE')\n if not isinstance(p.get('source_resource_commit'),str)\
+    \ or not re.fullmatch(r'[a-f0-9]{40}',p['source_resource_commit']) or not isinstance(p.get('authorization_reference'),str)\
+    \ or not p['authorization_reference']:raise Stop('AUTHORITY')\n if not isinstance(p.get('run_id'),str)\
+    \ or not re.fullmatch(r'r3-net-[kh]-[a-z0-9-]{1,40}',p['run_id']):raise Stop('RUN_ID')\n\
+    \ a,b=p.get('window_start_epoch'),p.get('window_end_epoch')\n if type(a)is not\
+    \ int or type(b)is not int or not a<=time.time()<b or not 0<b-a<=600:raise Stop('WINDOW')\n\
+    \ t=p.get('target_pin')\n if not isinstance(t,dict) or set(t)!={'address','port','namespace','pod_name','pod_uid','service_uid','observed_epoch'}:raise\
+    \ Stop('PIN_SHAPE')\n try:address=ipaddress.IPv4Address(t['address'])\n except\
+    \ (ValueError,TypeError):raise Stop('ADDRESS') from None\n if str(address)!=t['address']\
+    \ or not any(address in ipaddress.IPv4Network(n) for n in ['10.0.0.0/8','172.16.0.0/12','192.168.0.0/16']):raise\
+    \ Stop('ADDRESS')\n expected=('kaas-kafka',9093,'kaas-dev-dual-role-') if p['case']=='R3-02-NET-K'\
+    \ else ('kaas-demo',8443,'kaas-r2-evidence-')\n if t['namespace']!=expected[0]\
+    \ or type(t['port'])is not int or t['port']!=expected[1] or not isinstance(t['pod_name'],str)\
+    \ or not t['pod_name'].startswith(expected[2]):raise Stop('TARGET_SCOPE')\n for\
+    \ key in ['pod_uid','service_uid']:\n  if not isinstance(t[key],str) or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}',t[key]):raise\
+    \ Stop('TARGET_UID')\n if type(t['observed_epoch'])is not int or not -5<=time.time()-t['observed_epoch']<=300:raise\
+    \ Stop('STALE_TARGET')\n ns=os.environ.get('R3_NET_POD_NAMESPACE','');uid=os.environ.get('R3_NET_POD_UID','')\n\
+    \ expected_ns='kaas-r3-negative-peer' if p['case']=='R3-02-NET-K' and p['role']=='negative'\
+    \ else 'kaas-demo'\n if ns!=expected_ns or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}',uid):raise\
+    \ Stop('SOURCE_IDENTITY')\n return t,ns,uid,min(5,b-time.time()-1)\n\ndef main():\n\
+    \ global SOCKET\n started=time.monotonic();r={'schema':'kaas-r3-network-observation/v1','status':'INCONCLUSIVE','reason':'DISABLED','connect_start_attempts':0,'application_write_calls':0,'Kafka_requests':0,'HTTP_requests':0,'topic_value_bytes':0,'credential_mounts':0,'qualification':'NOT_ESTABLISHED'};code=21\n\
+    \ try:\n  raw=read(ROOT/'profile.json',16384);p=strict(raw);approval=os.environ.get('R3_NET_APPROVED_PROFILE_SHA256','')\n\
+    \  if hashlib.sha256(raw).hexdigest()!=approval:raise Stop('APPROVAL')\n  t,ns,uid,seconds=check(p,approval)\n\
+    \  if seconds<1:raise Stop('WINDOW_TOO_SHORT')\n  lock_raw=read(ROOT/'source-lock.json',8192);lock=strict(lock_raw)\n\
+    \  if set(lock.get('files',{}))!={'observe.py'} or hashlib.sha256(read(ROOT/'observe.py',65536)).hexdigest()!=lock['files']['observe.py']:raise\
+    \ Stop('SOURCE_DRIFT')\n  r.update(case=p['case'],role=p['role'],run_id=p['run_id'],source_resource_commit=p['source_resource_commit'],profile_sha256=approval,source_lock_sha256=hashlib.sha256(lock_raw).hexdigest(),source_namespace=ns,source_pod_uid=uid,target_pin=t)\n\
+    \  SOCKET=socket.socket(socket.AF_INET,socket.SOCK_STREAM);SOCKET.settimeout(seconds)\n\
+    \  r['connect_start_attempts']=1\n  try:\n   SOCKET.connect((t['address'],t['port']));outcome='CONNECTED'\n\
+    \  except socket.timeout:outcome='TIMEOUT'\n  except OSError as e:outcome={errno.ECONNREFUSED:'REFUSED',errno.ENETUNREACH:'NETWORK_UNREACHABLE',errno.EHOSTUNREACH:'HOST_UNREACHABLE',errno.EACCES:'LOCAL_PERMISSION_DENIED'}.get(e.errno,'OTHER_TRANSPORT_ERROR')\n\
+    \  r['transport_outcome']=outcome\n  if p['role']=='negative' and outcome=='CONNECTED':r.update(status='FAIL',reason='FORBIDDEN_SOURCE_CONNECTED');code=20\n\
+    \  elif p['role']!='negative' and outcome!='CONNECTED':r.update(status='INCONCLUSIVE',reason='PERMITTED_CONTROL_FAILED')\n\
+    \  elif outcome in ['CONNECTED','TIMEOUT','REFUSED']:r.update(status='OBSERVATION_COMPLETE_NOT_QUALIFICATION',reason='REQUIRES_POLICY_SOURCE_ROUTE_AND_DATAPLANE_JOIN');code=0\n\
+    \  else:r.update(status='INCONCLUSIVE',reason='WRONG_OR_UNCLASSIFIED_FAILURE_LAYER')\n\
+    \ except Stop as e:r['reason']=e.args[0]\n except Exception:r['reason']='LOCAL_OR_UNCLASSIFIED_ERROR'\n\
+    \ finally:\n  if SOCKET is not None:SOCKET.close();SOCKET=None\n r['elapsed_ms']=round((time.monotonic()-started)*1000)\n\
+    \ if r['elapsed_ms']>=12000:r.update(status='INCONCLUSIVE',reason='CLIENT_DEADLINE');code=21\n\
+    \ data=(json.dumps(r,sort_keys=True,separators=(',',':'))+'\\n').encode()\n if\
+    \ len(data)>3072:raise Stop('RESULT_SIZE')\n fd=os.open(OUT/'result.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n\
+    \ with os.fdopen(fd,'wb')as f:f.write(data);f.flush();os.fsync(f.fileno())\n fd=os.open(OUT/'termination.json',os.O_WRONLY|os.O_TRUNC|os.O_NOFOLLOW)\n\
+    \ with os.fdopen(fd,'wb')as f:f.write(data);f.flush();os.fsync(f.fileno())\n if\
+    \ time.monotonic()-started>=12:raise Stop('FINAL_DEADLINE')\n print(data.decode(),end='',flush=True);return\
+    \ code\n\ndef stop(signum,frame):\n if SOCKET is not None:SOCKET.close()\n raise\
+    \ Stop('EXTERNAL_STOP')\nif __name__=='__main__':\n signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)\n\
+    \ try:code=main()\n except BaseException:\n  print('{\"schema\":\"kaas-r3-network-observation/v1\"\
+    ,\"status\":\"INCONCLUSIVE\",\"reason\":\"STOP_OR_FINALIZATION\",\"qualification\"\
+    :\"NOT_ESTABLISHED\"}',flush=True);code=21\n raise SystemExit(code)\n"
+  source-lock.json: "{\n  \"schema\": \"kaas-r3-network-source-lock/v1\",\n  \"files\"\
+    : {\n    \"observe.py\": \"519f9541fc511e181afc98f3a813772ac38da38ef8ed14913632498e75353e92\"\
+    \n  }\n}\n"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kaas-r3-net-h-positive-after-v2
+  namespace: kaas-demo
+  labels: &id001
+    kaas.example.com/r3-probe: kaas-r3-net-h-positive-after-v2
+  annotations:
+    kaas.example.com/activation: disabled-revised-NET-H-no-retry-authorized
+    kaas.example.com/runtime-source-commit: 40868097f633d2b095ae87448e5c6042f8043d26
+spec:
+  podSelector:
+    matchLabels: *id001
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kaas-demo
+      podSelector:
+        matchLabels:
+          kaas.example.com/r2-component: evidence
+    ports:
+    - protocol: TCP
+      port: 8443
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r3-net-h-positive-after-v2
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: kaas-r3-net-h-positive-after-v2
+  annotations:
+    kaas.example.com/activation: disabled-revised-NET-H-no-retry-authorized
+    kaas.example.com/runtime-source-commit: 40868097f633d2b095ae87448e5c6042f8043d26
+spec:
+  suspend: true
+  activeDeadlineSeconds: 30
+  backoffLimit: 0
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r3-probe: kaas-r3-net-h-positive-after-v2
+        kaas.example.com/r2-evidence-owner: 'true'
+    spec:
+      serviceAccountName: kaas-r3-net-h-positive-after-v2
+      automountServiceAccountToken: false
+      hostNetwork: false
+      hostPID: false
+      hostIPC: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 2
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: tcp-observation
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a
+        imagePullPolicy: IfNotPresent
+        command:
+        - timeout
+        - --signal=TERM
+        - --kill-after=2s
+        - 15s
+        - sh
+        - -c
+        - python3 -I /probe/observe.py; rc=$?; sleep 8; exit "$rc"
+        env:
+        - name: R3_NET_APPROVED_PROFILE_SHA256
+          value: ''
+        - name: R3_NET_POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: R3_NET_POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: PYTHONDONTWRITEBYTECODE
+          value: '1'
+        - name: HOME
+          value: /tmp
+        resources:
+          requests:
+            cpu: 25m
+            memory: 32Mi
+          limits:
+            cpu: 100m
+            memory: 64Mi
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: source
+          mountPath: /probe
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: evidence
+          mountPath: /evidence
+        terminationMessagePath: /evidence/termination.json
+        terminationMessagePolicy: File
+      volumes:
+      - name: source
+        configMap:
+          name: kaas-r3-net-h-positive-after-v2-disabled
+          defaultMode: 292
+      - name: tmp
+        emptyDir:
+          medium: Memory
+          sizeLimit: 4Mi
+      - name: evidence
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi

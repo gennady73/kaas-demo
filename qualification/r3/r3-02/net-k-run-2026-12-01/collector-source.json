@@ -1,0 +1,6 @@
+{
+  "helper_sha256": "060f7bc7ad17a68a497a7783b64ade6a5933ad238c954207d9ffba552ffc117c",
+  "new_pure_regressions_pass": 7,
+  "older_15_tests_repeated": false,
+  "runtime_observe_sha256": "519f9541fc511e181afc98f3a813772ac38da38ef8ed14913632498e75353e92"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "new_regression_tests": 7,
+  "exit_code": 0,
+  "prior_15_observer_tests_repeated": false,
+  "live_or_loopback_network": false,
+  "Kafka_requests": 0,
+  "runtime_observe_source_changed": false,
+  "source_sha256": "060f7bc7ad17a68a497a7783b64ade6a5933ad238c954207d9ffba552ffc117c"
+}

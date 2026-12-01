@@ -1,0 +1,11 @@
+{
+  "status": "FRESH_COLLECTION_INVENTORY_NO_RULE_OR_NOTIFICATION_CHANGE",
+  "prometheus_retention": "24h",
+  "Kafka_PodMonitors": 1,
+  "Kafka_PrometheusRules": 0,
+  "metrics_API_query": "NEXT_READ_ONLY_STEP",
+  "live_alert_rule_evaluation": "NOT_INFERRED",
+  "SMTP_delivery": "DEFERRED_NOT_TESTED",
+  "workloads_or_config_changes": false,
+  "Secret_API_operations": 0
+}

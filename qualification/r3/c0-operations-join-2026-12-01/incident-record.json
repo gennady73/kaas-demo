@@ -1,0 +1,107 @@
+{
+  "template_revision": "0.1",
+  "record_status": "DRAFT",
+  "execution_enabled": false,
+  "record_id": "c0-net-h-incident-20261201",
+  "environment_id": "sandbox3088",
+  "tenancy_mode": "shared-existing-kaas-dev-owner-run",
+  "prepared_by": "C0 coordinator (technical assessment, not independent reviewer)",
+  "prepared_at_utc": "2026-12-01T09:52:46.518054+00:00",
+  "reviewer": null,
+  "reviewed_at_utc": null,
+  "conclusion": "INCONCLUSIVE",
+  "limitations": [
+    "New copied C7 form, original templates/owner records unchanged.",
+    "Known fields filled from accepted selections and new saved observations; unknowns remain null/OPEN.",
+    "No new execution/release authority or independent concurrence is conferred by this document or checker.",
+    "Deletion/external notifications remain disabled; all18trackedJobs suspended and original clientJobs unchanged."
+  ],
+  "unresolved_inputs": [],
+  "record_type": "incident",
+  "procedure_reference": "docs/operations/incident-and-evidence.md",
+  "incident_id": "NET-H-COLLECTOR-02",
+  "run_id": "r3-net-h-first-attempt",
+  "affected_tenants_topics_groups": "Test-harness evidence only; no Kafka record/group operation",
+  "ownership": {
+    "run_owner": "User",
+    "incident_lead": "C0 assistant technical investigation",
+    "escalation_reference": "Owner selected no backup; no outbound notification"
+  },
+  "timeline": {
+    "first_impact_utc": "2026-12-01T08:58:13.253056+00:00",
+    "detection_utc": "2026-12-01T08:58:17Z",
+    "last_success_utc": null,
+    "restored_utc": null,
+    "clock_source_uncertainty_reference": "API Job timestamps and local bounded operation journal; no exact exception clock asserted"
+  },
+  "identities": {
+    "frozen_plan_sha256": "8b6b7d83f6dc1c08d49064da643f7cb31057a71b2050fba473becaf1425fe720",
+    "source_revisions": "4086809 frozen TCP source; executed collector envelope archived",
+    "worker_job_uid": "3217b929-46bb-4138-b840-adf40b1127a2",
+    "observer_job_uid": null,
+    "collector_pod_uid": null
+  },
+  "versions": {
+    "openshift": "4.21.42",
+    "streams_csv": "amqstreams.v3.2.1-10",
+    "kafka": "4.2.0",
+    "kafka_metadata_features": null,
+    "argocd_server": null,
+    "gitops_operator": "openshift-gitops-operator.v1.22.3",
+    "storage_backend_interface": "Observed sandbox AWS EBS CSI/gp3; target VSAN/ODF not qualified",
+    "client_image_digest": "sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+    "native_client_version": "2.14.0 existing accepted R2 source/build; not rerun"
+  },
+  "classification": {
+    "service_failure": "NOT_ESTABLISHED_SINK_REMAINED_READY",
+    "harness_failure": "PROVEN_COLLECTOR_KEYERROR",
+    "unsent_demand": "NOT_A_TOPIC_DATA_WORKLOAD",
+    "ambiguous_sends": "TCP_OUTCOME_UNRECONCILED",
+    "missing_acknowledged_data": "NOT_A_KAFKA_ACK_CASE",
+    "incomplete_evidence": "YES_CANONICAL_CONTROL_RESULT_LOST",
+    "required_unread_expiry": "NOT_APPLICABLE_NO_RECORD_TRAFFIC"
+  },
+  "accounting": {
+    "planned_ids_reference": null,
+    "attempted_ids_reference": null,
+    "acknowledged_ids_reference": null,
+    "ambiguous_ids_reference": null,
+    "received_ids_reference": null,
+    "durable_business_effects_reference": null,
+    "committed_offsets_reference": null,
+    "unsent_count": null,
+    "missing_acknowledged_count": null,
+    "replayed_or_duplicate_count": null
+  },
+  "diagnosis": {
+    "observed_facts": "DefaultfalsehostNetwork omitted by API; collector indexed absentkey, stoppednewJob; JobcontrollerremovedPod and recoveryfoundnone",
+    "hypotheses": "No service outage or data-loss cause inferred from this collector incident",
+    "proven_causes": "Incorrect API-default assumption; separate OVSDBsingleton issue resolved before start",
+    "counterevidence": "SinkReady, original12JobsUID/RV unchanged, independent NET-K later controls/flow join passed"
+  },
+  "actions": {
+    "owner_authorization_reference": "Original one bounded NET-H run plus later constrained2hourcontinuation; no retry authorized",
+    "stop_drain_deadline_receipt_reference": "qualification/r3/r3-02/net-h-run-2026-12-01/operations.json",
+    "correction_revision": "Local corrected pure metadata/OVSDB helper plus disabled NET-Hv2 packet; not published",
+    "regression_evidence_reference": "packaging/r3-network-boundary-probe/evidence/collector-fixes-2026-12-01/result.json"
+  },
+  "evidence_custody_reference": "custody-record.json",
+  "acceptance_impact": "NET-HremainsINCONCLUSIVE; no negative or finalcontrol run; no sourceclient restart",
+  "closure_owner": "User/C0 acceptance scope",
+  "closure_disposition_reference": "docs/r3-net-h-inconclusive-result-2026-12-01.md",
+  "evidence": [
+    {
+      "evidence_id": "NET-H-INC-20261201",
+      "requirement_or_claim_id": "R3-02-NET-H",
+      "evidence_type": "OBSERVED_SCOPED_AND_SEALED_REFERENCE",
+      "source_reference": "qualification/r3/r3-02/net-h-run-2026-12-01/artifact-manifest.json",
+      "source_version": "40868097f633d2b095ae87448e5c6042f8043d26",
+      "observed_at_utc": "2026-12-01T09:02:51.597168+00:00",
+      "environment_id": "sandbox3088",
+      "acceptance_criterion": "Use only exact inspected source/result scope; preserve nonpassing and unavailable evidence.",
+      "review_status": "C0_TECHNICAL_ASSESSMENT_ONLY",
+      "reviewer": "C0 (not independent)",
+      "limitation": "Collector-stopped first control; canonical result missing; negative/after not started; no restart or PASS."
+    }
+  ]
+}

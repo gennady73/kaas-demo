@@ -1,0 +1,16 @@
+{
+  "at_UTC": "2026-12-01T09:13:45.872076+00:00",
+  "source_Pod_UID": "fffe70c2-94d8-480c-86b1-7eade8fb7868",
+  "source_IP": "10.131.0.24",
+  "source_MAC": "0a:58:0a:83:00:18",
+  "target_IP": "10.131.0.19",
+  "target_MAC": "0a:58:0a:83:00:13",
+  "source_logical_port": "kaas-demo_kaas-r3-net-k-positive-after-v1-w9jd6",
+  "OVN_Pod": "ovnkube-node-hc7bn",
+  "node": "ip-10-0-29-133.us-east-2.compute.internal",
+  "microflow": "inport == \"kaas-demo_kaas-r3-net-k-positive-after-v1-w9jd6\" && eth.src == 0a:58:0a:83:00:18 && eth.dst == 0a:58:0a:83:00:13 && ip4.src == 10.131.0.24 && ip4.dst == 10.131.0.19 && ip.ttl == 64 && tcp.src == 45000 && tcp.dst == 9093 && tcp.flags == 2",
+  "OVN_trace_exit": 0,
+  "synthetic_readonly_no_packet_generation": true,
+  "source_TCP_port_in_trace": 45000,
+  "source_TCP_port_claim": "Representative SYN, not actual ephemeral source port; no packet capture claim"
+}

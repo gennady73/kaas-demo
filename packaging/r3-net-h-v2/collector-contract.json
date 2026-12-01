@@ -1,0 +1,57 @@
+{
+  "status": "READ_ONLY_COLLECTOR_CONTRACT_NO_PACKET_GENERATION",
+  "guard_source": "collector/validate_source_pod.py",
+  "metadata_rules": [
+    "Omitted hostNetwork/hostPID/hostIPC scalar false defaults accepted; true/integer impostors rejected",
+    "automountServiceAccountToken must be explicit false; absence not safe",
+    "Actual source namespace/node/labels/Job owner UID/downward UID must match",
+    "Secret/projected/hostPath volumes rejected",
+    "OVSDB singleton uuid and set encodings normalized; malformed entries rejected",
+    "Abbreviated SBstagehint maps only by unique prefix >=8characters among current NBACLUUIDs; missing/collision fails closed"
+  ],
+  "negative_enforcement_join": [
+    "Actual permitted controls connected to the same target before/after",
+    "Actual denied connect outcome, not timeout alone",
+    "Source egress installed allow to8443, no route/local-permission/otherpolicy confound",
+    "Target outport chosen, destination ingress deny matched by SBflow/NBACLunique stagehint and real installed OpenFlow rule",
+    "Read-only representative SYN replay with actual PodIP/MAC/ofport and target, no generated packet and no packet payload argument"
+  ],
+  "accepted_trace_argument_forms": {
+    "OVN": [
+      "ovn-trace",
+      "--db=unix:/var/run/ovn/ovnsb_db.sock",
+      "--detailed",
+      "--ovs",
+      "--ct=new",
+      "--ct=new",
+      "FRESH_TARGET_NODE",
+      "FRESH_MICROFLOW"
+    ],
+    "OVS": [
+      "ovs-appctl",
+      "ofproto/trace",
+      "br-int",
+      "FRESH_FLOW",
+      "--ct-next",
+      "trk,new",
+      "--ct-next",
+      "trk,new"
+    ]
+  },
+  "trace_TCP_source_port": 45000,
+  "trace_scope": "Representative new flow in both source and target conntrack zones, actual installed rules; not a captured actual ephemeral port, packet or attributed counter",
+  "on_unsupported_tool_or_missing_rule_join": "INCONCLUSIVE, preserve actual observation; no extra application connect",
+  "budgets_limit": "Independent15second process/30second Job remain hard workload bounds; API/collector observation can fail separately and cannot imply current health if unreachable",
+  "fresh_after_negative_before_next": "Check paired controls and exact target/policy identity; fail stops unrelated follow-on",
+  "custody": {
+    "sandbox_days_min": 7,
+    "second_copy": "shared workspace",
+    "automatic_delete": false
+  },
+  "validation_reused": {
+    "new_metadata_OVSDB_regressions": 7,
+    "new_stage_hint_regressions": 3,
+    "earlier15observer_tests_repeated": false,
+    "empirical_corrected_collector": "Independent NET-K final phases/installed-flow join passed; does not count as NET-H retry/pass"
+  }
+}

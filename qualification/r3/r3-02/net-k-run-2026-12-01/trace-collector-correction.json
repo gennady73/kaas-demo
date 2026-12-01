@@ -1,0 +1,9 @@
+{
+  "status": "READ_ONLY_TRACE_OPTIONS_CORRECTED_BEFORE_FIRST_NEGATIVE",
+  "positive_before_actual_connect": "CONNECTED normal observer result retained, not rerun",
+  "initial_logical_trace_limitation": "One ct=new supplied; second independent conntrack zone defaulted to established, not valid ingress-new replay; excluded from qualification join",
+  "initial_physical_trace_error": "Installed OVS rejects --ct-next=trk,new single argument; must split --ct-next and trk,new",
+  "correction": "Two explicit new-zone results for OVN and split two ct-next options for OVS; no packet/--generate argument",
+  "runtime_observe_source_changed": false,
+  "application_probe_repeated": false
+}

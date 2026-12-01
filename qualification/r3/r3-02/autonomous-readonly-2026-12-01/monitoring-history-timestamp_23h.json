@@ -1,0 +1,66 @@
+{
+  "query": "timestamp(up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"} offset 23h)",
+  "HTTP_status": 200,
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.128.0.45:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-2",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796117930.337,
+            "1796035120.806"
+          ]
+        },
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.130.0.16:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-1",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796117930.337,
+            "1796035101.749"
+          ]
+        },
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.131.0.19:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-0",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796117930.337,
+            "1796035102.435"
+          ]
+        }
+      ],
+      "analysis": {}
+    }
+  },
+  "read_only": true,
+  "not_continuity_workload_evidence": true
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "verb": "list",
+    "resource": "secrets",
+    "subresource": null,
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "watch",
+    "resource": "secrets",
+    "subresource": null,
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "list",
+    "resource": "secrets",
+    "subresource": null,
+    "namespace": "kaas-kafka",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "watch",
+    "resource": "secrets",
+    "subresource": null,
+    "namespace": "kaas-kafka",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "create",
+    "resource": "pods",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "patch",
+    "resource": "pods",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "update",
+    "resource": "deployments.apps",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "create",
+    "resource": "pods",
+    "subresource": "exec",
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "create",
+    "resource": "pods",
+    "subresource": "attach",
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "get",
+    "resource": "pods",
+    "subresource": "log",
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "create",
+    "resource": "serviceaccounts",
+    "subresource": "token",
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "create",
+    "resource": "serviceaccounts",
+    "subresource": "token",
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "create",
+    "resource": "roles.rbac.authorization.k8s.io",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "create",
+    "resource": "rolebindings.rbac.authorization.k8s.io",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "bind",
+    "resource": "roles.rbac.authorization.k8s.io",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "escalate",
+    "resource": "roles.rbac.authorization.k8s.io",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  },
+  {
+    "verb": "impersonate",
+    "resource": "serviceaccounts",
+    "subresource": null,
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "raw_decision": "no",
+    "command_exit": 1
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "scope": "LOCAL_DOCUMENT_CONSISTENCY_ONLY",
+  "release_qualified": false,
+  "execution_ready": false,
+  "status": "OPEN",
+  "reported_conclusion": "OPEN",
+  "errors": [],
+  "unresolved_fields": [
+    "$.conclusion",
+    "$.disposition.disposition_authorization_reference",
+    "$.disposition.disposition_receipt_reference",
+    "$.disposition.legal_hold_status",
+    "$.reviewed_at_utc",
+    "$.reviewer",
+    "$.storage.quota_bytes",
+    "$.storage.separate_failure_domain_reference",
+    "$.unresolved_inputs: empty collection; meaning requires review"
+  ],
+  "limitations": [
+    "Evidence references are not opened, authenticated or verified.",
+    "No completeness, approval, no-loss, recovery or release acceptance is granted."
+  ]
+}

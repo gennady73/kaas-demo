@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kaas-r3-negative-peer
+  labels:
+    kaas.example.com/purpose: r3-connection-only-negative
+    pod-security.kubernetes.io/enforce: restricted
+  annotations:
+    kaas.example.com/activation: proposed-disabled-do-not-register
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kaas-r3-negative-peer-image-pull
+  namespace: kaas-demo
+rules:
+- apiGroups:
+  - image.openshift.io
+  resources:
+  - imagestreams/layers
+  resourceNames:
+  - kaas-r2-runner-05a3f2d
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kaas-r3-negative-peer-image-pull
+  namespace: kaas-demo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kaas-r3-negative-peer-image-pull
+subjects:
+- kind: ServiceAccount
+  name: kaas-r3-net-k-negative-v1
+  namespace: kaas-r3-negative-peer

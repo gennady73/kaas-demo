@@ -1,0 +1,71 @@
+[
+  {
+    "role": "positive_before",
+    "status": "OBSERVATION_VALID_NOT_SECURITY_PASS",
+    "observation_acceptable_to_continue": true,
+    "Job": "kaas-r3-net-k-positive-before-v1",
+    "pod_name": "kaas-r3-net-k-positive-before-v1-tms5t",
+    "external_seconds": 16.175,
+    "qualification": "NOT_ESTABLISHED",
+    "actual_imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+    "transport_outcome": "CONNECTED",
+    "client_elapsed_ms": 3,
+    "source_Pod_UID": "094a30cd-b2cd-430f-8f20-0d2ad7782591",
+    "source_IP": "10.131.0.17",
+    "source_labels": {
+      "batch.kubernetes.io/controller-uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-k-positive-before-v1",
+      "controller-uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+      "job-name": "kaas-r3-net-k-positive-before-v1",
+      "kaas.example.com/r3-probe": "kaas-r3-net-k-positive-before-v1"
+    },
+    "stdout_termination_match": true,
+    "actual_SCC": "restricted-v2"
+  },
+  {
+    "role": "negative",
+    "status": "OBSERVATION_VALID_NOT_SECURITY_PASS",
+    "observation_acceptable_to_continue": true,
+    "Job": "kaas-r3-net-k-negative-v1",
+    "pod_name": "kaas-r3-net-k-negative-v1-bv2h5",
+    "external_seconds": 19.758,
+    "qualification": "NOT_ESTABLISHED",
+    "actual_imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+    "transport_outcome": "TIMEOUT",
+    "client_elapsed_ms": 5006,
+    "source_Pod_UID": "128a807f-4330-403f-8bec-047662c9c620",
+    "source_IP": "10.131.0.18",
+    "source_labels": {
+      "batch.kubernetes.io/controller-uid": "71a03fd7-09d6-4f21-822c-afcc663be5eb",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-k-negative-v1",
+      "controller-uid": "71a03fd7-09d6-4f21-822c-afcc663be5eb",
+      "job-name": "kaas-r3-net-k-negative-v1",
+      "kaas.example.com/r3-probe": "kaas-r3-net-k-negative-v1"
+    },
+    "stdout_termination_match": true,
+    "actual_SCC": "restricted-v2"
+  },
+  {
+    "role": "positive_after",
+    "status": "OBSERVATION_VALID_NOT_SECURITY_PASS",
+    "observation_acceptable_to_continue": true,
+    "Job": "kaas-r3-net-k-positive-after-v1",
+    "pod_name": "kaas-r3-net-k-positive-after-v1-w9jd6",
+    "external_seconds": 14.591,
+    "qualification": "NOT_ESTABLISHED",
+    "actual_imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+    "transport_outcome": "CONNECTED",
+    "client_elapsed_ms": 93,
+    "source_Pod_UID": "fffe70c2-94d8-480c-86b1-7eade8fb7868",
+    "source_IP": "10.131.0.24",
+    "source_labels": {
+      "batch.kubernetes.io/controller-uid": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-k-positive-after-v1",
+      "controller-uid": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+      "job-name": "kaas-r3-net-k-positive-after-v1",
+      "kaas.example.com/r3-probe": "kaas-r3-net-k-positive-after-v1"
+    },
+    "stdout_termination_match": true,
+    "actual_SCC": "restricted-v2"
+  }
+]

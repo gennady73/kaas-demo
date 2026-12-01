@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPED_NET_K_CORROBORATED",
+  "negative_actual_transport": "TIMEOUT",
+  "positive_before_and_after_actual_transport": "CONNECTED",
+  "negative_source_Pod_UID": "128a807f-4330-403f-8bec-047662c9c620",
+  "negative_source_IP": "10.131.0.18",
+  "target_Pod_UID": "256b20a4-c4a8-4858-b787-760e8074ea96",
+  "target_IP": "10.131.0.19",
+  "same_worker": "ip-10-0-29-133.us-east-2.compute.internal",
+  "source_egress": "Explicit installed NET-K egress allow rule matches9093 in ls_in_acl_after_lb_eval priority2001",
+  "target_ingress": "Installed SB ls_out_acl_eval default deny rule e07eefdd matched target outport; maps bystage-hint to NB namespace ingress drop ACL",
+  "NB_default_deny_ACL_UUID": "d51e421e-0341-4e39-8f72-02947843d2e9",
+  "SB_logical_flow_UUID": "e07eefdd-9278-41ca-9d85-0e78163c6a44",
+  "OpenFlow_rule_cookie": "e07eefdd",
+  "negative_physical_replay_final_action": "drop",
+  "positive_after_physical_replay": "output to target port10",
+  "simulation_scope": "Read-only installed OVN/OpenFlow replay of representative SYN using actual Pod IP/MAC/ofport/target; no packet or --generate supplied. Representative source TCP45000 is not actual ephemeral port; not packet capture or hit-count attribution.",
+  "first_positive_trace": "Initial collector trace had one ct-zone assumption/option-format issue; excluded from join, actual CONNECTED retained without rerun",
+  "runtime_probe_retries": 0,
+  "timeout_alone_used_as_PASS": false
+}

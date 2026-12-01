@@ -1,0 +1,18 @@
+{
+  "status": "PASSIVE_HISTORY_OBSERVED_NOT_24H_TEST",
+  "sample_counts_24h": [
+    810.0,
+    809.0,
+    810.0
+  ],
+  "minimum_up_24h": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "historical_23h_series": 3,
+  "configured_retention": "24h",
+  "meaning": "Existing TSDB historical availability only; gaps/outages not assigned a cause; no no-loss, future retention survival or producer/consumer24hPASS claimed",
+  "workloads_started": 0,
+  "data_sent": false
+}

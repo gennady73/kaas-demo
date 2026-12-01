@@ -1,0 +1,300 @@
+[
+  {
+    "_uuid": [
+      "uuid",
+      "41fb9794-2f3b-4eff-8fb9-c8583b407405"
+    ],
+    "name": "a6904841161950446857",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Egress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-kafka:Egress"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "0b7eef79-9fa5-43c4-98dc-20c3b10acd3d"
+        ],
+        [
+          "uuid",
+          "33ff1a9b-87f0-40a9-ba9c-fb47d06f7c7b"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "eb06af34-c92c-4cf3-8ac4-f0cf5bfe5939"
+    ],
+    "name": "a8831157593968499586",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-entity-operator"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-entity-operator"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "uuid",
+      "f9f39cd4-79a3-4ef7-ab92-8f71a9db78cc"
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "d8f3a9d8-5d97-4d46-a6b3-9754ea956491"
+        ],
+        [
+          "uuid",
+          "f3ede992-d970-4467-b0a7-aba5f5707f80"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "9516e855-07fc-4c58-8f33-99058c052122"
+    ],
+    "name": "a14837888591126901777",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-cruise-control"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-cruise-control"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "uuid",
+      "9c5b886d-cee1-4356-8ec3-10eb70c4f2fb"
+    ],
+    "acls": [
+      "uuid",
+      "882f6cad-9d4c-48f0-8e70-27ba21087f72"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "505b0df2-1751-4d77-93cd-843817e6209e"
+    ],
+    "name": "a2459224223761835112",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-kafka:kaas-dev-network-policy-kafka"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka:kaas-dev-network-policy-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "uuid",
+      "be14b53c-be39-45b7-89da-170a48bc7a89"
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "120be80c-1b48-455c-a679-546281b53ff4"
+        ],
+        [
+          "uuid",
+          "7a096b4b-2ff0-4586-97bf-4247d54c5819"
+        ],
+        [
+          "uuid",
+          "af14dc9a-472e-4754-b76b-c8af3bb69049"
+        ],
+        [
+          "uuid",
+          "befd3825-4a3c-4f8b-b492-b22788efa47d"
+        ],
+        [
+          "uuid",
+          "ef1d77bc-c211-4496-9e78-7dc8f759745c"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "28062478-96c4-4fea-bcf2-aaba96658470"
+    ],
+    "name": "a15423059069624094206",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:Namespace:kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "Namespace"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      [
+        [
+          "uuid",
+          "9c5b886d-cee1-4356-8ec3-10eb70c4f2fb"
+        ],
+        [
+          "uuid",
+          "be14b53c-be39-45b7-89da-170a48bc7a89"
+        ],
+        [
+          "uuid",
+          "f9f39cd4-79a3-4ef7-ab92-8f71a9db78cc"
+        ]
+      ]
+    ],
+    "acls": [
+      "set",
+      []
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "f4028279-57ea-4c8f-beef-8c4d0bb78d50"
+    ],
+    "name": "a1483071339411526481",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-kafka:Ingress"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-kafka"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      [
+        [
+          "uuid",
+          "9c5b886d-cee1-4356-8ec3-10eb70c4f2fb"
+        ],
+        [
+          "uuid",
+          "be14b53c-be39-45b7-89da-170a48bc7a89"
+        ],
+        [
+          "uuid",
+          "f9f39cd4-79a3-4ef7-ab92-8f71a9db78cc"
+        ]
+      ]
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "d51e421e-0341-4e39-8f72-02947843d2e9"
+        ],
+        [
+          "uuid",
+          "fbd41f81-6a56-4e93-bf68-324f7ea9fde7"
+        ]
+      ]
+    ]
+  }
+]

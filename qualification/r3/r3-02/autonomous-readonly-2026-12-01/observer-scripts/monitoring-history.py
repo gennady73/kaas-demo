@@ -1,0 +1,7 @@
+# Passive TSDB history queries only; this does not start or complete a24h workload.
+history_queries={'samples_24h':'count_over_time(up'+selector+'[24h])','up_min_24h':'min_over_time(up'+selector+'[24h])','timestamp_23h':'timestamp(up'+selector+' offset 23h)'};historical={}
+for name,query in history_queries.items():
+ with opener.open(urllib.request.Request(HOST+'/api/v1/query?'+urllib.parse.urlencode({'query':query}),headers={'Authorization':'Bearer '+session_token}),timeout=15)as response:data=json.loads(response.read(1048576));status=response.status
+ assert data.get('status')=='success';historical[name]=data;save('monitoring-history-'+name,{'query':query,'HTTP_status':status,'response':data,'read_only':True,'not_continuity_workload_evidence':True})
+save('monitoring-history-conclusion',{'status':'PASSIVE_HISTORY_OBSERVED_NOT_24H_TEST','sample_counts_24h':[float(x['value'][1])for x in historical['samples_24h']['data']['result']],'minimum_up_24h':[float(x['value'][1])for x in historical['up_min_24h']['data']['result']],'historical_23h_series':len(historical['timestamp_23h']['data']['result']),'configured_retention':'24h','meaning':'Existing TSDB historical availability only; gaps/outages not assigned a cause; no no-loss, future retention survival or producer/consumer24hPASS claimed','workloads_started':0,'data_sent':False})
+print('Passive24h-history query captured; not a workload, retention guarantee or continuityPASS',flush=True)

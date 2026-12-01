@@ -1,0 +1,74 @@
+{
+  "status": "READ_ONLY_CONFIGURATION_SPECIFIC_RELEASE_INVENTORY",
+  "observed_UTC": "2026-12-01T09:29:30.232789+00:00",
+  "Kafka_Ready": true,
+  "OpenShift_version": "4.21.42",
+  "Applications": 10,
+  "app_health": [
+    {
+      "name": "kaas-c5-operator",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-c5-postgres",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-c5-registry",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-demo-kafka",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-demo-monitoring-platform",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-demo-observability",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-demo-operator",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-r3-config-observer",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-sbx-tenants-a",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    },
+    {
+      "name": "kaas-sbx-tenants-b",
+      "sync": "Synced",
+      "health": "Healthy",
+      "auto_sync": false
+    }
+  ],
+  "manual_syncs_requested": 0,
+  "upgrade_approvals": 0,
+  "workloads_started": 0,
+  "Kafka_data_sent": false,
+  "production_compatibility_or_acceptance": "NOT_INFERRED_FROM_SANDBOX_HEALTH"
+}

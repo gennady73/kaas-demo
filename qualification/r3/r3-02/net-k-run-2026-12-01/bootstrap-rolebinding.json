@@ -1,0 +1,26 @@
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "annotations": {
+      "kaas.example.com/activation": "user-2026-12-01-two-hour-independent-NET-K"
+    },
+    "creationTimestamp": "2026-12-01T09:07:13Z",
+    "name": "kaas-r3-negative-peer-image-pull",
+    "namespace": "kaas-demo",
+    "resourceVersion": "1641736",
+    "uid": "632df749-ca7d-4070-ba2c-08e4d3830d22"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "kaas-r3-negative-peer-image-pull"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "kaas-r3-net-k-negative-v1",
+      "namespace": "kaas-r3-negative-peer"
+    }
+  ]
+}

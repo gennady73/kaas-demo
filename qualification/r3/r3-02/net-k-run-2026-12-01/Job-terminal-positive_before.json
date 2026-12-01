@@ -1,0 +1,191 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "annotations": {
+      "kaas.example.com/activation": "authorized-one-NET-K-sequence",
+      "kaas.example.com/source-commit": "40868097f633d2b095ae87448e5c6042f8043d26"
+    },
+    "creationTimestamp": "2026-12-01T09:09:23Z",
+    "generation": 2,
+    "labels": {
+      "kaas.example.com/r3-probe": "kaas-r3-net-k-positive-before-v1"
+    },
+    "name": "kaas-r3-net-k-positive-before-v1",
+    "namespace": "kaas-demo",
+    "resourceVersion": "1642947",
+    "uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f"
+  },
+  "spec": {
+    "activeDeadlineSeconds": 30,
+    "backoffLimit": 0,
+    "completionMode": "NonIndexed",
+    "completions": 1,
+    "manualSelector": false,
+    "parallelism": 1,
+    "podReplacementPolicy": "TerminatingOrFailed",
+    "selector": {
+      "matchLabels": {
+        "batch.kubernetes.io/controller-uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f"
+      }
+    },
+    "suspend": false,
+    "template": {
+      "metadata": {
+        "labels": {
+          "batch.kubernetes.io/controller-uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+          "batch.kubernetes.io/job-name": "kaas-r3-net-k-positive-before-v1",
+          "controller-uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+          "job-name": "kaas-r3-net-k-positive-before-v1",
+          "kaas.example.com/r3-probe": "kaas-r3-net-k-positive-before-v1"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "timeout",
+              "--signal=TERM",
+              "--kill-after=2s",
+              "15s",
+              "sh",
+              "-c",
+              "python3 -I /probe/observe.py; rc=$?; sleep 8; exit \"$rc\""
+            ],
+            "env": [
+              {
+                "name": "R3_NET_APPROVED_PROFILE_SHA256",
+                "value": "8f363b2e43aa4e8094b48db7417a09775dbef6729d8c4567d8e4e1bc7167b276"
+              },
+              {
+                "name": "R3_NET_POD_NAMESPACE",
+                "valueFrom": {
+                  "fieldRef": {
+                    "apiVersion": "v1",
+                    "fieldPath": "metadata.namespace"
+                  }
+                }
+              },
+              {
+                "name": "R3_NET_POD_UID",
+                "valueFrom": {
+                  "fieldRef": {
+                    "apiVersion": "v1",
+                    "fieldPath": "metadata.uid"
+                  }
+                }
+              },
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              },
+              {
+                "name": "HOME",
+                "value": "/tmp"
+              }
+            ],
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "tcp-observation",
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "25m",
+                "memory": "32Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/evidence/termination.json",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "nodeSelector": {
+          "kubernetes.io/hostname": "ip-10-0-29-133.us-east-2.compute.internal"
+        },
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "runAsNonRoot": true,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "kaas-r3-net-k-positive-before-v1",
+        "serviceAccountName": "kaas-r3-net-k-positive-before-v1",
+        "terminationGracePeriodSeconds": 2,
+        "volumes": [
+          {
+            "configMap": {
+              "defaultMode": 292,
+              "name": "kaas-r3-net-k-positive-before-v1-armed-20261201"
+            },
+            "name": "source"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "4Mi"
+            },
+            "name": "tmp"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "1Mi"
+            },
+            "name": "evidence"
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "active": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T09:10:33Z",
+        "lastTransitionTime": "2026-12-01T09:10:33Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-12-01T09:10:33Z",
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  }
+}

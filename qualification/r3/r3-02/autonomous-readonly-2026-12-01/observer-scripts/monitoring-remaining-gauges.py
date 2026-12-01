@@ -1,0 +1,15 @@
+# Query only families missing from the preceding regex; reuse successful existing families.
+expected={'kafka_controller_kafkacontroller_activecontrollercount','kafka_controller_kafkacontroller_offlinepartitionscount','kafka_server_replicamanager_offlinereplicacount','kafka_server_replicamanager_underminisrpartitioncount','kafka_server_replicamanager_underreplicatedpartitions'}
+prior=observed['gauges']['data']['result'];present={x['metric']['__name__']for x in prior};missing=expected-present;assert missing=={'kafka_server_replicamanager_offlinereplicacount','kafka_server_replicamanager_underminisrpartitioncount'}
+query='{__name__=~"'+'|'.join(sorted(missing))+'",namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"}'
+with opener.open(urllib.request.Request(HOST+'/api/v1/query?'+urllib.parse.urlencode({'query':query}),headers={'Authorization':'Bearer '+session_token}),timeout=15)as response:extra=json.loads(response.read(1048576));status=response.status
+assert extra.get('status')=='success';save('monitoring-query-additional-gauges',{'query':query,'HTTP_status':status,'response':extra,'previous_families_repeated':False})
+combined=[x for x in prior if x['metric']['__name__']in expected]+extra['data']['result'];families={name:[x for x in combined if x['metric']['__name__']==name]for name in expected};assert len(combined)==15 and all(len(v)==3 for v in families.values())
+active=sum(float(x['value'][1])for x in families['kafka_controller_kafkacontroller_activecontrollercount']);faults={n:[float(x['value'][1])for x in xs]for n,xs in families.items()if n!='kafka_controller_kafkacontroller_activecontrollercount'}
+public_result={'status':'FIVE_FAMILIES_15_BROKER_GAUGES_OBSERVED','families':{n:len(v)for n,v in families.items()},'active_controllers_total':active,'fault_gauge_values':faults,'healthy_baseline':active==1 and all(v==0 for xs in faults.values()for v in xs),'scope':'Current metrics values, no fault injection or alert/routing qualification','previous_successful_families_repeated':False,'Kafka_topic_data':False,'alert_or_notification_changes':False}
+save('monitoring-five-family-conclusion',public_result)
+# The four persistent UWM claims only, exclude unrelated cluster-monitoring storage.
+claims=json.loads((O/'monitoring-PVCs-openshift-user-workload-monitoring.json').read_text())['items'];assert len(claims)==4 and all(c['status']['phase']=='Bound'for c in claims)
+capacities=[c['status']['capacity']['storage']for c in claims];assert all(v.endswith('Gi')for v in capacities);total=sum(int(v[:-2])for v in capacities);assert total==24
+save('monitoring-storage-conclusion',{'claims':[{'name':c['metadata']['name'],'UID':c['metadata']['uid'],'storage':c['status']['capacity']['storage'],'phase':c['status']['phase'],'storageClass':c['spec'].get('storageClassName')}for c in claims],'total_Gi':total,'count':4,'metrics_retention':'24h','storage_mutations':False})
+print('Fresh collection:15gauges/5families, activecontroller1/faultgauges0; four24GiPVCsBound; no rules or notifications changed',flush=True)

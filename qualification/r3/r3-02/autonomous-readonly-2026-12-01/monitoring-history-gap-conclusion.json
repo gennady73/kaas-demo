@@ -1,0 +1,53 @@
+{
+  "status": "PASSIVE_MONITORING_HISTORY_GAPS_RECORDED",
+  "series": [
+    {
+      "pod": "kaas-dev-dual-role-2",
+      "instance": "10.128.0.45:9404",
+      "retained_evaluation_points": 411,
+      "gaps_over120seconds": [
+        {
+          "last_evaluation_UTC": "2026-11-30T14:27:15+00:00",
+          "next_evaluation_UTC": "2026-12-01T07:38:15+00:00",
+          "evaluation_gap_seconds": 61860.0,
+          "last_scrape_timestamp_before_gap": 1796048560.806,
+          "next_scrape_timestamp_after_gap": 1796110690.806
+        }
+      ]
+    },
+    {
+      "pod": "kaas-dev-dual-role-1",
+      "instance": "10.130.0.16:9404",
+      "retained_evaluation_points": 410,
+      "gaps_over120seconds": [
+        {
+          "last_evaluation_UTC": "2026-11-30T14:27:15+00:00",
+          "next_evaluation_UTC": "2026-12-01T07:39:15+00:00",
+          "evaluation_gap_seconds": 61920.0,
+          "last_scrape_timestamp_before_gap": 1796048541.749,
+          "next_scrape_timestamp_after_gap": 1796110731.749
+        }
+      ]
+    },
+    {
+      "pod": "kaas-dev-dual-role-0",
+      "instance": "10.131.0.19:9404",
+      "retained_evaluation_points": 411,
+      "gaps_over120seconds": [
+        {
+          "last_evaluation_UTC": "2026-11-30T14:27:15+00:00",
+          "next_evaluation_UTC": "2026-12-01T07:38:15+00:00",
+          "evaluation_gap_seconds": 61860.0,
+          "last_scrape_timestamp_before_gap": 1796048542.435,
+          "next_scrape_timestamp_after_gap": 1796110672.436
+        }
+      ]
+    }
+  ],
+  "step_seconds": 60,
+  "range_seconds": 86400,
+  "meaning": "Absent returned metric evaluations are monitoring-visibility gaps, not proof of broker outage, data loss or a specific maintenance cause. Prometheus lookback and HA dedup semantics bound precision; not a wire-level uptime measurement.",
+  "current_readiness": "Three targets up/fresh at prior recorded observation",
+  "producer_consumer_24hPASS": false,
+  "data_or_config_changes": false
+}

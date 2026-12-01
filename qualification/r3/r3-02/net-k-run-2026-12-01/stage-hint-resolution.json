@@ -1,0 +1,8 @@
+{
+  "observed_hint": "d51e421e",
+  "resolved_full_NB_ACL_UUID": "d51e421e-0341-4e39-8f72-02947843d2e9",
+  "matching_current_NB_UUIDs": 1,
+  "method": "Unique prefix only; collisions and missing hints fail closed",
+  "new_offline_regressions_pass": 3,
+  "no_application_probe_repeated": true
+}

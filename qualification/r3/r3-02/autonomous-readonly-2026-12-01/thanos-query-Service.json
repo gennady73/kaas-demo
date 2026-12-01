@@ -1,0 +1,74 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "openshift.io/description": "Expose the Thanos Querier web server within the cluster on the following ports:\n* Port 9091 provides access to all the Thanos Querier endpoints. Granting access requires binding a user to the `cluster-monitoring-view` cluster role or `cluster-monitoring-metrics-api` cluster role in the `openshift-monitoring` project.\n* Port 9092 provides access to the `/api/v1/query`, `/api/v1/query_range/`, `/api/v1/labels`, `/api/v1/label/*/values`, and `/api/v1/series` endpoints restricted to a given project. Granting access requires binding a user to the `view` cluster role in the project.\n* Port 9093 provides access to the `/api/v1/alerts`, and `/api/v1/rules` endpoints restricted to a given project. Granting access requires binding a user to the `monitoring-rules-edit` cluster role or `monitoring-edit` cluster role or `monitoring-rules-view` cluster role in the project.\n* Port 9094 provides access to the `/metrics` endpoint only. This port is for internal use, and no other usage is guaranteed.",
+      "operator.openshift.io/spec-hash": "0c29478f63d34bf0dd2a114c15b5518c2e967a61c11e61f2676c05a268c8b7f8",
+      "service.alpha.openshift.io/serving-cert-signed-by": "openshift-service-serving-signer@1794935903",
+      "service.beta.openshift.io/serving-cert-secret-name": "thanos-querier-tls",
+      "service.beta.openshift.io/serving-cert-signed-by": "openshift-service-serving-signer@1794935903"
+    },
+    "creationTimestamp": "2026-11-17T17:19:28Z",
+    "labels": {
+      "app.kubernetes.io/component": "query-layer",
+      "app.kubernetes.io/instance": "thanos-querier",
+      "app.kubernetes.io/managed-by": "cluster-monitoring-operator",
+      "app.kubernetes.io/name": "thanos-query",
+      "app.kubernetes.io/part-of": "openshift-monitoring",
+      "app.kubernetes.io/version": "0.39.2"
+    },
+    "name": "thanos-querier",
+    "namespace": "openshift-monitoring",
+    "resourceVersion": "11163",
+    "uid": "0c4eb795-fe1f-4653-b323-979a7eec24d9"
+  },
+  "spec": {
+    "clusterIP": "172.30.224.41",
+    "clusterIPs": [
+      "172.30.224.41"
+    ],
+    "internalTrafficPolicy": "Cluster",
+    "ipFamilies": [
+      "IPv4"
+    ],
+    "ipFamilyPolicy": "SingleStack",
+    "ports": [
+      {
+        "name": "web",
+        "port": 9091,
+        "protocol": "TCP",
+        "targetPort": "web"
+      },
+      {
+        "name": "tenancy",
+        "port": 9092,
+        "protocol": "TCP",
+        "targetPort": "tenancy"
+      },
+      {
+        "name": "tenancy-rules",
+        "port": 9093,
+        "protocol": "TCP",
+        "targetPort": "tenancy-rules"
+      },
+      {
+        "name": "metrics",
+        "port": 9094,
+        "protocol": "TCP",
+        "targetPort": "metrics"
+      }
+    ],
+    "selector": {
+      "app.kubernetes.io/component": "query-layer",
+      "app.kubernetes.io/instance": "thanos-querier",
+      "app.kubernetes.io/name": "thanos-query",
+      "app.kubernetes.io/part-of": "openshift-monitoring"
+    },
+    "sessionAffinity": "None",
+    "type": "ClusterIP"
+  },
+  "status": {
+    "loadBalancer": {}
+  }
+}

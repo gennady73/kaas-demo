@@ -1,0 +1,26 @@
+{
+  "apiVersion": "v1",
+  "kind": "Namespace",
+  "metadata": {
+    "annotations": {
+      "kaas.example.com/activation": "user-2026-12-01-two-hour-independent-NET-K"
+    },
+    "creationTimestamp": "2026-12-01T09:07:12Z",
+    "labels": {
+      "kaas.example.com/purpose": "r3-connection-only-negative",
+      "kubernetes.io/metadata.name": "kaas-r3-negative-peer",
+      "pod-security.kubernetes.io/enforce": "restricted"
+    },
+    "name": "kaas-r3-negative-peer",
+    "resourceVersion": "1641703",
+    "uid": "ca288498-9bf7-4485-a9ea-8705cca52a44"
+  },
+  "spec": {
+    "finalizers": [
+      "kubernetes"
+    ]
+  },
+  "status": {
+    "phase": "Active"
+  }
+}

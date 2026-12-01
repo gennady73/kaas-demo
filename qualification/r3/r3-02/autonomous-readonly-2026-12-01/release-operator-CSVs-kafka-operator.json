@@ -1,0 +1,14 @@
+[
+  {
+    "name": "amqstreams.v3.2.1-10",
+    "version": "3.2.1-10",
+    "phase": "Succeeded",
+    "reason": "InstallSucceeded"
+  },
+  {
+    "name": "openshift-gitops-operator.v1.22.3",
+    "version": "1.22.3",
+    "phase": "Succeeded",
+    "reason": "Copied"
+  }
+]

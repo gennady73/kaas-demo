@@ -1,0 +1,13 @@
+{
+  "id": "NET-H-COLLECTOR-02",
+  "status": "INCONCLUSIVE_PENDING_RECONCILIATION",
+  "observed": "API omits default-false hostNetwork; collector indexed missing key after first Job start",
+  "correction": "Use documented API false default via .get(hostNetwork,False) in metadata validation",
+  "original_phase_starts": [
+    "positive_before"
+  ],
+  "probe_retried": false,
+  "stop_patch_attempted": true,
+  "default_false_evidence": "Prepared manifest hostNetwork:false; API response omitted field",
+  "source_observer_changed": false
+}

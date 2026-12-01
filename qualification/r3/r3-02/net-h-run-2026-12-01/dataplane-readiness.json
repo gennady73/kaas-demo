@@ -1,0 +1,7 @@
+{
+  "status": "READ_ONLY_INSTALLED_OVN_CONFIGURATION_ACCESSIBLE",
+  "OVN_Pod": "ovnkube-node-sq2b2",
+  "target_node": "ip-10-0-50-65.us-east-2.compute.internal",
+  "intended_enforcement": "Sink ingress policy plus namespace default deny; actual runtime source/flow join pending",
+  "no_data_packets_generated": true
+}

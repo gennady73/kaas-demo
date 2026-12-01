@@ -1,0 +1,36 @@
+{
+  "claims": [
+    {
+      "name": "prometheus-user-workload-db-prometheus-user-workload-0",
+      "UID": "21f5726a-4fef-4aed-9373-bf6390f66c2f",
+      "storage": "10Gi",
+      "phase": "Bound",
+      "storageClass": "gp3-csi"
+    },
+    {
+      "name": "prometheus-user-workload-db-prometheus-user-workload-1",
+      "UID": "73d0f150-cccf-47e2-959f-0175e5d75920",
+      "storage": "10Gi",
+      "phase": "Bound",
+      "storageClass": "gp3-csi"
+    },
+    {
+      "name": "thanos-ruler-user-workload-data-thanos-ruler-user-workload-0",
+      "UID": "80678758-4818-4c25-a62a-fb9b3bc189fa",
+      "storage": "2Gi",
+      "phase": "Bound",
+      "storageClass": "gp3-csi"
+    },
+    {
+      "name": "thanos-ruler-user-workload-data-thanos-ruler-user-workload-1",
+      "UID": "783f0d42-8d8c-43e4-86de-1be32607c462",
+      "storage": "2Gi",
+      "phase": "Bound",
+      "storageClass": "gp3-csi"
+    }
+  ],
+  "total_Gi": 24,
+  "count": 4,
+  "metrics_retention": "24h",
+  "storage_mutations": false
+}

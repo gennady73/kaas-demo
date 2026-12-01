@@ -1,0 +1,38 @@
+{
+  "status": "NO_LOCAL_CONTRADICTION_RECORDS_REMAIN_OPEN",
+  "checks": {
+    "monitoring": {
+      "checker_exit": 0,
+      "status": "OPEN",
+      "reported_conclusion": "OPEN",
+      "errors": 0,
+      "unresolved_fields": 12
+    },
+    "support": {
+      "checker_exit": 0,
+      "status": "OPEN",
+      "reported_conclusion": "OPEN",
+      "errors": 0,
+      "unresolved_fields": 13
+    },
+    "custody": {
+      "checker_exit": 0,
+      "status": "OPEN",
+      "reported_conclusion": "OPEN",
+      "errors": 0,
+      "unresolved_fields": 9
+    },
+    "incident": {
+      "checker_exit": 0,
+      "status": "OPEN",
+      "reported_conclusion": "INCONCLUSIVE",
+      "errors": 0,
+      "unresolved_fields": 19
+    }
+  },
+  "existing_record_checker_source_sha256": "cbe94c1f0975dbee9127a6c9c1e12eaa14c3faacd01e7d95d41e117126c0b6d1",
+  "unit_or_existing_runtime_suites_repeated": false,
+  "templates_changed": false,
+  "cluster_access": false,
+  "full_service_release_qualified": false
+}

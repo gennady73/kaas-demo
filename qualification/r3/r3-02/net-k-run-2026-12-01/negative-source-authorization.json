@@ -1,0 +1,30 @@
+[
+  {
+    "resource": "imagestreams.image.openshift.io/kaas-r2-runner-05a3f2d",
+    "subresource": "layers",
+    "namespace": "kaas-demo",
+    "allowed": true,
+    "expected": "yes"
+  },
+  {
+    "resource": "imagestreams.image.openshift.io/kaas-r2-sink",
+    "subresource": "layers",
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "expected": "no"
+  },
+  {
+    "resource": "secrets",
+    "subresource": null,
+    "namespace": "kaas-demo",
+    "allowed": false,
+    "expected": "no"
+  },
+  {
+    "resource": "secrets",
+    "subresource": null,
+    "namespace": "kaas-r3-negative-peer",
+    "allowed": false,
+    "expected": "no"
+  }
+]

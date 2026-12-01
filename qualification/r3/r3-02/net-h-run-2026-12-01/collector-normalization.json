@@ -1,0 +1,7 @@
+{
+  "status": "RESOLVED_BEFORE_RUNTIME",
+  "original_stage_error": "Local TypeError on OVSDB single UUID versus set; no mutation or probe start",
+  "correction": "Normalize singleton uuid and set forms before joining PortGroup ACL references",
+  "original_NB_reads_reused": true,
+  "probe_attempts_at_correction": 0
+}

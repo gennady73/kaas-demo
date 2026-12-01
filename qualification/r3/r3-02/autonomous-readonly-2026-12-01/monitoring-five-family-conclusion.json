@@ -1,0 +1,38 @@
+{
+  "status": "FIVE_FAMILIES_15_BROKER_GAUGES_OBSERVED",
+  "families": {
+    "kafka_server_replicamanager_offlinereplicacount": 3,
+    "kafka_controller_kafkacontroller_offlinepartitionscount": 3,
+    "kafka_server_replicamanager_underminisrpartitioncount": 3,
+    "kafka_server_replicamanager_underreplicatedpartitions": 3,
+    "kafka_controller_kafkacontroller_activecontrollercount": 3
+  },
+  "active_controllers_total": 1.0,
+  "fault_gauge_values": {
+    "kafka_server_replicamanager_offlinereplicacount": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "kafka_controller_kafkacontroller_offlinepartitionscount": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "kafka_server_replicamanager_underminisrpartitioncount": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "kafka_server_replicamanager_underreplicatedpartitions": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "healthy_baseline": true,
+  "scope": "Current metrics values, no fault injection or alert/routing qualification",
+  "previous_successful_families_repeated": false,
+  "Kafka_topic_data": false,
+  "alert_or_notification_changes": false
+}
