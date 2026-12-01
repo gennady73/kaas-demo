@@ -1,0 +1,15 @@
+{
+  "path": "/var/lib/r2/r3data/r3-payload-drain-20261201-1924.jsonl",
+  "bytes": 4728,
+  "sha256": "a5c81a4ff5841ae29a21ab4e9ef8c411764a9cafed2964fbb44b78e8e25f1afe",
+  "existing_sink": {
+    "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+    "namespace": "kaas-demo",
+    "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+    "resourceVersion": "1751576",
+    "generation": 1
+  },
+  "export_UTC": "2026-12-01T19:25:54.026493+00:00",
+  "seven_day_sandbox_custody": true,
+  "raw_values_exported": false
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-sbx-a-audit",
+      "namespace": "kaas-kafka",
+      "uid": "545f3daf-2988-427b-85c3-ab0c196dbe17",
+      "resourceVersion": "984254",
+      "generation": 1
+    },
+    "spec": {
+      "config": {
+        "cleanup.policy": "delete",
+        "max.message.bytes": 3145728,
+        "min.insync.replicas": 2,
+        "retention.ms": 21600000
+      },
+      "partitions": 1,
+      "replicas": 2,
+      "topicName": "kaas-sbx-a-audit"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:41:30.002829507Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "topicId": "mXkR3d-pR0W4DBvlAABvpw",
+      "topicName": "kaas-sbx-a-audit"
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-sbx-a-events",
+      "namespace": "kaas-kafka",
+      "uid": "c6adc499-8e0c-4b15-9ff8-9e3734ea40a7",
+      "resourceVersion": "984263",
+      "generation": 1
+    },
+    "spec": {
+      "config": {
+        "cleanup.policy": "delete",
+        "max.message.bytes": 3145728,
+        "min.insync.replicas": 2,
+        "retention.ms": 21600000
+      },
+      "partitions": 1,
+      "replicas": 2,
+      "topicName": "kaas-sbx-a-events"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:41:30.246310767Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "topicId": "CPJaJPdnS9itsQe7JfjdbA",
+      "topicName": "kaas-sbx-a-events"
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-sbx-b-audit",
+      "namespace": "kaas-kafka",
+      "uid": "64c3c280-f104-4389-be97-b6bcdbde6091",
+      "resourceVersion": "984521",
+      "generation": 1
+    },
+    "spec": {
+      "config": {
+        "cleanup.policy": "delete",
+        "max.message.bytes": 3145728,
+        "min.insync.replicas": 2,
+        "retention.ms": 21600000
+      },
+      "partitions": 1,
+      "replicas": 2,
+      "topicName": "kaas-sbx-b-audit"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:42:20.781939724Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "topicId": "6df7iTEARK6bwQfwiGZ-ig",
+      "topicName": "kaas-sbx-b-audit"
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-sbx-b-events",
+      "namespace": "kaas-kafka",
+      "uid": "ad446e47-7a08-4108-8dfc-bbc5bee3d6e6",
+      "resourceVersion": "984528",
+      "generation": 1
+    },
+    "spec": {
+      "config": {
+        "cleanup.policy": "delete",
+        "max.message.bytes": 3145728,
+        "min.insync.replicas": 2,
+        "retention.ms": 21600000
+      },
+      "partitions": 1,
+      "replicas": 2,
+      "topicName": "kaas-sbx-b-events"
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:42:20.949166878Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "topicId": "dzwyrqQkRSmwEYXfxeeMvg",
+      "topicName": "kaas-sbx-b-events"
+    }
+  }
+]

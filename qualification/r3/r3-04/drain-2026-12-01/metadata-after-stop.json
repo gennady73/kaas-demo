@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "name": "kaas-r304-drain-offset-after-20261201",
+    "namespace": "kaas-demo",
+    "uid": "c1036fc4-8f26-4624-a27f-0101230c843a",
+    "resourceVersion": "1850185",
+    "generation": 2
+  },
+  "suspend": true,
+  "active": 0
+}

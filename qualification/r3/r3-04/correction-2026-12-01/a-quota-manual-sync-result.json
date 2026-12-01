@@ -1,0 +1,203 @@
+{
+  "metadata": {
+    "name": "kaas-sbx-tenants-a",
+    "namespace": "openshift-gitops",
+    "uid": "f5a20367-b587-4071-90f0-b2b8d8f5fb20",
+    "resourceVersion": "1848451",
+    "generation": 818
+  },
+  "spec": {
+    "destination": {
+      "namespace": "kaas-kafka",
+      "server": "https://kubernetes.default.svc"
+    },
+    "project": "kaas-sbx-tenants-a",
+    "source": {
+      "path": "environments/sandbox-tenants/a",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26"
+    },
+    "syncPolicy": {
+      "syncOptions": [
+        "FailOnSharedResource=true"
+      ]
+    }
+  },
+  "status": {
+    "controllerNamespace": "openshift-gitops",
+    "health": {
+      "lastTransitionTime": "2026-11-25T15:41:30Z",
+      "status": "Healthy"
+    },
+    "operationState": {
+      "finishedAt": "2026-11-25T15:41:29Z",
+      "message": "successfully synced (all tasks run)",
+      "operation": {
+        "info": [
+          {
+            "name": "change",
+            "value": "user-authorized-controlled-R1-20261125-a"
+          }
+        ],
+        "initiatedBy": {
+          "username": "admin"
+        },
+        "retry": {},
+        "sync": {
+          "resources": [
+            {
+              "group": "kafka.strimzi.io",
+              "kind": "KafkaTopic",
+              "name": "kaas-sbx-a-events",
+              "namespace": "kaas-kafka"
+            },
+            {
+              "group": "kafka.strimzi.io",
+              "kind": "KafkaTopic",
+              "name": "kaas-sbx-a-audit",
+              "namespace": "kaas-kafka"
+            },
+            {
+              "group": "kafka.strimzi.io",
+              "kind": "KafkaUser",
+              "name": "kaas-sbx-a-producer",
+              "namespace": "kaas-kafka"
+            },
+            {
+              "group": "kafka.strimzi.io",
+              "kind": "KafkaUser",
+              "name": "kaas-sbx-a-consumer",
+              "namespace": "kaas-kafka"
+            }
+          ],
+          "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ],
+          "syncStrategy": {
+            "apply": {}
+          }
+        }
+      },
+      "phase": "Succeeded",
+      "startedAt": "2026-11-25T15:41:28Z",
+      "syncResult": {
+        "resources": [
+          {
+            "group": "kafka.strimzi.io",
+            "hookPhase": "Running",
+            "kind": "KafkaTopic",
+            "message": "kafkatopic.kafka.strimzi.io/kaas-sbx-a-audit created",
+            "name": "kaas-sbx-a-audit",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "hookPhase": "Running",
+            "kind": "KafkaUser",
+            "message": "kafkauser.kafka.strimzi.io/kaas-sbx-a-consumer created",
+            "name": "kaas-sbx-a-consumer",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "hookPhase": "Running",
+            "kind": "KafkaTopic",
+            "message": "kafkatopic.kafka.strimzi.io/kaas-sbx-a-events created",
+            "name": "kaas-sbx-a-events",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "hookPhase": "Running",
+            "kind": "KafkaUser",
+            "message": "kafkauser.kafka.strimzi.io/kaas-sbx-a-producer created",
+            "name": "kaas-sbx-a-producer",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          }
+        ],
+        "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+        "source": {
+          "path": "environments/sandbox-tenants/a",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+        }
+      }
+    },
+    "reconciledAt": "2026-12-01T19:21:09Z",
+    "resources": [
+      {
+        "group": "kafka.strimzi.io",
+        "health": {
+          "status": "Healthy"
+        },
+        "kind": "KafkaTopic",
+        "name": "kaas-sbx-a-audit",
+        "namespace": "kaas-kafka",
+        "status": "Synced",
+        "version": "v1"
+      },
+      {
+        "group": "kafka.strimzi.io",
+        "health": {
+          "status": "Healthy"
+        },
+        "kind": "KafkaTopic",
+        "name": "kaas-sbx-a-events",
+        "namespace": "kaas-kafka",
+        "status": "Synced",
+        "version": "v1"
+      },
+      {
+        "group": "kafka.strimzi.io",
+        "health": {
+          "status": "Healthy"
+        },
+        "kind": "KafkaUser",
+        "name": "kaas-sbx-a-consumer",
+        "namespace": "kaas-kafka",
+        "status": "OutOfSync",
+        "version": "v1"
+      },
+      {
+        "group": "kafka.strimzi.io",
+        "health": {
+          "status": "Healthy"
+        },
+        "kind": "KafkaUser",
+        "name": "kaas-sbx-a-producer",
+        "namespace": "kaas-kafka",
+        "status": "Synced",
+        "version": "v1"
+      }
+    ],
+    "sourceType": "Kustomize",
+    "sync": {
+      "comparedTo": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "source": {
+          "path": "environments/sandbox-tenants/a",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26"
+        }
+      },
+      "revision": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26",
+      "status": "OutOfSync"
+    }
+  }
+}

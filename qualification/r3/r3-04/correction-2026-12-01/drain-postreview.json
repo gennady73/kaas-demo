@@ -1,0 +1,10 @@
+{
+  "scope": "Supplemental offline containment review after successful drain; no live rerun",
+  "change": "Require normal complete stage and exactly8sealed receipt/commit events; reject a lost final commit journal ACK or truncated seal",
+  "checks": "11 synthetic cases PASS, including2new final-ACK/seal regressions",
+  "executed_drains_original_source": "f0d4bb7; source retained in executed immutable ConfigMap/YAML and original source hashes",
+  "actual_drain_affected": false,
+  "reason": "Executed successful drain has stagecomplete,8events and independent matching export/offset reconciliation",
+  "native_image_rebuild_needed": false,
+  "new_source_publication": "Local follow-up, not claimed as the executed drain source"
+}

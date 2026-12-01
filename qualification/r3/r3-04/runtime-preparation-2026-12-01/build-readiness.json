@@ -1,0 +1,9 @@
+{
+  "status": "BUILD_PREPARATION_READY_CLIENT_DISABLED",
+  "Kafka_and_tenant_CR_Ready": true,
+  "existing_sink_Ready_and_PVC_Bound": true,
+  "evidence_mount_reuse": "Future new suspended client will co-locate with existing sink on RWOclaim;no newPVC",
+  "four_client_Jobs_unchanged_suspended": true,
+  "client_deployment_or_data_authorization": false,
+  "scope": "Readiness/build only;no client test or Kafka topic data"
+}

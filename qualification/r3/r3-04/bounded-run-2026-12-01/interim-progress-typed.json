@@ -1,0 +1,11 @@
+{
+  "journal_bytes": 13034,
+  "event_counts": {
+    "intent": 8,
+    "ack": 8,
+    "receipt": 4,
+    "commit": 4
+  },
+  "observed_UTC": "2026-12-01T16:47:00.932919+00:00",
+  "scope": "Interim metadata only, not final reconciliation"
+}

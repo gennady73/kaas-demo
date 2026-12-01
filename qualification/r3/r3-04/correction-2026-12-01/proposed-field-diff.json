@@ -1,0 +1,16 @@
+[
+  {
+    "source": "environments/sandbox-tenants/a/resources.yaml",
+    "target": "kaas-sbx-a-consumer",
+    "only_field": "spec.quotas.consumerByteRate",
+    "old": 65536,
+    "new": 262144
+  },
+  {
+    "source": "environments/sandbox-tenants/b/resources.yaml",
+    "target": "kaas-sbx-b-consumer",
+    "only_field": "spec.quotas.consumerByteRate",
+    "old": 65536,
+    "new": 262144
+  }
+]

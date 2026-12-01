@@ -1,0 +1,22 @@
+[
+  {
+    "verb": "create",
+    "resource": "buildconfigs.build.openshift.io",
+    "allowed": true
+  },
+  {
+    "verb": "create",
+    "resource": "imagestreams.image.openshift.io",
+    "allowed": true
+  },
+  {
+    "verb": "get",
+    "resource": "builds.build.openshift.io",
+    "allowed": true
+  },
+  {
+    "verb": "get",
+    "resource": "pods",
+    "allowed": true
+  }
+]

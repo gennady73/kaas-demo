@@ -1,0 +1,26 @@
+{
+  "name": "kaas-sbx-tenants-b",
+  "patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "42bff491-c1a9-4076-a748-be7246bdf7b2"
+    },
+    {
+      "op": "test",
+      "path": "/metadata/resourceVersion",
+      "value": "1846897"
+    },
+    {
+      "op": "test",
+      "path": "/spec/source/targetRevision",
+      "value": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+    },
+    {
+      "op": "replace",
+      "path": "/spec/source/targetRevision",
+      "value": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26"
+    }
+  ],
+  "exit_code": 0
+}

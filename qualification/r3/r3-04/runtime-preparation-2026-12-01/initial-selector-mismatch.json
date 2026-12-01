@@ -1,0 +1,7 @@
+{
+  "assumed_selector": "app=kaas-r2-evidence",
+  "actual_selector": {
+    "kaas.example.com/r2-component": "evidence"
+  },
+  "disposition": "Use existing Deployment selector;no Pod or workload change"
+}

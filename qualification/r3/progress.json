@@ -526,7 +526,7 @@
       }
     }
   },
-  "remaining_cases": "SECRET read-only review completed for actual harness/sink: expected API denials and mount/controller/admission trust boundary documented. Broader hostile-tenant SECRET claim remains unqualified/not claimed for accepted owner scope; not cancelled. Payload R3-04 and quota R3-05 require topic-data scope. Recovery/continuity/capacity/operationalrelease separate.",
+  "remaining_cases": "Selected sandbox payload R3-04 nowPASS. Broader hostile-tenant SECRET claim remains unqualified/not claimed for accepted owner scope; quota R3-05 fairness/enforcement remains open using corrected256KiB/s consumer limits. Recovery/continuity/capacity/operationalrelease separate.",
   "note": "Later completed-run overlays supersede historical OPEN labels only for their exact scope/source/evidence; disabled source packages do not arm any next case.",
   "coordination_sync": {
     "date": "2026-11-26",
@@ -656,20 +656,22 @@
       "workloads_enabled": false
     },
     "R3-04": {
-      "current_disposition": "HISTORICAL_2MIB_SMOKE_PASS_CURRENT_TENANT_PATH_CONDITIONAL",
-      "qualified_scope": "Historical custom xk6 smoke delivered 2MiB; current four tenant topics configured with 3MiB ceiling",
+      "current_disposition": "PASS_SELECTED_SANDBOX_2MIB_TENANT_PATH",
+      "qualified_scope": "Four existing topics,4x2MiB+4x1000B,8ACK/8raw-checksum receipts/8explicit commits,zero final lag,whole client<300s; oversized invalid profiles offline only",
       "evidence": [
-        "docs/xk6-build-and-smoke-2026-11-24.md",
-        "qualification/launch/2026-12-01/Tenant-kafkatopics.json",
-        "qualification/r3/offline-closure-2026-11-30/payload-proposal.disabled.json"
+        "qualification/r3/r3-04/retest-2026-12-01/qualification-result.json",
+        "qualification/r3/r3-04/retest-2026-12-01/independent-audit.json",
+        "qualification/r3/r3-04/drain-2026-12-01/original-message-reconciliation.json",
+        "qualification/r3/r3-04/correction-2026-12-01/publication.json"
       ],
-      "remaining": "If claiming 2MiB on the later tenant/evidence path, adapt a capable existing integration and authorize finite data scope. Frozen native R2 1000-byte guard is not a general custom-xk6 limit. Up-to10M target is separate.",
+      "finding": "R3-PAYLOAD-LIVE-01 resolved for selected envelope by approved consumer quotas65536->262144",
+      "remaining": "No remaining selected-sandbox payload acceptance case;10M/targetcapacity/fault-recovery/continuity/fullrelease remain separate. Matching runtime source and sanitized results are included in the owning follow-up publication; no new live execution.",
       "execution_enabled": false,
       "workloads_enabled": false
     },
     "R3-05": {
       "current_disposition": "CONFIGURATION_PRESENT_ENFORCEMENT_FAIRNESS_NOT_QUALIFIED",
-      "qualified_scope": "Current tenant quota configuration and disabled finite diagnostic proposal",
+      "qualified_scope": "Current tenant quotas include approved consumerByteRate262144 for two consumer principals; payload-envelope flow proven. Fairness/enforcement/load qualification remains open.",
       "evidence": [
         "qualification/launch/2026-12-01/Tenant-kafkausers.json",
         "qualification/r3/offline-closure-2026-11-30/quota-proposal.disabled.json"
@@ -768,5 +770,81 @@
     "external_notifications_enabled": false,
     "live_tests": 0,
     "publication": "INCLUDED_IN_OWNING_RESULTS_PUBLICATION_COMMIT"
+  },
+  "r3_04_runtime_preparation_2026_12_01": {
+    "status": "IMAGE_VERIFIED_DISABLED_CANDIDATE_READY_LIVE_NOT_RUN",
+    "source_base": "8853878e7a4a0aa2db6bd6c9a841cb34480db795",
+    "source_publication": "UNCOMMITTED_WORKTREE_CONTENT_HASHED",
+    "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+    "report": "docs/r3-04-runtime-preparation-2026-12-01.md",
+    "package": "packaging/r3-payload-runtime",
+    "evidence": "qualification/r3/r3-04/runtime-preparation-2026-12-01",
+    "live_payload_qualified": false,
+    "execution_enabled": false,
+    "deployment_enabled": false,
+    "four_original_client_Jobs_unchanged_suspended": true,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "remaining": "Scope subsequently authorized; single attempt incomplete. See r3_04_bounded_run_2026_12_01."
+  },
+  "r3_04_bounded_run_2026_12_01": {
+    "status": "INCOMPLETE_SINGLE_ATTEMPT_NO_RETRY",
+    "finding": "R3-PAYLOAD-LIVE-01",
+    "original_records": 8,
+    "original_value_bytes": 8392608,
+    "acknowledged": 8,
+    "received": 4,
+    "committed": 4,
+    "boundary_records_unconsumed": 4,
+    "group_lag_each_topic": 1,
+    "whole_client_under_300_seconds": true,
+    "evidence": "qualification/r3/r3-04/bounded-run-2026-12-01",
+    "report": "docs/r3-04-bounded-result-2026-12-01.md",
+    "payload_qualified": false,
+    "four_original_Jobs_unchanged_suspended": true,
+    "all_three_new_Jobs_suspended": true,
+    "execution_enabled": false,
+    "deployment_enabled": false,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "next": "Offline large-fetch/timeout/quota investigation; no automatic producer retry, offset reset or consume-only follow-up authorized"
+  },
+  "r3_04_quota_correction_and_retest_2026_12_01": {
+    "status": "PASS_SELECTED_SANDBOX_SCOPE",
+    "report": "docs/r3-04-qualified-2026-12-01.md",
+    "quota_source_commit": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26",
+    "fresh_retests": 1,
+    "consume_only_reconciliations": 1,
+    "new_original_value_bytes": 8392608,
+    "fresh_ack_receipt_commit": [
+      8,
+      8,
+      8
+    ],
+    "fresh_whole_client_seconds": 33.309,
+    "old_original_eight_eventually_reconciled": true,
+    "old_attempt_remains_incomplete": true,
+    "original_four_Jobs_unchanged_suspended": true,
+    "all_four_new_Jobs_suspended": true,
+    "profiles_enabled": false,
+    "broker_rollout": false,
+    "resource_budget_increase": false,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "next_test_armed": false,
+    "release_qualified": false
+  },
+  "r3_04_publication_2026_12_01": {
+    "status": "INCLUDED_IN_OWNING_PUBLICATION_COMMIT",
+    "scope": "Remaining matching runtime/build source, regression tests, incomplete and successful retest evidence, reconciliation, later offline drain guard and documentation",
+    "image_source_provenance": "Exact source/binary content hashes from worktree based8853878; no rebuild or claim that the image was built from this commit",
+    "quota_and_live_Argo_pin": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26",
+    "tests_rerun": false,
+    "cluster_commands_executed": false,
+    "live_configuration_changed": false,
+    "canonical_profiles_enabled": false,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "historical_capsules_preserved": true
   }
 }

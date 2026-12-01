@@ -1,0 +1,7 @@
+{
+  "exit_code": 2,
+  "status": "CORRECTLY_REJECTED_INCOMPLETE_RUN",
+  "cause": "Runtime driver is incomplete: acknowledged8 received4 committed4, not an eight-record PASS",
+  "complete_criteria_relaxed": false,
+  "partial_reconciliation": "message-offset-reconciliation.json"
+}

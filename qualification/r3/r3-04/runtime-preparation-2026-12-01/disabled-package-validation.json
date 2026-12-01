@@ -1,0 +1,8 @@
+{
+  "status": "STATIC_DISABLED_PACKAGE_VALID",
+  "source_files": 7,
+  "native_files": 13,
+  "client_deployment_enabled": false,
+  "client_workloads_enabled": false,
+  "live_payload_qualified": false
+}

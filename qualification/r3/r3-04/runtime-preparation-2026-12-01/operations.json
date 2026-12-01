@@ -1,0 +1,1098 @@
+[
+  {
+    "UTC": "2026-12-01T16:02:39.793058+00:00",
+    "args": [
+      "whoami"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:02:41.516237+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:02:53.300836+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:02:54.097728+00:00",
+    "args": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:02:54.890977+00:00",
+    "args": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:02:55.682242+00:00",
+    "args": [
+      "get",
+      "deployment",
+      "kaas-r2-evidence",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:02:56.611597+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:08.126540+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "kaas-r2-native-evidence",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:08.782899+00:00",
+    "args": [
+      "get",
+      "serviceaccount",
+      "kaas-r2-harness",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:09.443143+00:00",
+    "args": [
+      "get",
+      "resourcequota",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:10.101894+00:00",
+    "args": [
+      "get",
+      "limitrange",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:10.925292+00:00",
+    "args": [
+      "get",
+      "networkpolicy",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:12.744658+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "buildconfigs.build.openshift.io",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:14.716200+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "imagestreams.image.openshift.io",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:16.620300+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "builds.build.openshift.io",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:17.392256+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:07:18.266179+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:13:04.776603+00:00",
+    "args": [
+      "get",
+      "configmap",
+      "kaas-r2-cluster-ca",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:33:54.353936+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:33:55.138626+00:00",
+    "args": [
+      "get",
+      "imagestream",
+      "kaas-r304-runner",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:33:55.928219+00:00",
+    "args": [
+      "get",
+      "buildconfig",
+      "kaas-r304-runner-20261201",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:33:56.703022+00:00",
+    "args": [
+      "create",
+      "--dry-run=server",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:33:57.471867+00:00",
+    "args": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:33:57.563045+00:00",
+    "args": [
+      "start-build",
+      "kaas-r304-runner-20261201",
+      "-n",
+      "kaas-demo",
+      "--from-archive=/tmp/kaas-r304-build-20261201-final/runner-context.tar.gz",
+      "--wait=false",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T16:34:25.529164+00:00",
+    "args": [
+      "get",
+      "builds",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:35:17.610656+00:00",
+    "args": [
+      "get",
+      "build",
+      "kaas-r304-runner-20261201-1",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:35:52.569555+00:00",
+    "args": [
+      "get",
+      "build",
+      "kaas-r304-runner-20261201-1",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:36:21.782800+00:00",
+    "args": [
+      "get",
+      "build",
+      "kaas-r304-runner-20261201-1",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:36:22.598294+00:00",
+    "args": [
+      "logs",
+      "build/kaas-r304-runner-20261201-1",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:37:03.150157+00:00",
+    "args": [
+      "get",
+      "build",
+      "kaas-r304-runner-20261201-1",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:37:31.361154+00:00",
+    "args": [
+      "start-build",
+      "kaas-r304-runner-20261201",
+      "-n",
+      "kaas-demo",
+      "--from-archive=/tmp/kaas-r304-build-20261201-v2/runner-context.tar.gz",
+      "--wait=false",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:38:20.961643+00:00",
+    "args": [
+      "get",
+      "build",
+      "kaas-r304-runner-20261201-2",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:38:48.537911+00:00",
+    "args": [
+      "get",
+      "build",
+      "kaas-r304-runner-20261201-2",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:39:06.574311+00:00",
+    "args": [
+      "get",
+      "build",
+      "kaas-r304-runner-20261201-2",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:39:07.390291+00:00",
+    "args": [
+      "logs",
+      "build/kaas-r304-runner-20261201-2",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:39:08.011184+00:00",
+    "args": [
+      "get",
+      "imagestreamtag",
+      "kaas-r304-runner:prepared-20261201",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:39:40.841714+00:00",
+    "args": [
+      "create",
+      "--dry-run=server",
+      "-f",
+      "-",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:39:51.411308+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:39:52.177855+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:41:35.673278+00:00",
+    "args": [
+      "get",
+      "configmaps",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:41:36.435172+00:00",
+    "args": [
+      "get",
+      "deployment",
+      "kaas-r2-evidence",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:42:33.809296+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:42:34.629660+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:04.846119+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:05.725213+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:06.579431+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:07.381520+00:00",
+    "args": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:08.199750+00:00",
+    "args": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:08.980856+00:00",
+    "args": [
+      "create",
+      "--dry-run=server",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:09.753563+00:00",
+    "args": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:48.582121+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-offset-before-20261201",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:49.358557+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-offset-before-20261201",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:43:50.492215+00:00",
+    "args": [
+      "logs",
+      "job/kaas-r304-offset-before-20261201",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:44:21.373017+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:44:22.181134+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-offset-before-20261201",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:44:23.067610+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:44:24.062187+00:00",
+    "args": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:44:57.168557+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:44:57.924935+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:45:29.513657+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:45:30.298575+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:45:54.237755+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "kaas.example.com/r2-component=evidence",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:46:24.685333+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:46:25.448545+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:46:59.099509+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "kaas.example.com/r2-component=evidence",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:47:17.413807+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:47:18.182708+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:47:55.674247+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:47:56.438551+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:48:44.336327+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:48:45.104638+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:49:21.763204+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:49:56.479477+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:49:57.273199+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:50:21.139787+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-payload-20261201-1646",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:50:21.931510+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-offset-after-20261201",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:50:22.536025+00:00",
+    "args": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:50:23.314211+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "kaas.example.com/r2-component=evidence",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:50:47.976452+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-offset-after-20261201",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:50:48.757819+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-l",
+      "job-name=kaas-r304-offset-after-20261201",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:50:49.906234+00:00",
+    "args": [
+      "logs",
+      "job/kaas-r304-offset-after-20261201",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:51:26.034542+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-offset-before-20261201",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:51:27.798246+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-payload-20261201-1646",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:51:29.615265+00:00",
+    "args": [
+      "get",
+      "job",
+      "kaas-r304-offset-after-20261201",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:51:31.437538+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:51:32.222404+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T16:52:16.144264+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,47 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /drain/drain.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 4m45s max duration (incl. graceful stop):
+              * drain: 1 iterations shared among 1 VUs (maxDuration: 4m45s)
+
+
+running (0m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+drain   [   0% ] 1 VUs  0m01.0s/4m45s  0/1 shared iters
+
+running (0m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+drain   [   0% ] 1 VUs  0m02.0s/4m45s  0/1 shared iters
+
+running (0m03.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+drain   [   0% ] 1 VUs  0m03.0s/4m45s  0/1 shared iters
+
+running (0m04.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+drain   [   0% ] 1 VUs  0m04.0s/4m45s  0/1 shared iters
+time="2026-12-01T19:24:35Z" level=info msg="R304_DRAIN {\"status\":\"ORIGINAL_FOUR_RECONCILED_REQUIRES_EXTERNAL_AUDIT\",\"stage\":\"complete\",\"source_run_id\":\"r3-payload-20261201-1646\",\"drain_run_id\":\"r3-payload-drain-20261201-1924\",\"received\":4,\"committed\":4,\"produced\":0,\"close_complete\":true,\"journal_seal\":{\"events\":8,\"bytes\":4728,\"sha256\":\"a5c81a4ff5841ae29a21ab4e9ef8c411764a9cafed2964fbb44b78e8e25f1afe\"},\"elapsed_ms\":5964,\"throttle_samples\":[],\"release_qualified\":false}" source=console
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=4.13s min=4.13s med=4.13s max=4.13s p(90)=4.13s p(95)=4.13s
+    iterations...........: 1   0.241939/s
+    vus..................: 1   min=1      max=1
+    vus_max..............: 1   min=1      max=1
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (0m04.1s), 0/1 VUs, 1 complete and 0 interrupted iterations
+drain ✓ [ 100% ] 1 VUs  0m04.1s/4m45s  1/1 shared iters

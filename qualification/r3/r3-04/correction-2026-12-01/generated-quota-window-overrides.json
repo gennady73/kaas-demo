@@ -1,0 +1,102 @@
+[
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-cruise-control-config",
+      "namespace": "kaas-kafka",
+      "uid": "a8c77349-374b-42dc-a884-622bc4d98167",
+      "resourceVersion": "1354987"
+    },
+    "key": "cruisecontrol.properties",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-cruise-control-config",
+      "namespace": "kaas-kafka",
+      "uid": "a8c77349-374b-42dc-a884-622bc4d98167",
+      "resourceVersion": "1354987"
+    },
+    "key": "log4j2.properties",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "8a604ce2-e7b1-48fe-8478-c742eab8fe05",
+      "resourceVersion": "1353751"
+    },
+    "key": "log4j2.properties",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "8a604ce2-e7b1-48fe-8478-c742eab8fe05",
+      "resourceVersion": "1353751"
+    },
+    "key": "server.config",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "75ea21fe-e040-4213-9dc6-2e902005a2db",
+      "resourceVersion": "1353753"
+    },
+    "key": "log4j2.properties",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "75ea21fe-e040-4213-9dc6-2e902005a2db",
+      "resourceVersion": "1353753"
+    },
+    "key": "server.config",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "2ba0fb17-7510-47dd-aa02-418281d363b8",
+      "resourceVersion": "1353755"
+    },
+    "key": "log4j2.properties",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "2ba0fb17-7510-47dd-aa02-418281d363b8",
+      "resourceVersion": "1353755"
+    },
+    "key": "server.config",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-entity-topic-operator-config",
+      "namespace": "kaas-kafka",
+      "uid": "27874d80-54a9-4192-9360-3b14050f3829",
+      "resourceVersion": "422557"
+    },
+    "key": "log4j2.properties",
+    "explicit_quota_window_lines": []
+  },
+  {
+    "ConfigMap": {
+      "name": "kaas-dev-entity-user-operator-config",
+      "namespace": "kaas-kafka",
+      "uid": "d34502cf-8bb9-423b-addf-f29eac64647d",
+      "resourceVersion": "422558"
+    },
+    "key": "log4j2.properties",
+    "explicit_quota_window_lines": []
+  }
+]

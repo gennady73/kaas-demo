@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "name": "kaas-dev",
+    "namespace": "kaas-kafka",
+    "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d",
+    "resourceVersion": "1742608",
+    "generation": 3
+  },
+  "spec": {
+    "cruiseControl": {
+      "jvmOptions": {
+        "-Xms": "128m",
+        "-Xmx": "256m"
+      },
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "512Mi"
+        }
+      }
+    },
+    "entityOperator": {
+      "topicOperator": {
+        "jvmOptions": {
+          "-Xms": "128m",
+          "-Xmx": "256m"
+        },
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          }
+        }
+      },
+      "userOperator": {
+        "jvmOptions": {
+          "-Xms": "128m",
+          "-Xmx": "256m"
+        },
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          }
+        }
+      }
+    },
+    "kafka": {
+      "authorization": {
+        "type": "simple"
+      },
+      "config": {
+        "auto.create.topics.enable": false,
+        "default.replication.factor": 2,
+        "log.retention.ms": 21600000,
+        "message.max.bytes": 3145728,
+        "min.insync.replicas": 2,
+        "offsets.topic.replication.factor": 2,
+        "replica.fetch.max.bytes": 4194304,
+        "transaction.state.log.min.isr": 2,
+        "transaction.state.log.replication.factor": 2,
+        "unclean.leader.election.enable": false
+      },
+      "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+      "listeners": [
+        {
+          "authentication": {
+            "type": "scram-sha-512"
+          },
+          "name": "tls",
+          "networkPolicyPeers": [
+            {
+              "namespaceSelector": {
+                "matchLabels": {
+                  "kubernetes.io/metadata.name": "kaas-kafka"
+                }
+              }
+            },
+            {
+              "namespaceSelector": {
+                "matchLabels": {
+                  "kubernetes.io/metadata.name": "kaas-demo"
+                }
+              }
+            }
+          ],
+          "port": 9093,
+          "tls": true,
+          "type": "internal"
+        }
+      ],
+      "metricsConfig": {
+        "type": "jmxPrometheusExporter",
+        "valueFrom": {
+          "configMapKeyRef": {
+            "key": "metrics.yml",
+            "name": "kaas-dev-r3-jmx-metrics"
+          }
+        }
+      },
+      "version": "4.2.0"
+    }
+  },
+  "conditions": [
+    {
+      "lastTransitionTime": "2026-12-01T14:15:13.507134422Z",
+      "status": "True",
+      "type": "Ready"
+    }
+  ]
+}

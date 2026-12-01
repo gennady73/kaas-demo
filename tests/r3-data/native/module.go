@@ -95,7 +95,7 @@ func failure(err error, stage string) Result {
 		category = "timeout"
 	}
 	// Never return Error(), nested causes, client configuration or native log text.
-	return Result{"ok": false, "mapping_id": "KAAS_R3_DATA_CONFLUENT_2_14_V1", "category": category, "stage": stage, "native_code": code}
+	return Result{"ok": false, "mapping_id": "KAAS_R3_DATA_CONFLUENT_2_14_V2", "category": category, "stage": stage, "native_code": code}
 }
 func bad(stage string) Result { return failure(nil, stage) }
 func tenant(name string) string {
@@ -192,7 +192,7 @@ func (m *Module) Start(jobStartUnixMs int64) Result {
 }
 func (m *Module) Identity() Result {
 	if m.binarySHA != "" {
-		return ok(Result{"mapping_id": "KAAS_R3_DATA_CONFLUENT_2_14_V1", "native_version": nativeVersion(), "binary_sha256": m.binarySHA})
+		return ok(Result{"mapping_id": "KAAS_R3_DATA_CONFLUENT_2_14_V2", "native_version": nativeVersion(), "binary_sha256": m.binarySHA})
 	}
 	binary, err := os.Executable()
 	if err != nil {
@@ -208,7 +208,7 @@ func (m *Module) Identity() Result {
 		return bad("startup")
 	}
 	m.binarySHA = hex.EncodeToString(hash.Sum(nil))
-	return ok(Result{"mapping_id": "KAAS_R3_DATA_CONFLUENT_2_14_V1", "native_version": nativeVersion(), "binary_sha256": m.binarySHA})
+	return ok(Result{"mapping_id": "KAAS_R3_DATA_CONFLUENT_2_14_V2", "native_version": nativeVersion(), "binary_sha256": m.binarySHA})
 }
 func nativeVersion() string  { _, v := k.LibraryVersion(); return v }
 func (m *Module) Now() int64 { return m.anchor + time.Since(m.born).Milliseconds() }

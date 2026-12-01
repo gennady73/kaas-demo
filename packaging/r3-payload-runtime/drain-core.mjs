@@ -5,7 +5,7 @@ const require=ok=>{if(!ok)throw Error('R304_DRAIN_REJECTED');};
 export function drainOriginal(config,plan,deps){
  let started=false,opened=false,closed=false,seal=null,last=0;const received=new Set(),committed=new Set(),samples=[];let stage='admission';
  const now=()=>{const n=deps.native.now();require(Number.isSafeInteger(n)&&n>=last&&n<295000);last=n;return n;};
- const result=()=>({status:received.size===4&&committed.size===4&&closed&&seal?.ok===true?'ORIGINAL_FOUR_RECONCILED_REQUIRES_EXTERNAL_AUDIT':'INCOMPLETE_NO_RETRY',stage,source_run_id:config.source_run_id,drain_run_id:config.drain_run_id,received:received.size,committed:committed.size,produced:0,close_complete:closed,journal_seal:seal?.ok===true?{events:seal.events,bytes:seal.bytes,sha256:seal.sha256}:null,elapsed_ms:last,throttle_samples:samples,release_qualified:false});
+ const result=()=>({status:stage==='complete'&&received.size===4&&committed.size===4&&closed&&seal?.ok===true&&seal.events===8?'ORIGINAL_FOUR_RECONCILED_REQUIRES_EXTERNAL_AUDIT':'INCOMPLETE_NO_RETRY',stage,source_run_id:config.source_run_id,drain_run_id:config.drain_run_id,received:received.size,committed:committed.size,produced:0,close_complete:closed,journal_seal:seal?.ok===true?{events:seal.events,bytes:seal.bytes,sha256:seal.sha256}:null,elapsed_ms:last,throttle_samples:samples,release_qualified:false});
  try{
   require(config.schema==='r3-payload-drain/v1'&&config.execution_authorized===true&&config.deployment_authorized===true&&config.producing_enabled===false&&config.deletion_enabled===false&&config.external_notifications_enabled===false);
   require(/^r3-payload-[A-Za-z0-9_-]{1,40}$/.test(config.drain_run_id)&&config.drain_run_id!==config.source_run_id);

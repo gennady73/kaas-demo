@@ -1,0 +1,229 @@
+{
+  "metadata": {
+    "name": "kaas-r2-evidence",
+    "namespace": "kaas-demo",
+    "uid": "83db3eda-9250-404b-8283-36762b151c56",
+    "resourceVersion": "1751580",
+    "generation": 4
+  },
+  "spec": {
+    "progressDeadlineSeconds": 600,
+    "replicas": 1,
+    "revisionHistoryLimit": 10,
+    "selector": {
+      "matchLabels": {
+        "kaas.example.com/r2-component": "evidence"
+      }
+    },
+    "strategy": {
+      "type": "Recreate"
+    },
+    "template": {
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/execution": "05a3f2d-retest-20261126"
+        },
+        "labels": {
+          "kaas.example.com/r2-component": "evidence"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "/opt/r2-sink/sink-guard.sh"
+            ],
+            "env": [
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              },
+              {
+                "name": "HOME",
+                "value": "/tmp"
+              }
+            ],
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "evidence",
+            "ports": [
+              {
+                "containerPort": 8443,
+                "name": "https",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "initialDelaySeconds": 1,
+              "periodSeconds": 3,
+              "successThreshold": 1,
+              "tcpSocket": {
+                "port": "https"
+              },
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/arming",
+                "name": "arming",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/etc/r2-sink",
+                "name": "config",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/auth",
+                "name": "writer",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/owner-auth",
+                "name": "owner",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/tls",
+                "name": "tls",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/var/lib/r2",
+                "name": "data"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "nodeSelector": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/os": "linux"
+        },
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "kaas-r2-evidence",
+        "serviceAccountName": "kaas-r2-evidence",
+        "terminationGracePeriodSeconds": 10,
+        "volumes": [
+          {
+            "configMap": {
+              "defaultMode": 420,
+              "name": "kaas-r2-sink-arming"
+            },
+            "name": "arming"
+          },
+          {
+            "configMap": {
+              "defaultMode": 420,
+              "name": "kaas-r2-sink-config-05a3f2d-retest"
+            },
+            "name": "config"
+          },
+          {
+            "name": "writer",
+            "secret": {
+              "defaultMode": 288,
+              "items": [
+                {
+                  "key": "writer-token",
+                  "path": "writer-token"
+                }
+              ],
+              "secretName": "kaas-r2-evidence-writer"
+            }
+          },
+          {
+            "name": "owner",
+            "secret": {
+              "defaultMode": 288,
+              "items": [
+                {
+                  "key": "owner-token",
+                  "path": "owner-token"
+                }
+              ],
+              "secretName": "kaas-r2-evidence-owner"
+            }
+          },
+          {
+            "name": "tls",
+            "secret": {
+              "defaultMode": 288,
+              "secretName": "kaas-r2-sink-tls"
+            }
+          },
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "kaas-r2-native-evidence"
+            }
+          },
+          {
+            "emptyDir": {
+              "sizeLimit": "16Mi"
+            },
+            "name": "tmp"
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "availableReplicas": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-26T11:57:43Z",
+        "lastUpdateTime": "2026-11-26T15:10:47Z",
+        "message": "ReplicaSet \"kaas-r2-evidence-68fbdb6467\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T14:39:23Z",
+        "lastUpdateTime": "2026-12-01T14:39:23Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "observedGeneration": 4,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "updatedReplicas": 1
+  }
+}

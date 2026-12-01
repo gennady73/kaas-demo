@@ -1,0 +1,1 @@
+Sanitized orchestration source retained for command provenance. These stages require the memory-session helper globals and are not standalone execution authority. No token, kubeconfig or Secret is included. Immutable input manifests, actual API results and exported journals remain the execution evidence.

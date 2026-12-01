@@ -1,0 +1,33 @@
+{
+  "schema": "r3-payload-build-inputs/v1",
+  "base_image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+  "binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "source_manifest_sha256": "3827c2e14176f3c77262b5f67505b3955d23a9781f82d536f3da093a614a36b1",
+  "native_source_files_sha256": {
+    "tests/r3-data/native/inputs.go": "06c3b2c2d77a5c58bbaeec58a62fc37a2e003ace3eac040b46b8387a536e2a2e",
+    "tests/r3-data/native/bounded.go": "3d41aedf0ddd4c844f9ecc937fc62bcf9e628f505429743e7812b83248dceb0a",
+    "tests/r3-data/native/module.go": "5528abdf074748f296c86af14ef5b6a2f59d418e29f28b1b7fdb23fded1c7e22",
+    "tests/r3-data/native/go.mod": "610ace3d667a38a50c28bace5b8b275456793973d03094c6f855896c13fd9cda",
+    "tests/r3-data/native/go.sum": "619a9938e5e4aa486341a537d807bab46e7a09141667d327ecbb4b629b901f1e",
+    "tests/r3-data/native/data_policy_test.go": "678ddd4d21929160012324140b5bce565e6c51047afb66b8aa76e8468ac8bff1",
+    "tests/r3-data/native/journal.go": "4f6c4e12fd5d25dfc8e02ed6c640e6a4ca74452ec095c6cefe39c037758c72b3",
+    "tests/r3-data/native/journal_test.go": "825beb83ef9f390d24a225253b1a6beeee8564c02befc33f48ebdc700201d611",
+    "tests/r3-data/native/batch.go": "b16d9e38519d80bcb568258cc6b4e93b92edc0253b8adba4c76925b9bd469d9d",
+    "tests/r3-data/native/batch_test.go": "8af80a5cb8568102cad362202b181caa820236c228e1311030dbceea09baa9e0",
+    "tests/r3-data/native/finish.go": "9a6fba6d4515adbd4a2f9f6b1d36be472c8edd8851a6ab402425bc89695c4295",
+    "tests/r3-data/native/finish_test.go": "11b8032292ff2fdc20ddbcb5ea4e54711a601458393dfb8d70d45a0205987f59",
+    "tests/r3-data/native/cmd/k6/main.go": "9731043d0909bc5749b278c7a53b0f7a83ec880e529ada5052235fae154a7deb"
+  },
+  "source_files_sha256": {
+    "entrypoint.js": "8ea8128bc07e8da59baf24fc3de87a46a979b3d5fd585872cf0ba7bff8c4f532",
+    "session.mjs": "7c0921b664feaaa487a3824580b7387749ec6d854a82e908ad1b19e6b5a1a6b8",
+    "runtime-policy.mjs": "cd98f4c92961abd430cf5e5e600d17aec470674b9d9cc9774aed3246f842cdb0",
+    "driver-batch.mjs": "dc192ae0c40a532d6e4b1577cf6590f3b844e306e25cb73881e3d60ee3b1d36a",
+    "core.mjs": "afae5cc4378a22a182448bc69f9e08a26e463e213c86d9fb3df4ad62c9974183",
+    "payload/adapter.mjs": "ada6279bf58396bab7986a7f41a1a800811b8d8c288ecb0004b2f0a593225614",
+    "strict-json.mjs": "63b26dea5cd81e04b74fa71dbe70e4567dfd3c0fd039529987aa708ed79a0ae7"
+  },
+  "client_deployment_enabled": false,
+  "client_workloads_enabled": false,
+  "live_test_authorized": false
+}

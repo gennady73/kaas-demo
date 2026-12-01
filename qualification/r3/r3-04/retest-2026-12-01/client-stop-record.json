@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "name": "kaas-r304-payload-20261201-1928",
+    "namespace": "kaas-demo",
+    "uid": "56a79c58-e61a-48ed-a7a7-08a73bebfbc6",
+    "resourceVersion": "1851108",
+    "generation": 2
+  },
+  "suspend": true,
+  "active": 0,
+  "explicit_deletion": false
+}

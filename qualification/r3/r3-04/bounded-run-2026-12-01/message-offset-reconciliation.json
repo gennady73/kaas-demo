@@ -1,0 +1,99 @@
+{
+  "status": "INCOMPLETE_PAYLOAD_RECONCILIATION",
+  "run_id": "r3-payload-20261201-1646",
+  "original_records": 8,
+  "original_value_bytes": 8392608,
+  "acknowledged": 8,
+  "received_and_committed": 4,
+  "received_value_bytes": 4000,
+  "unconsumed_boundary_records": 4,
+  "unconsumed_boundary_value_bytes": 8388608,
+  "missing_acknowledgements": 0,
+  "duplicate_journal_receipts": 0,
+  "checksum_mismatches_among_received_records": 0,
+  "all_ack_offsets_in_retained_log_range": true,
+  "unconsumed_raw_bytes_verified": false,
+  "group_lag_each_topic": 1,
+  "external_finish_minus_anchor_seconds": 269.929,
+  "runtime_completion_elapsed_ms": 270126,
+  "client_exit_code": 108,
+  "durable_completion_and_journal_export_hashes_verified": true,
+  "all_four_original_Jobs_unchanged_suspended": true,
+  "retry_performed": false,
+  "payload_qualification_pass": false,
+  "data_loss_claim": "No evidence of broker loss from this metadata join; four acknowledged boundary values were not consumed or raw-byte verified. Retention still expires normally.",
+  "rows": [
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-events/r3-payload/0",
+      "topic": "kaas-sbx-a-events",
+      "value_bytes": 1000,
+      "ack_offset": 8,
+      "received": true,
+      "committed": true,
+      "broker_offset_within_retained_log_range": true
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-audit/r3-payload/1",
+      "topic": "kaas-sbx-a-audit",
+      "value_bytes": 1000,
+      "ack_offset": 8,
+      "received": true,
+      "committed": true,
+      "broker_offset_within_retained_log_range": true
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-events/r3-payload/2",
+      "topic": "kaas-sbx-b-events",
+      "value_bytes": 1000,
+      "ack_offset": 8,
+      "received": true,
+      "committed": true,
+      "broker_offset_within_retained_log_range": true
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-audit/r3-payload/3",
+      "topic": "kaas-sbx-b-audit",
+      "value_bytes": 1000,
+      "ack_offset": 8,
+      "received": true,
+      "committed": true,
+      "broker_offset_within_retained_log_range": true
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-events/r3-payload/4",
+      "topic": "kaas-sbx-a-events",
+      "value_bytes": 2097152,
+      "ack_offset": 9,
+      "received": false,
+      "committed": false,
+      "broker_offset_within_retained_log_range": true
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-audit/r3-payload/5",
+      "topic": "kaas-sbx-a-audit",
+      "value_bytes": 2097152,
+      "ack_offset": 9,
+      "received": false,
+      "committed": false,
+      "broker_offset_within_retained_log_range": true
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-events/r3-payload/6",
+      "topic": "kaas-sbx-b-events",
+      "value_bytes": 2097152,
+      "ack_offset": 9,
+      "received": false,
+      "committed": false,
+      "broker_offset_within_retained_log_range": true
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-audit/r3-payload/7",
+      "topic": "kaas-sbx-b-audit",
+      "value_bytes": 2097152,
+      "ack_offset": 9,
+      "received": false,
+      "committed": false,
+      "broker_offset_within_retained_log_range": true
+    }
+  ]
+}

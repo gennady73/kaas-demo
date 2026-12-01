@@ -1,0 +1,35 @@
+{
+  "export_UTC": "2026-12-01T16:50:27.184388+00:00",
+  "files": [
+    {
+      "file": "journal.jsonl",
+      "path": "/var/lib/r2/r3data/r3-payload-20261201-1646.jsonl",
+      "bytes": 13034,
+      "sha256": "f203f91f1d92cd2324c37402e7b5fbb9d0db92e2ea8f9b482f75e1251b3f34ee",
+      "existing_sink": {
+        "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+        "namespace": "kaas-demo",
+        "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+        "resourceVersion": "1751576",
+        "generation": 1
+      },
+      "mode": "read-only exec exact file; no Secret or topic IO"
+    },
+    {
+      "file": "completion.json",
+      "path": "/var/lib/r2/r3data/r3-payload-20261201-1646.completion.json",
+      "bytes": 697,
+      "sha256": "da99073101198329f2f3ab408eb8c7162b915baed412f29a8c651a46c37f979d",
+      "existing_sink": {
+        "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+        "namespace": "kaas-demo",
+        "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+        "resourceVersion": "1751576",
+        "generation": 1
+      },
+      "mode": "read-only exec exact file; no Secret or topic IO"
+    }
+  ],
+  "minimum_sandbox_retention_days": 7,
+  "second_copy": "Shared kaas-solution workspace"
+}

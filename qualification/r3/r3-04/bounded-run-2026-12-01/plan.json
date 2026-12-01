@@ -1,0 +1,82 @@
+{
+  "schema": "r3-payload-plan/v1",
+  "mode": "OFFLINE_ONLY",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "workloads_enabled": false,
+  "run_id": "r3-payload-20261201-1646",
+  "seed": 261104,
+  "content": "seeded_ascii",
+  "generator": "preflight-core-ascii-xorshift32/fnv1a-record-seed-v1",
+  "maximum_total_seconds": 300,
+  "send_cutoff_seconds": 240,
+  "maximum_original_value_bytes": 10000000,
+  "planned_original_value_bytes": 8392608,
+  "records": [
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-events/r3-payload/0",
+      "sequence": 0,
+      "topic": "kaas-sbx-a-events",
+      "purpose": "control",
+      "value_bytes": 1000,
+      "checksum": "5afdb73bac64caaf376dcdfa9bb94a69ea805d1cea1b20fef55f71f24850dc6d"
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-audit/r3-payload/1",
+      "sequence": 1,
+      "topic": "kaas-sbx-a-audit",
+      "purpose": "control",
+      "value_bytes": 1000,
+      "checksum": "5ef97acf8a53328e6125e2d4c0b94130938a2b9b0637e8bcd07599b2543a779a"
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-events/r3-payload/2",
+      "sequence": 2,
+      "topic": "kaas-sbx-b-events",
+      "purpose": "control",
+      "value_bytes": 1000,
+      "checksum": "00011e3d1baf3edb56e6b15e46931604f4aea390867396154a4d64462b265d66"
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-audit/r3-payload/3",
+      "sequence": 3,
+      "topic": "kaas-sbx-b-audit",
+      "purpose": "control",
+      "value_bytes": 1000,
+      "checksum": "49be15dc3da6efa349e6ea0685b77bccd6b1c7d6d211ccfa6f78973176d096df"
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-events/r3-payload/4",
+      "sequence": 4,
+      "topic": "kaas-sbx-a-events",
+      "purpose": "boundary",
+      "value_bytes": 2097152,
+      "checksum": "1555ebe905dcf3e3fa69824d7b3a8241393639d776435b4869ba391456d98440"
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-a-audit/r3-payload/5",
+      "sequence": 5,
+      "topic": "kaas-sbx-a-audit",
+      "purpose": "boundary",
+      "value_bytes": 2097152,
+      "checksum": "6ca116cab9dc50d66739bf8d9bad7f2a1660641daf307cec5b5f10299efc16e0"
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-events/r3-payload/6",
+      "sequence": 6,
+      "topic": "kaas-sbx-b-events",
+      "purpose": "boundary",
+      "value_bytes": 2097152,
+      "checksum": "b577f575584baa5d4b13165c86357105743cc85d6b96652a7d98fe0337ca2134"
+    },
+    {
+      "id": "r3-payload-20261201-1646/kaas-sbx-b-audit/r3-payload/7",
+      "sequence": 7,
+      "topic": "kaas-sbx-b-audit",
+      "purpose": "boundary",
+      "value_bytes": 2097152,
+      "checksum": "4e8dc0ec4a75e5a96963806e4cafe05bfa2761a88f5c2d4cd6f1aa5c1660f69b"
+    }
+  ],
+  "plan_sha256": "8535629722bb17b56c246c2b42137b76cce2782cebff501d14afe2ba94c569e0"
+}

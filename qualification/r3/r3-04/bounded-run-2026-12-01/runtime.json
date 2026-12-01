@@ -1,0 +1,71 @@
+{
+  "schema": "r3-payload-runtime/v1",
+  "mode": "ONE_BOUNDED_PAYLOAD_RUN",
+  "execution_authorized": true,
+  "deployment_authorized": true,
+  "authority_reference": "C0 owner 2026-12-01 explicit single R3-04 run",
+  "profile": {
+    "schema": "r3-payload-offline/v1",
+    "run_id": "r3-payload-20261201-1646",
+    "seed": 261104,
+    "content": "seeded_ascii",
+    "execution_enabled": false,
+    "deployment_enabled": false,
+    "workloads_enabled": false,
+    "maximum_total_seconds": 300,
+    "send_cutoff_seconds": 240,
+    "maximum_original_value_bytes": 10000000,
+    "records": [
+      {
+        "topic": "kaas-sbx-a-events",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-a-audit",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-b-events",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-b-audit",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-a-events",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      },
+      {
+        "topic": "kaas-sbx-a-audit",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      },
+      {
+        "topic": "kaas-sbx-b-events",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      },
+      {
+        "topic": "kaas-sbx-b-audit",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      }
+    ]
+  },
+  "expected_plan_sha256": "8535629722bb17b56c246c2b42137b76cce2782cebff501d14afe2ba94c569e0",
+  "expected_source_manifest_sha256": "3827c2e14176f3c77262b5f67505b3955d23a9781f82d536f3da093a614a36b1",
+  "expected_binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "image_reference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "job_start_unix_ms": 1796143463071,
+  "maximum_total_seconds": 300,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "application_retries": 0,
+  "required_acks": "all"
+}

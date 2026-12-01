@@ -108,3 +108,10 @@ test('plans require explicit compilation and cannot be rehashed or cloned into a
  const repeated=small();repeated.content='repeated_ascii';const p=compileProfile(repeated,sha);
  assert.equal(generateRecord(p,p.records[0].id,sha).value,'x'.repeat(1000));
 });
+
+test('optional private runtime cache preserves metadata/hash and byte output',()=>{
+ const p=small();const a=compileProfile(p,sha),b=compileProfile(p,sha,true);
+ assert.equal(a.plan_sha256,b.plan_sha256);
+ for(let i=0;i<a.records.length;i++)assert.equal(generateRecord(a,a.records[i].id,sha).value,generateRecord(b,b.records[i].id,sha).value);
+ assert.throws(()=>compileProfile(p,sha,'true'));
+});

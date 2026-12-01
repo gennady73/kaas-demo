@@ -1,0 +1,17 @@
+{
+  "status": "IMAGE_VERIFIED_DISABLED_CANDIDATE_READY",
+  "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "new_build_objects": [
+    "ImageStream/kaas-r304-runner",
+    "BuildConfig/kaas-r304-runner-20261201"
+  ],
+  "build_attempts": 2,
+  "first_build": "Failed safely on platform-rewritten Dockerfile checksum; runtime hashes matched",
+  "second_build": "Complete; all staged runtime/source/binary/import checks passed",
+  "original_four_client_Jobs_unchanged_suspended": true,
+  "client_resources_persisted": false,
+  "Kafka_topic_data_sent": 0,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "live_payload_qualified": false
+}

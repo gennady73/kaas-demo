@@ -1,0 +1,46 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-r304-drain-20261201-1924",
+      "namespace": "kaas-demo",
+      "uid": "554d65a6-1ebf-4c31-88da-8c659b1b089a",
+      "resourceVersion": "1849614",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r304-drain-offset-after-20261201",
+      "namespace": "kaas-demo",
+      "uid": "c1036fc4-8f26-4624-a27f-0101230c843a",
+      "resourceVersion": "1850185",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r304-payload-20261201-1928",
+      "namespace": "kaas-demo",
+      "uid": "56a79c58-e61a-48ed-a7a7-08a73bebfbc6",
+      "resourceVersion": "1851108",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r304-fresh-offset-after-20261201",
+      "namespace": "kaas-demo",
+      "uid": "92d0d9bd-0014-4992-9e9a-da6c2c6c00b4",
+      "resourceVersion": "1854190",
+      "generation": 2
+    },
+    "suspend": true,
+    "active": 0
+  }
+]

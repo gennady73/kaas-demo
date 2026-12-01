@@ -1,0 +1,25 @@
+{
+  "commit": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26",
+  "remote": "https://github.com/gennady73/kaas-demo.git",
+  "fresh_fetch_matches": true,
+  "verified_changed_blobs": {
+    "docs/r3-04-quota-diagnosis-2026-12-01.md": "e7b66daf283a72bf8d2ce58433884cc9e74cb82dedfe5d886bb797d83adadb11",
+    "docs/tenant-only-gitops.md": "8d7fe45acde067fdb7b493debb29bf4d654d0f9ef7781ed944cd180e58b5f582",
+    "environments/candidates/sandbox-tenants/inputs.json": "990e611c355bdef8f1f68d9ef2f223af99e8c47c880b0deaca4fba1d9c1e1141",
+    "environments/sandbox-tenants/README.md": "eb14b6a8400a9b618f6bd7f4d73504da6d579eabb9da4a2ba874465f68bba442",
+    "environments/sandbox-tenants/a/resources.yaml": "3c56f873f35a52836aca839130950187be5fd45984a694c09543288491abd48f",
+    "environments/sandbox-tenants/b/resources.yaml": "10a52542282ba94e88a6abef7de76ffe0865a7abe61d1296b7cbe8591f7c3cc1",
+    "environments/sandbox-tenants/manifest-lock.json": "3d98167b813dc8f9e7b4b52a8937648260a4a6dc1bc98b888863fc33c8f56b8b",
+    "packaging/r3-payload-runtime/drain-core.mjs": "334924f44c39a58d938b6d68e5590ecdf5c5c69528aca5abe21a31de8572f63e",
+    "packaging/r3-payload-runtime/drain-launcher.py": "ebd137386164d54bb693b1a5ff930653370c4fd0d85184446f099e85f1ae6bf8",
+    "packaging/r3-payload-runtime/drain.js": "c165c26619ace7a1ba0d30b20c8d91523b60f0206b37b3509ccbf8d77c0a81d8",
+    "packaging/r3-payload-runtime/quota-correction.proposed.disabled.json": "b8fdb4805f8119352cba343cb9594307325bd3168f535af08d6d2549b56e9cc8",
+    "packaging/r3-payload-runtime/quota_envelope.py": "160d508dba854fb1657bdb4c30fe50ef431ae9ab3f94f6e0b823082077e45234",
+    "packaging/r3-payload-runtime/test-drain.mjs": "9952176c124aafd0b6e778d7cbbbd4b5f3f2810a386f67ffbe824dc7c2571d20",
+    "packaging/r3-payload-runtime/test_quota_envelope.py": "2c7acb7604c15b6fcf554482d4ab56dabceab9292872a23ffa4385a3dae49508",
+    "policies/tenant-only/inputs.schema.json": "4b3be481f6141a0898725dd6216a1b3148426047144dc10b38e38da9d96cb463",
+    "policies/tenant-only/tenant_only.py": "c479d24f94f82a95c9b87ace80336175b40b31d1c5679fbe460917a3ee2d0d66",
+    "policies/tenant-only/test_tenant_only.py": "a84b9aec42e38a1cd19d7d20654619fe974f838555d0b5c2ee6fade97a8cfc46"
+  },
+  "other_uncommitted_R3_runtime_and_result_work_excluded": true
+}

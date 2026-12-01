@@ -1,0 +1,20 @@
+{
+  "status": "RUNTIME_COMPLETE_REQUIRES_EXTERNAL_AUDIT",
+  "run_id": "r3-payload-SYNTHETIC-runtime",
+  "driver": {
+    "status": "DRIVER_COMPLETE_REQUIRES_EXTERNAL_AUDIT",
+    "attempted": 8,
+    "acknowledged": 8,
+    "received": 8,
+    "committed": 8,
+    "expected_records": 8,
+    "expected_value_bytes": 8392608
+  },
+  "close_complete": true,
+  "completion_persisted": true,
+  "completion_receipt": {
+    "bytes": 711,
+    "sha256": "6cf07b333c77a02618cbd6d497000f6434d6b6e85a4ec1c947ef53dc51a4e8b4"
+  },
+  "live_acceptance": "NOT_ASSESSED"
+}

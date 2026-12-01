@@ -1,0 +1,69 @@
+{
+  "schema": "r3-payload-observation/v1",
+  "mode": "RECORDED_LIVE_CANDIDATE",
+  "run_id": "r3-payload-20261201-1646",
+  "client_exit_code": 108,
+  "client_started_UTC": "2026-12-01T16:44:24Z",
+  "client_finished_UTC": "2026-12-01T16:48:53Z",
+  "client_Pod_count": 1,
+  "job_complete": false,
+  "four_old_Jobs_unchanged_suspended": true,
+  "image_reference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "container_image_id": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "completion_receipt": {
+    "bytes": 697,
+    "sha256": "da99073101198329f2f3ab408eb8c7162b915baed412f29a8c651a46c37f979d"
+  },
+  "initial": {
+    "kaas-sbx-a-events": {
+      "log_start": 8,
+      "log_end": 8,
+      "committed": 8,
+      "members": 0
+    },
+    "kaas-sbx-a-audit": {
+      "log_start": 8,
+      "log_end": 8,
+      "committed": 8,
+      "members": 0
+    },
+    "kaas-sbx-b-events": {
+      "log_start": 8,
+      "log_end": 8,
+      "committed": 8,
+      "members": 0
+    },
+    "kaas-sbx-b-audit": {
+      "log_start": 8,
+      "log_end": 8,
+      "committed": 8,
+      "members": 0
+    }
+  },
+  "final": {
+    "kaas-sbx-a-events": {
+      "log_start": 8,
+      "log_end": 10,
+      "committed": 9,
+      "members": 0
+    },
+    "kaas-sbx-a-audit": {
+      "log_start": 8,
+      "log_end": 10,
+      "committed": 9,
+      "members": 0
+    },
+    "kaas-sbx-b-events": {
+      "log_start": 8,
+      "log_end": 10,
+      "committed": 9,
+      "members": 0
+    },
+    "kaas-sbx-b-audit": {
+      "log_start": 8,
+      "log_end": 10,
+      "committed": 9,
+      "members": 0
+    }
+  }
+}

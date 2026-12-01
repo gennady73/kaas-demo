@@ -1,0 +1,184 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r304-arming-disabled
+  namespace: kaas-demo
+immutable: true
+data:
+  enabled: 'false'
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r304-runtime-disabled
+  namespace: kaas-demo
+immutable: true
+data:
+  runtime.json: "{\n  \"schema\": \"r3-payload-runtime/v1\",\n  \"mode\": \"PREPARED_DISABLED\"\
+    ,\n  \"execution_authorized\": false,\n  \"deployment_authorized\": false,\n \
+    \ \"authority_reference\": null,\n  \"profile\": {\n    \"schema\": \"r3-payload-offline/v1\"\
+    ,\n    \"run_id\": \"r3-payload-PREPARED_NOT_ARMED\",\n    \"seed\": 261104,\n\
+    \    \"content\": \"seeded_ascii\",\n    \"execution_enabled\": false,\n    \"\
+    deployment_enabled\": false,\n    \"workloads_enabled\": false,\n    \"maximum_total_seconds\"\
+    : 300,\n    \"send_cutoff_seconds\": 240,\n    \"maximum_original_value_bytes\"\
+    : 10000000,\n    \"records\": [\n      {\n        \"topic\": \"kaas-sbx-a-events\"\
+    ,\n        \"purpose\": \"control\",\n        \"value_bytes\": 1000\n      },\n\
+    \      {\n        \"topic\": \"kaas-sbx-a-audit\",\n        \"purpose\": \"control\"\
+    ,\n        \"value_bytes\": 1000\n      },\n      {\n        \"topic\": \"kaas-sbx-b-events\"\
+    ,\n        \"purpose\": \"control\",\n        \"value_bytes\": 1000\n      },\n\
+    \      {\n        \"topic\": \"kaas-sbx-b-audit\",\n        \"purpose\": \"control\"\
+    ,\n        \"value_bytes\": 1000\n      },\n      {\n        \"topic\": \"kaas-sbx-a-events\"\
+    ,\n        \"purpose\": \"boundary\",\n        \"value_bytes\": 2097152\n    \
+    \  },\n      {\n        \"topic\": \"kaas-sbx-a-audit\",\n        \"purpose\"\
+    : \"boundary\",\n        \"value_bytes\": 2097152\n      },\n      {\n       \
+    \ \"topic\": \"kaas-sbx-b-events\",\n        \"purpose\": \"boundary\",\n    \
+    \    \"value_bytes\": 2097152\n      },\n      {\n        \"topic\": \"kaas-sbx-b-audit\"\
+    ,\n        \"purpose\": \"boundary\",\n        \"value_bytes\": 2097152\n    \
+    \  }\n    ]\n  },\n  \"expected_plan_sha256\": null,\n  \"expected_source_manifest_sha256\"\
+    : \"3827c2e14176f3c77262b5f67505b3955d23a9781f82d536f3da093a614a36b1\",\n  \"\
+    expected_binary_sha256\": \"80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858\"\
+    ,\n  \"image_reference\": \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb\"\
+    ,\n  \"job_start_unix_ms\": null,\n  \"maximum_total_seconds\": 300,\n  \"deletion_enabled\"\
+    : false,\n  \"external_notifications_enabled\": false,\n  \"application_retries\"\
+    : 0,\n  \"required_acks\": \"all\"\n}\n"
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r304-payload
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-04
+    kaas.example.com/purpose: disabled-payload-candidate
+spec:
+  suspend: true
+  backoffLimit: 0
+  activeDeadlineSeconds: 295
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r2-component: client
+        kaas.example.com/r2-runner: trusted
+        kaas.example.com/r3-case: R3-04
+    spec:
+      serviceAccountName: kaas-r2-harness
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 0
+      containers:
+      - name: payload
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: K6_NO_USAGE_REPORT
+          value: 'true'
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        volumeMounts:
+        - name: cluster-ca
+          mountPath: /credentials/cluster-ca
+          readOnly: true
+        - name: credential-0
+          mountPath: /credentials/kaas-sbx-a-producer
+          readOnly: true
+        - name: credential-1
+          mountPath: /credentials/kaas-sbx-a-consumer
+          readOnly: true
+        - name: credential-2
+          mountPath: /credentials/kaas-sbx-b-producer
+          readOnly: true
+        - name: credential-3
+          mountPath: /credentials/kaas-sbx-b-consumer
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: arming
+          mountPath: /arming
+          readOnly: true
+        - name: execution
+          mountPath: /runtime
+          readOnly: true
+        - name: evidence
+          mountPath: /evidence
+      volumes:
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: credential-0
+        secret:
+          secretName: kaas-sbx-a-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-1
+        secret:
+          secretName: kaas-sbx-a-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-2
+        secret:
+          secretName: kaas-sbx-b-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-3
+        secret:
+          secretName: kaas-sbx-b-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: tmp
+        emptyDir:
+          sizeLimit: 16Mi
+      - name: arming
+        configMap:
+          name: kaas-r304-arming-disabled
+      - name: execution
+        configMap:
+          name: kaas-r304-runtime-disabled
+      - name: evidence
+        persistentVolumeClaim:
+          claimName: kaas-r2-native-evidence
+      nodeSelector:
+        kubernetes.io/os: linux
+        kubernetes.io/arch: amd64
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000770000
+        fsGroup: 1000770000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                kaas.example.com/r2-component: evidence
+            topologyKey: kubernetes.io/hostname

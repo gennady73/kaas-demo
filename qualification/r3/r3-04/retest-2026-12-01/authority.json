@@ -1,0 +1,14 @@
+{
+  "scope": "Standing bounded R3-04 tests/fixes/rebuilds/limited retests plus explicit two consumer quota increase/publication/manual sync approval",
+  "fresh_retest_index": 1,
+  "maximum_fresh_retests": 2,
+  "original_records": 8,
+  "original_value_bytes": 8392608,
+  "maximum_whole_client_seconds": 300,
+  "previous_original_eight_reconciled_before_run": true,
+  "no_new_CPU_RAM_PVC": true,
+  "original_four_Jobs_preserved": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "application_retries": 0
+}

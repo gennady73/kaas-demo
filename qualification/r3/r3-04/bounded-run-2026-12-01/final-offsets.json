@@ -1,0 +1,26 @@
+{
+  "kaas-sbx-a-events": {
+    "log_start": 8,
+    "log_end": 10,
+    "committed": 9,
+    "members": 0
+  },
+  "kaas-sbx-a-audit": {
+    "log_start": 8,
+    "log_end": 10,
+    "committed": 9,
+    "members": 0
+  },
+  "kaas-sbx-b-events": {
+    "log_start": 8,
+    "log_end": 10,
+    "committed": 9,
+    "members": 0
+  },
+  "kaas-sbx-b-audit": {
+    "log_start": 8,
+    "log_end": 10,
+    "committed": 9,
+    "members": 0
+  }
+}

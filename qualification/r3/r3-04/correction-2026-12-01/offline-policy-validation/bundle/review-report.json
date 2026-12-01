@@ -1,0 +1,37 @@
+{
+  "status": "OFFLINE_VALIDATED_NOT_DEPLOYMENT_READY",
+  "deployment_enabled": false,
+  "registration_enabled": false,
+  "tests_enabled": false,
+  "execution_ready": false,
+  "input_sha256": "4cb3f1f2a1d1b974910c99369b2d46867b3b97dab179c2356d921a266c68ea4a",
+  "counts": {
+    "KafkaTopic": 4,
+    "KafkaUser": 4,
+    "AppProject_preview": 2,
+    "Application_preview": 2
+  },
+  "new_brokers": 0,
+  "new_pvcs": 0,
+  "logical_partitions_added": 4,
+  "partition_replicas_added": 8,
+  "resource_revision": null,
+  "registration_revision_supplied": false,
+  "user_scope_owner_decisions": "ACCEPTED; not deployment authorization",
+  "external_gates_not_verified": [
+    "Fresh target health, metadata/storage headroom, effective versions and unchanged watch scope",
+    "Fresh names, topicName/backend user collisions, namespace and reconciliation ownership",
+    "Existing ArgoCD tracking/prune boundary and no competing resource owner",
+    "Installed Kafka/ArgoCD schema/admission and effective Git/global/controller authorization",
+    "Actual reviewed published resource SHA/source paths and repository trust/access",
+    "Concrete owner-approved change window, reviewed diff and non-destructive rollback"
+  ],
+  "limitations": [
+    "Exact local validation, not live collision/ownership, policy enforcement or server admission",
+    "Resource manifests can be applied manually; false flags and preview suffixes are not admission controls",
+    "No Kafka/NodePool, operator/watch/RBAC/Secret/network/bootstrap/client resources generated",
+    "New app namespaces, effective network and credential delivery belong to later R2 preparation",
+    "Owner identity is user instruction, not a fabricated ArgoCD role/group grant",
+    "AppProject kinds/manual sync do not enforce content ownership or prohibit manual prune"
+  ]
+}

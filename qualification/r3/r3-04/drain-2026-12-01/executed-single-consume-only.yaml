@@ -1,0 +1,268 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r304-drain-20261201-1924
+  namespace: kaas-demo
+immutable: true
+data:
+  config.json: "{\n  \"schema\": \"r3-payload-drain/v1\",\n  \"execution_authorized\"\
+    : true,\n  \"deployment_authorized\": true,\n  \"producing_enabled\": false,\n\
+    \  \"deletion_enabled\": false,\n  \"external_notifications_enabled\": false,\n\
+    \  \"source_run_id\": \"r3-payload-20261201-1646\",\n  \"drain_run_id\": \"r3-payload-drain-20261201-1924\"\
+    ,\n  \"source_plan_sha256\": \"8535629722bb17b56c246c2b42137b76cce2782cebff501d14afe2ba94c569e0\"\
+    ,\n  \"source_plan_file_sha256\": \"11576e69308724479b60e56b464567c7fe01e5329f2bf0417bcb348e90854080\"\
+    ,\n  \"native_binary_sha256\": \"80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858\"\
+    ,\n  \"image_reference\": \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb\"\
+    ,\n  \"job_start_unix_ms\": 1796153069026,\n  \"maximum_records\": 4,\n  \"maximum_total_seconds\"\
+    : 300,\n  \"expected_offset\": 9,\n  \"expected_log_end\": 10\n}\n"
+  old-plan.json: "{\n  \"schema\": \"r3-payload-plan/v1\",\n  \"mode\": \"OFFLINE_ONLY\"\
+    ,\n  \"execution_enabled\": false,\n  \"deployment_enabled\": false,\n  \"workloads_enabled\"\
+    : false,\n  \"run_id\": \"r3-payload-20261201-1646\",\n  \"seed\": 261104,\n \
+    \ \"content\": \"seeded_ascii\",\n  \"generator\": \"preflight-core-ascii-xorshift32/fnv1a-record-seed-v1\"\
+    ,\n  \"maximum_total_seconds\": 300,\n  \"send_cutoff_seconds\": 240,\n  \"maximum_original_value_bytes\"\
+    : 10000000,\n  \"planned_original_value_bytes\": 8392608,\n  \"records\": [\n\
+    \    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-a-events/r3-payload/0\"\
+    ,\n      \"sequence\": 0,\n      \"topic\": \"kaas-sbx-a-events\",\n      \"purpose\"\
+    : \"control\",\n      \"value_bytes\": 1000,\n      \"checksum\": \"5afdb73bac64caaf376dcdfa9bb94a69ea805d1cea1b20fef55f71f24850dc6d\"\
+    \n    },\n    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-a-audit/r3-payload/1\"\
+    ,\n      \"sequence\": 1,\n      \"topic\": \"kaas-sbx-a-audit\",\n      \"purpose\"\
+    : \"control\",\n      \"value_bytes\": 1000,\n      \"checksum\": \"5ef97acf8a53328e6125e2d4c0b94130938a2b9b0637e8bcd07599b2543a779a\"\
+    \n    },\n    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-b-events/r3-payload/2\"\
+    ,\n      \"sequence\": 2,\n      \"topic\": \"kaas-sbx-b-events\",\n      \"purpose\"\
+    : \"control\",\n      \"value_bytes\": 1000,\n      \"checksum\": \"00011e3d1baf3edb56e6b15e46931604f4aea390867396154a4d64462b265d66\"\
+    \n    },\n    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-b-audit/r3-payload/3\"\
+    ,\n      \"sequence\": 3,\n      \"topic\": \"kaas-sbx-b-audit\",\n      \"purpose\"\
+    : \"control\",\n      \"value_bytes\": 1000,\n      \"checksum\": \"49be15dc3da6efa349e6ea0685b77bccd6b1c7d6d211ccfa6f78973176d096df\"\
+    \n    },\n    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-a-events/r3-payload/4\"\
+    ,\n      \"sequence\": 4,\n      \"topic\": \"kaas-sbx-a-events\",\n      \"purpose\"\
+    : \"boundary\",\n      \"value_bytes\": 2097152,\n      \"checksum\": \"1555ebe905dcf3e3fa69824d7b3a8241393639d776435b4869ba391456d98440\"\
+    \n    },\n    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-a-audit/r3-payload/5\"\
+    ,\n      \"sequence\": 5,\n      \"topic\": \"kaas-sbx-a-audit\",\n      \"purpose\"\
+    : \"boundary\",\n      \"value_bytes\": 2097152,\n      \"checksum\": \"6ca116cab9dc50d66739bf8d9bad7f2a1660641daf307cec5b5f10299efc16e0\"\
+    \n    },\n    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-b-events/r3-payload/6\"\
+    ,\n      \"sequence\": 6,\n      \"topic\": \"kaas-sbx-b-events\",\n      \"purpose\"\
+    : \"boundary\",\n      \"value_bytes\": 2097152,\n      \"checksum\": \"b577f575584baa5d4b13165c86357105743cc85d6b96652a7d98fe0337ca2134\"\
+    \n    },\n    {\n      \"id\": \"r3-payload-20261201-1646/kaas-sbx-b-audit/r3-payload/7\"\
+    ,\n      \"sequence\": 7,\n      \"topic\": \"kaas-sbx-b-audit\",\n      \"purpose\"\
+    : \"boundary\",\n      \"value_bytes\": 2097152,\n      \"checksum\": \"4e8dc0ec4a75e5a96963806e4cafe05bfa2761a88f5c2d4cd6f1aa5c1660f69b\"\
+    \n    }\n  ],\n  \"plan_sha256\": \"8535629722bb17b56c246c2b42137b76cce2782cebff501d14afe2ba94c569e0\"\
+    \n}\n"
+  drain.js: 'import native from ''k6/x/kaasr3data'';
+
+    import crypto from ''k6/crypto'';
+
+    import exec from ''k6/execution'';
+
+    import {drainOriginal} from ''./drain-core.mjs'';
+
+    const root=__ENV.R3_DRAIN_ROOT||''/drain'';
+
+    const config=JSON.parse(open(root+''/config.json'')),planRaw=open(root+''/old-plan.json''),sha=s=>crypto.sha256(s,''hex'');
+
+    if(__ENV.K6_OUT||__ENV.K6_HTTP_DEBUG||sha(planRaw)!==config.source_plan_file_sha256)throw
+    Error(''R304_DRAIN_SOURCE_REJECTED'');
+
+    export const options={scenarios:{drain:{executor:''shared-iterations'',vus:1,iterations:1,maxDuration:''285s'',gracefulStop:''0s''}}};
+
+    export default function(){const result=drainOriginal(config,JSON.parse(planRaw),{native,sha256:sha,wall:()=>Date.now()});console.log(''R304_DRAIN
+    ''+JSON.stringify(result));if(result.status!==''ORIGINAL_FOUR_RECONCILED_REQUIRES_EXTERNAL_AUDIT'')exec.test.abort(''R304_DRAIN_INCOMPLETE_NO_RETRY'');}
+
+    '
+  drain-core.mjs: "// Consume only the four exact retained boundary records from the\
+    \ original run.\n// No producer method, seek, assignment override or offset reset\
+    \ is available here.\nconst TOPICS=['kaas-sbx-a-events','kaas-sbx-a-audit','kaas-sbx-b-events','kaas-sbx-b-audit'];\n\
+    const require=ok=>{if(!ok)throw Error('R304_DRAIN_REJECTED');};\nexport function\
+    \ drainOriginal(config,plan,deps){\n let started=false,opened=false,closed=false,seal=null,last=0;const\
+    \ received=new Set(),committed=new Set(),samples=[];let stage='admission';\n const\
+    \ now=()=>{const n=deps.native.now();require(Number.isSafeInteger(n)&&n>=last&&n<295000);last=n;return\
+    \ n;};\n const result=()=>({status:received.size===4&&committed.size===4&&closed&&seal?.ok===true?'ORIGINAL_FOUR_RECONCILED_REQUIRES_EXTERNAL_AUDIT':'INCOMPLETE_NO_RETRY',stage,source_run_id:config.source_run_id,drain_run_id:config.drain_run_id,received:received.size,committed:committed.size,produced:0,close_complete:closed,journal_seal:seal?.ok===true?{events:seal.events,bytes:seal.bytes,sha256:seal.sha256}:null,elapsed_ms:last,throttle_samples:samples,release_qualified:false});\n\
+    \ try{\n  require(config.schema==='r3-payload-drain/v1'&&config.execution_authorized===true&&config.deployment_authorized===true&&config.producing_enabled===false&&config.deletion_enabled===false&&config.external_notifications_enabled===false);\n\
+    \  require(/^r3-payload-[A-Za-z0-9_-]{1,40}$/.test(config.drain_run_id)&&config.drain_run_id!==config.source_run_id);\n\
+    \  require(plan.run_id===config.source_run_id&&plan.plan_sha256===config.source_plan_sha256&&config.maximum_records===4&&config.maximum_total_seconds===300&&config.expected_offset===9&&config.expected_log_end===10);\n\
+    \  const records=plan.records.filter(r=>r.purpose==='boundary');require(records.length===4&&new\
+    \ Set(records.map(r=>r.topic)).size===4);\n  for(const t of TOPICS)require(records.filter(r=>r.topic===t&&r.value_bytes===2097152&&r.id.startsWith(config.source_run_id+'/')).length===1);\n\
+    \  const id=deps.native.identity();require(id?.ok===true&&id.mapping_id==='KAAS_R3_DATA_CONFLUENT_2_14_V2'&&id.native_version==='2.14.0'&&id.binary_sha256===config.native_binary_sha256);\n\
+    \  require(Number.isSafeInteger(config.job_start_unix_ms)&&deps.wall()>=config.job_start_unix_ms&&deps.wall()-config.job_start_unix_ms<=45000);\n\
+    \  require(deps.native.start(config.job_start_unix_ms)?.ok===true);started=true;\n\
+    \  require(deps.native.openEvidence(config.drain_run_id,plan.plan_sha256)?.ok===true);opened=true;\n\
+    \  stage='baseline';const handles={};\n  for(const topic of TOPICS){const s=deps.native.snapshot(topic,topic+'-group');require(s?.ok===true&&s.members===0&&s.membership_observed===true&&s.committed_offset===config.expected_offset&&s.log_end_offset===config.expected_log_end&&Number.isSafeInteger(s.log_start_offset)&&s.log_start_offset<=config.expected_offset);}\n\
+    \  for(const topic of TOPICS){const tenant=topic.startsWith('kaas-sbx-a-')?'kaas-sbx-a':'kaas-sbx-b';const\
+    \ c=deps.native.openConsumer(tenant+'-consumer',topic,topic+'-group');require(c?.ok===true);handles[topic]=c.handle;}\n\
+    \  stage='consume';\n  while(received.size<4){\n   require(now()<240000);const\
+    \ p=deps.native.consumeAny(TOPICS.map(t=>handles[t]));require(p?.ok===true&&Array.isArray(p.messages));\n\
+    \   for(const msg of p.messages){\n    const r=records.find(r=>r.id===msg.key&&r.topic===msg.topic);require(r&&!received.has(r.id)&&msg.partition===0&&msg.offset===config.expected_offset&&typeof\
+    \ msg.value==='string'&&msg.value.length===r.value_bytes&&/^[\\x00-\\x7f]*$/.test(msg.value)&&deps.sha256(msg.value)===r.checksum);\n\
+    \    const alias=config.drain_run_id+'/'+r.id;\n    function persist(type,fields){const\
+    \ raw=JSON.stringify({id:alias,type,elapsed_ms:now(),topic:r.topic,...fields,durable:true});const\
+    \ ack=deps.native.persistEvidence(raw);require(ack?.ok===true&&ack.durable===true&&ack.event_sha256===deps.sha256(raw));}\n\
+    \    persist('receipt',{partition:0,offset:msg.offset,value_bytes:r.value_bytes,checksum:r.checksum});received.add(r.id);\n\
+    \    require(now()<250000&&deps.native.commit(handles[r.topic])?.ok===true);committed.add(r.id);persist('commit',{partition:0,offset:msg.offset+1});\n\
+    \   }\n  }\n  stage='complete';\n  for(const t of TOPICS){const stats=deps.native.throttleStats(handles[t]);if(stats?.ok===true)for(const\
+    \ sample of(stats.samples||[]).slice(-4))samples.push({topic:t,...sample});}\n\
+    \ }catch(_){stage='stopped_'+stage;}\n finally{\n  if(started){try{const c=deps.native.closeAll();closed=c?.ok===true&&c.complete===true;}catch(_){closed=false;}}\n\
+    \  if(opened){try{seal=deps.native.closeEvidence();}catch(_){seal=null;}}\n }\n\
+    \ return result();\n}\n"
+  drain-launcher.py: "#!/usr/bin/env python3\n\"\"\"Anchored <=295-second consume-only\
+    \ launcher; independent true arming required.\"\"\"\nimport json,math,os,sys,time\n\
+    try:\n assert open('/arming/enabled').read().strip()=='true'\n with open('/drain/config.json')as\
+    \ f:r=json.load(f)\n assert r['schema']=='r3-payload-drain/v1'and r['execution_authorized']is\
+    \ True and r['deployment_authorized']is True and r['producing_enabled']is False\n\
+    \ start=r['job_start_unix_ms'];now=time.time()*1000;assert type(start)is int and\
+    \ 0<=now-start<=45000\n assert not os.environ.get('K6_OUT')and not os.environ.get('K6_HTTP_DEBUG')\n\
+    \ seconds=min(280,math.floor((start+290000-now)/1000));assert seconds>=1\nexcept\
+    \ (OSError,ValueError,KeyError,TypeError,AssertionError):\n print('R304_DRAIN_DISABLED_OR_DEADLINE',file=sys.stderr);sys.exit(78)\n\
+    args=['/usr/bin/timeout','--signal=TERM','--kill-after=5s',str(seconds)+'s','/opt/r3/k6','run','--address=127.0.0.1:0','/drain/drain.js']\n\
+    os.execve(args[0],args,dict(os.environ,K6_NO_USAGE_REPORT='true'))\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r304-drain-arm-20261201-1924
+  namespace: kaas-demo
+immutable: true
+data:
+  enabled: 'true'
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r304-drain-20261201-1924
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-04
+    kaas.example.com/purpose: consume-only-exact-original-boundaries
+spec:
+  suspend: false
+  backoffLimit: 0
+  activeDeadlineSeconds: 295
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r2-component: client
+        kaas.example.com/r2-runner: trusted
+        kaas.example.com/r3-case: R3-04
+    spec:
+      serviceAccountName: kaas-r2-harness
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 0
+      containers:
+      - name: payload
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: K6_NO_USAGE_REPORT
+          value: 'true'
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        volumeMounts:
+        - name: cluster-ca
+          mountPath: /credentials/cluster-ca
+          readOnly: true
+        - name: credential-0
+          mountPath: /credentials/kaas-sbx-a-producer
+          readOnly: true
+        - name: credential-1
+          mountPath: /credentials/kaas-sbx-a-consumer
+          readOnly: true
+        - name: credential-2
+          mountPath: /credentials/kaas-sbx-b-producer
+          readOnly: true
+        - name: credential-3
+          mountPath: /credentials/kaas-sbx-b-consumer
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: arming
+          mountPath: /arming
+          readOnly: true
+        - name: evidence
+          mountPath: /evidence
+        - name: drain
+          mountPath: /drain
+          readOnly: true
+        command:
+        - python3
+        - /drain/drain-launcher.py
+      volumes:
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: credential-0
+        secret:
+          secretName: kaas-sbx-a-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-1
+        secret:
+          secretName: kaas-sbx-a-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-2
+        secret:
+          secretName: kaas-sbx-b-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-3
+        secret:
+          secretName: kaas-sbx-b-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: tmp
+        emptyDir:
+          sizeLimit: 16Mi
+      - name: arming
+        configMap:
+          name: kaas-r304-drain-arm-20261201-1924
+      - name: evidence
+        persistentVolumeClaim:
+          claimName: kaas-r2-native-evidence
+      - name: drain
+        configMap:
+          name: kaas-r304-drain-20261201-1924
+      nodeSelector:
+        kubernetes.io/os: linux
+        kubernetes.io/arch: amd64
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000770000
+        fsGroup: 1000770000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                kaas.example.com/r2-component: evidence
+            topologyKey: kubernetes.io/hostname

@@ -21,6 +21,7 @@ type journal struct {
 	path, run, plan, previous string
 	count, bytes              int
 	broken                    bool
+	sealedHash                string
 }
 
 var runPattern = regexp.MustCompile(`^r3-payload-[A-Za-z0-9_-]{1,40}$`)
@@ -139,7 +140,8 @@ func (j *journal) close() Result {
 	if err != nil {
 		return bad("evidence")
 	}
-	return ok(Result{"events": j.count, "bytes": n, "sha256": fmt.Sprintf("%x", h.Sum(nil)), "runtime_acceptance": "NOT_ASSESSED"})
+	j.sealedHash = fmt.Sprintf("%x", h.Sum(nil))
+	return ok(Result{"events": j.count, "bytes": n, "sha256": j.sealedHash, "runtime_acceptance": "NOT_ASSESSED"})
 }
 func (m *Module) OpenEvidence(run, plan string) Result {
 	if !m.started || m.Now() >= 270000 || m.journal != nil {

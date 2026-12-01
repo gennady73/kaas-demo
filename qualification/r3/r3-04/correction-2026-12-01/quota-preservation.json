@@ -1,0 +1,9 @@
+{
+  "original_four_Jobs_unchanged_suspended": true,
+  "Kafka_spec_and_generation_unchanged": true,
+  "broker_Pod_UIDs_unchanged_no_rollout": true,
+  "only_two_consumer_quota_fields_changed": true,
+  "other_user_specs_and_UIDs_unchanged": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false
+}

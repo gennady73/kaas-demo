@@ -1,0 +1,16 @@
+{
+  "changes": [
+    {
+      "name": "kaas-sbx-a-consumer",
+      "old": 65536,
+      "new": 262144
+    },
+    {
+      "name": "kaas-sbx-b-consumer",
+      "old": 65536,
+      "new": 262144
+    }
+  ],
+  "other_resource_fields_changed": false,
+  "registration_or_execution_flags_enabled": false
+}

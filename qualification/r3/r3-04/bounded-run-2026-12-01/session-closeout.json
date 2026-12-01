@@ -1,0 +1,14 @@
+{
+  "memory_only_session_closed": true,
+  "persistent_credentials_written": false,
+  "client_Jobs_changed": true,
+  "live_client_tests": 1,
+  "Kafka_topic_data_sent": 8392608,
+  "original_four_client_Jobs_changed": false,
+  "metadata_observer_executions": 2,
+  "Kafka_topic_data_accounting": "Original value bytes; eight actual ACKs, excludes keys/protocol/replication overhead",
+  "single_attempt_outcome": "INCOMPLETE_8_ACK_4_RECEIPT_4_COMMIT",
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "client_Job_change_scope": "Only new payload and two metadata observer Jobs created and then suspended; original four unchanged"
+}

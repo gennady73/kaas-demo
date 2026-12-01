@@ -1,0 +1,20 @@
+{
+  "status": "INCOMPLETE_STOPPED_NO_RETRY",
+  "run_id": "r3-payload-20261201-1646",
+  "driver": {
+    "status": "INCOMPLETE_STOPPED_NO_RETRY",
+    "attempted": 8,
+    "acknowledged": 8,
+    "received": 4,
+    "committed": 4,
+    "expected_records": 8,
+    "expected_value_bytes": 8392608
+  },
+  "close_complete": true,
+  "completion_persisted": true,
+  "completion_receipt": {
+    "bytes": 697,
+    "sha256": "da99073101198329f2f3ab408eb8c7162b915baed412f29a8c651a46c37f979d"
+  },
+  "live_acceptance": "NOT_ASSESSED"
+}

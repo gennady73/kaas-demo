@@ -1,0 +1,7 @@
+{
+  "objects": [
+    "imagestream.image.openshift.io/kaas-r304-runner",
+    "buildconfig.build.openshift.io/kaas-r304-runner-20261201"
+  ],
+  "scope": "image build only; no client deployment"
+}

@@ -1,0 +1,58 @@
+Receiving source from STDIN as archive ...
+time="2026-12-01T16:37:33Z" level=info msg="Not using native diff for overlay, this may cause degraded performance for building images: kernel has CONFIG_OVERLAY_FS_REDIRECT_DIR enabled"
+I1201 16:37:33.113405       1 defaults.go:112] Defaulting to storage driver "overlay" with options [mountopt=metacopy=on].
+Caching blobs under "/var/cache/blobs".
+
+Pulling image registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d ...
+Trying to pull registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d...
+Getting image source signatures
+Copying blob sha256:f6215d8452014177de1c29955bb0edd38f9ae59d3f720975f75450a940b44391
+Copying blob sha256:b02c58b1810d6d9c787b6e23d8ac6f4f454a1969867e2c1d9e78cbe380cfab0a
+Copying config sha256:4016b5f3d4e1c2ef06ac5895c471bb5c893d6b49010cbd8982d6781e83a6928c
+Writing manifest to image destination
+Adding transient rw bind mount for /run/secrets/rhsm
+STEP 1/9: FROM registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d
+STEP 2/9: USER 0
+--> 316daf8919fa
+STEP 3/9: WORKDIR /opt/r3
+--> 601aedceb5fe
+STEP 4/9: COPY . /opt/r3/
+--> ade7e4ec90ec
+STEP 5/9: RUN sha256sum -c SHA256SUMS && test -x /usr/bin/timeout && ./k6 inspect ./inspect.js >/dev/null && ./k6 inspect ./entrypoint.js >/dev/null && python3 -c "import json,ssl,hashlib,os,math"
+BUILD-INPUTS.json: OK
+core.mjs: OK
+driver-batch.mjs: OK
+entrypoint.js: OK
+inspect.js: OK
+k6: OK
+launcher.py: OK
+payload/adapter.mjs: OK
+runtime-policy.mjs: OK
+runtime.disabled.json: OK
+session.mjs: OK
+source-manifest.json: OK
+strict-json.mjs: OK
+submitted-build-definition.txt: OK
+--> 7d0e35c85b06
+STEP 6/9: USER 1001
+--> 21beec84e3c0
+STEP 7/9: ENTRYPOINT ["python3","/opt/r3/launcher.py"]
+--> d0a4fdf3497c
+STEP 8/9: ENV "OPENSHIFT_BUILD_NAME"="kaas-r304-runner-20261201-2" "OPENSHIFT_BUILD_NAMESPACE"="kaas-demo"
+--> 6ec51d4018cc
+STEP 9/9: LABEL "io.openshift.build.name"="kaas-r304-runner-20261201-2" "io.openshift.build.namespace"="kaas-demo"
+COMMIT temp.builder.openshift.io/kaas-demo/kaas-r304-runner-20261201-2:381785c7
+--> 2353287cc7e2
+Successfully tagged temp.builder.openshift.io/kaas-demo/kaas-r304-runner-20261201-2:381785c7
+2353287cc7e29b7e7e9cc7ea4033398b31588369ac88996b2e6c6135f0b2b5dc
+
+Pushing image image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner:prepared-20261201 ...
+Getting image source signatures
+Copying blob sha256:3c3f68a32778d94fb7b7f9d9245e78dbd518c532f0be9d9a5fa268a4eb24d739
+Copying blob sha256:b02c58b1810d6d9c787b6e23d8ac6f4f454a1969867e2c1d9e78cbe380cfab0a
+Copying blob sha256:984d8319e5771f439595fe4183e00d45dd8ecb29a44e8f3741a1698618d69135
+Copying blob sha256:f6215d8452014177de1c29955bb0edd38f9ae59d3f720975f75450a940b44391
+Copying config sha256:2353287cc7e29b7e7e9cc7ea4033398b31588369ac88996b2e6c6135f0b2b5dc
+Writing manifest to image destination
+Successfully pushed image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb
+Push successful

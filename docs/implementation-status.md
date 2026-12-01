@@ -1,5 +1,7 @@
 # Implementation status
 
+**Latest R3-04 result — December 1:** [PASS for the selected 2 MiB sandbox tenant path](r3-04-qualified-2026-12-01.md). One fresh retest completed all eight ACK/receipt/commit joins with zero lag in 33.309 seconds; the original pending records were reconciled separately. The quota correction is live at pinned source f0d4bb7. This follow-up publishes the matching runtime/build sources, regression tests and sanitized results without changing the live pin, Job states, deletion or notification settings. No tests are repeated.
+
 ## Current execution overlay — December 1, 2026
 
 **The shared sandbox is launched.** Use the [current launch handoff](sandbox-launch-handoff-2026-12-01.md) for service URLs, current health and source pins. First healthy deployment completed November 29; the fresh snapshot records ten manual Applications Synced/Healthy, 22 controllers Ready, 27 nonterminal Pods Ready and 11 PVCs Bound.

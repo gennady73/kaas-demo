@@ -1,0 +1,53 @@
+{
+  "schema": "r3-payload-quota-correction-proposal/v1",
+  "deployment_enabled": false,
+  "sync_enabled": false,
+  "publication_authorized": false,
+  "scope": "Only two sandbox tenant consumer KafkaUser principals; no producer quota, ACL, topic, broker or resource changes",
+  "principals": [
+    "kaas-sbx-a-consumer",
+    "kaas-sbx-b-consumer"
+  ],
+  "before_consumer_byte_rate": 65536,
+  "proposed_consumer_byte_rate": 262144,
+  "extra_produced_records_from_change": 0,
+  "extra_original_traffic_bytes_from_change": 0,
+  "new_CPU_RAM_PVC_requested": false,
+  "quota_window_values": "Defaults11samples/1second inferred from saved KafkaCR with no overrides; fresh effective broker values must be verified before activation",
+  "before": {
+    "schema": "r3-payload-quota-envelope/v1",
+    "consumer_byte_rate": 65536,
+    "window_samples": 11,
+    "window_seconds": 1,
+    "effective_span_seconds": 10,
+    "maximum_value_bytes": 2097152,
+    "response_overhead_allowance_bytes": 65536,
+    "required_response_bytes": 2162688,
+    "maximum_quota_window_bytes": 655360,
+    "minimum_integer_rate_with_allowance": 216269,
+    "response_fits_quota_window": false,
+    "capacity_alone_is_live_proof": false
+  },
+  "proposed": {
+    "schema": "r3-payload-quota-envelope/v1",
+    "consumer_byte_rate": 262144,
+    "window_samples": 11,
+    "window_seconds": 1,
+    "effective_span_seconds": 10,
+    "maximum_value_bytes": 2097152,
+    "response_overhead_allowance_bytes": 65536,
+    "required_response_bytes": 2162688,
+    "maximum_quota_window_bytes": 2621440,
+    "minimum_integer_rate_with_allowance": 216269,
+    "response_fits_quota_window": true,
+    "capacity_alone_is_live_proof": false
+  },
+  "reason": "Kafka4.2 fetch quota window smaller than a single2MiB batch can return empty throttled responses indefinitely; client timeout changes alone do not repair that envelope",
+  "source_urls": [
+    "https://issues.apache.org/jira/browse/KAFKA-21397",
+    "https://raw.githubusercontent.com/apache/kafka/4.2.0/core/src/main/scala/kafka/server/KafkaApis.scala",
+    "https://kafka.apache.org/42/configuration/broker-configs/"
+  ],
+  "execution_plan": "Fresh readiness; owner-approved quota envelope via pinned GitOps; bounded consume-only reconcile old four boundary IDs; at most two fresh eight-record retests; original four Jobs held; no deletion/reset/notifications",
+  "rollback": "Restore only the two prior consumerByteRate values through pinned GitOps if owner chooses; this reintroduces the known incompatibility with2MiB and must not be called a repaired supported profile"
+}

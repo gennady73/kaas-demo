@@ -1,0 +1,31 @@
+{
+  "schema": "sha256-local-capsule/v1",
+  "files": {
+    "client.log": "2af864af5e328b97a77bc5c8fb4e83b460b789c439c6aedb76ceb9ac65674d4b",
+    "config.json": "c50e7b0bf6488c8fe292ec1df036e979327e823e7e1943d4d07acdde2a0463c1",
+    "executed-single-consume-only.yaml": "b4698c468f4c08ca8e93e9849e8527480580bc6c9df507209f1b3ec1f1d3f760",
+    "executed-stage-source/README.txt": "e112fa5a727f4fe591f7b8365ce29600995244edf2cd87e0241b70a63d3db1df",
+    "executed-stage-source/kaas-r304-drain-finish.py": "b44f91707aae8f6716cf11bcc2ddfb0c2ffba8669bcf649383ec71f3e215f2b1",
+    "executed-stage-source/kaas-r304-drain-poll.py": "59fcd7588bf0649f1667815b75d8a00835ed9efda80e46a0cc4d534c41e6ab84",
+    "executed-stage-source/kaas-r304-drain-post-observer.py": "4bd2369675b7e2fa94b7bd7988097cab987a40fa5517a30b27918848b47e5d8a",
+    "executed-stage-source/kaas-r304-drain-post-poll.py": "53aa12806f7fe81526489b6065b20e20b73f780748166ecab39d8e74b9e3e075",
+    "executed-stage-source/kaas-r304-drain-prepare.py": "9f5515206ef23a117a92947e154cfc04be7a9b602798e5139dccda427080cb7e",
+    "executed-stage-source/kaas-r304-drain-reconcile.py": "77d51fa1fe5e0729e3323be931c3ec38e1a4120c78ca6f0048d1cf3388641b81",
+    "executed-stage-source/kaas-r304-drain-submit.py": "2e3d578cde8100c7ebb17d4a3cb5f60a743cf56514d06c06f88a9c483724461a",
+    "export-receipt.json": "62cc000b632c4a9198448a93d6e65982fa36b3fb8d01b01aeca270df0d3cb4a0",
+    "final-offsets.json": "93a98e9e0c8ba06b81adb5dc71640f1710787fbee5a9412a6bc7d2281e4112c3",
+    "journal.jsonl": "a5c81a4ff5841ae29a21ab4e9ef8c411764a9cafed2964fbb44b78e8e25f1afe",
+    "lifecycle-latest.json": "fe5f3bbd86f129964ec12e5d7f699c6330e398085322b7a895d9c2e2e1604349",
+    "metadata-after/client.log": "4e3a20a7e0690fad6d273c105ca5b99583c3012cc23be7089b9cc087f079b699",
+    "metadata-after/lifecycle-latest.json": "4bb0056b5b0d1be20129564d5e046f586cb73d62154e024e5dd2b86571b0cd35",
+    "metadata-after-stop.json": "47d8169d92d7e9bc0eccd80aaa740324b75347068fa5877e28768208566307f3",
+    "metadata-after.yaml": "afb5ac743ce38afc05f7a836857613dbf748dad178abdba6889269207f24af20",
+    "original-message-reconciliation.json": "9c222e56e076fecf2573e7eb769ee04682568112d7903766ad5eba18874ac07b",
+    "prepared.disabled.yaml": "8c7fdfc43306061c01762e59f42d758c5c7edeeb7e7696b95828cbd9abc961f5",
+    "reconciliation.log": "bc40698806e9adcecb52d1253740202bd8fec6e1f417fc78ac886bd488a31cc5",
+    "runtime-result.json": "464b6ac97e4ca78cba4405fc86fa52e15ee20f8da4c8e653bd84da31e1301f8e",
+    "sanitization.json": "2568a49293c5814b2e6ae5dfbd72276eed334696d76e4c5ea2e4536f14aa524c",
+    "source-pins.json": "8a5b921ff1f3bd0919a44edebdf012bb7e7e526d42fc9e1e734a803bd0460fe3",
+    "stop-record.json": "4bc5de97285d145ecc165664274657bed08f3bb7008fe0ef46a05185c45af689"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "name": "kaas-r304-runner-20261201-1",
+    "namespace": "kaas-demo",
+    "uid": "f5b30919-3bd6-4c9f-84d2-100d137bec37",
+    "resourceVersion": "1791562",
+    "generation": 2
+  },
+  "status": {
+    "completionTimestamp": "2026-12-01T16:36:04Z",
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T16:34:27Z",
+        "lastUpdateTime": "2026-12-01T16:34:27Z",
+        "status": "False",
+        "type": "New"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T16:34:29Z",
+        "lastUpdateTime": "2026-12-01T16:34:29Z",
+        "status": "False",
+        "type": "Pending"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T16:36:04Z",
+        "lastUpdateTime": "2026-12-01T16:36:04Z",
+        "status": "False",
+        "type": "Running"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T16:36:04Z",
+        "lastUpdateTime": "2026-12-01T16:36:04Z",
+        "message": "Dockerfile build strategy has failed.",
+        "reason": "DockerBuildFailed",
+        "status": "True",
+        "type": "Failed"
+      }
+    ],
+    "config": {
+      "kind": "BuildConfig",
+      "name": "kaas-r304-runner-20261201",
+      "namespace": "kaas-demo"
+    },
+    "duration": 97000000000,
+    "logSnippet": "session.mjs: OK\nsource-manifest.json: OK\nstrict-json.mjs: OK\nsha256sum: WARNING: 1 computed checksum did NOT match\nerror: build error: building at STEP \"RUN sha256sum -c SHA...ssl,hashlib,os,math\"\": while running runtime: exit status 1",
+    "message": "Dockerfile build strategy has failed.",
+    "output": {},
+    "outputDockerImageReference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner:prepared-20261201",
+    "phase": "Failed",
+    "reason": "DockerBuildFailed",
+    "stages": [
+      {
+        "durationMilliseconds": 58344,
+        "name": "PullImages",
+        "startTime": "2026-12-01T16:34:55Z",
+        "steps": [
+          {
+            "durationMilliseconds": 58344,
+            "name": "PullBaseImage",
+            "startTime": "2026-12-01T16:34:55Z"
+          }
+        ]
+      },
+      {
+        "durationMilliseconds": 10943,
+        "name": "Build",
+        "startTime": "2026-12-01T16:35:53Z",
+        "steps": [
+          {
+            "durationMilliseconds": 10943,
+            "name": "DockerBuild",
+            "startTime": "2026-12-01T16:35:53Z"
+          }
+        ]
+      }
+    ],
+    "startTimestamp": "2026-12-01T16:34:27Z"
+  }
+}

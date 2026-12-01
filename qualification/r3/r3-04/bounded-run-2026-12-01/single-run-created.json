@@ -1,0 +1,10 @@
+{
+  "objects": [
+    "configmap/kaas-r304-runtime-20261201-1646",
+    "configmap/kaas-r304-arming-20261201-1646",
+    "job.batch/kaas-r304-payload-20261201-1646"
+  ],
+  "attempt": 1,
+  "automatic_retry": false,
+  "anchor_unix_ms": 1796143463071
+}

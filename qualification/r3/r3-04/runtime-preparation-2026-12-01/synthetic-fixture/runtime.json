@@ -1,0 +1,71 @@
+{
+  "schema": "r3-payload-runtime/v1",
+  "mode": "ONE_BOUNDED_PAYLOAD_RUN",
+  "execution_authorized": true,
+  "deployment_authorized": true,
+  "authority_reference": "SYNTHETIC_LOCAL_ONLY",
+  "profile": {
+    "schema": "r3-payload-offline/v1",
+    "run_id": "r3-payload-SYNTHETIC-runtime",
+    "seed": 261104,
+    "content": "seeded_ascii",
+    "execution_enabled": false,
+    "deployment_enabled": false,
+    "workloads_enabled": false,
+    "maximum_total_seconds": 300,
+    "send_cutoff_seconds": 240,
+    "maximum_original_value_bytes": 10000000,
+    "records": [
+      {
+        "topic": "kaas-sbx-a-events",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-a-audit",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-b-events",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-b-audit",
+        "purpose": "control",
+        "value_bytes": 1000
+      },
+      {
+        "topic": "kaas-sbx-a-events",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      },
+      {
+        "topic": "kaas-sbx-a-audit",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      },
+      {
+        "topic": "kaas-sbx-b-events",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      },
+      {
+        "topic": "kaas-sbx-b-audit",
+        "purpose": "boundary",
+        "value_bytes": 2097152
+      }
+    ]
+  },
+  "expected_plan_sha256": "b1bc40a59aa89003dc7454460230170933a19831a844efeec487852b596082f3",
+  "expected_source_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "expected_binary_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "image_reference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/fixture@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "job_start_unix_ms": 1000000,
+  "maximum_total_seconds": 300,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "application_retries": 0,
+  "required_acks": "all"
+}

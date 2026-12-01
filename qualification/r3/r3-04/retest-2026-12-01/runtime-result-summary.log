@@ -1,0 +1,20 @@
+{
+  "status": "RUNTIME_COMPLETE_REQUIRES_EXTERNAL_AUDIT",
+  "run_id": "r3-payload-20261201-1928",
+  "driver": {
+    "status": "DRIVER_COMPLETE_REQUIRES_EXTERNAL_AUDIT",
+    "attempted": 8,
+    "acknowledged": 8,
+    "received": 8,
+    "committed": 8,
+    "expected_records": 8,
+    "expected_value_bytes": 8392608
+  },
+  "close_complete": true,
+  "completion_persisted": true,
+  "completion_receipt": {
+    "bytes": 708,
+    "sha256": "21fc770b9f297b2152236c62f50a5762ebd58545270f3fbaeddd49445de55d63"
+  },
+  "live_acceptance": "NOT_ASSESSED"
+}

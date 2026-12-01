@@ -1,0 +1,15 @@
+{
+  "scope": "Owner explicitly authorized the single R3-04 run in coordinating chat",
+  "date": "2026-12-01",
+  "producer_consumer_attempts": 1,
+  "topics": 4,
+  "original_records": 8,
+  "original_value_bytes": 8392608,
+  "maximum_whole_client_seconds": 300,
+  "automatic_retry": false,
+  "four_original_client_Jobs_remain_suspended": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "owner_response": "Authorize the single R3-04 run",
+  "prior_no_data_instruction_superseded_for_this_run_only": true
+}

@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "name": "kaas-r304-runner-20261201-2",
+    "namespace": "kaas-demo",
+    "uid": "9767166d-cd75-4764-b077-89fb8978db50",
+    "resourceVersion": "1793007",
+    "generation": 2
+  },
+  "status": {
+    "completionTimestamp": "2026-12-01T16:38:55Z",
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T16:37:04Z",
+        "lastUpdateTime": "2026-12-01T16:37:04Z",
+        "status": "False",
+        "type": "New"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T16:37:06Z",
+        "lastUpdateTime": "2026-12-01T16:37:06Z",
+        "status": "False",
+        "type": "Pending"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T16:38:55Z",
+        "lastUpdateTime": "2026-12-01T16:38:55Z",
+        "status": "False",
+        "type": "Running"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T16:38:55Z",
+        "lastUpdateTime": "2026-12-01T16:38:55Z",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "config": {
+      "kind": "BuildConfig",
+      "name": "kaas-r304-runner-20261201",
+      "namespace": "kaas-demo"
+    },
+    "duration": 111000000000,
+    "output": {
+      "to": {
+        "imageDigest": "sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb"
+      }
+    },
+    "outputDockerImageReference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner:prepared-20261201",
+    "phase": "Complete",
+    "stages": [
+      {
+        "durationMilliseconds": 58158,
+        "name": "PullImages",
+        "startTime": "2026-12-01T16:37:33Z",
+        "steps": [
+          {
+            "durationMilliseconds": 58158,
+            "name": "PullBaseImage",
+            "startTime": "2026-12-01T16:37:33Z"
+          }
+        ]
+      },
+      {
+        "durationMilliseconds": 15310,
+        "name": "Build",
+        "startTime": "2026-12-01T16:38:31Z",
+        "steps": [
+          {
+            "durationMilliseconds": 15310,
+            "name": "DockerBuild",
+            "startTime": "2026-12-01T16:38:31Z"
+          }
+        ]
+      },
+      {
+        "durationMilliseconds": 6358,
+        "name": "PushImage",
+        "startTime": "2026-12-01T16:38:46Z",
+        "steps": [
+          {
+            "durationMilliseconds": 6358,
+            "name": "PushDockerImage",
+            "startTime": "2026-12-01T16:38:46Z"
+          }
+        ]
+      }
+    ],
+    "startTimestamp": "2026-12-01T16:37:04Z"
+  }
+}

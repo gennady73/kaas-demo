@@ -1,0 +1,199 @@
+{
+  "job": {
+    "name": "kaas-r304-payload-20261201-1646",
+    "namespace": "kaas-demo",
+    "uid": "8d87e084-df26-4a96-be12-4e5aca6f30c8",
+    "resourceVersion": "1796320",
+    "generation": 1
+  },
+  "job_status": {
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T16:48:55Z",
+        "lastTransitionTime": "2026-12-01T16:48:55Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-12-01T16:48:55Z",
+        "lastTransitionTime": "2026-12-01T16:48:55Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ],
+    "failed": 1,
+    "ready": 0,
+    "startTime": "2026-12-01T16:44:23Z",
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  },
+  "Pods": [
+    {
+      "metadata": {
+        "name": "kaas-r304-payload-20261201-1646-llw7r",
+        "namespace": "kaas-demo",
+        "uid": "a7fb2ad5-db68-4841-8496-b9b2de9c431f",
+        "resourceVersion": "1796319",
+        "generation": 1
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T16:48:54Z",
+            "observedGeneration": 1,
+            "status": "False",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T16:44:24Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T16:48:53Z",
+            "observedGeneration": 1,
+            "reason": "PodFailed",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T16:48:53Z",
+            "observedGeneration": 1,
+            "reason": "PodFailed",
+            "status": "False",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T16:44:24Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://83bf7d42d54da8f5b9a3c2028b1cd993d45de59f527efb0cb2fba601ef530ec4",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+            "lastState": {},
+            "name": "payload",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://83bf7d42d54da8f5b9a3c2028b1cd993d45de59f527efb0cb2fba601ef530ec4",
+                "exitCode": 108,
+                "finishedAt": "2026-12-01T16:48:53Z",
+                "reason": "Error",
+                "startedAt": "2026-12-01T16:44:24Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/credentials/cluster-ca",
+                "name": "cluster-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/kaas-sbx-a-producer",
+                "name": "credential-0",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/kaas-sbx-a-consumer",
+                "name": "credential-1",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/kaas-sbx-b-producer",
+                "name": "credential-2",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/credentials/kaas-sbx-b-consumer",
+                "name": "credential-3",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/arming",
+                "name": "arming",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/runtime",
+                "name": "execution",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ],
+        "hostIP": "10.0.38.189",
+        "hostIPs": [
+          {
+            "ip": "10.0.38.189"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Failed",
+        "podIP": "10.130.0.34",
+        "podIPs": [
+          {
+            "ip": "10.130.0.34"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-12-01T16:44:24Z"
+      }
+    }
+  ]
+}

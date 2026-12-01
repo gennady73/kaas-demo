@@ -1,0 +1,15 @@
+{
+  "SDK": "confluent-kafka-go/librdkafka2.14.0",
+  "binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "files": {
+    "core.mjs": "afae5cc4378a22a182448bc69f9e08a26e463e213c86d9fb3df4ad62c9974183",
+    "driver-batch.mjs": "dc192ae0c40a532d6e4b1577cf6590f3b844e306e25cb73881e3d60ee3b1d36a",
+    "entrypoint.js": "8ea8128bc07e8da59baf24fc3de87a46a979b3d5fd585872cf0ba7bff8c4f532",
+    "payload/adapter.mjs": "ada6279bf58396bab7986a7f41a1a800811b8d8c288ecb0004b2f0a593225614",
+    "runtime-policy.mjs": "cd98f4c92961abd430cf5e5e600d17aec470674b9d9cc9774aed3246f842cdb0",
+    "session.mjs": "7c0921b664feaaa487a3824580b7387749ec6d854a82e908ad1b19e6b5a1a6b8",
+    "strict-json.mjs": "63b26dea5cd81e04b74fa71dbe70e4567dfd3c0fd039529987aa708ed79a0ae7"
+  },
+  "native_mapping": "KAAS_R3_DATA_CONFLUENT_2_14_V2",
+  "schema": "r3-payload-sources/v1"
+}

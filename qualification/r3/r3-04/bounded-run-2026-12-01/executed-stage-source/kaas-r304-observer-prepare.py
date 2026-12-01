@@ -1,0 +1,9 @@
+import json,yaml,copy
+from pathlib import Path
+G=Path('/home/gunger/Projects/kaas-solution/kaas-demo');P=G/'packaging/r3-payload-runtime';E=G/'qualification/r3/r3-04/bounded-run-2026-12-01';E.mkdir(exist_ok=False)
+job=list(yaml.safe_load_all((P/'client.disabled.yaml').read_text()))[2];job['metadata']['name']='kaas-r304-offset-before-20261201';job['metadata']['labels']['kaas.example.com/purpose']='metadata-only-observer';job['spec']['suspend']=False;job['spec']['activeDeadlineSeconds']=90
+pod=job['spec']['template']['spec'];pod['securityContext'].pop('fsGroup');c=pod['containers'][0];c['name']='observer';c['command']=['/usr/bin/timeout','--signal=TERM','--kill-after=5s','75s','/opt/r3/k6','run','--address=127.0.0.1:0','/observer/observe.js'];c['resources']={'requests':{'cpu':'100m','memory':'128Mi'},'limits':{'cpu':'500m','memory':'512Mi'}}
+c['volumeMounts']=[x for x in c['volumeMounts']if x['name']not in ['arming','execution','evidence']]+[{'name':'observer','mountPath':'/observer','readOnly':True}];pod['volumes']=[x for x in pod['volumes']if x['name']not in ['arming','execution','evidence']]+[{'name':'observer','configMap':{'name':'kaas-r304-metadata-20261201'}}]
+cm={'apiVersion':'v1','kind':'ConfigMap','metadata':{'name':'kaas-r304-metadata-20261201','namespace':'kaas-demo'},'immutable':True,'data':{'observe.js':(P/'observe.js').read_text()}}
+(E/'metadata-before.yaml').write_text(yaml.safe_dump_all([cm,job],sort_keys=False))
+(E/'authority.json').write_text(json.dumps({'scope':'Owner explicitly authorized the single R3-04 run in coordinating chat','date':'2026-12-01','producer_consumer_attempts':1,'topics':4,'original_records':8,'original_value_bytes':8392608,'maximum_whole_client_seconds':300,'automatic_retry':False,'four_original_client_Jobs_remain_suspended':True,'deletion_enabled':False,'external_notifications_enabled':False},indent=2)+'\n')

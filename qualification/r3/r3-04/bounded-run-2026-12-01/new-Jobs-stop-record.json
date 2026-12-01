@@ -1,0 +1,30 @@
+{
+  "Jobs": [
+    {
+      "name": "kaas-r304-offset-before-20261201",
+      "uid": "1b33a101-7cf6-458d-8ee9-6ec7d677d3ca",
+      "resourceVersion": "1797178",
+      "suspend": true,
+      "active": 0,
+      "terminal_before_suspend": true
+    },
+    {
+      "name": "kaas-r304-payload-20261201-1646",
+      "uid": "8d87e084-df26-4a96-be12-4e5aca6f30c8",
+      "resourceVersion": "1797188",
+      "suspend": true,
+      "active": 0,
+      "terminal_before_suspend": true
+    },
+    {
+      "name": "kaas-r304-offset-after-20261201",
+      "uid": "7bf5debf-c0d2-4d6e-967e-cbe7eb3db8d9",
+      "resourceVersion": "1797198",
+      "suspend": true,
+      "active": 0,
+      "terminal_before_suspend": true
+    }
+  ],
+  "explicit_deletion": false,
+  "automatic_retry": false
+}

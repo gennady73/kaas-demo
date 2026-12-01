@@ -1,0 +1,14 @@
+{
+  "status": "PAYLOAD_EVIDENCE_MATCHED",
+  "scope": "Supplied pinned runtime,journal,raw-byte checksum metadata and external lifecycle/offset observations;not independently authenticated by this local tool",
+  "mode": "SYNTHETIC_OFFLINE_ONLY",
+  "live_acceptance": "NOT_ASSESSED_BY_LOCAL_TOOL",
+  "expected_records": 8,
+  "original_value_bytes": 8392608,
+  "four_2MiB_receipts": 4,
+  "missing_or_unresolved_or_duplicate_records": 0,
+  "external_whole_job_seconds": 12.0,
+  "release_qualified": false,
+  "producer_retries": 0,
+  "all_four_old_client_Jobs_preserved": true
+}

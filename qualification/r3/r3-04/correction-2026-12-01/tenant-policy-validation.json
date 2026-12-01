@@ -1,0 +1,111 @@
+{
+  "status": "OFFLINE_VALIDATED_NOT_DEPLOYMENT_READY",
+  "deployment_enabled": false,
+  "registration_enabled": false,
+  "tests_enabled": false,
+  "execution_ready": false,
+  "input_sha256": "4cb3f1f2a1d1b974910c99369b2d46867b3b97dab179c2356d921a266c68ea4a",
+  "counts": {
+    "KafkaTopic": 4,
+    "KafkaUser": 4,
+    "AppProject_preview": 2,
+    "Application_preview": 2
+  },
+  "new_brokers": 0,
+  "new_pvcs": 0,
+  "logical_partitions_added": 4,
+  "partition_replicas_added": 8,
+  "resource_revision": null,
+  "registration_revision_supplied": false,
+  "user_scope_owner_decisions": "ACCEPTED; not deployment authorization",
+  "external_gates_not_verified": [
+    "Fresh target health, metadata/storage headroom, effective versions and unchanged watch scope",
+    "Fresh names, topicName/backend user collisions, namespace and reconciliation ownership",
+    "Existing ArgoCD tracking/prune boundary and no competing resource owner",
+    "Installed Kafka/ArgoCD schema/admission and effective Git/global/controller authorization",
+    "Actual reviewed published resource SHA/source paths and repository trust/access",
+    "Concrete owner-approved change window, reviewed diff and non-destructive rollback"
+  ],
+  "limitations": [
+    "Exact local validation, not live collision/ownership, policy enforcement or server admission",
+    "Resource manifests can be applied manually; false flags and preview suffixes are not admission controls",
+    "No Kafka/NodePool, operator/watch/RBAC/Secret/network/bootstrap/client resources generated",
+    "New app namespaces, effective network and credential delivery belong to later R2 preparation",
+    "Owner identity is user instruction, not a fabricated ArgoCD role/group grant",
+    "AppProject kinds/manual sync do not enforce content ownership or prohibit manual prune"
+  ],
+  "commands": [
+    {
+      "label": "tenant-only-tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "policies/tenant-only",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "existing-c4-tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "policies/tenants",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "kubectl-client-version",
+      "command": [
+        "/home/gunger/.local/bin/kubectl",
+        "version",
+        "--client",
+        "-o",
+        "json"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "kustomize-0",
+      "command": [
+        "/home/gunger/.local/bin/kubectl",
+        "kustomize",
+        "/tmp/kaas-r304-quota-policy-validation/bundle/environments/sandbox-tenants/a"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "kustomize-1",
+      "command": [
+        "/home/gunger/.local/bin/kubectl",
+        "kustomize",
+        "/tmp/kaas-r304-quota-policy-validation/bundle/environments/sandbox-tenants/b"
+      ],
+      "returncode": 0
+    }
+  ],
+  "input_source_sha256": {
+    "policies/tenant-only/inputs.schema.json": "4b3be481f6141a0898725dd6216a1b3148426047144dc10b38e38da9d96cb463",
+    "policies/tenant-only/tenant_only.py": "c479d24f94f82a95c9b87ace80336175b40b31d1c5679fbe460917a3ee2d0d66",
+    "policies/tenant-only/test_tenant_only.py": "a84b9aec42e38a1cd19d7d20654619fe974f838555d0b5c2ee6fade97a8cfc46",
+    "policies/tenant-only/validate_offline.py": "83d88469c67097ed5030f2471f231f54e3f543fe2566e0d23ce39e66c5c69599",
+    "policies/tenant-only/README.md": "a732927868c2c48df037032ed1c6eccbe1cdee791f2ad622aa62e1e72f919184",
+    "environments/candidates/sandbox-tenants/inputs.json": "990e611c355bdef8f1f68d9ef2f223af99e8c47c880b0deaca4fba1d9c1e1141",
+    "environments/candidates/sandbox-tenants/README.md": "37e1a8d127b3e184bad19a0f4cf1563b609b68635cdd356522518bc8e6dae36b"
+  },
+  "kustomize_exact_resources": "PASS",
+  "existing_new_cluster_guard": "current live dev identities are excluded from scaffolds",
+  "tests": "tenant-only plus existing C4 suite PASS",
+  "schema_scope": "Cached Kafka v1 and exact local ArgoCD content; no installed ArgoCD/server admission"
+}

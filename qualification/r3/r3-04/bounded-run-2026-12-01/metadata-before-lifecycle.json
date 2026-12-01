@@ -1,0 +1,189 @@
+{
+  "job": {
+    "name": "kaas-r304-offset-before-20261201",
+    "namespace": "kaas-demo",
+    "uid": "1b33a101-7cf6-458d-8ee9-6ec7d677d3ca",
+    "resourceVersion": "1794451",
+    "generation": 1
+  },
+  "status": {
+    "completionTime": "2026-12-01T16:43:15Z",
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T16:43:15Z",
+        "lastTransitionTime": "2026-12-01T16:43:15Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T16:43:15Z",
+        "lastTransitionTime": "2026-12-01T16:43:15Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-12-01T16:43:09Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  },
+  "Pod": {
+    "metadata": {
+      "name": "kaas-r304-offset-before-20261201-c9t2w",
+      "namespace": "kaas-demo",
+      "uid": "a924d7fc-271d-4d02-9150-1b837cf34956",
+      "resourceVersion": "1794450",
+      "generation": 1
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T16:43:14Z",
+          "observedGeneration": 1,
+          "status": "False",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T16:43:09Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T16:43:13Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "False",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T16:43:13Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "False",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T16:43:09Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "containerStatuses": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "containerID": "cri-o://e6eed789c9901641fcbe966d7cbce29766a60c80901f83bef229165652b633f4",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+          "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+          "lastState": {},
+          "name": "observer",
+          "ready": false,
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "cri-o://e6eed789c9901641fcbe966d7cbce29766a60c80901f83bef229165652b633f4",
+              "exitCode": 0,
+              "finishedAt": "2026-12-01T16:43:12Z",
+              "reason": "Completed",
+              "startedAt": "2026-12-01T16:43:11Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 0,
+              "supplementalGroups": [
+                0,
+                1000770000
+              ],
+              "uid": 1000770000
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/credentials/cluster-ca",
+              "name": "cluster-ca",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-a-producer",
+              "name": "credential-0",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-a-consumer",
+              "name": "credential-1",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-b-producer",
+              "name": "credential-2",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-b-consumer",
+              "name": "credential-3",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/tmp",
+              "name": "tmp"
+            },
+            {
+              "mountPath": "/observer",
+              "name": "observer",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "hostIP": "10.0.38.189",
+      "hostIPs": [
+        {
+          "ip": "10.0.38.189"
+        }
+      ],
+      "observedGeneration": 1,
+      "phase": "Succeeded",
+      "podIP": "10.130.0.33",
+      "podIPs": [
+        {
+          "ip": "10.130.0.33"
+        }
+      ],
+      "qosClass": "Burstable",
+      "startTime": "2026-12-01T16:43:09Z"
+    }
+  }
+}

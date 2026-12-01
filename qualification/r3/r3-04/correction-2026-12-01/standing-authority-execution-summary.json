@@ -1,0 +1,16 @@
+{
+  "owner_authority": "Bounded sandbox R3-04 corrections/rebuilds/limited retests; explicit approval for two consumer quota fields and GitOps publication/sync",
+  "quota_source_commit": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26",
+  "new_consume_only_attempts": 1,
+  "new_fresh_eight_record_retests": 1,
+  "unused_fresh_retest_allowance": 1,
+  "new_produced_records": 8,
+  "new_original_value_bytes": 8392608,
+  "old_boundary_records_consumed_without_reproduce": 4,
+  "new_CPU_RAM_PVC_budget": false,
+  "broker_rollout": false,
+  "four_original_Jobs_unchanged_suspended": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "next_workload_armed": false
+}

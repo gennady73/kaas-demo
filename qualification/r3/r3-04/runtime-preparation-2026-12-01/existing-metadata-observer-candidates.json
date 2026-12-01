@@ -1,0 +1,126 @@
+[
+  {
+    "name": "kaas-continuity-15m-20261125074735-d966",
+    "keys": [
+      "InitialGroups.java",
+      "continuity-core.mjs",
+      "continuity-engine.mjs",
+      "continuity-entrypoint.sh",
+      "continuity.js",
+      "core.mjs",
+      "kafka-client-limits.txt",
+      "log4j2.xml",
+      "worker-0.json"
+    ]
+  },
+  {
+    "name": "kaas-continuity-15m-20261125081237-5917",
+    "keys": [
+      "InitialGroups.java",
+      "continuity-core.mjs",
+      "continuity-engine.mjs",
+      "continuity-entrypoint.sh",
+      "continuity.js",
+      "core.mjs",
+      "kafka-client-limits.txt",
+      "log4j2.xml",
+      "worker-0.json"
+    ]
+  },
+  {
+    "name": "kaas-continuity-24h-20261124170112-1a83",
+    "keys": [
+      "InitialGroups.java",
+      "continuity-core.mjs",
+      "continuity-engine.mjs",
+      "continuity-entrypoint.sh",
+      "continuity.js",
+      "core.mjs",
+      "kafka-client-limits.txt",
+      "log4j2.xml",
+      "worker-0.json"
+    ]
+  },
+  {
+    "name": "kaas-continuity-24h-20261125083551-5d08",
+    "keys": [
+      "InitialGroups.java",
+      "continuity-core.mjs",
+      "continuity-engine.mjs",
+      "continuity-entrypoint.sh",
+      "continuity.js",
+      "core.mjs",
+      "kafka-client-limits.txt",
+      "log4j2.xml",
+      "worker-0.json"
+    ]
+  },
+  {
+    "name": "kaas-r3-admin-v1-r1-armed-20261201",
+    "keys": [
+      "KafkaAuthorizationProbe.java",
+      "log4j2.properties",
+      "profile.json",
+      "run_probe.py",
+      "source-lock.json"
+    ]
+  },
+  {
+    "name": "kaas-r3-auth-96b046d-r1-armed-20261130",
+    "keys": [
+      "AuthMetadataProbe.java",
+      "log4j2.properties",
+      "profile.json",
+      "run_probe.py",
+      "source-lock.json"
+    ]
+  },
+  {
+    "name": "kaas-r3-kca-v1-r1-armed-20261130",
+    "keys": [
+      "TlsBoundaryProbe.java",
+      "profile.json",
+      "run_probe.py",
+      "source-lock.json",
+      "wrong-ca.crt"
+    ]
+  },
+  {
+    "name": "kaas-r3-kca-v2-r1-armed-20261130",
+    "keys": [
+      "TlsBoundaryProbe.java",
+      "profile.json",
+      "run_probe.py",
+      "source-lock.json",
+      "wrong-ca.crt"
+    ]
+  },
+  {
+    "name": "kaas-r3-khost-v2-r1-armed-20261130",
+    "keys": [
+      "TlsBoundaryProbe.java",
+      "profile.json",
+      "run_probe.py",
+      "source-lock.json",
+      "wrong-ca.crt"
+    ]
+  },
+  {
+    "name": "kaas-r3-meta-v1-r1-armed-20261201",
+    "keys": [
+      "KafkaAuthorizationProbe.java",
+      "log4j2.properties",
+      "profile.json",
+      "run_probe.py",
+      "source-lock.json"
+    ]
+  },
+  {
+    "name": "kaas-smoke-20261123-b",
+    "keys": [
+      "Smoke.java",
+      "cases.tsv",
+      "log4j2.xml"
+    ]
+  }
+]

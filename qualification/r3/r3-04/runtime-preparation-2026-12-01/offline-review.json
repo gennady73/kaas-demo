@@ -1,0 +1,35 @@
+{
+  "schema": "r3-payload-offline-review/v1",
+  "base_git_commit": "8853878e7a4a0aa2db6bd6c9a841cb34480db795",
+  "runtime_source_publication": "UNCOMMITTED_CURRENT_WORKTREE",
+  "source_review": "Coordinator source inspection; not independent concurrence",
+  "checks": [
+    "Pinned Go 1.26.4/k6 1.7.1/SDK2.14.0; native build completed offline",
+    "Go race-enabled suite passed after shared-result ownership correction",
+    "Three JS suite files passed: generator, runtime policy and session/containment",
+    "Eight Python unittest cases passed: independent JS/Python byte generator join, evidence mutations, launcher, platform Dockerfile rewrite",
+    "Image import inspect invokes no credential or client constructors"
+  ],
+  "resolved_offline_findings": [
+    "Shared Result map worker read after ownership transfer: fixed, race tests pass",
+    "OpenShift-managed Dockerfile rewrite rejected by initial checksum guard: preserve submitted definition and hash actual runtime artifacts; regression passes"
+  ],
+  "scope": {
+    "topics": 4,
+    "original_records": 8,
+    "original_value_bytes": 8392608,
+    "boundary_records_2097152_bytes": 4,
+    "whole_client_budget_seconds": 300,
+    "new_PVCs": 0
+  },
+  "synthetic_fixture_is_live_evidence": false,
+  "Kafka_topic_data_sent": 0,
+  "client_execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "remaining": [
+    "Live eight-record reconciliation not yet executed; scope question pending because earlier instruction prohibited topic data"
+  ],
+  "image_build": "Verified Complete at pinned digest; first build failure retained",
+  "disabled_package": "Static validation PASS; server dry-run accepted; no client objects persisted"
+}

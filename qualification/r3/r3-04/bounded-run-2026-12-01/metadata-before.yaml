@@ -1,0 +1,153 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r304-metadata-20261201
+  namespace: kaas-demo
+immutable: true
+data:
+  observe.js: "// Metadata only. No subscription, assignment, produce, commit, reset\
+    \ or value IO.\nimport native from 'k6/x/kaasr3data';\nimport exec from 'k6/execution';\n\
+    export const options={scenarios:{metadata:{executor:'shared-iterations',vus:1,iterations:1,maxDuration:'70s',gracefulStop:'0s'}}};\n\
+    export default function(){\n if(native.start(Date.now())?.ok!==true)exec.test.abort('R304_OBSERVATION_START_FAILED');\n\
+    \ const rows={};\n for(const topic of ['kaas-sbx-a-events','kaas-sbx-a-audit','kaas-sbx-b-events','kaas-sbx-b-audit']){\n\
+    \  const r=native.snapshot(topic,topic+'-group');\n  if(r?.ok!==true||r.membership_observed!==true)exec.test.abort('R304_METADATA_OBSERVATION_FAILED');\n\
+    \  rows[topic]={log_start:r.log_start_offset,log_end:r.log_end_offset,committed:r.committed_offset,members:r.members};\n\
+    \ }\n console.log('R304_METADATA '+JSON.stringify(rows));\n}\n"
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r304-offset-before-20261201
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-04
+    kaas.example.com/purpose: metadata-only-observer
+spec:
+  suspend: false
+  backoffLimit: 0
+  activeDeadlineSeconds: 90
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r2-component: client
+        kaas.example.com/r2-runner: trusted
+        kaas.example.com/r3-case: R3-04
+    spec:
+      serviceAccountName: kaas-r2-harness
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 0
+      containers:
+      - name: observer
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: K6_NO_USAGE_REPORT
+          value: 'true'
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        volumeMounts:
+        - name: cluster-ca
+          mountPath: /credentials/cluster-ca
+          readOnly: true
+        - name: credential-0
+          mountPath: /credentials/kaas-sbx-a-producer
+          readOnly: true
+        - name: credential-1
+          mountPath: /credentials/kaas-sbx-a-consumer
+          readOnly: true
+        - name: credential-2
+          mountPath: /credentials/kaas-sbx-b-producer
+          readOnly: true
+        - name: credential-3
+          mountPath: /credentials/kaas-sbx-b-consumer
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: observer
+          mountPath: /observer
+          readOnly: true
+        command:
+        - /usr/bin/timeout
+        - --signal=TERM
+        - --kill-after=5s
+        - 75s
+        - /opt/r3/k6
+        - run
+        - --address=127.0.0.1:0
+        - /observer/observe.js
+      volumes:
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: credential-0
+        secret:
+          secretName: kaas-sbx-a-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-1
+        secret:
+          secretName: kaas-sbx-a-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-2
+        secret:
+          secretName: kaas-sbx-b-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-3
+        secret:
+          secretName: kaas-sbx-b-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: tmp
+        emptyDir:
+          sizeLimit: 16Mi
+      - name: observer
+        configMap:
+          name: kaas-r304-metadata-20261201
+      nodeSelector:
+        kubernetes.io/os: linux
+        kubernetes.io/arch: amd64
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000770000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                kaas.example.com/r2-component: evidence
+            topologyKey: kubernetes.io/hostname

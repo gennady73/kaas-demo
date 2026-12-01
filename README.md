@@ -1,5 +1,7 @@
 # KaaS demo
 
+**R3-04 payload qualification:** [selected sandbox path passed](docs/r3-04-qualified-2026-12-01.md): four topics, four 2 MiB values plus four controls, 8/8 ACK/receipt/commit, zero lag, about 34 seconds. The matching runtime, regression tests and sanitized evidence are included in this follow-up publication. All client Jobs remain suspended; canonical profiles stay disabled. No tests or cluster changes accompany publication.
+
 ## Current sandbox launch — December 1, 2026
 
 **The selected shared sandbox is deployed and running.** Kafka and tenants, Cruise Control, Registry API/UI with PostgreSQL, Keycloak Registry SSO, Argo CD and monitoring collection are present. Latest postmaintenance checks confirm Kafka/tenants, inspected service Pods and storage Ready, with eleven manual Applications Synced/Healthy including the [dashboard recordings](docs/r3-dashboard-activation-2026-12-01.md). Earlier detailed inventory snapshots remain historical.

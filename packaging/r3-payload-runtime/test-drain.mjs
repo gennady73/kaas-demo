@@ -8,4 +8,6 @@ for(const mutate of[m=>m.key='other',m=>m.offset=10,m=>m.value='corrupt']){const
 {const f=fixture();f.native.persistEvidence=()=>({ok:false});assert.equal(f.run().received,0);assert.equal(f.counts().commits,0);}
 {const f=fixture();f.expire();assert.equal(f.run().received,0);}
 {const f=fixture();f.native.closeAll=()=>({ok:true,complete:false});assert.equal(f.run().status,'INCOMPLETE_NO_RETRY');}
-console.log('PASS 9 consume-only reconciliation/containment cases; no producer API in fixture');
+{const f=fixture(),persist=f.native.persistEvidence;let n=0;f.native.persistEvidence=raw=>{const r=persist(raw);return ++n===8?{...r,event_sha256:'0'.repeat(64)}:r;};assert.equal(f.run().status,'INCOMPLETE_NO_RETRY');}
+{const f=fixture();f.native.closeEvidence=()=>({ok:true,events:7,bytes:1,sha256:'c'.repeat(64)});assert.equal(f.run().status,'INCOMPLETE_NO_RETRY');}
+console.log('PASS 11 consume-only reconciliation/containment cases; no producer API in fixture');

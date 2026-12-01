@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "created": [
+    "configmap/kaas-r304-drain-20261201-1924",
+    "configmap/kaas-r304-drain-arm-20261201-1924",
+    "job.batch/kaas-r304-drain-20261201-1924"
+  ],
+  "stderr": ""
+}

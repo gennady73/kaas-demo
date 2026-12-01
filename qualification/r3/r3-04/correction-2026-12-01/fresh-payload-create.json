@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "created": [
+    "configmap/kaas-r304-runtime-20261201-1928",
+    "configmap/kaas-r304-arm-20261201-1928",
+    "job.batch/kaas-r304-payload-20261201-1928"
+  ],
+  "stderr": ""
+}

@@ -1,0 +1,43 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: kaas-r304-runner
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-04
+spec: {}
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: kaas-r304-runner-20261201
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-04
+    kaas.example.com/purpose: build-only
+spec:
+  runPolicy: Serial
+  triggers: []
+  completionDeadlineSeconds: 600
+  source:
+    type: Binary
+    binary: {}
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+      noCache: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  output:
+    to:
+      kind: ImageStreamTag
+      name: kaas-r304-runner:prepared-20261201
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64

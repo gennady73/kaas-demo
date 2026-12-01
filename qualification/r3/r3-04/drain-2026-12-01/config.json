@@ -1,0 +1,19 @@
+{
+  "schema": "r3-payload-drain/v1",
+  "execution_authorized": true,
+  "deployment_authorized": true,
+  "producing_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "source_run_id": "r3-payload-20261201-1646",
+  "drain_run_id": "r3-payload-drain-20261201-1924",
+  "source_plan_sha256": "8535629722bb17b56c246c2b42137b76cce2782cebff501d14afe2ba94c569e0",
+  "source_plan_file_sha256": "11576e69308724479b60e56b464567c7fe01e5329f2bf0417bcb348e90854080",
+  "native_binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "image_reference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "job_start_unix_ms": 1796153069026,
+  "maximum_records": 4,
+  "maximum_total_seconds": 300,
+  "expected_offset": 9,
+  "expected_log_end": 10
+}

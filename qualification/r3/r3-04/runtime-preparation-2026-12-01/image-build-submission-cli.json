@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "build.build.openshift.io/kaas-r304-runner-20261201-1\n",
+  "stderr": "Uploading archive file \"/tmp/kaas-r304-build-20261201-final/runner-context.tar.gz\" as binary input for the build ...\n.....\nUploading finished\n"
+}

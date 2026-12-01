@@ -1,0 +1,27 @@
+{
+  "files": [
+    {
+      "file": "journal.jsonl",
+      "path": "/var/lib/r2/r3data/r3-payload-20261201-1928.jsonl",
+      "bytes": 17502,
+      "sha256": "ce8479cc3cb7a799bb2f3e6cfca09a91278ec37e35ad6f04fdef5eaab3aa0bae"
+    },
+    {
+      "file": "completion.json",
+      "path": "/var/lib/r2/r3data/r3-payload-20261201-1928.completion.json",
+      "bytes": 708,
+      "sha256": "21fc770b9f297b2152236c62f50a5762ebd58545270f3fbaeddd49445de55d63"
+    }
+  ],
+  "existing_sink": {
+    "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+    "namespace": "kaas-demo",
+    "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+    "resourceVersion": "1751576",
+    "generation": 1
+  },
+  "export_UTC": "2026-12-01T19:30:13.470955+00:00",
+  "minimum_sandbox_custody_days": 7,
+  "second_copy": "Shared kaas-solution workspace",
+  "raw_values_exported": false
+}

@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "name": "kaas-r2-harness",
+    "namespace": "kaas-demo",
+    "uid": "1b71a9ed-4480-4388-9d11-fc6518a53506",
+    "resourceVersion": "1051095"
+  },
+  "imagePullSecrets": [
+    {
+      "name": "kaas-r2-harness-dockercfg-prhj2"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /opt/r3/entrypoint.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 4m45s max duration (incl. graceful stop):
+              * bounded: 1 iterations shared among 1 VUs (maxDuration: 4m45s)
+
+
+running (0m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m01.0s/4m45s  0/1 shared iters
+
+running (0m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m02.0s/4m45s  0/1 shared iters
+
+running (0m03.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m03.0s/4m45s  0/1 shared iters
+
+running (0m04.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m04.0s/4m45s  0/1 shared iters
+
+running (0m05.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m05.0s/4m45s  0/1 shared iters
+
+running (0m06.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m06.0s/4m45s  0/1 shared iters
+
+running (0m07.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m07.0s/4m45s  0/1 shared iters
+
+running (0m08.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m08.0s/4m45s  0/1 shared iters
+
+running (0m09.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m09.0s/4m45s  0/1 shared iters
+
+running (0m10.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m10.0s/4m45s  0/1 shared iters
+
+running (0m11.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m11.0s/4m45s  0/1 shared iters
+
+running (0m12.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m12.0s/4m45s  0/1 shared iters
+
+running (0m13.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m13.0s/4m45s  0/1 shared iters
+
+running (0m14.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m14.0s/4m45s  0/1 shared iters
+
+running (0m15.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m15.0s/4m45s  0/1 shared iters
+
+running (0m16.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m16.0s/4m45s  0/1 shared iters
+
+running (0m17.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m17.0s/4m45s  0/1 shared iters
+
+running (0m18.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m18.0s/4m45s  0/1 shared iters
+
+running (0m19.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m19.0s/4m45s  0/1 shared iters
+
+running (0m20.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m20.0s/4m45s  0/1 shared iters
+
+running (0m21.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m21.0s/4m45s  0/1 shared iters
+
+running (0m22.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m22.0s/4m45s  0/1 shared iters
+
+running (0m23.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m23.0s/4m45s  0/1 shared iters
+
+running (0m24.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m24.0s/4m45s  0/1 shared iters
+
+running (0m25.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m25.0s/4m45s  0/1 shared iters
+
+running (0m26.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m26.0s/4m45s  0/1 shared iters
+
+running (0m27.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m27.0s/4m45s  0/1 shared iters
+
+running (0m28.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m28.0s/4m45s  0/1 shared iters
+
+running (0m29.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m29.0s/4m45s  0/1 shared iters
+
+running (0m30.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m30.0s/4m45s  0/1 shared iters
+
+running (0m31.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m31.0s/4m45s  0/1 shared iters
+
+running (0m32.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+bounded   [   0% ] 1 VUs  0m32.0s/4m45s  0/1 shared iters
+time="2026-12-01T19:29:06Z" level=info msg="{\"status\":\"RUNTIME_COMPLETE_REQUIRES_EXTERNAL_AUDIT\",\"run_id\":\"r3-payload-20261201-1928\",\"driver\":{\"status\":\"DRIVER_COMPLETE_REQUIRES_EXTERNAL_AUDIT\",\"attempted\":8,\"acknowledged\":8,\"received\":8,\"committed\":8,\"expected_records\":8,\"expected_value_bytes\":8392608},\"close_complete\":true,\"completion_persisted\":true,\"completion_receipt\":{\"bytes\":708,\"sha256\":\"21fc770b9f297b2152236c62f50a5762ebd58545270f3fbaeddd49445de55d63\"},\"live_acceptance\":\"NOT_ASSESSED\"}" source=console
+
+
+  █ THRESHOLDS 
+
+    r304_complete
+    ✓ 'count==1' count=1
+
+    r304_failed
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    r304_complete........: 1   0.03116/s
+    r304_failed..........: 0   0/s
+
+    EXECUTION
+    iteration_duration...: avg=32.09s min=32.09s med=32.09s max=32.09s p(90)=32.09s p(95)=32.09s
+    iterations...........: 1   0.03116/s
+    vus..................: 1   min=1     max=1
+    vus_max..............: 1   min=1     max=1
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (0m32.1s), 0/1 VUs, 1 complete and 0 interrupted iterations
+bounded ✓ [ 100% ] 1 VUs  0m32.1s/4m45s  1/1 shared iters

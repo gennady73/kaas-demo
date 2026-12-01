@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "name": "kaas-r304-drain-20261201-1924",
+    "namespace": "kaas-demo",
+    "uid": "554d65a6-1ebf-4c31-88da-8c659b1b089a",
+    "resourceVersion": "1849614",
+    "generation": 2
+  },
+  "suspend": true,
+  "active": 0,
+  "explicit_deletion": false
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "New capsule files only; pattern scan plus metadata-only source review, not proof against all possible secrets",
+  "scanned_files": 50,
+  "credential_pattern_findings": 0,
+  "password_token_private_key_message_body_exported": false
+}

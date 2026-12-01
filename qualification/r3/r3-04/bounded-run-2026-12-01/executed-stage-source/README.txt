@@ -1,0 +1,1 @@
+Sanitized executed/prepared orchestration stage source. Requires the ephemeral memory-session helpers/variables; not a standalone runner or new execution authorization. Includes unused finalization stages until terminal receipts confirm execution. No credentials are stored.

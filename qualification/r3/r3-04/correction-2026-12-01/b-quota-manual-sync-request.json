@@ -1,0 +1,47 @@
+{
+  "name": "kaas-sbx-tenants-b",
+  "patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "42bff491-c1a9-4076-a748-be7246bdf7b2"
+    },
+    {
+      "op": "test",
+      "path": "/metadata/resourceVersion",
+      "value": "1848039"
+    },
+    {
+      "op": "add",
+      "path": "/operation",
+      "value": {
+        "initiatedBy": {
+          "username": "admin"
+        },
+        "retry": {
+          "limit": 0
+        },
+        "sync": {
+          "revision": "f0d4bb7e8059982fd1e4ad0e2b37cdf8bb9ece26",
+          "prune": false,
+          "syncStrategy": {
+            "apply": {
+              "force": false
+            }
+          },
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ],
+          "resources": [
+            {
+              "group": "kafka.strimzi.io",
+              "kind": "KafkaUser",
+              "name": "kaas-sbx-b-consumer"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "exit_code": 0
+}

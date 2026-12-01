@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "name": "kaas-r2-native-evidence",
+    "namespace": "kaas-demo",
+    "uid": "d2cd40eb-6e4b-48d2-a2af-d4b5d10879a2",
+    "resourceVersion": "1057001"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    },
+    "storageClassName": "gp3-csi",
+    "volumeMode": "Filesystem",
+    "volumeName": "pvc-d2cd40eb-6e4b-48d2-a2af-d4b5d10879a2"
+  },
+  "status": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "capacity": {
+      "storage": "1Gi"
+    },
+    "phase": "Bound"
+  }
+}

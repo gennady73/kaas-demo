@@ -1,0 +1,16 @@
+{
+  "build_name": "kaas-r304-runner-20261201-2",
+  "phase": "Complete",
+  "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "digest": "sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "entrypoint": [
+    "python3",
+    "/opt/r3/launcher.py"
+  ],
+  "binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "source_manifest_sha256": "3827c2e14176f3c77262b5f67505b3955d23a9781f82d536f3da093a614a36b1",
+  "archive_sha256": "b0e474522280c183442960eea6c61932f358415eab6f7a05d4ba84029a28ac67",
+  "in_image_hash_and_import_checks": true,
+  "actual_client_execution": false,
+  "client_deployment_enabled": false
+}

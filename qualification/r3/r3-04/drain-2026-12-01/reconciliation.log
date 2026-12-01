@@ -1,0 +1,22 @@
+{
+  "status": "ORIGINAL_EIGHT_EVENTUALLY_RECONCILED",
+  "first_attempt_status_remains": "INCOMPLETE_WITHIN_ITS_300_SECOND_WINDOW",
+  "original_records": 8,
+  "original_value_bytes": 8392608,
+  "original_acknowledgements": 8,
+  "original_control_receipts_and_commits": 4,
+  "later_boundary_receipts_and_commits": 4,
+  "additional_produced_records": 0,
+  "later_boundary_received_value_bytes": 8388608,
+  "missing_original_records_after_reconciliation": 0,
+  "duplicate_receipts": 0,
+  "received_checksum_mismatches": 0,
+  "all_groups_caught_up": true,
+  "consume_only_whole_client_seconds": 5.974,
+  "consume_only_runtime_ms": 5964,
+  "same_native_image_as_incomplete_attempt": true,
+  "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "only_relevant_configuration_change": "Approved two consumerByteRate fields65536->262144; no client/native/broker changes",
+  "causal_disposition": "R3-PAYLOAD-LIVE-01 quota-envelope correction validated for retained original boundary values; fresh within-budget eight-record qualification still required",
+  "release_qualified": false
+}

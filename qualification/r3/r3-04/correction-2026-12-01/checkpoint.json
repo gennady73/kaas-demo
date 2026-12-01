@@ -1,0 +1,24 @@
+{
+  "schema": "r3-payload-correction-checkpoint/v1",
+  "status": "R3_04_PASS_SELECTED_SANDBOX_SCOPE",
+  "new_user_authority": "Bounded sandbox tests/fixes/rebuilds/limited retests within three hours; original four Jobs held; approval before disruptive changes/budget increases/deletion/external notifications",
+  "time_budget_start_UTC": "2026-12-01T19:06:44Z",
+  "time_budget_end_no_later_than_UTC": "2026-12-01T22:06:44Z",
+  "maximum_new_fresh_eight_record_attempts": 2,
+  "planned_consume_only_original_records": 4,
+  "current_auth": "Memory-only session closed after final guards",
+  "pending": [],
+  "verified_now": [
+    "Inspected Kafka4.2.0 consumer fetch quota branch and ApacheKAFKA-21397",
+    "Offline four-case quota-envelope regressions PASS",
+    "No active tenant manifests changed and no new live workloads"
+  ],
+  "live_claim": "Source-backed prediction; effective-window/runtime correction not verified",
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "owner_quota_approval": "Approve the two consumer quota changes",
+  "result": "qualification/r3/r3-04/retest-2026-12-01/qualification-result.json",
+  "fresh_retests_executed": 1,
+  "consume_only_reconciliations_executed": 1,
+  "next_workload_armed": false
+}

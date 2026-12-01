@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+    "namespace": "kaas-demo",
+    "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+    "resourceVersion": "1751576",
+    "generation": 1
+  },
+  "selector": {
+    "kaas.example.com/r2-component": "evidence"
+  },
+  "node": "ip-10-0-38-189.us-east-2.compute.internal",
+  "PodSecurityContext": {
+    "fsGroup": 1000770000,
+    "seLinuxOptions": {
+      "level": "s0:c28,c7"
+    },
+    "seccompProfile": {
+      "type": "RuntimeDefault"
+    }
+  },
+  "containerSecurityContext": {
+    "allowPrivilegeEscalation": false,
+    "capabilities": {
+      "drop": [
+        "ALL"
+      ]
+    },
+    "readOnlyRootFilesystem": true,
+    "runAsNonRoot": true,
+    "runAsUser": 1000770000,
+    "seccompProfile": {
+      "type": "RuntimeDefault"
+    }
+  }
+}

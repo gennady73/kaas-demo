@@ -1,0 +1,7 @@
+{
+  "objects": [
+    "configmap/kaas-r304-metadata-20261201",
+    "job.batch/kaas-r304-offset-before-20261201"
+  ],
+  "scope": "metadata-only; no topic data"
+}

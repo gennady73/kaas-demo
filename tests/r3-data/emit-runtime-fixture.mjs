@@ -1,0 +1,20 @@
+// Local metadata fixture. Values stay in memory; no Kafka/native/HTTP imports.
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {compileProfile} from './payload/adapter.mjs';
+import {executePayload} from './session.mjs';
+const out=process.argv[2];if(!out)throw Error('output required');fs.mkdirSync(out);
+const sha=s=>createHash('sha256').update(s).digest('hex'),profile=JSON.parse(fs.readFileSync(new URL('./payload/sample.disabled.json',import.meta.url)));
+profile.run_id='r3-payload-SYNTHETIC-runtime';const plan=compileProfile(profile,sha),h='a'.repeat(64),source='b'.repeat(64),anchor=1000000;
+const runtime={schema:'r3-payload-runtime/v1',mode:'ONE_BOUNDED_PAYLOAD_RUN',execution_authorized:true,deployment_authorized:true,authority_reference:'SYNTHETIC_LOCAL_ONLY',profile,expected_plan_sha256:plan.plan_sha256,expected_source_manifest_sha256:source,expected_binary_sha256:h,image_reference:'image-registry.openshift-image-registry.svc:5000/kaas-demo/fixture@sha256:'+h,job_start_unix_ms:anchor,maximum_total_seconds:300,deletion_enabled:false,external_notifications_enabled:false,application_retries:0,required_acks:'all'};
+let clock=1000,id=0,previous='0'.repeat(64),lines=[],completion;const topicFor={},queues={},next={},initial={},final={};
+const native={identity:()=>({ok:true,binary_sha256:h,mapping_id:'KAAS_R3_DATA_CONFLUENT_2_14_V2',native_version:'2.14.0'}),start:()=>({ok:true}),now:()=>clock++,openEvidence:()=>({ok:true}),snapshot:()=>({ok:true,members:0,membership_observed:true,log_start_offset:40,log_end_offset:41,committed_offset:41}),openProducer:(p,t)=>{topicFor[++id]=t;return {ok:true,handle:id};},openConsumer:(p,t,g)=>{topicFor[++id]=t;return {ok:true,handle:id};},positions:ids=>({ok:true,complete:true,positions:ids.map(handle=>({ok:true,handle,position:41}))}),
+ persistEvidence:raw=>{const digest=sha(raw),row={event_json:raw,event_sha256:digest,plan_sha256:plan.plan_sha256,previous_sha256:previous,run_id:plan.run_id,sequence:lines.length};const line=JSON.stringify(row)+'\n';lines.push(line);previous=sha(line);return {ok:true,durable:true,event_sha256:digest};},
+ produceBatch:(handles,keys,values)=>({ok:true,complete:true,outcomes:handles.map((handle,index)=>{const topic=topicFor[handle],offset=next[topic]??41;next[topic]=offset+1;(queues[topic]??=[]).push({topic,key:keys[index],value:values[index],offset,partition:0});return {ok:true,id:keys[index],index,topic,partition:0,offset,value_bytes:values[index].length};})}),
+ consumeAny:()=>{const topic=Object.keys(queues).find(t=>queues[t].length);return {ok:true,messages:topic?[queues[topic].shift()]:[]};},commit:()=>({ok:true}),closeAll:()=>({ok:true,complete:true}),closeEvidence:()=>({ok:true,events:lines.length,bytes:Buffer.byteLength(lines.join('')),sha256:sha(lines.join(''))}),finishRun:raw=>{completion=raw;return {ok:true,durable:true,bytes:Buffer.byteLength(raw),sha256:sha(raw)};}};
+const result=executePayload(runtime,{native,sha256:sha,sourceDigest:source,wall:()=>anchor+1000});if(result.status!=='RUNTIME_COMPLETE_REQUIRES_EXTERNAL_AUDIT')throw Error('synthetic fixture failed');
+for(const topic of Object.keys(queues)){initial[topic]={log_start:40,log_end:41,committed:41,members:0};final[topic]={log_start:40,log_end:43,committed:43,members:0};}
+const observation={schema:'r3-payload-observation/v1',mode:'SYNTHETIC_OFFLINE_ONLY',run_id:profile.run_id,image_reference:runtime.image_reference,container_image_id:runtime.image_reference,client_exit_code:0,client_Pod_count:1,job_complete:true,four_old_Jobs_unchanged_suspended:true,client_started_UTC:new Date(anchor+1000).toISOString(),client_finished_UTC:new Date(anchor+12000).toISOString(),completion_receipt:result.completion_receipt,initial,final};
+for(const [name,value]of Object.entries({'runtime.json':runtime,'plan.json':plan,'observation.json':observation,'result.json':result}))fs.writeFileSync(out+'/'+name,JSON.stringify(value,null,2)+'\n');
+fs.writeFileSync(out+'/journal.jsonl',lines.join(''));fs.writeFileSync(out+'/completion.json',completion);
+console.log(JSON.stringify({mode:'SYNTHETIC_OFFLINE_ONLY',events:lines.length,records:8,bytes:8392608}));

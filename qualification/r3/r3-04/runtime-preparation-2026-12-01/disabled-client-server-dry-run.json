@@ -1,0 +1,34 @@
+{
+  "objects": [
+    {
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "kaas-r304-arming-disabled",
+        "namespace": "kaas-demo",
+        "uid": "a007bab2-bf12-4ffa-8f9a-f6591cf37452"
+      },
+      "suspend": null
+    },
+    {
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "kaas-r304-runtime-disabled",
+        "namespace": "kaas-demo",
+        "uid": "35f66409-4b63-48f2-8de6-fefe2eba544e"
+      },
+      "suspend": null
+    },
+    {
+      "kind": "Job",
+      "metadata": {
+        "name": "kaas-r304-payload",
+        "namespace": "kaas-demo",
+        "uid": "3dc43f82-1572-4ce7-a047-7de734099eb3",
+        "generation": 1
+      },
+      "suspend": true
+    }
+  ],
+  "persisted": false,
+  "client_started": false
+}

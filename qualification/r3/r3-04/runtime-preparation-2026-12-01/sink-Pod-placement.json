@@ -1,0 +1,123 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+      "namespace": "kaas-demo",
+      "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+      "resourceVersion": "1751576",
+      "generation": 1
+    },
+    "labels": {
+      "kaas.example.com/r2-component": "evidence",
+      "pod-template-hash": "68fbdb6467"
+    },
+    "node": "ip-10-0-38-189.us-east-2.compute.internal",
+    "volumes": [
+      {
+        "configMap": {
+          "defaultMode": 420,
+          "name": "kaas-r2-sink-arming"
+        },
+        "name": "arming"
+      },
+      {
+        "configMap": {
+          "defaultMode": 420,
+          "name": "kaas-r2-sink-config-05a3f2d-retest"
+        },
+        "name": "config"
+      },
+      {
+        "name": "writer",
+        "secret": {
+          "defaultMode": 288,
+          "items": [
+            {
+              "key": "writer-token",
+              "path": "writer-token"
+            }
+          ],
+          "secretName": "kaas-r2-evidence-writer"
+        }
+      },
+      {
+        "name": "owner",
+        "secret": {
+          "defaultMode": 288,
+          "items": [
+            {
+              "key": "owner-token",
+              "path": "owner-token"
+            }
+          ],
+          "secretName": "kaas-r2-evidence-owner"
+        }
+      },
+      {
+        "name": "tls",
+        "secret": {
+          "defaultMode": 288,
+          "secretName": "kaas-r2-sink-tls"
+        }
+      },
+      {
+        "name": "data",
+        "persistentVolumeClaim": {
+          "claimName": "kaas-r2-native-evidence"
+        }
+      },
+      {
+        "emptyDir": {
+          "sizeLimit": "16Mi"
+        },
+        "name": "tmp"
+      }
+    ],
+    "securityContext": {
+      "fsGroup": 1000770000,
+      "seLinuxOptions": {
+        "level": "s0:c28,c7"
+      },
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      }
+    },
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T14:39:23Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T14:16:57Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T14:39:23Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T14:39:23Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T14:16:57Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ]
+  }
+]

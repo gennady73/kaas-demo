@@ -1,5 +1,8 @@
 # Qualification status — December 1, 2026
 
+**Latest R3-04 result:** [PASS for selected2MiBtenantpath](r3-04-qualified-2026-12-01.md):8ACK/8verifiedreceipts/8commits,zero final lag,33.309s whole-client bound. Prior four pending values reconciled separately; earlier incomplete run preserved. Quota fix publishedf0d4bb7; all clients suspended.
+
+
 **Dashboard-only activation complete:** [postmaintenance result](r3-dashboard-activation-2026-12-01.md) verifies9recording expressions through one scoped manual sync,11manualAppsSyncedHealthy and original4clientJobsunchanged/suspended. No alert/receiver,test,data,delete or broker rollout. Collection/dashboard capability is active;broader operational-response/production coverage is not inferred. Source8dffad4rules unchanged;wrappera7470afpublished;result/statusupdateslocal.
 
 
@@ -10,17 +13,17 @@
 
 The shared sandbox is deployed. R1 tenant configuration, bounded R2 producer/consumer qualification and Registry role/schema checks are complete for their recorded scopes. Nine security cases now have scoped passing evidence: AUTH, KCA, KHOST, META, ADMIN, HCA, HHOST, NET-K and NET-H. Completed checks are reused rather than repeated.
 
-**Three items remain in the security/payload/quota area. This is not a count of all remaining project obligations.**
+**Selected sandbox payload R3-04 is complete. Quota R3-05 remains open; the broader hostile-tenant SECRET claim is unqualified outside the accepted owner scope. Recovery, continuity/capacity and operational release remain separate.**
 
 | Item | Current result | Smallest remaining action |
 |---|---|---|
 | SECRET — Kubernetes credential/workload authority | Read-only review now complete for actual harness/sink SAs: 194 sensitive denials and 4 nonsecret controls; trusted mounts/controller access documented. Broader hostile tenant boundary remains OPEN/NOT_CLAIMED for accepted owner scope. | Preserve the accepted trusted-owner sandbox claim. To claim hostile Kubernetes tenant isolation, select the actual tenant principal and admission/ownership boundary, then assess its access paths. Probe-SA evidence cannot substitute for it. |
-| R3-04 — payload limits | Historical 2 MiB smoke evidence; disabled eight-record proposal below 10 MB. | Use a capable tenant-path adapter and selected topic-data scope. Frozen R2 implementation deliberately limits values to 1,000 bytes; enabling another profile is insufficient. Reconcile delivery and limit behavior. Up-to-10M target workload remains distinct from the sandbox's 3 MiB protocol ceiling. |
-| R3-05 — quotas/fairness | Quotas configured; disabled bounded diagnostic proposal. | Select same-broker/leader placement, offered load and measurable fairness criterion; implement the bounded adapter and obtain topic-data scope. Configuration alone does not prove throttling or fairness. |
+| R3-04 — payload limits | **PASS selected sandbox scope:**4×2MiB+4controls,8ACK/receipt/commit,zero lag,33.309s. | No remaining2MiBtenant-path case. See [qualified result](r3-04-qualified-2026-12-01.md);10M/productioncapacity remain separate. |
+| R3-05 — quotas/fairness | Consumer quotas corrected to 256 KiB/s for the two consumer principals; payload flow passes. Fairness remains unqualified. | Prepare the bounded same-broker/leader diagnostic and measurable fairness criterion using the current limits. A payload PASS does not prove fairness. |
 
 [NET-H v2 passed once](r3-net-h-v2-result-2026-12-01.md) from published fb95764, with actual paired controls and intended sink-ingress deny corroboration. The original inconclusive attempt is preserved. The source [v2 packet](../packaging/r3-net-h-v2/README.md) stays disabled; its separately authorized runtime copies completed and are suspended. No next case is armed.
 
-The [SECRET read-only review](r3-secret-boundary-review-2026-12-01.md) is complete for the actual current workload identities. Broader hostile tenant isolation remains a conditional scope gap, not another arbitrary probe to repeat. The accepted trusted-owner sandbox can retain that broader claim as NOT_CLAIMED. Payload/quota qualification requires a capable bounded adapter and selected topic-data scope; it cannot proceed under the present no-data constraint.
+The [SECRET read-only review](r3-secret-boundary-review-2026-12-01.md) is complete for the actual current workload identities. Broader hostile tenant isolation remains a conditional scope gap, not another arbitrary probe to repeat. The accepted trusted-owner sandbox can retain that broader claim as NOT_CLAIMED. The owner subsequently authorized bounded sandbox tests. Payload R3-04 is now complete for its selected scope; quota R3-05 remains separate. Original R2 Jobs stay suspended, with approval still required for disruptive changes, budget increases, deletion or external notifications.
 
 ## Completed autonomous increment
 

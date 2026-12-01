@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "name": "kaas-dev",
+    "namespace": "kaas-kafka",
+    "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d",
+    "resourceVersion": "1742608",
+    "generation": 3
+  },
+  "conditions": [
+    {
+      "lastTransitionTime": "2026-12-01T14:15:13.507134422Z",
+      "status": "True",
+      "type": "Ready"
+    }
+  ]
+}

@@ -23,7 +23,8 @@ function recordFor(plan,id){const r=stateFor(plan).records.get(id);if(!r)fail();
  * sha256 is a trusted pure UTF-8 SHA256 callback (Node crypto in offline tests;
  * a later k6 callback/byte binding needs its own integration validation).
  */
-export function compileProfile(input,sha256){
+export function compileProfile(input,sha256,cacheBodies=false){
+ if(typeof cacheBodies!=='boolean')fail();
  if(typeof sha256!=='function'||!exact(input,['schema','run_id','seed','content','execution_enabled','deployment_enabled',
   'workloads_enabled','maximum_total_seconds','send_cutoff_seconds','maximum_original_value_bytes','records']))fail();
  if(input.schema!=='r3-payload-offline/v1'||!(/^r3-payload-[A-Za-z0-9_-]{1,40}$/).test(input.run_id)||
@@ -46,15 +47,17 @@ export function compileProfile(input,sha256){
   run_id:input.run_id,seed:input.seed,content:input.content,generator:'preflight-core-ascii-xorshift32/fnv1a-record-seed-v1',
   maximum_total_seconds:input.maximum_total_seconds,send_cutoff_seconds:input.send_cutoff_seconds,
   maximum_original_value_bytes:input.maximum_original_value_bytes,planned_original_value_bytes:bytes,records};
- // Stream one body at a time into the digest callback. Bodies are not in the plan.
- for(const record of records)record.checksum=digest(sha256,makeValue(plan,record));
+ // Offline callers stream metadata only. The bounded runtime may retain at most
+ // its <=10MB value budget privately to avoid generating every large body twice.
+ const bodies=new Map();
+ for(const record of records){const value=makeValue(plan,record);record.checksum=digest(sha256,value);if(cacheBodies)bodies.set(record.id,value);}
  plan.plan_sha256=digest(sha256,canonical(plan));
- freeze(plan);plans.set(plan,{records:new Map(records.map(r=>[r.id,r]))});return plan;
+ freeze(plan);plans.set(plan,{records:new Map(records.map(r=>[r.id,r])),bodies});return plan;
 }
 
 /** Pure materialization for one expected original. This is never a Kafka send. */
 export function generateRecord(plan,id,sha256){
- const record=recordFor(plan,id),value=makeValue(plan,record);
+ const record=recordFor(plan,id),value=stateFor(plan).bodies.get(id)??makeValue(plan,record);
  if(value.length!==record.value_bytes||digest(sha256,value)!==record.checksum)fail();
  return {...record,key:record.id,value};
 }

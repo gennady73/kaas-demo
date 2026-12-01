@@ -1,0 +1,37 @@
+{
+  "mounts": [
+    {
+      "mountPath": "/arming",
+      "name": "arming",
+      "readOnly": true
+    },
+    {
+      "mountPath": "/etc/r2-sink",
+      "name": "config",
+      "readOnly": true
+    },
+    {
+      "mountPath": "/auth",
+      "name": "writer",
+      "readOnly": true
+    },
+    {
+      "mountPath": "/owner-auth",
+      "name": "owner",
+      "readOnly": true
+    },
+    {
+      "mountPath": "/tls",
+      "name": "tls",
+      "readOnly": true
+    },
+    {
+      "mountPath": "/var/lib/r2",
+      "name": "data"
+    },
+    {
+      "mountPath": "/tmp",
+      "name": "tmp"
+    }
+  ]
+}
