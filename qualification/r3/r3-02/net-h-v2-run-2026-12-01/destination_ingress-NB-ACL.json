@@ -1,0 +1,41 @@
+{
+  "_uuid": [
+    "uuid",
+    "aba93076-e7c2-46dd-9c17-33baf07e94ce"
+  ],
+  "name": "NP:kaas-demo:Ingress",
+  "external_ids": [
+    "map",
+    [
+      [
+        "direction",
+        "Ingress"
+      ],
+      [
+        "k8s.ovn.org/id",
+        "default-network-controller:NetpolNamespace:kaas-demo:Ingress:defaultDeny"
+      ],
+      [
+        "k8s.ovn.org/name",
+        "kaas-demo"
+      ],
+      [
+        "k8s.ovn.org/owner-controller",
+        "default-network-controller"
+      ],
+      [
+        "k8s.ovn.org/owner-type",
+        "NetpolNamespace"
+      ],
+      [
+        "type",
+        "defaultDeny"
+      ]
+    ]
+  ],
+  "priority": 1000,
+  "direction": "to-lport",
+  "match": "outport == @a13942673072806102420",
+  "action": "drop",
+  "tier": 2
+}

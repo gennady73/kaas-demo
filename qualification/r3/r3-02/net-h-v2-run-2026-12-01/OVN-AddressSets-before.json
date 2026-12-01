@@ -1,0 +1,215 @@
+[
+  {
+    "_uuid": [
+      "uuid",
+      "540f0482-a54b-431e-b9ea-31b2ab23aafe"
+    ],
+    "name": "a5922295063347917519",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{ML:{kaas.example.com/r2-component: client,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{ML:{kaas.example.com/r2-component: client,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      []
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "842934a6-5e38-4ebf-8d4e-58a531bddc1c"
+    ],
+    "name": "a8009218016174389292",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:kaas-demo_LS{ML:{kaas-continuity-client: true,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo_LS{ML:{kaas-continuity-client: true,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      []
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "652934b0-7f1e-47af-a6f6-d045b6214568"
+    ],
+    "name": "a13809997674400188124",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{ML:{kaas.example.com/r2-evidence-owner: true,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{ML:{kaas.example.com/r2-evidence-owner: true,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      []
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "fa710cb8-1d1d-4ab6-b55f-de1fe5c91c53"
+    ],
+    "name": "a691555641858618397",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{ML:{kaas.example.com/r2-component: evidence,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{ML:{kaas.example.com/r2-component: evidence,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": "10.128.2.31"
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "775da078-fbd9-44a9-9761-8589e284192a"
+    ],
+    "name": "a1827984596712963535",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{}_LNM:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "LS{ML:{kubernetes.io/metadata.name: kaas-demo,},}_LS{}_LNM"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": [
+      "set",
+      [
+        "10.128.2.22",
+        "10.128.2.31"
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "bc984b99-f80f-426a-98ae-01e27776c950"
+    ],
+    "name": "a4338195904541046714",
+    "external_ids": [
+      "map",
+      [
+        [
+          "ip-family",
+          "v4"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:PodSelector:kaas-demo_LS{ML:{kaas.example.com/r2-component: evidence,},}:v4"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo_LS{ML:{kaas.example.com/r2-component: evidence,},}"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "PodSelector"
+        ]
+      ]
+    ],
+    "addresses": "10.128.2.31"
+  }
+]

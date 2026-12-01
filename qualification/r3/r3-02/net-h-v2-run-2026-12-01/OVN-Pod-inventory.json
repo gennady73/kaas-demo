@@ -1,0 +1,3269 @@
+[
+  {
+    "name": "ovnkube-control-plane-7c77df8ddf-7mwzm",
+    "node": "ip-10-0-38-189.us-east-2.compute.internal",
+    "labels": {
+      "app": "ovnkube-control-plane",
+      "component": "network",
+      "kubernetes.io/os": "linux",
+      "openshift.io/component": "network",
+      "pod-template-hash": "7c77df8ddf",
+      "type": "infra"
+    },
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "ovnkube-cluster-manager",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://98739c9dbed9cd6b8d621eb4e2c821fc72717d640b6c824743bca8ce832b4827",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:45Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-control-plane-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-d52xj",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://f32802f3d67814b983ca5548bf892e715b5291766d17093cd8a5105e58a1521b",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovnkube-cluster-manager",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:45Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/run/ovnkube-config/",
+            "name": "ovnkube-config"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-d52xj",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ovnkube-control-plane-7c77df8ddf-wqn2t",
+    "node": "ip-10-0-26-44.us-east-2.compute.internal",
+    "labels": {
+      "app": "ovnkube-control-plane",
+      "component": "network",
+      "kubernetes.io/os": "linux",
+      "openshift.io/component": "network",
+      "pod-template-hash": "7c77df8ddf",
+      "type": "infra"
+    },
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "ovnkube-cluster-manager",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://4889b61cd8e952c9ff01c5ef546f8ba3dd1d80b33f867e1f943f2e05eac4cc90",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:43Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-control-plane-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-wjbzx",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://f24a2534807c2eed8545b5de6d338f18c663a1cc52ba8b471bda176f61f5edb3",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovnkube-cluster-manager",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:43Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/run/ovnkube-config/",
+            "name": "ovnkube-config"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-wjbzx",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ovnkube-node-hc7bn",
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "labels": {
+      "app": "ovnkube-node",
+      "component": "network",
+      "controller-revision-hash": "64fb7f4bd5",
+      "kubernetes.io/os": "linux",
+      "openshift.io/component": "network",
+      "ovn-db-pod": "true",
+      "pod-template-generation": "2",
+      "type": "infra"
+    },
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ovn-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovn-acl-logging",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "kube-rbac-proxy-node",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "northd",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "nbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "sbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovnkube-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://2beac182b978f3fac77048bface8d69c39cd36ca5b6ce70d21756d1443934d93",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-node",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:43Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://8ebd4ccb4403a177bbdcf243d4d27734e1b4bd55526d96ebc6116c2590443673",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:43Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://4c1e6bbd48dfaf20b69e5d84da7a539133e5dfc4d02025859332a0d03e3c60bb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "nbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:44Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "70Mi"
+        },
+        "containerID": "cri-o://35ca7547d06243840a52f8c9940fe495691e4ad856f3d80570b01d13714e1d45",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "northd",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "70Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:43Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://43a389483c74cb055da7418c66b59fde3ab9b16517b38c12bcfada5510d8de72",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {
+          "terminated": {
+            "containerID": "cri-o://7e3411577f582bd1375c299811573aa27a3ffd20639d9678104e15af96435011",
+            "exitCode": 1,
+            "finishedAt": "2026-12-01T07:36:43Z",
+            "message": "++ [[ -f /env/_global ]]\n++ K8S_NODE=\n++ [[ -n '' ]]\n++ northd_pidfile=/var/run/ovn/ovn-northd.pid\n++ controller_pidfile=/var/run/ovn/ovn-controller.pid\n++ controller_logfile=/var/log/ovn/acl-audit-log.log\n++ vswitch_dbsock=/var/run/openvswitch/db.sock\n++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid\n++ nbdb_sock=/var/run/ovn/ovnnb_db.sock\n++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl\n++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid\n++ sbdb_sock=/var/run/ovn/ovnsb_db.sock\n++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl\n+ start-audit-log-rotation\n+ [[ '' != \\t\\r\\u\\e ]]\n+ set +x\ncat: /var/run/ovn/ovn-controller.pid: No such file or directory\n",
+            "reason": "Error",
+            "startedAt": "2026-12-01T07:36:43Z"
+          }
+        },
+        "name": "ovn-acl-logging",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 22,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:49Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://96f3417f38aec2906ec2cb5504e7164f9620a99397e68bf0cfeee5609dea8a91",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovn-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:43Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/dev/log",
+            "name": "log-socket"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "600Mi"
+        },
+        "containerID": "cri-o://6705e235b09861ec843cbe81af7c44581763d929b3c9868bbae7222b6e94d1c4",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovnkube-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "600Mi"
+          }
+        },
+        "restartCount": 13,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/lib/kubelet",
+            "name": "host-kubelet",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/etc/systemd/system",
+            "name": "systemd-units",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/host",
+            "name": "host-slash",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/ovn-kubernetes/",
+            "name": "host-run-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/netns",
+            "name": "host-run-netns",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/systemd/private",
+            "name": "run-systemd",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/cni-bin-dir",
+            "name": "host-cni-bin"
+          },
+          {
+            "mountPath": "/etc/cni/net.d",
+            "name": "host-cni-netd"
+          },
+          {
+            "mountPath": "/var/lib/cni/networks/ovn-k8s-cni-overlay",
+            "name": "host-var-lib-cni-networks-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovnkube/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovnkube-config/",
+            "name": "ovnkube-config"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://8b12035ae0eb1ec10ecb3cb8e8055ffae235eefc0d830f2dda061e92e0a970da",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "sbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:46Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-j7chq",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ovnkube-node-m6jg7",
+    "node": "ip-10-0-26-44.us-east-2.compute.internal",
+    "labels": {
+      "app": "ovnkube-node",
+      "component": "network",
+      "controller-revision-hash": "64fb7f4bd5",
+      "kubernetes.io/os": "linux",
+      "openshift.io/component": "network",
+      "ovn-db-pod": "true",
+      "pod-template-generation": "2",
+      "type": "infra"
+    },
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ovn-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovn-acl-logging",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "kube-rbac-proxy-node",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "northd",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "nbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "sbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovnkube-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://c447f3ec3323cd1360077d5396dd1a6d51933fa89e4792d03053915db9a23366",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-node",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:45Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://5be4bc173ad91a6b2d661706e985d0daed1d53e661f7b1ecb69ef70728e28073",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:45Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://65daa16239d1c24428b9662b227cf6ecd5511d1c8c7af7b4468666f0e51c98ae",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "nbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:46Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "70Mi"
+        },
+        "containerID": "cri-o://f743bdd923d2826c95f6095e7b6abcfd4f392b9cf8aa19bdabcdfd8531b81b0e",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "northd",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "70Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:46Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://8ab22e0d1c8bd7ab6adec8b28b47ed839dd03cd6cdd676f6cfc106ccc4617721",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {
+          "terminated": {
+            "containerID": "cri-o://768288520a54683c85ae2728e72d7c7d50d4ecaa32c793d4af527186375129f1",
+            "exitCode": 1,
+            "finishedAt": "2026-12-01T07:36:45Z",
+            "message": "++ [[ -f /env/_global ]]\n++ K8S_NODE=\n++ [[ -n '' ]]\n++ northd_pidfile=/var/run/ovn/ovn-northd.pid\n++ controller_pidfile=/var/run/ovn/ovn-controller.pid\n++ controller_logfile=/var/log/ovn/acl-audit-log.log\n++ vswitch_dbsock=/var/run/openvswitch/db.sock\n++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid\n++ nbdb_sock=/var/run/ovn/ovnnb_db.sock\n++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl\n++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid\n++ sbdb_sock=/var/run/ovn/ovnsb_db.sock\n++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl\n+ start-audit-log-rotation\n+ [[ '' != \\t\\r\\u\\e ]]\n+ set +x\ncat: /var/run/ovn/ovn-controller.pid: No such file or directory\n",
+            "reason": "Error",
+            "startedAt": "2026-12-01T07:36:45Z"
+          }
+        },
+        "name": "ovn-acl-logging",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 22,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:53Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://523a87fef11186313e38f307e2f9724b5cecd3e2f031b91e79bcb675df037127",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovn-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:45Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/dev/log",
+            "name": "log-socket"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "600Mi"
+        },
+        "containerID": "cri-o://5b7a8f2b610f53e5c59fe8b88981c3e5db9b0db2771c6aec8d07305ce949ca45",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovnkube-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "600Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:50Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/lib/kubelet",
+            "name": "host-kubelet",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/etc/systemd/system",
+            "name": "systemd-units",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/host",
+            "name": "host-slash",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/ovn-kubernetes/",
+            "name": "host-run-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/netns",
+            "name": "host-run-netns",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/systemd/private",
+            "name": "run-systemd",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/cni-bin-dir",
+            "name": "host-cni-bin"
+          },
+          {
+            "mountPath": "/etc/cni/net.d",
+            "name": "host-cni-netd"
+          },
+          {
+            "mountPath": "/var/lib/cni/networks/ovn-k8s-cni-overlay",
+            "name": "host-var-lib-cni-networks-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovnkube/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovnkube-config/",
+            "name": "ovnkube-config"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://1176205e6463dd7925e6cc0a65259a7547dfce1f436b0ead011b3f8bba6e3d5c",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "sbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-b4ljz",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ovnkube-node-sdzx2",
+    "node": "ip-10-0-38-189.us-east-2.compute.internal",
+    "labels": {
+      "app": "ovnkube-node",
+      "component": "network",
+      "controller-revision-hash": "64fb7f4bd5",
+      "kubernetes.io/os": "linux",
+      "openshift.io/component": "network",
+      "ovn-db-pod": "true",
+      "pod-template-generation": "2",
+      "type": "infra"
+    },
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ovn-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovn-acl-logging",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "kube-rbac-proxy-node",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "northd",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "nbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "sbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovnkube-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://1d9b2f3cbad41cbbb12bd111eb3b0805f7981d7c9eb0dc81eb48f719c364e4c8",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-node",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://decae7087981356b0cfcbb6ec7d3ce4c366c9c985de2f52f93c400265d5cc7a5",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://0a282f6398c860c946b726c99eb9f8eb570ddaac2cb9e5347a91832da9a03969",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "nbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "70Mi"
+        },
+        "containerID": "cri-o://df34cc724716021873a31097ba5cc7ae3db52eb72cbb34b5d5f3fc9c31d13d0e",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "northd",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "70Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://8a41c643f605c9c5476a44e03fc96073d4fda7baab3633ea3cc6defecafeffc0",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {
+          "terminated": {
+            "containerID": "cri-o://7bfd48be705ffc10915a7501ca26ecee8e6690736bfa5aeb52cd72b0e78aa778",
+            "exitCode": 1,
+            "finishedAt": "2026-12-01T07:36:48Z",
+            "message": "++ [[ -f /env/_global ]]\n++ K8S_NODE=\n++ [[ -n '' ]]\n++ northd_pidfile=/var/run/ovn/ovn-northd.pid\n++ controller_pidfile=/var/run/ovn/ovn-controller.pid\n++ controller_logfile=/var/log/ovn/acl-audit-log.log\n++ vswitch_dbsock=/var/run/openvswitch/db.sock\n++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid\n++ nbdb_sock=/var/run/ovn/ovnnb_db.sock\n++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl\n++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid\n++ sbdb_sock=/var/run/ovn/ovnsb_db.sock\n++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl\n+ start-audit-log-rotation\n+ [[ '' != \\t\\r\\u\\e ]]\n+ set +x\ncat: /var/run/ovn/ovn-controller.pid: No such file or directory\n",
+            "reason": "Error",
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "name": "ovn-acl-logging",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 22,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:54Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://5ae219d865b94622c0cd55d7f16a61c1779f831090ac85ceeef4ca25e1e6bf87",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovn-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/dev/log",
+            "name": "log-socket"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "600Mi"
+        },
+        "containerID": "cri-o://a43b81325cccbd02971ce6980e42f171eaafbc637e2ee42f0269ed25418d5c6e",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovnkube-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "600Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:53Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/lib/kubelet",
+            "name": "host-kubelet",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/etc/systemd/system",
+            "name": "systemd-units",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/host",
+            "name": "host-slash",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/ovn-kubernetes/",
+            "name": "host-run-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/netns",
+            "name": "host-run-netns",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/systemd/private",
+            "name": "run-systemd",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/cni-bin-dir",
+            "name": "host-cni-bin"
+          },
+          {
+            "mountPath": "/etc/cni/net.d",
+            "name": "host-cni-netd"
+          },
+          {
+            "mountPath": "/var/lib/cni/networks/ovn-k8s-cni-overlay",
+            "name": "host-var-lib-cni-networks-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovnkube/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovnkube-config/",
+            "name": "ovnkube-config"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://6ceb208f1e7f04dcd6c3f7a94762def382a49520c6ce5d2b1c710447898ce331",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "sbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:51Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-2vcl8",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ovnkube-node-sq2b2",
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "labels": {
+      "app": "ovnkube-node",
+      "component": "network",
+      "controller-revision-hash": "64fb7f4bd5",
+      "kubernetes.io/os": "linux",
+      "openshift.io/component": "network",
+      "ovn-db-pod": "true",
+      "pod-template-generation": "2",
+      "type": "infra"
+    },
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ovn-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovn-acl-logging",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "kube-rbac-proxy-node",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "northd",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "nbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "sbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovnkube-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://0aa3991a8b9fa86f9cf024cbe14b44f3ead5b04f4ba7b58dc9b3089cd9c95616",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-node",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:51Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://4cb54d633663baafead05732748c0dc213b19e6be9946bf5ec105e4c490e5408",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:51Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://278b88bf82086ad71a04fa376cf3f968a0d98c9133b0ef65aeb4380514a06c86",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "nbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:52Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "70Mi"
+        },
+        "containerID": "cri-o://33c690a80ba114c584305beb3fa15495aafd0d1d285c0fefcab3dd254ee05d3b",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "northd",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "70Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:51Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://7ed63c1be81bc1c9a4a0ccd58b64320f56dd1d1dd172332b3fdfcc48f9b45afa",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovn-acl-logging",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 21,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:51Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://57f3330dce039fc71adb615fd6c4ad2210ddc84e2847feeefdeca28b57a77148",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovn-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:50Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/dev/log",
+            "name": "log-socket"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "600Mi"
+        },
+        "containerID": "cri-o://5c73f4f4d2ef704a7a256dab805cad72911b93e8ad2ffb94617e64394dad4634",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovnkube-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "600Mi"
+          }
+        },
+        "restartCount": 13,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:56Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/lib/kubelet",
+            "name": "host-kubelet",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/etc/systemd/system",
+            "name": "systemd-units",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/host",
+            "name": "host-slash",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/ovn-kubernetes/",
+            "name": "host-run-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/netns",
+            "name": "host-run-netns",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/systemd/private",
+            "name": "run-systemd",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/cni-bin-dir",
+            "name": "host-cni-bin"
+          },
+          {
+            "mountPath": "/etc/cni/net.d",
+            "name": "host-cni-netd"
+          },
+          {
+            "mountPath": "/var/lib/cni/networks/ovn-k8s-cni-overlay",
+            "name": "host-var-lib-cni-networks-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovnkube/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovnkube-config/",
+            "name": "ovnkube-config"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://0bf4fd6a65567f0067d73afb014d5d5d2f9c7cd03d35e737f44c9020952c8d44",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "sbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:54Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-8qqz6",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ovnkube-node-vl7gc",
+    "node": "ip-10-0-89-147.us-east-2.compute.internal",
+    "labels": {
+      "app": "ovnkube-node",
+      "component": "network",
+      "controller-revision-hash": "64fb7f4bd5",
+      "kubernetes.io/os": "linux",
+      "openshift.io/component": "network",
+      "ovn-db-pod": "true",
+      "pod-template-generation": "2",
+      "type": "infra"
+    },
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "ovn-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovn-acl-logging",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "kube-rbac-proxy-node",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "northd",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "nbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "sbdb",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      },
+      {
+        "name": "ovnkube-controller",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://b6c3eee16e6ad1e9fb1260050d332b9cde1eecc35dad635826cacde7877a4598",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-node",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:47Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://0e73fab23e2542ed9f8965a4d5c9dc55463d0e22f472600b18ae2be65606442b",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "lastState": {},
+        "name": "kube-rbac-proxy-ovn-metrics",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 65534,
+            "supplementalGroups": [
+              65534
+            ],
+            "uid": 65534
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/pki/tls/metrics-cert",
+            "name": "ovn-node-metrics-cert",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://180f999b5c99bc9af493da5850432de70b4d1c33cb2d2d627f3232ebec6bac6c",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "nbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "70Mi"
+        },
+        "containerID": "cri-o://0bc572360385bd6b6b08dc8f8d35f113372481d82d4978d2ff9688df7a4cdb1c",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "northd",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "70Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:48Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "20Mi"
+        },
+        "containerID": "cri-o://0a0ee97082cd7b640d0cd65f43cb96e15bb34073e063b0556ed8128d5c415754",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {
+          "terminated": {
+            "containerID": "cri-o://5ddfd706c9b491749a97435d24ec9540c23cb208a1e7e05c1633d7d72a7a2855",
+            "exitCode": 1,
+            "finishedAt": "2026-12-01T07:36:47Z",
+            "message": "++ [[ -f /env/_global ]]\n++ K8S_NODE=\n++ [[ -n '' ]]\n++ northd_pidfile=/var/run/ovn/ovn-northd.pid\n++ controller_pidfile=/var/run/ovn/ovn-controller.pid\n++ controller_logfile=/var/log/ovn/acl-audit-log.log\n++ vswitch_dbsock=/var/run/openvswitch/db.sock\n++ nbdb_pidfile=/var/run/ovn/ovnnb_db.pid\n++ nbdb_sock=/var/run/ovn/ovnnb_db.sock\n++ nbdb_ctl=/var/run/ovn/ovnnb_db.ctl\n++ sbdb_pidfile=/var/run/ovn/ovnsb_db.pid\n++ sbdb_sock=/var/run/ovn/ovnsb_db.sock\n++ sbdb_ctl=/var/run/ovn/ovnsb_db.ctl\n+ start-audit-log-rotation\n+ [[ '' != \\t\\r\\u\\e ]]\n+ set +x\ncat: /var/run/ovn/ovn-controller.pid: No such file or directory\n",
+            "reason": "Error",
+            "startedAt": "2026-12-01T07:36:47Z"
+          }
+        },
+        "name": "ovn-acl-logging",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "20Mi"
+          }
+        },
+        "restartCount": 22,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:55Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://24e316ba60694d4ef7ad3af13b034721b9b5b5cd2a221d7e328372d3e501f049",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovn-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:47Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/log/ovn/",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/dev/log",
+            "name": "log-socket"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "600Mi"
+        },
+        "containerID": "cri-o://c2c4cb52357f7ace04ba1367d0a2772222f112744b7296c480a175807c88494e",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "ovnkube-controller",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "600Mi"
+          }
+        },
+        "restartCount": 13,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:53Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/var/lib/kubelet",
+            "name": "host-kubelet",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/etc/systemd/system",
+            "name": "systemd-units",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/host",
+            "name": "host-slash",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/ovn-kubernetes/",
+            "name": "host-run-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/netns",
+            "name": "host-run-netns",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/run/systemd/private",
+            "name": "run-systemd",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/cni-bin-dir",
+            "name": "host-cni-bin"
+          },
+          {
+            "mountPath": "/etc/cni/net.d",
+            "name": "host-cni-netd"
+          },
+          {
+            "mountPath": "/var/lib/cni/networks/ovn-k8s-cni-overlay",
+            "name": "host-var-lib-cni-networks-ovn-kubernetes"
+          },
+          {
+            "mountPath": "/run/openvswitch",
+            "name": "run-openvswitch"
+          },
+          {
+            "mountPath": "/var/log/ovnkube/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/etc/openvswitch",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/var/lib/openvswitch",
+            "name": "var-lib-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovnkube-config/",
+            "name": "ovnkube-config"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "allocatedResources": {
+          "cpu": "10m",
+          "memory": "300Mi"
+        },
+        "containerID": "cri-o://52721ed155fd1b872352e8dac8700f410a10a2cfc9e9cef30eecfdc8f589631b",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:65206f28853c96df9bc86ba26c960a3f3e830c95efee47df2fad6a3932d04551",
+        "lastState": {},
+        "name": "sbdb",
+        "ready": true,
+        "resources": {
+          "requests": {
+            "cpu": "10m",
+            "memory": "300Mi"
+          }
+        },
+        "restartCount": 11,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T07:36:51Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/ovnkube-lib",
+            "name": "ovnkube-script-lib"
+          },
+          {
+            "mountPath": "/etc/ovn/",
+            "name": "etc-openvswitch"
+          },
+          {
+            "mountPath": "/run/ovn/",
+            "name": "run-ovn"
+          },
+          {
+            "mountPath": "/var/log/ovn",
+            "name": "node-log"
+          },
+          {
+            "mountPath": "/env",
+            "name": "env-overrides"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-7vbwk",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  }
+]

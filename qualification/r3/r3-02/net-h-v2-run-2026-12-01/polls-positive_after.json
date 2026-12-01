@@ -1,0 +1,344 @@
+[
+  {
+    "at_UTC": "2026-12-01T10:23:33.479095+00:00",
+    "Job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-01T10:23:32Z",
+          "lastTransitionTime": "2026-12-01T10:23:32Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-12-01T10:23:32Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "Pods": [
+      {
+        "name": "kaas-r3-net-h-positive-after-v2-kbz25",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "25m",
+              "memory": "32Mi"
+            },
+            "containerID": "cri-o://80e231e674b6b576a9e70d33d44921dd83b1bc6e2daca6b716585f1411b2452d",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "tcp-observation",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "25m",
+                "memory": "32Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T10:23:32Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_UTC": "2026-12-01T10:23:41.531069+00:00",
+    "Job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-01T10:23:32Z",
+          "lastTransitionTime": "2026-12-01T10:23:32Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-12-01T10:23:32Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "Pods": [
+      {
+        "name": "kaas-r3-net-h-positive-after-v2-kbz25",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "25m",
+              "memory": "32Mi"
+            },
+            "containerID": "cri-o://80e231e674b6b576a9e70d33d44921dd83b1bc6e2daca6b716585f1411b2452d",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "tcp-observation",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "25m",
+                "memory": "32Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T10:23:32Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_UTC": "2026-12-01T10:23:43.297513+00:00",
+    "Job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-01T10:23:32Z",
+          "lastTransitionTime": "2026-12-01T10:23:32Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 1,
+      "startTime": "2026-12-01T10:23:32Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "Pods": [
+      {
+        "name": "kaas-r3-net-h-positive-after-v2-kbz25",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "25m",
+              "memory": "32Mi"
+            },
+            "containerID": "cri-o://80e231e674b6b576a9e70d33d44921dd83b1bc6e2daca6b716585f1411b2452d",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "tcp-observation",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "25m",
+                "memory": "32Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://80e231e674b6b576a9e70d33d44921dd83b1bc6e2daca6b716585f1411b2452d",
+                "exitCode": 0,
+                "finishedAt": "2026-12-01T10:23:41Z",
+                "message": "{\"HTTP_requests\":0,\"Kafka_requests\":0,\"application_write_calls\":0,\"case\":\"R3-02-NET-H\",\"connect_start_attempts\":1,\"credential_mounts\":0,\"elapsed_ms\":3,\"profile_sha256\":\"988072de45cd75ffdfc092ca5734d8afc87e484e1b3db7510e36b222048c2086\",\"qualification\":\"NOT_ESTABLISHED\",\"reason\":\"REQUIRES_POLICY_SOURCE_ROUTE_AND_DATAPLANE_JOIN\",\"role\":\"positive_after\",\"run_id\":\"r3-net-h-v2-r1\",\"schema\":\"kaas-r3-network-observation/v1\",\"source_lock_sha256\":\"85f90b4f09de5196f11653583b5b625b7d7824920a73f9022b06eaff8fb66d3e\",\"source_namespace\":\"kaas-demo\",\"source_pod_uid\":\"501db412-b77a-43f9-ad11-f4e4d03de163\",\"source_resource_commit\":\"fb957648dafdb0cb7b93b32507afa81fe11ec2a8\",\"status\":\"OBSERVATION_COMPLETE_NOT_QUALIFICATION\",\"target_pin\":{\"address\":\"10.128.2.31\",\"namespace\":\"kaas-demo\",\"observed_epoch\":1796120483,\"pod_name\":\"kaas-r2-evidence-68fbdb6467-dkjbh\",\"pod_uid\":\"db320382-cda8-4a4b-8ea0-957e75cb9ec6\",\"port\":8443,\"service_uid\":\"e4a211d5-0eb3-455f-9142-b503c7655203\"},\"topic_value_bytes\":0,\"transport_outcome\":\"CONNECTED\"}\n",
+                "reason": "Completed",
+                "startedAt": "2026-12-01T10:23:32Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_UTC": "2026-12-01T10:23:45.069643+00:00",
+    "Job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-01T10:23:32Z",
+          "lastTransitionTime": "2026-12-01T10:23:32Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-12-01T10:23:32Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "Pods": [
+      {
+        "name": "kaas-r3-net-h-positive-after-v2-kbz25",
+        "phase": "Succeeded",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "25m",
+              "memory": "32Mi"
+            },
+            "containerID": "cri-o://80e231e674b6b576a9e70d33d44921dd83b1bc6e2daca6b716585f1411b2452d",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "tcp-observation",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "25m",
+                "memory": "32Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://80e231e674b6b576a9e70d33d44921dd83b1bc6e2daca6b716585f1411b2452d",
+                "exitCode": 0,
+                "finishedAt": "2026-12-01T10:23:41Z",
+                "message": "{\"HTTP_requests\":0,\"Kafka_requests\":0,\"application_write_calls\":0,\"case\":\"R3-02-NET-H\",\"connect_start_attempts\":1,\"credential_mounts\":0,\"elapsed_ms\":3,\"profile_sha256\":\"988072de45cd75ffdfc092ca5734d8afc87e484e1b3db7510e36b222048c2086\",\"qualification\":\"NOT_ESTABLISHED\",\"reason\":\"REQUIRES_POLICY_SOURCE_ROUTE_AND_DATAPLANE_JOIN\",\"role\":\"positive_after\",\"run_id\":\"r3-net-h-v2-r1\",\"schema\":\"kaas-r3-network-observation/v1\",\"source_lock_sha256\":\"85f90b4f09de5196f11653583b5b625b7d7824920a73f9022b06eaff8fb66d3e\",\"source_namespace\":\"kaas-demo\",\"source_pod_uid\":\"501db412-b77a-43f9-ad11-f4e4d03de163\",\"source_resource_commit\":\"fb957648dafdb0cb7b93b32507afa81fe11ec2a8\",\"status\":\"OBSERVATION_COMPLETE_NOT_QUALIFICATION\",\"target_pin\":{\"address\":\"10.128.2.31\",\"namespace\":\"kaas-demo\",\"observed_epoch\":1796120483,\"pod_name\":\"kaas-r2-evidence-68fbdb6467-dkjbh\",\"pod_uid\":\"db320382-cda8-4a4b-8ea0-957e75cb9ec6\",\"port\":8443,\"service_uid\":\"e4a211d5-0eb3-455f-9142-b503c7655203\"},\"topic_value_bytes\":0,\"transport_outcome\":\"CONNECTED\"}\n",
+                "reason": "Completed",
+                "startedAt": "2026-12-01T10:23:32Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

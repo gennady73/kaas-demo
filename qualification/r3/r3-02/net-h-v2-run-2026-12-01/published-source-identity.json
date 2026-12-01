@@ -1,0 +1,8 @@
+{
+  "package_commit": "fb957648dafdb0cb7b93b32507afa81fe11ec2a8",
+  "runtime_source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+  "collector_guard_sha256": "98a0eb1d894e826ec34acd0dad4808762320a07ab94727eda043c73bd44bb2a2",
+  "authority": "User:one bounded NET-H v2 from fb95764; no Kafka topicdata; allfourclients suspended; deletiondisabled",
+  "automatic_retry": false,
+  "prior_NET_H_capsule_unchanged": true
+}

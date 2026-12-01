@@ -1,0 +1,45 @@
+{
+  "status": "PASS_SCOPED_NET_H",
+  "case": "R3-02-NET-H",
+  "package_commit": "fb957648dafdb0cb7b93b32507afa81fe11ec2a8",
+  "runtime_source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+  "authority": "User:one bounded NET-H v2 from fb95764",
+  "revised_case_sequence_attempts": 1,
+  "phase_starts": 3,
+  "automatic_retries": 0,
+  "phase_outcomes": [
+    {
+      "role": "positive_before",
+      "outcome": "CONNECTED",
+      "client_elapsed_ms": 3
+    },
+    {
+      "role": "negative",
+      "outcome": "TIMEOUT",
+      "client_elapsed_ms": 5096
+    },
+    {
+      "role": "positive_after",
+      "outcome": "CONNECTED",
+      "client_elapsed_ms": 3
+    }
+  ],
+  "first_start_to_last_Job_completion_seconds": 80.236032,
+  "connect_attempts_source_accounting": 3,
+  "application_write_calls": 0,
+  "Kafka_protocol_requests": 0,
+  "HTTP_requests": 0,
+  "topic_value_bytes": 0,
+  "credential_mounts": 0,
+  "timeout_alone_PASS": false,
+  "actual_socket_and_installed_rule_join": true,
+  "original_eighteen_Job_UID_RV_unchanged": true,
+  "all_four_client_Jobs_unchanged_suspended": true,
+  "all_twenty_one_named_Jobs_suspended_active0": true,
+  "sink_Ready_spec_generation_binding_unchanged": true,
+  "preexisting_policy_RV_spec_unchanged": true,
+  "deletion_policy_changed": false,
+  "external_notifications": false,
+  "original_inconclusive_NET_H_capsule_unchanged": true,
+  "next_case_enabled": false
+}

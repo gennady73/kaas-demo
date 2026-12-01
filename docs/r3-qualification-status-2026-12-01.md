@@ -1,23 +1,24 @@
 # Qualification status — December 1, 2026
 
-The shared sandbox is deployed. R1 tenant configuration, bounded R2 producer/consumer qualification and Registry role/schema checks are complete for their recorded scopes. Eight security cases now have scoped passing evidence: AUTH, KCA, KHOST, META, ADMIN, HCA, HHOST and NET-K. Completed checks are reused rather than repeated.
+The shared sandbox is deployed. R1 tenant configuration, bounded R2 producer/consumer qualification and Registry role/schema checks are complete for their recorded scopes. Nine security cases now have scoped passing evidence: AUTH, KCA, KHOST, META, ADMIN, HCA, HHOST, NET-K and NET-H. Completed checks are reused rather than repeated.
 
-**Four items remain in the security/payload/quota area. This is not a count of all remaining project obligations.**
+**Three items remain in the security/payload/quota area. This is not a count of all remaining project obligations.**
 
 | Item | Current result | Smallest remaining action |
 |---|---|---|
-| NET-H — sink network boundary | First attempt INCONCLUSIVE: collector stopped the first permitted control; canonical result unavailable. Negative and final control never started. | Corrected helper has ten new passing regressions shared with NET-K. A revised v2 packet is prepared disabled. Publish/pin and explicitly select one revised sequence; do not reuse or overwrite the failed attempt. |
 | SECRET — Kubernetes credential/workload authority | Scoped probe-principal reviews pass; 17 additional sensitive decisions denied for the new network source. Full tenant boundary remains OPEN. | Preserve the accepted trusted-owner sandbox claim. To claim hostile Kubernetes tenant isolation, select the actual tenant principal and admission/ownership boundary, then assess its access paths. Probe-SA evidence cannot substitute for it. |
 | R3-04 — payload limits | Historical 2 MiB smoke evidence; disabled eight-record proposal below 10 MB. | Use a capable tenant-path adapter and selected topic-data scope. Frozen R2 implementation deliberately limits values to 1,000 bytes; enabling another profile is insufficient. Reconcile delivery and limit behavior. Up-to-10M target workload remains distinct from the sandbox's 3 MiB protocol ceiling. |
 | R3-05 — quotas/fairness | Quotas configured; disabled bounded diagnostic proposal. | Select same-broker/leader placement, offered load and measurable fairness criterion; implement the bounded adapter and obtain topic-data scope. Configuration alone does not prove throttling or fairness. |
 
-The smallest live increment is the **revised NET-H v2 sequence**, after publication/pinning and explicit selection. It needs no Kafka data, new image, namespace, PVC or RBAC. Its [disabled packet](../packaging/r3-net-h-v2/README.md) preserves the original unsuccessful evidence and the one-attempt/no-retry stop rules. It has not been deployed or run. No next case is armed.
+[NET-H v2 passed once](r3-net-h-v2-result-2026-12-01.md) from published fb95764, with actual paired controls and intended sink-ingress deny corroboration. The original inconclusive attempt is preserved. The source [v2 packet](../packaging/r3-net-h-v2/README.md) stays disabled; its separately authorized runtime copies completed and are suspended. No next case is armed.
+
+The remaining zero-data scope is the SECRET contract/authority review if broader hostile Kubernetes tenant isolation is selected. The accepted trusted-owner sandbox can retain that broader claim as NOT_CLAIMED. Payload/quota qualification requires a capable bounded adapter and selected topic-data scope; it cannot proceed under the present no-data constraint.
 
 ## Completed autonomous increment
 
 - [NET-K passed](r3-net-k-result-2026-12-01.md): permitted/forbidden/permitted TCP observations on one broker, with installed source-egress allow and destination-ingress drop corroboration. No Kafka protocol requests or application writes. Physical/OVN replay is representative installed-flow analysis, not captured packets.
-- [NET-H remains inconclusive](r3-net-h-inconclusive-result-2026-12-01.md): evidence loss is preserved; no timeout or unavailable result is promoted to PASS. The collector fixes passed seven metadata/OVSDB and three stage-hint regressions, run once; earlier successful suites were not repeated.
-- [Read-only refresh](r3-readonly-readiness-2026-12-01.md): Kafka Ready, ten KaaS Argo CD Applications Synced/Healthy with automatic sync off, three monitoring targets fresh, five gauge families and four monitoring PVCs Bound/24 GiB. All 18 named qualification Jobs suspended/active zero, including the original four R2 clients.
+- [Original NET-H attempt was inconclusive](r3-net-h-inconclusive-result-2026-12-01.md): evidence loss is preserved; no timeout or unavailable result is promoted to PASS. The collector fixes passed seven metadata/OVSDB and three stage-hint regressions, run once; earlier successful suites were not repeated.
+- [Read-only refresh](r3-readonly-readiness-2026-12-01.md): Kafka Ready, ten KaaS Argo CD Applications Synced/Healthy with automatic sync off, three monitoring targets fresh, five gauge families and four monitoring PVCs Bound/24 GiB. That earlier read-only refresh recorded 18 named qualification Jobs suspended; the later NET-H v2 closeout records 21, including the unchanged original four R2 clients.
 - [Four copied operational records](../qualification/r3/c0-operations-join-2026-12-01/README.md) join actual support, monitoring, incident and custody evidence. Existing local checker reports no contradictions; records remain DRAFT/OPEN, not release approval. Original C7 forms/templates remain unchanged.
 
 ## Broader qualification and release
@@ -30,10 +31,12 @@ The smallest live increment is the **revised NET-H v2 sequence**, after publicat
 
 No new preference is needed merely to retain the accepted owner-run sandbox, deferred email/Helm and cancelled Gravitino scope. Later data, fault, revised probe or full-release actions require their applicable concrete scope; no SRS obligation is silently waived. Target VSAN/ODF persistence and production support are not established by the observed AWS gp3 sandbox.
 
-## Preservation and publication
+## Current preservation and publication
 
-All live sessions are closed. Existing Job identities/versions, Kafka configuration, Argo CD pins and pre-existing policies were preserved as recorded. The stopped NET-H Pod was removed by the Job controller; no explicit delete/prune was performed. New NET-K namespace, narrow single-image grant and suspended probe resources remain; cleanup is not enabled. Deletion and external notifications remain disabled. No producer/consumer run or Kafka topic data was sent during this increment.
+The latest NET-H v2 closeout records all **21 named qualification Jobs suspended/active zero**, with original 18 UID/resourceVersions unchanged, including all four R2 clients. Sink Deployment spec/generation, Ready state, Pod/Service binding and all pre-existing policy specs/resourceVersions are preserved. Only the three new v2 ServiceAccount/immutable ConfigMap/egress-policy/Job bundles were created. No new namespace, RBAC, PVC or image. No explicit deletion/prune, external notification, producer/consumer run or Kafka topic data. The credential-bearing memory-only session is closed and no further action is armed.
 
-This updated status and the autonomous increment are local/unpublished against repository baseline 40868097f633d2b095ae87448e5c6042f8043d26. Earlier dated plans/results retain their historical counts and outcomes. See [autonomous checkpoint](r3-autonomous-checkpoint-2026-12-01.md) for the finite disposition and evidence index.
+The source SB flow was absent at a later postcompletion lookup. Its failed read is preserved; source admission is corroborated by its exact full NB predicate in the captured OVN trace and matching installed OpenFlow cookie. Destination deny independently maps through the retained SB/NB stage hint. No missing full source SB UUID, packet capture, ephemeral port or attributed counters are fabricated, and no connection was repeated.
 
-The subsequent owner instruction authorizes publication of this checkpoint only. Saved acquisition-time local/unpublished labels are historical; publication does not activate the disabled packet or repeat any test. The immutable owning Git commit and remote blob verification are recorded in the coordinator publication receipt.
+The previous autonomous checkpoint and source package were published at **fb957648dafdb0cb7b93b32507afa81fe11ec2a8**; all 340 changed blobs were verified. The owner has authorized publication of the new NET-H v2 result, sealed capsule and this qualification update; the owning commit is verified in the coordinator publication receipt. Earlier sealed acquisition-time labels and counts remain historical. No tests or source packages were changed by publication. The original stopped v1 Pod was removed by the Job controller; its inconclusive result is not erased by the successful v2 sequence.
+
+See [NET-H v2 report](r3-net-h-v2-result-2026-12-01.md) and [autonomous checkpoint](r3-autonomous-checkpoint-2026-12-01.md). Full release remains unqualified; probe counts do not imply a project-wide completion percentage.

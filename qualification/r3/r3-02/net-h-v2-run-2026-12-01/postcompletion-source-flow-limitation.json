@@ -1,0 +1,8 @@
+{
+  "source_SB_prefix": "29625b56",
+  "status": "SOURCE_SB_ROW_UNAVAILABLE_AFTER_SOURCE_NETWORK_COMPLETION",
+  "read_only_query_failed": true,
+  "captured_OVN_OpenFlow_and_exact_NB_predicate_retained": true,
+  "destination_SB_NB_stagehint_join_required": true,
+  "application_probe_repeated": false
+}

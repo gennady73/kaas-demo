@@ -1,0 +1,8 @@
+{
+  "query_UUID_prefix": "29625b56",
+  "observed_stderr": "ovn-sbctl: no row \"29625b56\" in table Logical_Flow; command terminated with exit code 1",
+  "original_executed_collector": "observer-versions/join-before-source-flow-expiry.py",
+  "canonical_source_observations_reused": true,
+  "new_application_connects": 0,
+  "source_full_SB_UUID_not_claimed": true
+}

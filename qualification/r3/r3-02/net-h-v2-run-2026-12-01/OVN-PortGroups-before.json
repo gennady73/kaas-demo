@@ -1,0 +1,799 @@
+[
+  {
+    "_uuid": [
+      "uuid",
+      "7e5cd582-cf0e-49f3-b3cf-ea31ebddf33e"
+    ],
+    "name": "a13497275640359192490",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-net-k-positive-before-v1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-net-k-positive-before-v1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "ec37e7eb-1b8d-4344-9ef3-e8299a09dbc6"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "b7345294-da1a-4518-85e7-7cfd93476c93"
+    ],
+    "name": "a4956381631142946408",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-meta-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-meta-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "3bf8fdee-37d2-4fd3-a1c5-3cf149121199"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "724b2c1a-3e7a-4872-ae30-ac6a452bfaeb"
+    ],
+    "name": "a3644578397760843495",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:Namespace:kaas-demo"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "Namespace"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      [
+        [
+          "uuid",
+          "8ee4f59b-aac3-4d1b-989a-25d6e34c4ac8"
+        ],
+        [
+          "uuid",
+          "aa0ee77d-0db2-4647-aabe-802b0da4652d"
+        ]
+      ]
+    ],
+    "acls": [
+      "set",
+      []
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "c441811a-0460-483b-b781-33a3fe9d4424"
+    ],
+    "name": "a211413299659742631",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-continuity-collector-ingress"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-continuity-collector-ingress"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "uuid",
+      "aa0ee77d-0db2-4647-aabe-802b0da4652d"
+    ],
+    "acls": [
+      "uuid",
+      "467651f4-0b5f-4709-bb89-c2b0c95d6d3e"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "e1bf0830-fc85-4405-a311-5c278457f7a7"
+    ],
+    "name": "a1118010025881939634",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Egress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-demo:Egress"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ]
+      ]
+    ],
+    "ports": [
+      "uuid",
+      "8ee4f59b-aac3-4d1b-989a-25d6e34c4ac8"
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "603763ab-8689-480a-8624-747bce092140"
+        ],
+        [
+          "uuid",
+          "bfdb7608-3406-4c69-9232-1a7508aefb33"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "96eb5232-c71b-4e69-9011-97449cdd014c"
+    ],
+    "name": "a6998953361337265293",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-kca-v2-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-kca-v2-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "6dcd4aa4-195f-4e42-9868-1f63ffdbb69a"
+        ],
+        [
+          "uuid",
+          "6f0ba180-0b7a-43ef-b99b-0c87f1ea6748"
+        ],
+        [
+          "uuid",
+          "8cf1b2e7-c68a-4caa-9d4c-3cb7ef38f0b3"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "3581b443-1eb3-40b6-a5c5-037a9b4f6d83"
+    ],
+    "name": "a9348982470042476977",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-net-h-positive-before-v1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-net-h-positive-before-v1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "b4cf91d4-e5af-4990-bde5-b907c95e3a95"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "400718c6-c9f7-4979-ac7b-fa8cee69a671"
+    ],
+    "name": "a1535415449190276587",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-hca-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-hca-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "2e238b77-ff6d-408e-aa53-643e035cc445"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "affa2f47-9d4a-4bc9-b6c6-0e6bc6fe43e1"
+    ],
+    "name": "a8703396481343914949",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-hhost-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-hhost-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "5a4e52cb-527f-4aed-97ae-a45056c0a529"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "ce6ec855-bd33-48ec-b597-b485e10dec40"
+    ],
+    "name": "a9838457984808190195",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-net-h-negative-v1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-net-h-negative-v1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "f4438d1b-5092-477c-b53f-f2fe5edc21ca"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "dcc596dc-b194-40ef-a1b3-4950589657a2"
+    ],
+    "name": "a13942673072806102420",
+    "external_ids": [
+      "map",
+      [
+        [
+          "direction",
+          "Ingress"
+        ],
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetpolNamespace:kaas-demo:Ingress"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetpolNamespace"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      [
+        [
+          "uuid",
+          "8ee4f59b-aac3-4d1b-989a-25d6e34c4ac8"
+        ],
+        [
+          "uuid",
+          "aa0ee77d-0db2-4647-aabe-802b0da4652d"
+        ]
+      ]
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "743ad719-f458-428e-8519-d8bc18f08f0f"
+        ],
+        [
+          "uuid",
+          "aba93076-e7c2-46dd-9c17-33baf07e94ce"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "3f3cd85d-039e-42ba-9609-839ab4d0fd85"
+    ],
+    "name": "a10978554060207448441",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r2-native-client"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r2-native-client"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "01acce83-b24b-459e-8d91-13b6635dd860"
+        ],
+        [
+          "uuid",
+          "81eb3778-937c-4562-9dae-e0861a7db7d8"
+        ],
+        [
+          "uuid",
+          "d25fc2b5-4bd7-44d0-8694-8a0992f6619b"
+        ],
+        [
+          "uuid",
+          "f7142b20-7f96-49ac-9931-ee60c3aaaee4"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "6d09f960-17c5-45b3-91de-0f8f99bee89b"
+    ],
+    "name": "a4908966874921734326",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-net-h-positive-after-v1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-net-h-positive-after-v1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "78f7705d-9891-4265-9310-d747ccc15cd9"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "6b595b61-f223-41ad-acfb-e3bdcf51ced5"
+    ],
+    "name": "a17843397675276714463",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-auth-96b046d-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-auth-96b046d-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "490ccc60-4132-4f84-a2d4-4e4b34593474"
+        ],
+        [
+          "uuid",
+          "9bc4be25-b01d-4597-a63e-c936e4493008"
+        ],
+        [
+          "uuid",
+          "b79922f0-b4bc-4ecc-8b5f-748826f39ba2"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "148f8ae6-63a3-498a-b349-cb1e805fc3dc"
+    ],
+    "name": "a5570052664262692412",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-admin-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-admin-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "154e3e64-e684-4796-93ea-fc05c6a37119"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "57332ce7-372f-4d41-b320-33f10df50c9b"
+    ],
+    "name": "a13042759815837370831",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-khost-v2-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-khost-v2-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "1f611a48-5f4f-4c1c-86c9-ac8a3e8ec058"
+        ],
+        [
+          "uuid",
+          "224d27cc-a424-4551-8eba-4d7cc2d08380"
+        ],
+        [
+          "uuid",
+          "f122e9ab-da05-4cb3-8b09-acc6504be7b6"
+        ]
+      ]
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "0446be69-218e-4883-9c58-a01f36224efb"
+    ],
+    "name": "a15630204800885595351",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-net-k-positive-after-v1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-net-k-positive-after-v1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "uuid",
+      "dd2c7a15-b80f-445f-b51b-5da7403e8122"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "edd8346b-01d3-4748-97dd-a6f6132786fd"
+    ],
+    "name": "a1967502141083188797",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r2-evidence"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r2-evidence"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "uuid",
+      "8ee4f59b-aac3-4d1b-989a-25d6e34c4ac8"
+    ],
+    "acls": [
+      "uuid",
+      "3629de64-511c-49bb-b2e5-6ee04a2dd64e"
+    ]
+  },
+  {
+    "_uuid": [
+      "uuid",
+      "6f28d1fc-1e8e-4f8b-be34-05d285ec91e3"
+    ],
+    "name": "a3620241986808423478",
+    "external_ids": [
+      "map",
+      [
+        [
+          "k8s.ovn.org/id",
+          "default-network-controller:NetworkPolicy:kaas-demo:kaas-r3-kca-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/name",
+          "kaas-demo:kaas-r3-kca-v1-r1"
+        ],
+        [
+          "k8s.ovn.org/owner-controller",
+          "default-network-controller"
+        ],
+        [
+          "k8s.ovn.org/owner-type",
+          "NetworkPolicy"
+        ]
+      ]
+    ],
+    "ports": [
+      "set",
+      []
+    ],
+    "acls": [
+      "set",
+      [
+        [
+          "uuid",
+          "0049612b-a46a-4678-9b24-c4cd85d43ae2"
+        ],
+        [
+          "uuid",
+          "6d9ac1d9-df6b-4851-9862-82fd2338a983"
+        ],
+        [
+          "uuid",
+          "b76d135b-83ff-4323-8a56-d2b6204f37bc"
+        ]
+      ]
+    ]
+  }
+]

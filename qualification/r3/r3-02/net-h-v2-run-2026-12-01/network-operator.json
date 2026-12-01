@@ -1,0 +1,94 @@
+{
+  "apiVersion": "operator.openshift.io/v1",
+  "kind": "Network",
+  "metadata": {
+    "creationTimestamp": "2026-11-17T17:17:23Z",
+    "generation": 2,
+    "name": "cluster",
+    "resourceVersion": "1609571",
+    "uid": "1a281d0d-7aab-4e0a-9c6e-1756ec07765f"
+  },
+  "spec": {
+    "clusterNetwork": [
+      {
+        "cidr": "10.128.0.0/14",
+        "hostPrefix": 23
+      }
+    ],
+    "defaultNetwork": {
+      "ovnKubernetesConfig": {
+        "egressIPConfig": {},
+        "gatewayConfig": {
+          "ipv4": {},
+          "ipv6": {},
+          "routingViaHost": false
+        },
+        "genevePort": 6081,
+        "ipsecConfig": {
+          "mode": "Disabled"
+        },
+        "mtu": 8901,
+        "policyAuditConfig": {
+          "destination": "null",
+          "maxFileSize": 50,
+          "maxLogFiles": 5,
+          "rateLimit": 20,
+          "syslogFacility": "local0"
+        }
+      },
+      "type": "OVNKubernetes"
+    },
+    "deployKubeProxy": false,
+    "disableMultiNetwork": false,
+    "disableNetworkDiagnostics": false,
+    "logLevel": "Normal",
+    "managementState": "Managed",
+    "observedConfig": null,
+    "operatorLogLevel": "Normal",
+    "serviceNetwork": [
+      "172.30.0.0/16"
+    ],
+    "unsupportedConfigOverrides": null,
+    "useMultiNetworkPolicy": false
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T10:00:33Z",
+        "message": "",
+        "reason": "",
+        "status": "False",
+        "type": "Degraded"
+      },
+      {
+        "lastTransitionTime": "2026-11-17T17:17:23Z",
+        "message": "",
+        "reason": "",
+        "status": "True",
+        "type": "Upgradeable"
+      },
+      {
+        "lastTransitionTime": "2026-11-17T17:17:23Z",
+        "message": "",
+        "reason": "",
+        "status": "False",
+        "type": "ManagementStateDegraded"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:10Z",
+        "message": "",
+        "reason": "",
+        "status": "False",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-11-17T17:17:34Z",
+        "message": "",
+        "reason": "",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "version": "4.21.42"
+  }
+}

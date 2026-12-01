@@ -1,0 +1,43 @@
+{
+  "status": "PASS_SCOPED_NET_H_CORROBORATED",
+  "actual_TCP_outcomes": [
+    "CONNECTED",
+    "TIMEOUT",
+    "CONNECTED"
+  ],
+  "source_Pod_UID": "de7d16aa-598a-433a-808d-67d5fb3d72bf",
+  "source_IP": "10.128.2.28",
+  "target_pin": {
+    "address": "10.128.2.31",
+    "port": 8443,
+    "namespace": "kaas-demo",
+    "pod_name": "kaas-r2-evidence-68fbdb6467-dkjbh",
+    "pod_uid": "db320382-cda8-4a4b-8ea0-957e75cb9ec6",
+    "service_uid": "e4a211d5-0eb3-455f-9142-b503c7655203",
+    "observed_epoch": 1796120483
+  },
+  "same_worker": "ip-10-0-50-65.us-east-2.compute.internal",
+  "joined_installed_rules": {
+    "destination_ingress": {
+      "SB_UUID": "83530022-395e-4cce-ab49-075388180b41",
+      "OpenFlow_cookie_prefix": "83530022",
+      "NB_ACL_UUID": "aba93076-e7c2-46dd-9c17-33baf07e94ce",
+      "NB_name": "NP:kaas-demo:Ingress",
+      "stage_hint": "aba93076",
+      "unique_current_NB_hint_resolution": true
+    },
+    "source_egress": {
+      "captured_SB_UUID_prefix": "29625b56",
+      "OpenFlow_cookie_prefix": "29625b56",
+      "NB_ACL_UUID": "ecb6ccb8-7383-4e93-b206-9493a8696dbe",
+      "NB_name": "NP:kaas-demo:kaas-r3-net-h-negative-v2:Egress:0",
+      "join_method": "Exact full NB ACL predicate in captured source allow trace, actual inport/target/addressset/port plus physical matching cookie; destination stagehint independently resolved",
+      "postcompletion_SB_row": "No longer available when queried after source Pod network completion; original failed read preserved; no connect repeated",
+      "actual_captured_predicate": "ip4.dst == {$a691555641858618397} && tcp && tcp.dst==8443 && inport == @a9838459084319818406"
+    }
+  },
+  "negative_replay_final_action": "drop",
+  "positive_after_target_ofport": "21",
+  "timeout_alone_PASS": false,
+  "simulation_scope": "Representative SYN45000; actual source IP/MAC/ofport and target; two explicit new conntrack zones; no packet/--generate supplied. Not actual packet capture, ephemeral-port observation, wire-count or attribution of aggregate counters."
+}

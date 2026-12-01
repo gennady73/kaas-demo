@@ -1,0 +1,6 @@
+{
+  "status": "SAME_EXACT_18_NAMED_JOB_UID_RV_SUSPENSION_GUARD",
+  "method": "Two namespace-scoped read-only Job lists per guard instead of18individual GETs",
+  "purpose": "Bound API requests/collector latency without reducing fields or protected Job scope",
+  "resource_changes": false
+}

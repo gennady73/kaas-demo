@@ -1,0 +1,5 @@
+{
+  "logical_port": "kaas-demo_kaas-r2-evidence-68fbdb6467-dkjbh",
+  "ofport": "21",
+  "positive_after_replay_outputs_target": true
+}

@@ -1,0 +1,54 @@
+{
+  "apiVersion": "config.openshift.io/v1",
+  "kind": "Network",
+  "metadata": {
+    "creationTimestamp": "2026-11-17T17:15:19Z",
+    "generation": 14,
+    "name": "cluster",
+    "resourceVersion": "1602722",
+    "uid": "9165094b-65ce-462a-989d-817baa845247"
+  },
+  "spec": {
+    "clusterNetwork": [
+      {
+        "cidr": "10.128.0.0/14",
+        "hostPrefix": 23
+      }
+    ],
+    "externalIP": {
+      "policy": {}
+    },
+    "networkDiagnostics": {
+      "mode": "",
+      "sourcePlacement": {},
+      "targetPlacement": {}
+    },
+    "networkType": "OVNKubernetes",
+    "serviceNetwork": [
+      "172.30.0.0/16"
+    ]
+  },
+  "status": {
+    "clusterNetwork": [
+      {
+        "cidr": "10.128.0.0/14",
+        "hostPrefix": 23
+      }
+    ],
+    "clusterNetworkMTU": 8901,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T07:36:55Z",
+        "message": "",
+        "observedGeneration": 0,
+        "reason": "AsExpected",
+        "status": "True",
+        "type": "NetworkDiagnosticsAvailable"
+      }
+    ],
+    "networkType": "OVNKubernetes",
+    "serviceNetwork": [
+      "172.30.0.0/16"
+    ]
+  }
+}

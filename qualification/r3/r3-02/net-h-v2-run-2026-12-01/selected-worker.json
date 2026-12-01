@@ -1,0 +1,24 @@
+{
+  "name": "ip-10-0-50-65.us-east-2.compute.internal",
+  "UID": "8e6e424e-dde3-48b2-8f7b-572d2b6c7a3a",
+  "allocatable": {
+    "cpu": "15500m",
+    "ephemeral-storage": "95018478229",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "60383272Ki",
+    "pods": "250"
+  },
+  "same_worker_placement": true,
+  "runtime_resources_per_active_Pod": {
+    "requests": {
+      "cpu": "25m",
+      "memory": "32Mi"
+    },
+    "limits": {
+      "cpu": "100m",
+      "memory": "64Mi"
+    }
+  },
+  "concurrent_test_Pods_max": 1
+}

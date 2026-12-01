@@ -1,0 +1,303 @@
+Flow: tcp,in_port=34,vlan_tci=0x0000,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.2.31,nw_tos=0,nw_ecn=0,nw_ttl=64,nw_frag=no,tp_src=45000,tp_dst=8443,tcp_flags=syn
+
+bridge("br-int")
+----------------
+ 0. in_port=34, priority 100, cookie 0x80ab27f1
+    set_field:0x28/0xffff->reg13
+    set_field:0xa->reg11
+    set_field:0x8->reg12
+    set_field:0x3->metadata
+    set_field:0x40->reg14
+    set_field:0/0xffff0000->reg13
+    resubmit(,8)
+ 8. metadata=0x3, priority 50, cookie 0x4bb13c88
+    set_field:0/0x1000->reg10
+    resubmit(,73)
+    73. ip,reg14=0x40,metadata=0x3,dl_src=0a:58:0a:80:02:1d,nw_src=10.128.2.29, priority 90, cookie 0x80ab27f1
+            set_field:0/0x1000->reg10
+    move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111]
+     -> NXM_NX_XXREG0[111] is now 0
+    resubmit(,9)
+ 9. metadata=0x3, priority 0, cookie 0xf1f901de
+    resubmit(,10)
+10. metadata=0x3, priority 0, cookie 0xf53438f3
+    resubmit(,11)
+11. metadata=0x3, priority 0, cookie 0x7260ac6f
+    resubmit(,12)
+12. metadata=0x3, priority 0, cookie 0xc60b918e
+    resubmit(,13)
+13. ip,metadata=0x3, priority 100, cookie 0xbc6fc095
+    set_field:0x1000000000000000000000000/0x1000000000000000000000000->xxreg0
+    resubmit(,14)
+14. ip,metadata=0x3, priority 100, cookie 0x820cc6b3
+    set_field:0x4000000000000000000000000/0x4000000000000000000000000->xxreg0
+    resubmit(,15)
+15. ip,reg0=0x4/0x4,metadata=0x3, priority 110, cookie 0x1359ac
+    ct(table=16,zone=NXM_NX_REG13[0..15],nat)
+    nat
+     -> A clone of the packet is forked to recirculate. The forked pipeline will be resumed at table 16.
+     -> Sets the packet to an untracked state, and clears all the conntrack fields.
+
+Final flow: tcp,reg0=0x5,reg11=0xa,reg12=0x8,reg13=0x28,reg14=0x40,metadata=0x3,in_port=34,vlan_tci=0x0000,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.2.31,nw_tos=0,nw_ecn=0,nw_ttl=64,nw_frag=no,tp_src=45000,tp_dst=8443,tcp_flags=syn
+Megaflow: recirc_id=0,eth,tcp,in_port=34,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.0.0/9,nw_frag=no
+Datapath actions: ct(zone=40,nat),recirc(0xbb1d)
+
+===============================================================================
+recirc(0xbb1d) - resume conntrack with ct_state=new|trk
+Replacing src/dst IP/ports to simulate NAT:
+ Initial flow: 
+ Modified flow: 
+===============================================================================
+
+Flow: recirc_id=0xbb1d,ct_state=new|trk,ct_zone=40,eth,tcp,reg0=0x5,reg11=0xa,reg12=0x8,reg13=0x28,reg14=0x40,metadata=0x3,in_port=34,vlan_tci=0x0000,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.2.31,nw_tos=0,nw_ecn=0,nw_ttl=64,nw_frag=no,tp_src=45000,tp_dst=8443,tcp_flags=syn
+
+bridge("br-int")
+----------------
+    thaw
+        Resuming from table 16
+16. ct_state=+new-est+trk,metadata=0x3, priority 7, cookie 0x50a121cf
+    set_field:0x80000000000000000000000000/0x80000000000000000000000000->xxreg0
+    set_field:0x200000000000000000000000000/0x200000000000000000000000000->xxreg0
+    set_field:0x2000000000000000000000000/0x2000000000000000000000000->xxreg0
+    resubmit(,17)
+17. ct_state=-est+trk,ip,metadata=0x3, priority 1, cookie 0xab042bfc
+    resubmit(,18)
+18. metadata=0x3, priority 0, cookie 0x5afa0ce3
+    resubmit(,19)
+19. metadata=0x3, priority 0, cookie 0x5f90ec59
+    set_field:0/0x1000000000000->xreg4
+    set_field:0/0x2000000000000->xreg4
+    set_field:0/0x4000000000000->xreg4
+    resubmit(,20)
+20. metadata=0x3, priority 0, cookie 0xc7f136bb
+    resubmit(,21)
+21. ct_state=+new+trk,ip,metadata=0x3, priority 100, cookie 0xfa1c6d53
+    push:NXM_NX_XXREG1[0..7]
+    set_field:0/0xff->xxreg1
+    resubmit(,86)
+    86. ct_state=+new+trk, priority 100
+            move:NXM_NX_CT_NW_PROTO[]->NXM_NX_XXREG1[0..7]
+             -> NXM_NX_XXREG1[0..7] is now 0
+            move:NXM_NX_CT_NW_PROTO[]->NXM_NX_XXREG1[0..7]
+             -> NXM_NX_XXREG1[0..7] is now 0
+    move:NXM_NX_XXREG1[0..7]->NXM_NX_XXREG0[80..87]
+     -> NXM_NX_XXREG0[80..87] is now 0
+    pop:NXM_NX_XXREG1[0..7]
+     -> NXM_NX_XXREG1[0..7] is now 0
+    push:NXM_NX_XXREG1[0..15]
+    set_field:0/0xffff->xxreg1
+    resubmit(,83)
+    83. ct_state=+new+trk, priority 100
+            move:NXM_NX_CT_TP_DST[]->NXM_NX_XXREG1[0..15]
+             -> NXM_NX_XXREG1[0..15] is now 0
+            move:NXM_NX_CT_TP_DST[]->NXM_NX_XXREG1[0..15]
+             -> NXM_NX_XXREG1[0..15] is now 0
+    move:NXM_NX_XXREG1[0..15]->NXM_NX_XXREG0[64..79]
+     -> NXM_NX_XXREG0[64..79] is now 0
+    pop:NXM_NX_XXREG1[0..15]
+     -> NXM_NX_XXREG1[0..15] is now 0
+    resubmit(,22)
+22. metadata=0x3, priority 0, cookie 0x43d0817
+    resubmit(,23)
+23. metadata=0x3, priority 0, cookie 0xe14d882
+    resubmit(,24)
+24. metadata=0x3, priority 0, cookie 0xc06cabd2
+    resubmit(,25)
+25. ct_state=+trk,ip,metadata=0x3, priority 100, cookie 0x6a4b86b8
+    set_field:0/0x80->reg10
+    resubmit(,68)
+    68. No match.
+            drop
+    move:NXM_NX_REG10[7]->NXM_NX_XXREG0[102]
+     -> NXM_NX_XXREG0[102] is now 0
+    set_field:0/0x80->reg10
+    resubmit(,69)
+    69. No match.
+            drop
+    move:NXM_NX_REG10[7]->NXM_NX_XXREG0[108]
+     -> NXM_NX_XXREG0[108] is now 0
+    resubmit(,26)
+26. metadata=0x3, priority 0, cookie 0x29595eb1
+    resubmit(,27)
+27. metadata=0x3, priority 0, cookie 0x741dadf1
+    resubmit(,28)
+28. metadata=0x3, priority 0, cookie 0x55085706
+    resubmit(,29)
+29. metadata=0x3, priority 0, cookie 0xf5aa6e00
+    resubmit(,30)
+30. reg8=0/0xc0000000,metadata=0x3, priority 500, cookie 0x4962f64f
+    set_field:0x4000000000000000/0xc000000000000000->xreg4
+    resubmit(,28)
+28. metadata=0x3, priority 0, cookie 0x55085706
+    resubmit(,29)
+29. metadata=0x3, priority 0, cookie 0xf5aa6e00
+    resubmit(,30)
+30. reg8=0x40000000/0xc0000000,metadata=0x3, priority 500, cookie 0x662ded24
+    set_field:0x8000000000000000/0xc000000000000000->xreg4
+    resubmit(,28)
+28. tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg14=0x40,metadata=0x3,nw_dst=10.128.2.31,tp_dst=8443, priority 2001, cookie 0x5200f44e
+    set_field:0x1000000000000/0x1000000000000->xreg4
+    resubmit(,29)
+29. metadata=0x3, priority 0, cookie 0xf5aa6e00
+    resubmit(,30)
+30. reg8=0x10000/0x10000,metadata=0x3, priority 1000, cookie 0x418720fe
+    set_field:0/0x1000000000000->xreg4
+    set_field:0/0x2000000000000->xreg4
+    set_field:0/0x4000000000000->xreg4
+    set_field:0/0xc000000000000000->xreg4
+    resubmit(,31)
+31. metadata=0x3, priority 0, cookie 0x748d77cc
+    resubmit(,32)
+32. ip,reg0=0x2/0x2002,metadata=0x3, priority 100, cookie 0xc1528487
+    ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label))
+    nat(src)
+    set_field:0/0x1->ct_mark
+    move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6]
+     -> NXM_NX_CT_MARK[6] is now 0
+    move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95]
+     -> NXM_NX_CT_LABEL[80..95] is now 0
+    set_field:0/0x80->ct_label
+    set_field:0/0x1fe0000->ct_label
+     -> Sets the packet to an untracked state, and clears all the conntrack fields.
+    resubmit(,33)
+33. metadata=0x3, priority 0, cookie 0x24954a56
+    resubmit(,34)
+34. metadata=0x3, priority 0, cookie 0x1184b64a
+    resubmit(,35)
+35. metadata=0x3, priority 0, cookie 0x2354ca6d
+    resubmit(,36)
+36. metadata=0x3, priority 0, cookie 0x75b184e3
+    resubmit(,37)
+37. metadata=0x3, priority 0, cookie 0xfd8f096
+    resubmit(,38)
+38. metadata=0x3, priority 0, cookie 0x9254c48c
+    resubmit(,39)
+39. metadata=0x3, priority 0, cookie 0xeca0ba69
+    resubmit(,40)
+40. metadata=0x3,dl_dst=0a:58:0a:80:02:1f, priority 50, cookie 0x7131ca60
+    set_field:0x2c->reg15
+    resubmit(,42)
+42. priority 0
+    resubmit(,44)
+44. priority 0
+    resubmit(,45)
+45. priority 0
+    resubmit(,46)
+46. reg15=0x2c,metadata=0x3, priority 100, cookie 0x19b8e5f6
+    set_field:0x22/0xffff->reg13
+    set_field:0xa->reg11
+    set_field:0x8->reg12
+    resubmit(,47)
+47. priority 0
+    set_field:0->reg0
+    set_field:0->reg1
+    set_field:0->reg2
+    set_field:0->reg3
+    set_field:0->reg4
+    set_field:0->reg5
+    set_field:0->reg6
+    set_field:0->reg7
+    set_field:0->reg8
+    set_field:0->reg9
+    resubmit(,48)
+48. metadata=0x3, priority 0, cookie 0x4ab744a8
+    resubmit(,49)
+49. metadata=0x3, priority 0, cookie 0x296a043c
+    resubmit(,50)
+50. ip,metadata=0x3, priority 100, cookie 0x6e7c7e7f
+    set_field:0x1000000000000000000000000/0x1000000000000000000000000->xxreg0
+    resubmit(,51)
+51. ip,metadata=0x3, priority 100, cookie 0x5874ecf2
+    set_field:0x4000000000000000000000000/0x4000000000000000000000000->xxreg0
+    resubmit(,52)
+52. ip,reg0=0x4/0x4,metadata=0x3, priority 110, cookie 0xa1281022
+    ct(table=53,zone=NXM_NX_REG13[0..15],nat)
+    nat
+     -> A clone of the packet is forked to recirculate. The forked pipeline will be resumed at table 53.
+     -> Sets the packet to an untracked state, and clears all the conntrack fields.
+
+Final flow: recirc_id=0xbb1d,eth,tcp,reg0=0x5,reg11=0xa,reg12=0x8,reg13=0x22,reg14=0x40,reg15=0x2c,metadata=0x3,in_port=34,vlan_tci=0x0000,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.2.31,nw_tos=0,nw_ecn=0,nw_ttl=64,nw_frag=no,tp_src=45000,tp_dst=8443,tcp_flags=syn
+Megaflow: pkt_mark=0,recirc_id=0xbb1d,ct_state=+new-est-rel-rpl-inv+trk,ct_mark=0/0x4f,ct_nw_proto=0,ct_tp_dst=0,eth,tcp,in_port=34,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=0.0.0.0/1,nw_dst=10.128.2.31,nw_frag=no,tp_dst=8443
+Datapath actions: ct(commit,zone=40,mark=0/0x41,label=0/0xffff00000000000001fe0080,nat(src)),ct(zone=34,nat),recirc(0xbb1e)
+
+===============================================================================
+recirc(0xbb1e) - resume conntrack with ct_state=new|trk
+Replacing src/dst IP/ports to simulate NAT:
+ Initial flow: 
+ Modified flow: 
+===============================================================================
+
+Flow: recirc_id=0xbb1e,ct_state=new|trk,ct_zone=34,eth,tcp,reg0=0x5,reg11=0xa,reg12=0x8,reg13=0x22,reg14=0x40,reg15=0x2c,metadata=0x3,in_port=34,vlan_tci=0x0000,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.2.31,nw_tos=0,nw_ecn=0,nw_ttl=64,nw_frag=no,tp_src=45000,tp_dst=8443,tcp_flags=syn
+
+bridge("br-int")
+----------------
+    thaw
+        Resuming from table 53
+53. ct_state=+new-est+trk,metadata=0x3, priority 7, cookie 0x6d25775d
+    set_field:0x80000000000000000000000000/0x80000000000000000000000000->xxreg0
+    set_field:0x200000000000000000000000000/0x200000000000000000000000000->xxreg0
+    set_field:0x2000000000000000000000000/0x2000000000000000000000000->xxreg0
+    resubmit(,54)
+54. ct_state=-est+trk,ip,metadata=0x3, priority 1, cookie 0x24f339da
+    resubmit(,55)
+55. metadata=0x3, priority 0, cookie 0x1c340cc4
+    resubmit(,56)
+56. reg8=0/0xc0000000,metadata=0x3, priority 500, cookie 0x247ba208
+    set_field:0x4000000000000000/0xc000000000000000->xreg4
+    resubmit(,54)
+54. ct_state=-est+trk,ip,metadata=0x3, priority 1, cookie 0x24f339da
+    resubmit(,55)
+55. metadata=0x3, priority 0, cookie 0x1c340cc4
+    resubmit(,56)
+56. reg8=0x40000000/0xc0000000,metadata=0x3, priority 500, cookie 0x188c48fc
+    set_field:0x8000000000000000/0xc000000000000000->xreg4
+    resubmit(,54)
+54. tcp,reg0=0x80/0x80,reg8=0x80000000/0xc0000000,reg15=0x2c,metadata=0x3,nw_src=10.128.2.29,tp_dst=8443, priority 2001, cookie 0x7a88275e
+    set_field:0x1000000000000/0x1000000000000->xreg4
+    resubmit(,55)
+55. metadata=0x3, priority 0, cookie 0x1c340cc4
+    resubmit(,56)
+56. reg8=0x10000/0x10000,metadata=0x3, priority 1000, cookie 0x863ab86
+    set_field:0/0x1000000000000->xreg4
+    set_field:0/0x2000000000000->xreg4
+    set_field:0/0x4000000000000->xreg4
+    set_field:0/0xc000000000000000->xreg4
+    resubmit(,57)
+57. metadata=0x3, priority 0, cookie 0xf83cff1a
+    resubmit(,58)
+58. metadata=0x3, priority 0, cookie 0xc24abc58
+    resubmit(,59)
+59. metadata=0x3, priority 0, cookie 0x50aa1db8
+    resubmit(,60)
+60. ip,reg0=0x2/0x2002,metadata=0x3, priority 100, cookie 0xa044bd43
+    ct(commit,zone=NXM_NX_REG13[0..15],nat(src),exec(set_field:0/0x1->ct_mark,move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6],move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95],set_field:0/0x80->ct_label,set_field:0/0x1fe0000->ct_label))
+    nat(src)
+    set_field:0/0x1->ct_mark
+    move:NXM_NX_XXREG0[116]->NXM_NX_CT_MARK[6]
+     -> NXM_NX_CT_MARK[6] is now 0
+    move:NXM_NX_XXREG0[48..63]->NXM_NX_CT_LABEL[80..95]
+     -> NXM_NX_CT_LABEL[80..95] is now 0
+    set_field:0/0x80->ct_label
+    set_field:0/0x1fe0000->ct_label
+     -> Sets the packet to an untracked state, and clears all the conntrack fields.
+    resubmit(,61)
+61. metadata=0x3, priority 0, cookie 0xa9bc1217
+    resubmit(,62)
+62. metadata=0x3, priority 0, cookie 0x9d77ab59
+    set_field:0/0x1000->reg10
+    resubmit(,75)
+    75. ip,reg15=0x2c,metadata=0x3,dl_dst=0a:58:0a:80:02:1f,nw_dst=10.128.2.31, priority 95, cookie 0x19b8e5f6
+            set_field:0/0x1000->reg10
+    move:NXM_NX_REG10[12]->NXM_NX_XXREG0[111]
+     -> NXM_NX_XXREG0[111] is now 0
+    resubmit(,63)
+63. metadata=0x3, priority 0, cookie 0xe36458f4
+    resubmit(,64)
+64. priority 0
+    resubmit(,65)
+65. reg15=0x2c,metadata=0x3, priority 100, cookie 0x19b8e5f6
+    output:21
+
+Final flow: recirc_id=0xbb1e,eth,tcp,reg0=0x287,reg11=0xa,reg12=0x8,reg13=0x22,reg14=0x40,reg15=0x2c,metadata=0x3,in_port=34,vlan_tci=0x0000,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.2.31,nw_tos=0,nw_ecn=0,nw_ttl=64,nw_frag=no,tp_src=45000,tp_dst=8443,tcp_flags=syn
+Megaflow: recirc_id=0xbb1e,ct_state=+new-est-rel-rpl-inv+trk,ct_mark=0/0x41,eth,tcp,in_port=34,dl_src=0a:58:0a:80:02:1d,dl_dst=0a:58:0a:80:02:1f,nw_src=10.128.2.29,nw_dst=10.128.2.31,nw_frag=no,tp_dst=8443
+Datapath actions: ct(commit,zone=34,mark=0/0x41,label=0/0xffff00000000000001fe0080,nat(src)),20

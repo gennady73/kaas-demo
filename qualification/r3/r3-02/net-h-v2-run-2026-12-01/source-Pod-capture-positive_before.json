@@ -1,0 +1,315 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "annotations": {
+      "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.128.2.27/23\"],\"mac_address\":\"0a:58:0a:80:02:1b\",\"gateway_ips\":[\"10.128.2.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.128.2.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.128.2.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.128.2.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.128.2.1\"}],\"ip_address\":\"10.128.2.27/23\",\"gateway_ip\":\"10.128.2.1\",\"role\":\"primary\"}}",
+      "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.128.2.27\"\n    ],\n    \"mac\": \"0a:58:0a:80:02:1b\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+      "openshift.io/scc": "restricted-v2",
+      "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+      "security.openshift.io/validated-scc-subject-type": "user"
+    },
+    "creationTimestamp": "2026-12-01T10:22:24Z",
+    "finalizers": [
+      "batch.kubernetes.io/job-tracking"
+    ],
+    "generateName": "kaas-r3-net-h-positive-before-v2-",
+    "generation": 1,
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "f46a8601-8e75-461f-959e-fb0354147160",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-h-positive-before-v2",
+      "controller-uid": "f46a8601-8e75-461f-959e-fb0354147160",
+      "job-name": "kaas-r3-net-h-positive-before-v2",
+      "kaas.example.com/r2-evidence-owner": "true",
+      "kaas.example.com/r3-probe": "kaas-r3-net-h-positive-before-v2"
+    },
+    "name": "kaas-r3-net-h-positive-before-v2-ffxd8",
+    "namespace": "kaas-demo",
+    "ownerReferences": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "kaas-r3-net-h-positive-before-v2",
+        "uid": "f46a8601-8e75-461f-959e-fb0354147160"
+      }
+    ],
+    "resourceVersion": "1667364",
+    "uid": "79903a2d-5f8b-4f24-929b-59fb936aaec1"
+  },
+  "spec": {
+    "automountServiceAccountToken": false,
+    "containers": [
+      {
+        "command": [
+          "timeout",
+          "--signal=TERM",
+          "--kill-after=2s",
+          "15s",
+          "sh",
+          "-c",
+          "python3 -I /probe/observe.py; rc=$?; sleep 8; exit \"$rc\""
+        ],
+        "env": [
+          {
+            "name": "R3_NET_APPROVED_PROFILE_SHA256",
+            "value": "3dfdedd4cc9f279e703fb08a9944db946ef1e7a32f86fc9a4cdbc793ffe643e6"
+          },
+          {
+            "name": "R3_NET_POD_NAMESPACE",
+            "valueFrom": {
+              "fieldRef": {
+                "apiVersion": "v1",
+                "fieldPath": "metadata.namespace"
+              }
+            }
+          },
+          {
+            "name": "R3_NET_POD_UID",
+            "valueFrom": {
+              "fieldRef": {
+                "apiVersion": "v1",
+                "fieldPath": "metadata.uid"
+              }
+            }
+          },
+          {
+            "name": "PYTHONDONTWRITEBYTECODE",
+            "value": "1"
+          },
+          {
+            "name": "HOME",
+            "value": "/tmp"
+          }
+        ],
+        "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "imagePullPolicy": "IfNotPresent",
+        "name": "tcp-observation",
+        "resources": {
+          "limits": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          },
+          "requests": {
+            "cpu": "25m",
+            "memory": "32Mi"
+          }
+        },
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "readOnlyRootFilesystem": true,
+          "runAsNonRoot": true,
+          "runAsUser": 1000770000,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "terminationMessagePath": "/evidence/termination.json",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/probe",
+            "name": "source",
+            "readOnly": true
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "tmp"
+          },
+          {
+            "mountPath": "/evidence",
+            "name": "evidence"
+          }
+        ]
+      }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "imagePullSecrets": [
+      {
+        "name": "kaas-r3-net-h-positive-before-v2-dockercfg-g7fw8"
+      }
+    ],
+    "nodeName": "ip-10-0-50-65.us-east-2.compute.internal",
+    "nodeSelector": {
+      "kubernetes.io/hostname": "ip-10-0-50-65.us-east-2.compute.internal"
+    },
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Never",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+      "fsGroup": 1000770000,
+      "runAsNonRoot": true,
+      "seLinuxOptions": {
+        "level": "s0:c28,c7"
+      },
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      }
+    },
+    "serviceAccount": "kaas-r3-net-h-positive-before-v2",
+    "serviceAccountName": "kaas-r3-net-h-positive-before-v2",
+    "terminationGracePeriodSeconds": 2,
+    "tolerations": [
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoSchedule",
+        "key": "node.kubernetes.io/memory-pressure",
+        "operator": "Exists"
+      }
+    ],
+    "volumes": [
+      {
+        "configMap": {
+          "defaultMode": 292,
+          "name": "kaas-r3-net-h-positive-before-v2-armed-20261201"
+        },
+        "name": "source"
+      },
+      {
+        "emptyDir": {
+          "medium": "Memory",
+          "sizeLimit": "4Mi"
+        },
+        "name": "tmp"
+      },
+      {
+        "emptyDir": {
+          "medium": "Memory",
+          "sizeLimit": "1Mi"
+        },
+        "name": "evidence"
+      }
+    ]
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T10:22:25Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T10:22:24Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T10:22:25Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T10:22:25Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-01T10:22:24Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "25m",
+          "memory": "32Mi"
+        },
+        "containerID": "cri-o://70e22cbe06e3e5c4de3b9e00330d84edba582993f3caf57c4e67deb5be49591c",
+        "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "lastState": {},
+        "name": "tcp-observation",
+        "ready": true,
+        "resources": {
+          "limits": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          },
+          "requests": {
+            "cpu": "25m",
+            "memory": "32Mi"
+          }
+        },
+        "restartCount": 0,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-01T10:22:25Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0,
+              1000770000
+            ],
+            "uid": 1000770000
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/probe",
+            "name": "source",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "tmp"
+          },
+          {
+            "mountPath": "/evidence",
+            "name": "evidence"
+          }
+        ]
+      }
+    ],
+    "hostIP": "10.0.50.65",
+    "hostIPs": [
+      {
+        "ip": "10.0.50.65"
+      }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.128.2.27",
+    "podIPs": [
+      {
+        "ip": "10.128.2.27"
+      }
+    ],
+    "qosClass": "Burstable",
+    "startTime": "2026-12-01T10:22:24Z"
+  }
+}

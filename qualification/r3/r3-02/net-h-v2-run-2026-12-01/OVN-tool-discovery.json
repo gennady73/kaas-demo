@@ -1,0 +1,7 @@
+{
+  "Pod": "ovnkube-node-sq2b2",
+  "node": "ip-10-0-50-65.us-east-2.compute.internal",
+  "exit_code": 0,
+  "stdout": "/usr/bin/ovn-nbctl\n/usr/bin/ovn-trace\novn-controller.3121.ctl\novn-controller.pid\novn-northd.3366.ctl\novn-northd.pid\novnnb_db.ctl\novnnb_db.pid\novnnb_db.sock\novnsb_db.ctl\novnsb_db.pid\novnsb_db.sock\novn-nbctl 26.03.4-57.el9fdp\nOpen vSwitch Library 3.7.2\nDB Schema 7.18.0\n",
+  "stderr": ""
+}

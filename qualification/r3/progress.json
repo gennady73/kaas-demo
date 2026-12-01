@@ -1,5 +1,5 @@
 {
-  "revision": "0.40",
+  "revision": "0.41",
   "date": "2026-12-01",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -131,7 +131,7 @@
       "status": "OFFLINE_C6_REVIEW_CONCURRENCE_AND_GAP_TABLE_ACCEPTED",
       "result": "r3-02/result.json",
       "uncovered_subcases": 10,
-      "runtime_security_qualification": "AUTH_KCA_KHOST_META_ADMIN_HCA_HHOST_NET_K_SCOPED_PASS_NET_H_AND_SECRET_OPEN",
+      "runtime_security_qualification": "AUTH_KCA_KHOST_META_ADMIN_HCA_HHOST_NET_K_NET_H_SCOPED_PASS_SECRET_BROADER_CLAIM_OPEN",
       "execution_enabled": false,
       "deployment_enabled": false,
       "workloads_enabled": false,
@@ -202,7 +202,7 @@
         "deletion_policy_changed": false,
         "further_execution_enabled": false
       },
-      "remaining_runtime_subcases": 2,
+      "remaining_runtime_subcases": 1,
       "Kafka_TLS_preparation": {
         "status": "FIXED_BACKEND_OFFLINE_REGRESSIONS_PASS_LIVE_DISABLED",
         "cases": [
@@ -453,11 +453,41 @@
         "full_SECRET_case_closed": false
       },
       "NET_H_revised_preparation": {
-        "status": "PREPARED_DISABLED_NO_RESTART",
+        "status": "REVISED_ATTEMPT_PASS_SOURCE_PACKAGE_REMAINS_DISABLED",
         "record": "../../packaging/r3-net-h-v2/README.md",
         "original_attempt_preserved": true,
         "execution_enabled": false,
         "deployment_enabled": false
+      },
+      "NET_H_v2_live": {
+        "status": "PASS_SCOPED_NET_H",
+        "result": "r3-02/net-h-v2-run-2026-12-01/conclusion.json",
+        "package_commit": "fb957648dafdb0cb7b93b32507afa81fe11ec2a8",
+        "runtime_source_commit": "40868097f633d2b095ae87448e5c6042f8043d26",
+        "revised_attempts": 1,
+        "automatic_retries": 0,
+        "phase_outcomes": [
+          {
+            "role": "positive_before",
+            "outcome": "CONNECTED",
+            "client_elapsed_ms": 3
+          },
+          {
+            "role": "negative",
+            "outcome": "TIMEOUT",
+            "client_elapsed_ms": 5096
+          },
+          {
+            "role": "positive_after",
+            "outcome": "CONNECTED",
+            "client_elapsed_ms": 3
+          }
+        ],
+        "all_twenty_one_named_Jobs_suspended_active0": true,
+        "original_eighteen_UID_RV_unchanged": true,
+        "all_four_client_Jobs_unchanged": true,
+        "deletion_enabled": false,
+        "further_execution_enabled": false
       }
     },
     "R3-06": {
@@ -476,7 +506,7 @@
       }
     }
   },
-  "remaining_cases": "Four runtime area items remain: NET-H (collector-stop inconclusive, not retried), SECRET, payload R3-04 and quota R3-05. First NET-K actual connected/timeout/connected plus intended installed ingress-drop join passed; all18Jobs suspended, original15UID/RV unchanged, no application writes/Kafka/topicdata/credentials. Broader recovery/continuity/release open.",
+  "remaining_cases": "Three security/payload/quota area items remain: broader SECRET boundary, payload R3-04, quota R3-05. NET-H v2 scoped PASS, previous inconclusive attempt preserved; all21namedJobs suspended, original18UID/RV unchanged. Broader recovery/continuity/capacity/operationalrelease separate.",
   "note": "Later completed-run overlays supersede historical OPEN labels only for their exact scope/source/evidence; disabled source packages do not arm any next case.",
   "coordination_sync": {
     "date": "2026-11-26",
@@ -510,16 +540,12 @@
   },
   "remaining_review": "../../docs/r3-qualification-status-2026-12-01.md",
   "current_environment_access": {
-    "status": "VERIFIED_TLS_ADMIN_READ_ONLY_REFRESH_CLOSED",
-    "observed_UTC": "2026-12-01T09:29:30.232789+00:00",
-    "identity_refresh": "admin",
-    "Kafka_health": "READY_CURRENT_GENERATION",
-    "Apps": "TEN_SYNCHED_HEALTHY_AUTO_OFF",
-    "monitoring": "THREE_TARGETS_FRESH_15_GAUGES",
-    "current_Job_health": "ALL18NAMED_SUSPENDED_ACTIVE0_UID_RV_UNCHANGED",
-    "reference": "r3-02/autonomous-readonly-2026-12-01/session-closeout.json",
-    "memory_only_session": "CLOSED_AFTER_FINAL_JOB_CHECK",
-    "historical_outage": "offline-closure-2026-11-30/closeout.json"
+    "status": "NET_H_V2_TLS_ADMIN_SESSION_CLOSED",
+    "reference": "r3-02/net-h-v2-run-2026-12-01/session-closeout.json",
+    "sink_health": "READY_BINDING_SPEC_GENERATION_UNCHANGED",
+    "current_Job_health": "ALL21NAMED_SUSPENDED_ACTIVE0_ORIGINAL18UNCHANGED",
+    "Kafka_health": "NOT_REFRESHED_BY_SINK_ONLY_CASE",
+    "memory_only_session": "CLOSED"
   },
   "offline_closure_review": "offline-closure-2026-11-30/closure-plan.md",
   "unattended_closeout": "offline-closure-2026-11-30/closeout.json",

@@ -1,0 +1,27 @@
+{
+  "_uuid": [
+    "uuid",
+    "83530022-395e-4cce-ab49-075388180b41"
+  ],
+  "external_ids": [
+    "map",
+    [
+      [
+        "source",
+        "northd.c:7774"
+      ],
+      [
+        "stage-hint",
+        "aba93076"
+      ],
+      [
+        "stage-name",
+        "ls_out_acl_eval"
+      ]
+    ]
+  ],
+  "pipeline": "egress",
+  "table_id": 6,
+  "match": "reg8[30..31] == 2 && reg0[9] == 1 && (outport == @a13942673072806102420)",
+  "actions": "reg8[17] = 1; next;"
+}
