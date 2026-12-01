@@ -1,0 +1,224 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "annotations": {
+      "kaas.example.com/activation": "authorized-one-bounded-HCA-from-d7ba0cb",
+      "kaas.example.com/package-commit": "d7ba0cb20220e3f9f7f8570e34a2b3725291f77b",
+      "kaas.example.com/runtime-source-commit": "5905484708f8e2bef22cb7754dd129e85eda4d0c"
+    },
+    "creationTimestamp": "2026-12-01T08:29:26Z",
+    "generation": 2,
+    "labels": {
+      "kaas.example.com/r3-probe": "hca-v1-r1"
+    },
+    "name": "kaas-r3-hca-v1-r1",
+    "namespace": "kaas-demo",
+    "resourceVersion": "1629001",
+    "uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5"
+  },
+  "spec": {
+    "activeDeadlineSeconds": 120,
+    "backoffLimit": 0,
+    "completionMode": "NonIndexed",
+    "completions": 1,
+    "manualSelector": false,
+    "parallelism": 1,
+    "podReplacementPolicy": "TerminatingOrFailed",
+    "selector": {
+      "matchLabels": {
+        "batch.kubernetes.io/controller-uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5"
+      }
+    },
+    "suspend": false,
+    "template": {
+      "metadata": {
+        "labels": {
+          "batch.kubernetes.io/controller-uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+          "batch.kubernetes.io/job-name": "kaas-r3-hca-v1-r1",
+          "controller-uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+          "job-name": "kaas-r3-hca-v1-r1",
+          "kaas.example.com/r2-evidence-owner": "true",
+          "kaas.example.com/r3-probe": "hca-v1-r1"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "timeout",
+              "--signal=TERM",
+              "--kill-after=2s",
+              "90s",
+              "python3",
+              "-I",
+              "/probe/supervise.py"
+            ],
+            "env": [
+              {
+                "name": "R3_HTTP_APPROVED_PROFILE_SHA256",
+                "value": "946c2353e2bd484ebdce7c9c2ce95b33c5afc831a78a7176eca5e1cfb323cef3"
+              },
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              },
+              {
+                "name": "PYTHONUNBUFFERED",
+                "value": "1"
+              },
+              {
+                "name": "HOME",
+                "value": "/tmp"
+              }
+            ],
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "http-tls-probe",
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/evidence/termination.json",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/trust",
+                "name": "service-ca",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/empty-roots",
+                "name": "empty-roots",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 1000770000,
+          "runAsNonRoot": true,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "kaas-r3-hca-v1-r1",
+        "serviceAccountName": "kaas-r3-hca-v1-r1",
+        "terminationGracePeriodSeconds": 3,
+        "volumes": [
+          {
+            "configMap": {
+              "defaultMode": 292,
+              "name": "kaas-r3-hca-v1-r1-armed-20261201"
+            },
+            "name": "source"
+          },
+          {
+            "configMap": {
+              "defaultMode": 292,
+              "items": [
+                {
+                  "key": "service-ca.crt",
+                  "path": "service-ca.crt"
+                }
+              ],
+              "name": "kaas-r2-sink-trust"
+            },
+            "name": "service-ca"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "1Mi"
+            },
+            "name": "empty-roots"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "64Mi"
+            },
+            "name": "tmp"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "1Mi"
+            },
+            "name": "evidence"
+          }
+        ]
+      }
+    }
+  },
+  "status": {
+    "completionTime": "2026-12-01T08:29:56Z",
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T08:29:52Z",
+        "lastTransitionTime": "2026-12-01T08:29:52Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:29:56Z",
+        "lastTransitionTime": "2026-12-01T08:29:56Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:29:56Z",
+        "lastTransitionTime": "2026-12-01T08:29:56Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-12-01T08:29:52Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "Job",
+  "metadata": {
+    "name": "kaas-r3-hca-v1-r1",
+    "namespace": "kaas-demo",
+    "uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+    "resourceVersion": "1628817"
+  },
+  "suspend": true,
+  "immutable": null
+}

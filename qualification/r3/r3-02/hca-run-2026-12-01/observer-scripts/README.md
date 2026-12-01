@@ -1,0 +1,5 @@
+# Executed HTTP wrong-CA observer envelope
+
+Exact credential-free December1 observer sources, retained for provenance, not a replay entrypoint or new execution authority. Session accepted the bearer via getpass into Linux memfd, kept oc credentials out of argv/environment/disk, and exited after final Job checks. The journal contains arguments/status only, never stdin or credential responses. The probe itself mounts no credentials and does not receive the API bearer.
+
+Runtime JavaScript/Python/source-lock/wrong-CA files are exactly5905484708f8e2bef22cb7754dd129e85eda4d0c; reviewed package and suspended bundles are exactlyd7ba0cb20220e3f9f7f8570e34a2b3725291f77b. Only this one HCA profile was armed under the latest user request. No HHOST, Kafka case or prior behavioral suite ran. Readiness used only read-only API plus a read-only sink exec that prints its public certificate/source hashes; no HTTP preflight or private-key/Secret read. Original ten Jobs protected, new Job terminal then suspended, final eleven checked. No automatic retry or deletion.

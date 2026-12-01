@@ -1,0 +1,9 @@
+{
+  "address": "10.128.2.31",
+  "namespace": "kaas-demo",
+  "pod_name": "kaas-r2-evidence-68fbdb6467-dkjbh",
+  "pod_uid": "db320382-cda8-4a4b-8ea0-957e75cb9ec6",
+  "service_name": "kaas-r2-evidence",
+  "service_uid": "e4a211d5-0eb3-455f-9142-b503c7655203",
+  "observed_epoch": 1796113783
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "name": "kaas-r2-native-client",
+    "uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+    "resourceVersion": "1077808",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r2-native-client-02e2e2f-r2",
+    "uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+    "resourceVersion": "1090643",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r2-native-client-351528d-r2",
+    "uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+    "resourceVersion": "1104106",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r2-native-client-05a3f2d-r2",
+    "uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+    "resourceVersion": "1116406",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-auth-96b046d-r1",
+    "uid": "a8f345a7-3f41-485a-9636-0294f6b3f922",
+    "resourceVersion": "1516470",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-kca-v1-r1",
+    "uid": "b962eab9-c310-442a-aaaa-3059ce12730f",
+    "resourceVersion": "1586194",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-kca-v2-r1",
+    "uid": "86943e8e-9098-497d-b1a9-d2ae3b17643f",
+    "resourceVersion": "1597062",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-khost-v2-r1",
+    "uid": "b5bfebd2-de5c-4c5e-8464-8a425975d4fe",
+    "resourceVersion": "1597894",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-meta-v1-r1",
+    "uid": "36276077-f96a-4feb-8e5d-a3665705edc3",
+    "resourceVersion": "1616304",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-admin-v1-r1",
+    "uid": "573ad171-66e9-4ecb-963c-f7a735a0d819",
+    "resourceVersion": "1621420",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-hca-v1-r1",
+    "uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+    "resourceVersion": "1629069",
+    "suspend": true,
+    "active": 0
+  }
+]

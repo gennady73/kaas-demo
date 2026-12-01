@@ -1,0 +1,19 @@
+{
+  "status": "PASS_PRESERVATION",
+  "all_eleven_Jobs_suspended_active0": true,
+  "original_ten_UID_RV_unchanged": true,
+  "original_four_client_Job_mutations": 0,
+  "new_probe_Job_suspended": true,
+  "sink_binding_CA_certificate_source_deployment_unchanged": true,
+  "existing_policy_changes": false,
+  "deletion_policy_changes": 0,
+  "Registry_API_operations": 0,
+  "Kafka_requests": 0,
+  "Kafka_topic_value_bytes": 0,
+  "credential_headers": 0,
+  "Secret_API_reads": 0,
+  "case_attempts": 1,
+  "case_retries": 0,
+  "HHOST_attempts": 0,
+  "further_cases_enabled": false
+}
