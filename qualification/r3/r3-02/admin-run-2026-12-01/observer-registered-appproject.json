@@ -1,0 +1,34 @@
+{
+  "apiVersion": "argoproj.io/v1alpha1",
+  "kind": "AppProject",
+  "metadata": {
+    "annotations": {
+      "kaas.example.com/activation": "disabled-unregistered-candidate"
+    },
+    "creationTimestamp": "2026-12-01T08:05:41Z",
+    "generation": 1,
+    "name": "kaas-r3-security-observer",
+    "namespace": "openshift-gitops",
+    "resourceVersion": "1620519",
+    "uid": "c5b0045e-8735-4ba7-a2c5-8dee0b2ecc10"
+  },
+  "spec": {
+    "clusterResourceWhitelist": [],
+    "description": "One read-only KafkaUser for an owner-controlled R3 ADMIN positive control; manual only",
+    "destinations": [
+      {
+        "namespace": "kaas-kafka",
+        "server": "https://kubernetes.default.svc"
+      }
+    ],
+    "namespaceResourceWhitelist": [
+      {
+        "group": "kafka.strimzi.io",
+        "kind": "KafkaUser"
+      }
+    ],
+    "sourceRepos": [
+      "https://github.com/gennady73/kaas-demo.git"
+    ]
+  }
+}

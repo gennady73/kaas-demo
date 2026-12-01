@@ -1,0 +1,18 @@
+{
+  "status": "PASS_PRESERVATION",
+  "all_ten_Jobs_suspended_active0": true,
+  "original_nine_UID_RV_unchanged": true,
+  "original_four_client_Job_mutations": 0,
+  "new_probe_Job_suspended": true,
+  "tenant_ACL_changes": false,
+  "observer_exact_read_only_spec_retained": true,
+  "observer_Application_manual_Synced": true,
+  "observer_credential_binding_unchanged": true,
+  "deletion_policy_changes": 0,
+  "Registry_API_operations": 0,
+  "external_notifications": 0,
+  "Kafka_topic_value_bytes": 0,
+  "case_attempts": 1,
+  "case_retries": 0,
+  "further_cases_enabled": false
+}

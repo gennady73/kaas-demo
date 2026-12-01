@@ -1,0 +1,7 @@
+{
+  "exported_UTC": "2026-12-01T08:08:23.737522+00:00",
+  "retain_until_at_least_UTC": "2026-12-08T08:08:23.737522+00:00",
+  "second_copy": "docs/reviews/r3-admin-v1-r1-2026-12-01/",
+  "cleanup": "No TTL or automatic deletion; keep completed Pod/Job and export now",
+  "credentials_exported": false
+}

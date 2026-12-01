@@ -1,0 +1,55 @@
+{
+  "apiVersion": "kafka.strimzi.io/v1",
+  "kind": "KafkaUser",
+  "metadata": {
+    "annotations": {
+      "argocd.argoproj.io/tracking-id": "kaas-r3-config-observer:kafka.strimzi.io/KafkaUser:kaas-kafka/kaas-r3-config-observer",
+      "kaas.example.com/activation": "unregistered-candidate-manual-GitOps-only",
+      "kaas.example.com/purpose": "one-read-only-R3-ADMIN-positive-control",
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kafka.strimzi.io/v1\",\"kind\":\"KafkaUser\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"kaas-r3-config-observer:kafka.strimzi.io/KafkaUser:kaas-kafka/kaas-r3-config-observer\",\"kaas.example.com/activation\":\"unregistered-candidate-manual-GitOps-only\",\"kaas.example.com/purpose\":\"one-read-only-R3-ADMIN-positive-control\"},\"labels\":{\"kaas.example.com/purpose\":\"r3-read-only-observer\",\"strimzi.io/cluster\":\"kaas-dev\"},\"name\":\"kaas-r3-config-observer\",\"namespace\":\"kaas-kafka\"},\"spec\":{\"authentication\":{\"type\":\"scram-sha-512\"},\"authorization\":{\"acls\":[{\"operations\":[\"Describe\",\"DescribeConfigs\"],\"resource\":{\"name\":\"kaas-sbx-a-events\",\"patternType\":\"literal\",\"type\":\"topic\"}}],\"type\":\"simple\"}}}\n"
+    },
+    "creationTimestamp": "2026-12-01T08:05:49Z",
+    "generation": 1,
+    "labels": {
+      "kaas.example.com/purpose": "r3-read-only-observer",
+      "strimzi.io/cluster": "kaas-dev"
+    },
+    "name": "kaas-r3-config-observer",
+    "namespace": "kaas-kafka",
+    "resourceVersion": "1620576",
+    "uid": "835441b6-3130-4907-a448-6b6325a7daa1"
+  },
+  "spec": {
+    "authentication": {
+      "type": "scram-sha-512"
+    },
+    "authorization": {
+      "acls": [
+        {
+          "operations": [
+            "Describe",
+            "DescribeConfigs"
+          ],
+          "resource": {
+            "name": "kaas-sbx-a-events",
+            "patternType": "literal",
+            "type": "topic"
+          }
+        }
+      ],
+      "type": "simple"
+    }
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T08:05:49.451259637Z",
+        "status": "True",
+        "type": "Ready"
+      }
+    ],
+    "observedGeneration": 1,
+    "secret": "kaas-r3-config-observer",
+    "username": "kaas-r3-config-observer"
+  }
+}

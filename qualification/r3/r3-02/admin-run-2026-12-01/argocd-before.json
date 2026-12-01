@@ -1,0 +1,214 @@
+{
+  "apiVersion": "argoproj.io/v1beta1",
+  "kind": "ArgoCD",
+  "metadata": {
+    "creationTimestamp": "2026-11-19T11:57:14Z",
+    "finalizers": [
+      "argoproj.io/finalizer"
+    ],
+    "generation": 3,
+    "name": "openshift-gitops",
+    "namespace": "openshift-gitops",
+    "ownerReferences": [
+      {
+        "apiVersion": "pipelines.openshift.io/v1alpha1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "GitopsService",
+        "name": "cluster",
+        "uid": "167640be-1542-4649-ab39-55d462884642"
+      }
+    ],
+    "resourceVersion": "1610435",
+    "uid": "57f4d798-6952-4032-bc83-a9670d027d16"
+  },
+  "spec": {
+    "applicationSet": {
+      "resources": {
+        "limits": {
+          "cpu": "2",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "512Mi"
+        }
+      },
+      "webhookServer": {
+        "ingress": {
+          "enabled": false
+        },
+        "route": {
+          "enabled": false
+        }
+      }
+    },
+    "commitServer": {},
+    "controller": {
+      "processors": {},
+      "resources": {
+        "limits": {
+          "cpu": "2",
+          "memory": "2Gi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "1Gi"
+        }
+      },
+      "sharding": {}
+    },
+    "grafana": {
+      "enabled": false,
+      "ingress": {
+        "enabled": false
+      },
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        }
+      },
+      "route": {
+        "enabled": false
+      }
+    },
+    "ha": {
+      "enabled": false,
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        }
+      }
+    },
+    "imageUpdater": {
+      "enabled": false
+    },
+    "initialSSHKnownHosts": {},
+    "monitoring": {
+      "enabled": false
+    },
+    "networkPolicy": {
+      "enabled": true
+    },
+    "notifications": {
+      "enabled": false
+    },
+    "prometheus": {
+      "enabled": false,
+      "ingress": {
+        "enabled": false
+      },
+      "route": {
+        "enabled": false
+      }
+    },
+    "rbac": {
+      "defaultPolicy": "",
+      "policy": "g, system:cluster-admins, role:admin\ng, cluster-admins, role:admin\ng, kaas-sandbox-argocd-admins, role:admin\n",
+      "scopes": "[groups]"
+    },
+    "redis": {
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        }
+      }
+    },
+    "repo": {
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      }
+    },
+    "resourceExclusions": "- apiGroups:\n  - \"\"\n  - discovery.k8s.io\n  clusters:\n  - '*'\n  kinds:\n  - Endpoints\n  - EndpointSlice\n- apiGroups:\n  - apiregistration.k8s.io\n  clusters:\n  - '*'\n  kinds:\n  - APIService\n- apiGroups:\n  - coordination.k8s.io\n  clusters:\n  - '*'\n  kinds:\n  - Lease\n- apiGroups:\n  - authentication.k8s.io\n  - authorization.k8s.io\n  clusters:\n  - '*'\n  kinds:\n  - SelfSubjectReview\n  - TokenReview\n  - LocalSubjectAccessReview\n  - SelfSubjectAccessReview\n  - SelfSubjectRulesReview\n  - SubjectAccessReview\n- apiGroups:\n  - certificates.k8s.io\n  clusters:\n  - '*'\n  kinds:\n  - CertificateSigningRequest\n- apiGroups:\n  - cert-manager.io\n  clusters:\n  - '*'\n  kinds:\n  - CertificateRequest\n- apiGroups:\n  - cilium.io\n  clusters:\n  - '*'\n  kinds:\n  - CiliumIdentity\n  - CiliumEndpoint\n  - CiliumEndpointSlice\n- apiGroups:\n  - kyverno.io\n  - reports.kyverno.io\n  - wgpolicyk8s.io\n  clusters:\n  - '*'\n  kinds:\n  - PolicyReport\n  - ClusterPolicyReport\n  - EphemeralReport\n  - ClusterEphemeralReport\n  - AdmissionReport\n  - ClusterAdmissionReport\n  - BackgroundScanReport\n  - ClusterBackgroundScanReport\n  - UpdateRequest\n- apiGroups:\n  - tekton.dev\n  clusters:\n  - '*'\n  kinds:\n  - TaskRun\n  - PipelineRun\n",
+    "server": {
+      "autoscale": {
+        "enabled": false
+      },
+      "grpc": {
+        "ingress": {
+          "enabled": false
+        }
+      },
+      "ingress": {
+        "enabled": false
+      },
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "125m",
+          "memory": "128Mi"
+        }
+      },
+      "route": {
+        "enabled": true
+      },
+      "service": {
+        "type": ""
+      }
+    },
+    "sourceHydrator": {},
+    "sso": {
+      "dex": {
+        "openShiftOAuth": true,
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "128Mi"
+          }
+        }
+      },
+      "provider": "dex"
+    },
+    "tls": {
+      "ca": {}
+    }
+  },
+  "status": {
+    "applicationController": "Running",
+    "applicationSetController": "Running",
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-30T08:24:12Z",
+        "message": "",
+        "reason": "Success",
+        "status": "True",
+        "type": "Reconciled"
+      }
+    ],
+    "host": "openshift-gitops-server-openshift-gitops.apps.ocp.rddgh.sandbox3088.opentlc.com",
+    "phase": "Available",
+    "redis": "Running",
+    "repo": "Running",
+    "server": "Running",
+    "sso": "Running"
+  }
+}

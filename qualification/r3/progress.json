@@ -1,5 +1,5 @@
 {
-  "revision": "0.32",
+  "revision": "0.33",
   "date": "2026-12-01",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -123,7 +123,7 @@
       "status": "OFFLINE_C6_REVIEW_CONCURRENCE_AND_GAP_TABLE_ACCEPTED",
       "result": "r3-02/result.json",
       "uncovered_subcases": 10,
-      "runtime_security_qualification": "AUTH_KCA_KHOST_META_SCOPED_PASS_OTHER_SIX_REVIEWED_GAPS_UNQUALIFIED",
+      "runtime_security_qualification": "AUTH_KCA_KHOST_META_ADMIN_SCOPED_PASS_OTHER_FIVE_REVIEWED_GAPS_UNQUALIFIED",
       "execution_enabled": false,
       "deployment_enabled": false,
       "workloads_enabled": false,
@@ -194,7 +194,7 @@
         "deletion_policy_changed": false,
         "further_execution_enabled": false
       },
-      "remaining_runtime_subcases": 6,
+      "remaining_runtime_subcases": 5,
       "Kafka_TLS_preparation": {
         "status": "FIXED_BACKEND_OFFLINE_REGRESSIONS_PASS_LIVE_DISABLED",
         "cases": [
@@ -279,7 +279,8 @@
         "META_start_attempts": 0,
         "META_blocker": "API_TIMEOUT_BEFORE_IDENTITY_NO_RESOURCES_CREATED",
         "ADMIN_blocker": "OBSERVER_NOT_PROVISIONED_OR_DELIVERED",
-        "historical_scope": "November 30 preparation and access-blocked attempt; superseded for META only by META_live on December 1. ADMIN remains unexecuted."
+        "historical_scope": "November 30 preparation and access-blocked attempt only; later META_live and ADMIN_live records supersede these historical blockers for their exact December 1 scopes.",
+        "ADMIN_followup": "Observer provisioned by pinned manual GitOps; one ADMIN attempt recorded in ADMIN_live on December 1. Historical blocker/preparation retained."
       },
       "HTTP_preparation": {
         "status": "FIRST_NEW_7_CASES_5_PASS_2_ERRORS_SOURCE_CORRECTED_NOT_RETESTED",
@@ -312,6 +313,23 @@
         "new_probe_job_suspended": true,
         "deletion_policy_changed": false,
         "further_execution_enabled": false
+      },
+      "ADMIN_live": {
+        "status": "PASS_SCOPED_ADMIN",
+        "source_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+        "resource_commit": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+        "registration_commit": "58e30338cabd85ce9556ae6a2a11f5e3d631638c",
+        "result": "r3-02/admin-run-2026-12-01/conclusion.json",
+        "attempts": 1,
+        "automatic_retries": 0,
+        "client_elapsed_ms": 38989,
+        "RPC_start_attempts": 13,
+        "application_value_bytes": 0,
+        "original_nine_UID_RV_unchanged": true,
+        "all_four_client_jobs_suspended": true,
+        "new_probe_job_suspended": true,
+        "deletion_policy_changed": false,
+        "further_execution_enabled": false
       }
     },
     "R3-06": {
@@ -330,7 +348,7 @@
       }
     }
   },
-  "remaining_cases": "Eight runtime area items remain: HCA, HHOST, ADMIN, NET-K, NET-H, SECRET, payload R3-04 and quota R3-05. AUTH/KCA/KHOST/META scoped live passes preserved. META passed once on December 1 with zero topic values; original eight Jobs unchanged/suspended and new META Job suspended. HTTP correction remains not retested. No next case armed; broader recovery/continuity/release remain open.",
+  "remaining_cases": "Seven runtime area items remain: HCA, HHOST, NET-K, NET-H, SECRET, payload R3-04 and quota R3-05. Scoped ADMIN read-only configuration denial passed once with observer positive controls; zero topic values. All ten Jobs suspended, original nine UID/RV unchanged, no tenant ACL changes, no further case armed. Broader recovery/continuity/release remain open.",
   "note": "Later completed-run overlays supersede historical OPEN labels only for their exact scope/source/evidence; disabled source packages do not arm any next case.",
   "coordination_sync": {
     "date": "2026-11-26",
@@ -364,12 +382,11 @@
   },
   "remaining_review": "../../docs/r3-remaining-review-2026-11-30.md",
   "current_environment_access": {
-    "status": "VERIFIED_TLS_ADMIN_READINESS_AND_SINGLE_META_PASS",
-    "observed_UTC": "2026-12-01T07:50:57.230503+00:00",
+    "status": "VERIFIED_TLS_ADMIN_READINESS_AND_SINGLE_ADMIN_ATTEMPT_CLOSED",
     "identity_refresh": "admin",
     "Kafka_health": "READY_BEFORE_AND_AFTER",
-    "current_Job_health": "ALL_NINE_SUSPENDED_ACTIVE0_ORIGINAL_EIGHT_UID_RV_UNCHANGED",
-    "reference": "r3-02/meta-run-2026-12-01/session-closeout.json",
+    "current_Job_health": "ALL_TEN_SUSPENDED_ACTIVE0_ORIGINAL_NINE_UID_RV_UNCHANGED",
+    "reference": "r3-02/admin-run-2026-12-01/session-closeout.json",
     "memory_only_session": "CLOSED_AFTER_FINAL_JOB_CHECK",
     "historical_outage": "offline-closure-2026-11-30/closeout.json"
   },

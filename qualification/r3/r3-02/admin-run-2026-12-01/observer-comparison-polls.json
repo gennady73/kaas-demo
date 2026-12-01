@@ -1,0 +1,49 @@
+[
+  {
+    "at_UTC": "2026-12-01T08:05:42.884405+00:00",
+    "status": {}
+  },
+  {
+    "at_UTC": "2026-12-01T08:05:47.479030+00:00",
+    "status": {
+      "controllerNamespace": "openshift-gitops",
+      "health": {
+        "lastTransitionTime": "2026-12-01T08:05:42Z",
+        "status": "Missing"
+      },
+      "reconciledAt": "2026-12-01T08:05:42Z",
+      "resources": [
+        {
+          "group": "kafka.strimzi.io",
+          "health": {
+            "status": "Missing"
+          },
+          "kind": "KafkaUser",
+          "name": "kaas-r3-config-observer",
+          "namespace": "kaas-kafka",
+          "status": "OutOfSync",
+          "version": "v1"
+        }
+      ],
+      "sourceType": "Directory",
+      "sync": {
+        "comparedTo": {
+          "destination": {
+            "namespace": "kaas-kafka",
+            "server": "https://kubernetes.default.svc"
+          },
+          "source": {
+            "directory": {
+              "include": "user.yaml"
+            },
+            "path": "candidates/r3-admin-observer",
+            "repoURL": "https://github.com/gennady73/kaas-demo.git",
+            "targetRevision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3"
+          }
+        },
+        "revision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+        "status": "OutOfSync"
+      }
+    }
+  }
+]

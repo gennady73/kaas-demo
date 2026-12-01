@@ -1,0 +1,28 @@
+{
+  "initiatedBy": {
+    "username": "admin"
+  },
+  "retry": {
+    "limit": 0
+  },
+  "sync": {
+    "revision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+    "prune": false,
+    "syncStrategy": {
+      "apply": {
+        "force": false
+      }
+    },
+    "resources": [
+      {
+        "group": "kafka.strimzi.io",
+        "kind": "KafkaUser",
+        "name": "kaas-r3-config-observer",
+        "namespace": "kaas-kafka"
+      }
+    ],
+    "syncOptions": [
+      "FailOnSharedResource=true"
+    ]
+  }
+}

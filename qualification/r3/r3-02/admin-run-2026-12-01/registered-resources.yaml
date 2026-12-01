@@ -1,0 +1,523 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaas-r3-admin-v1-r1
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: admin-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-first-time-admin-attempt
+    kaas.example.com/source-commit: f34b9b50e88864db07a220a47c463e1adb51fde7
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+immutable: true
+metadata:
+  name: kaas-r3-admin-v1-r1-armed-20261201
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: admin-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-first-time-admin-attempt
+    kaas.example.com/source-commit: f34b9b50e88864db07a220a47c463e1adb51fde7
+data:
+  KafkaAuthorizationProbe.java: "// Metadata-only AUTH candidate. Compilation does\
+    \ not authorize execution.\nimport java.io.DataInputStream;\nimport java.io.DataOutputStream;\n\
+    import java.io.InputStream;\nimport java.net.InetSocketAddress;\nimport java.net.Socket;\n\
+    import java.net.SocketTimeoutException;\nimport java.nio.ByteBuffer;\nimport java.nio.charset.StandardCharsets;\n\
+    import java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.security.KeyStore;\n\
+    import java.security.cert.CertificateFactory;\nimport java.util.Arrays;\nimport\
+    \ java.util.List;\nimport javax.net.ssl.SSLContext;\nimport javax.net.ssl.SSLException;\n\
+    import javax.net.ssl.SSLParameters;\nimport javax.net.ssl.SSLSocket;\nimport javax.net.ssl.TrustManagerFactory;\n\
+    import javax.security.auth.callback.NameCallback;\nimport javax.security.auth.callback.PasswordCallback;\n\
+    import javax.security.auth.callback.UnsupportedCallbackException;\nimport javax.security.sasl.SaslException;\n\
+    import org.apache.kafka.common.message.MetadataRequestData;\nimport org.apache.kafka.common.message.SaslAuthenticateRequestData;\n\
+    import org.apache.kafka.common.message.SaslHandshakeRequestData;\nimport org.apache.kafka.common.protocol.Errors;\n\
+    import org.apache.kafka.common.requests.AbstractRequest;\nimport org.apache.kafka.common.requests.AbstractResponse;\n\
+    import org.apache.kafka.common.requests.MetadataRequest;\nimport org.apache.kafka.common.requests.MetadataResponse;\n\
+    import org.apache.kafka.common.requests.RequestHeader;\nimport org.apache.kafka.common.requests.SaslAuthenticateRequest;\n\
+    import org.apache.kafka.common.requests.SaslAuthenticateResponse;\nimport org.apache.kafka.common.requests.SaslHandshakeRequest;\n\
+    import org.apache.kafka.common.requests.SaslHandshakeResponse;\nimport org.apache.kafka.common.security.scram.internals.ScramMechanism;\n\
+    import org.apache.kafka.common.security.scram.internals.ScramMessages.ServerFirstMessage;\n\
+    import org.apache.kafka.common.security.scram.internals.ScramSaslClient;\nimport\
+    \ org.apache.kafka.common.utils.AppInfoParser;\n\nclass KafkaAuthorizationProbe\
+    \ {\n  static final String HOST = \"kaas-dev-kafka-bootstrap.kaas-kafka.svc\"\
+    ;\n  static final String PRINCIPAL = \"kaas-sbx-a-producer\";\n  static final\
+    \ String TOPIC = \"kaas-sbx-a-events\";\n  static final String MECHANISM = \"\
+    SCRAM-SHA-512\";\n  static final Path CA = Path.of(\"/credentials/cluster-ca/ca.crt\"\
+    );\n  static final int MAX_FRAME = 1048576;\n\n  static final class InvalidProtocol\
+    \ extends Exception {\n    private static final long serialVersionUID = 1L;\n\
+    \  }\n  static String quote(String s) {\n    return \"\\\"\" + s.replace(\"\\\\\
+    \", \"\\\\\\\\\").replace(\"\\\"\", \"\\\\\\\"\") + \"\\\"\";\n  }\n  static SSLContext\
+    \ trustContext() throws Exception { return trustContext(CA); }\n  static SSLContext\
+    \ trustContext(Path ca) throws Exception {\n    KeyStore trust = KeyStore.getInstance(KeyStore.getDefaultType());\n\
+    \    trust.load(null, null);\n    int count = 0;\n    try (InputStream input =\
+    \ Files.newInputStream(ca)) {\n      for (java.security.cert.Certificate certificate\
+    \ : CertificateFactory.getInstance(\"X.509\").generateCertificates(input))\n \
+    \       trust.setCertificateEntry(\"ca-\" + count++, certificate);\n    }\n  \
+    \  if (count == 0) throw new InvalidProtocol();\n    TrustManagerFactory managers\
+    \ = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());\n\
+    \    managers.init(trust);\n    SSLContext context = SSLContext.getInstance(\"\
+    TLS\");\n    context.init(null, managers.getTrustManagers(), null);\n    return\
+    \ context;\n  }\n  static final class Wire {\n    final DataInputStream input;\n\
+    \    final DataOutputStream output;\n    int correlation = 0;\n    Wire(SSLSocket\
+    \ socket) throws Exception {\n      input = new DataInputStream(socket.getInputStream());\n\
+    \      output = new DataOutputStream(socket.getOutputStream());\n    }\n    AbstractResponse\
+    \ exchange(AbstractRequest request) throws Exception {\n      if (++correlation\
+    \ > 5) throw new InvalidProtocol();\n      RequestHeader header = new RequestHeader(request.apiKey(),\
+    \ request.version(), \"kaas-r3-read-only-authz\", correlation);\n      ByteBuffer\
+    \ encoded = request.serializeWithHeader(header);\n      if (encoded.remaining()\
+    \ <= 0 || encoded.remaining() > MAX_FRAME) throw new InvalidProtocol();\n    \
+    \  byte[] body = new byte[encoded.remaining()];\n      encoded.get(body);\n  \
+    \    try {\n        output.writeInt(body.length);\n        output.write(body);\n\
+    \        output.flush();\n      } finally { Arrays.fill(body, (byte) 0); }\n \
+    \     int size = input.readInt();\n      if (size < 4 || size > MAX_FRAME) throw\
+    \ new InvalidProtocol();\n      byte[] response = input.readNBytes(size);\n  \
+    \    if (response.length != size) throw new InvalidProtocol();\n      try {\n\
+    \        ByteBuffer buffer = ByteBuffer.wrap(response);\n        // Pinned SDK\
+    \ verifies response correlation against this exact request.\n        AbstractResponse\
+    \ parsed = AbstractResponse.parseResponse(buffer, header);\n        if (buffer.hasRemaining())\
+    \ throw new InvalidProtocol();\n        return parsed;\n      } finally { Arrays.fill(response,\
+    \ (byte) 0); }\n    }\n    SaslAuthenticateResponse authenticate(byte[] token)\
+    \ throws Exception {\n      if (token == null || token.length > 16384) throw new\
+    \ InvalidProtocol();\n      try {\n        return (SaslAuthenticateResponse) exchange(new\
+    \ SaslAuthenticateRequest(\n            new SaslAuthenticateRequestData().setAuthBytes(token),\
+    \ (short) 1));\n      } finally { Arrays.fill(token, (byte) 0); }\n    }\n  }\n\
+    \  static final String FOREIGN_TOPIC = \"kaas-sbx-b-events\";\n  static final\
+    \ String OBSERVER = \"kaas-r3-config-observer\";\n  static String peer = \"none\"\
+    ;\n  static int rpcStarted = 0;\n\n  static String metadata(Wire wire, String\
+    \ target, boolean foreign) throws Exception {\n    MetadataResponse metadata =\
+    \ (MetadataResponse) wire.exchange(new MetadataRequest(\n        new MetadataRequestData().setTopics(MetadataRequest.convertToMetadataRequestTopic(List.of(target)))\n\
+    \            .setAllowAutoTopicCreation(false), (short) 4));\n    if (metadata.data().topics().size()\
+    \ != 1) return \"METADATA_MISMATCH\";\n    var topic = metadata.data().topics().iterator().next();\n\
+    \    // Bind the error to the literal requested resource before classifying denial.\n\
+    \    if (!target.equals(topic.name())) return \"METADATA_MISMATCH\";\n    if (topic.errorCode()\
+    \ == Errors.TOPIC_AUTHORIZATION_FAILED.code())\n      return foreign ? \"FOREIGN_DESCRIBE_DENIED\"\
+    \ : \"OTHER_AUTHORIZATION_FAILURE\";\n    if (topic.errorCode() != 0 || topic.partitions().isEmpty())\
+    \ return \"METADATA_MISMATCH\";\n    for (var partition : topic.partitions())\n\
+    \      if (partition.errorCode() != 0 || partition.leaderId() < 0) return \"METADATA_MISMATCH\"\
+    ;\n    return foreign ? \"FOREIGN_DESCRIBE_ALLOWED\" : \"OWN_METADATA_OK\";\n\
+    \  }\n  static String configs(Wire wire) throws Exception {\n    var resource\
+    \ = new org.apache.kafka.common.message.DescribeConfigsRequestData.DescribeConfigsResource()\n\
+    \        .setResourceType((byte) 2).setResourceName(TOPIC).setConfigurationKeys(List.of(\"\
+    retention.ms\"));\n    var data = new org.apache.kafka.common.message.DescribeConfigsRequestData()\n\
+    \        .setResources(List.of(resource)).setIncludeSynonyms(false).setIncludeDocumentation(false);\n\
+    \    // This pinned SDK supports DescribeConfigs v1+, not v0. No dynamic negotiation/retry.\n\
+    \    var response = (org.apache.kafka.common.requests.DescribeConfigsResponse)\
+    \ wire.exchange(\n        new org.apache.kafka.common.requests.DescribeConfigsRequest(data,\
+    \ (short) 1));\n    if (response.data().results().size() != 1) return \"CONFIG_RESPONSE_MISMATCH\"\
+    ;\n    var result = response.data().results().get(0);\n    if (result.resourceType()\
+    \ != 2 || !TOPIC.equals(result.resourceName())) return \"CONFIG_RESPONSE_MISMATCH\"\
+    ;\n    if (result.errorCode() == Errors.TOPIC_AUTHORIZATION_FAILED.code()) return\
+    \ \"DESCRIBE_CONFIGS_DENIED\";\n    if (result.errorCode() != 0 || result.configs().size()\
+    \ != 1) return \"CONFIG_RESPONSE_MISMATCH\";\n    var config = result.configs().get(0);\n\
+    \    if (!\"retention.ms\".equals(config.name()) || config.isSensitive() || config.value()\
+    \ == null)\n      return \"CONFIG_RESPONSE_MISMATCH\";\n    // No configuration\
+    \ value, message, credential, exception or object.toString is exported.\n    return\
+    \ \"DESCRIBE_CONFIGS_OK\";\n  }\n  static String observe(char[] password, String\
+    \ kind, String phase, String role, String address) throws Exception {\n    SSLContext\
+    \ context = trustContext();\n    try (Socket raw = new Socket()) {\n      // Four\
+    \ numeric octets only; no DNS fallback. Supervisor binds fresh Ready Pod UID/IP.\n\
+    \      String[] parts = address.split(\"\\\\.\", -1);\n      if (parts.length\
+    \ != 4) throw new IllegalArgumentException();\n      byte[] octets = new byte[4];\n\
+    \      for (int i = 0; i < 4; i++) {\n        if (!parts[i].matches(\"0|[1-9][0-9]{0,2}\"\
+    )) throw new IllegalArgumentException();\n        int value = Integer.parseInt(parts[i]);\n\
+    \        if (value > 255) throw new IllegalArgumentException();\n        octets[i]\
+    \ = (byte) value;\n      }\n      int a = Byte.toUnsignedInt(octets[0]), b = Byte.toUnsignedInt(octets[1]);\n\
+    \      if (!(a == 10 || (a == 172 && b >= 16 && b <= 31) || (a == 192 && b ==\
+    \ 168)))\n        throw new IllegalArgumentException();\n      raw.connect(new\
+    \ InetSocketAddress(java.net.InetAddress.getByAddress(octets), 9093), 5000);\n\
+    \      peer = raw.getInetAddress().getHostAddress();\n      try (SSLSocket socket\
+    \ = (SSLSocket) context.getSocketFactory().createSocket(raw, HOST, 9093, true))\
+    \ {\n        return observeSocket(socket, password, kind, phase, role);\n    \
+    \  }\n    }\n  }\n  static String observeSocket(SSLSocket socket, char[] password,\
+    \ String kind, String phase, String role) throws Exception {\n    String principal\
+    \ = role.equals(\"observer\") ? OBSERVER : PRINCIPAL;\n    ScramSaslClient scram\
+    \ = new ScramSaslClient(ScramMechanism.SCRAM_SHA_512, callbacks -> {\n      for\
+    \ (javax.security.auth.callback.Callback callback : callbacks) {\n        if (callback\
+    \ instanceof NameCallback) ((NameCallback) callback).setName(principal);\n   \
+    \     else if (callback instanceof PasswordCallback) ((PasswordCallback) callback).setPassword(password);\n\
+    \        else throw new UnsupportedCallbackException(callback);\n      }\n   \
+    \ });\n    Wire wire = null;\n    try {\n      socket.setSoTimeout(5000);\n  \
+    \    SSLParameters parameters = socket.getSSLParameters();\n      parameters.setEndpointIdentificationAlgorithm(\"\
+    HTTPS\"); socket.setSSLParameters(parameters);\n      socket.startHandshake();\n\
+    \      wire = new Wire(socket);\n      SaslHandshakeResponse handshake = (SaslHandshakeResponse)\
+    \ wire.exchange(new SaslHandshakeRequest(\n          new SaslHandshakeRequestData().setMechanism(MECHANISM),\
+    \ (short) 1));\n      if (handshake.error() != Errors.NONE || !handshake.enabledMechanisms().contains(MECHANISM))\
+    \ return \"OTHER_AUTHENTICATION_FAILURE\";\n      SaslAuthenticateResponse first\
+    \ = wire.authenticate(scram.evaluateChallenge(new byte[0]));\n      if (first.error()\
+    \ != Errors.NONE) return \"OTHER_AUTHENTICATION_FAILURE\";\n      byte[] challenge\
+    \ = first.saslAuthBytes();\n      if (challenge == null || challenge.length ==\
+    \ 0 || challenge.length > 16384) throw new InvalidProtocol();\n      int iterations\
+    \ = new ServerFirstMessage(challenge).iterations();\n      if (iterations < 4096\
+    \ || iterations > 65536) throw new InvalidProtocol();\n      SaslAuthenticateResponse\
+    \ last = wire.authenticate(scram.evaluateChallenge(challenge));\n      if (last.error()\
+    \ != Errors.NONE) return \"OTHER_AUTHENTICATION_FAILURE\";\n      byte[] proof\
+    \ = last.saslAuthBytes();\n      if (proof == null || proof.length == 0 || proof.length\
+    \ > 16384) throw new InvalidProtocol();\n      scram.evaluateChallenge(proof);\n\
+    \      if (!scram.isComplete()) throw new InvalidProtocol();\n      if (kind.equals(\"\
+    META\")) return metadata(wire, phase.equals(\"negative\") ? FOREIGN_TOPIC : TOPIC,\
+    \ phase.equals(\"negative\"));\n      if (role.equals(\"tenant\") && !metadata(wire,\
+    \ TOPIC, false).equals(\"OWN_METADATA_OK\")) return \"OWN_CONTROL_FAILED\";\n\
+    \      return configs(wire);\n    } finally {\n      if (wire != null) rpcStarted\
+    \ = wire.correlation;\n      scram.dispose();\n    }\n  }\n  static String safeOutcome(Throwable\
+    \ error) {\n    if (error instanceof IllegalArgumentException) return \"INPUT_INVALID\"\
+    ;\n    if (error instanceof SSLException) return \"TLS_FAILURE\";\n    if (error\
+    \ instanceof SocketTimeoutException) return \"TIMEOUT\";\n    if (error instanceof\
+    \ SaslException) return \"OTHER_AUTHENTICATION_FAILURE\";\n    return \"UNCLASSIFIED_FAILURE\"\
+    ;\n  }\n  public static void main(String[] args) {\n    String kind = \"invalid\"\
+    , phase = \"invalid\", outcome = \"INPUT_INVALID\";\n    int code = 21; char[]\
+    \ password = null;\n    try {\n      if (args.length != 5 || !List.of(\"META\"\
+    , \"ADMIN\").contains(args[0]) ||\n          !List.of(\"positive_before\", \"\
+    negative\", \"positive_after\").contains(args[1])) throw new IllegalArgumentException();\n\
+    \      kind = args[0]; phase = args[1]; String role = args[2];\n      String expectedRole\
+    \ = kind.equals(\"ADMIN\") && !phase.equals(\"negative\") ? \"observer\" : \"\
+    tenant\";\n      if (!expectedRole.equals(role) || !\"4.2.1.redhat-00003\".equals(args[3])\
+    \ || !args[3].equals(AppInfoParser.getVersion()))\n        throw new IllegalArgumentException();\n\
+    \      byte[] supplied;\n      try (InputStream input = System.in) { supplied\
+    \ = input.readNBytes(4097); }\n      try {\n        if (supplied.length == 0 ||\
+    \ supplied.length > 4096) throw new IllegalArgumentException();\n        for (byte\
+    \ value : supplied) if (value == 0 || value == 10 || value == 13) throw new IllegalArgumentException();\n\
+    \        password = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(supplied)).toString().toCharArray();\n\
+    \      } finally { Arrays.fill(supplied, (byte) 0); }\n      outcome = observe(password,\
+    \ kind, phase, role, args[4]);\n      code = List.of(\"OWN_METADATA_OK\", \"DESCRIBE_CONFIGS_OK\"\
+    , \"FOREIGN_DESCRIBE_ALLOWED\").contains(outcome) ? 0 :\n          (List.of(\"\
+    FOREIGN_DESCRIBE_DENIED\", \"DESCRIBE_CONFIGS_DENIED\").contains(outcome) ? 20\
+    \ : 21);\n    } catch (Throwable error) { outcome = safeOutcome(error);\n    }\
+    \ finally { if (password != null) Arrays.fill(password, '\\0'); }\n    System.out.println(\"\
+    {\\\"schema\\\":\\\"kaas-r3-authz-phase/v1\\\",\\\"case\\\":\" + quote(kind) +\
+    \ \",\\\"phase\\\":\" + quote(phase)\n        + \",\\\"outcome\\\":\" + quote(outcome)\
+    \ + \",\\\"peer_ip\\\":\" + quote(peer) + \",\\\"rpc_start_attempts\\\":\" + rpcStarted\n\
+    \        + \",\\\"topic_value_bytes\\\":0}\");\n    System.exit(code);\n  }\n\
+    }\n"
+  run_probe.py: "\"\"\"Disabled candidate supervisor. Network calls exist only in\
+    \ the reviewed child protocol probe.\nDo not execute during offline preparation;\
+    \ the future profile must be explicitly armed.\n\"\"\"\nimport hashlib\nimport\
+    \ json\nimport os\nfrom pathlib import Path\nimport re\nimport selectors\nimport\
+    \ signal\nimport subprocess\nimport time\n\nROOT = Path('/probe')\nCA = Path('/credentials/cluster-ca/ca.crt')\n\
+    EVIDENCE = Path('/evidence')\nACTIVE_PROCESS = None\nPHASES = ('positive_before',\
+    \ 'negative', 'positive_after')\nOUTCOMES = {'OWN_METADATA_OK','FOREIGN_DESCRIBE_DENIED','FOREIGN_DESCRIBE_ALLOWED','DESCRIBE_CONFIGS_OK','DESCRIBE_CONFIGS_DENIED','INPUT_INVALID','TLS_FAILURE','TIMEOUT','OTHER_AUTHENTICATION_FAILURE','UNCLASSIFIED_FAILURE','METADATA_MISMATCH','OTHER_AUTHORIZATION_FAILURE','CONFIG_RESPONSE_MISMATCH','OWN_CONTROL_FAILED'}\n\
+    \nclass Stop(Exception):\n    pass\n\ndef strict_json(raw):\n    def pairs(items):\n\
+    \        result = {}\n        for key, value in items:\n            if key in\
+    \ result:\n                raise Stop('DUPLICATE_JSON_KEY')\n            result[key]\
+    \ = value\n        return result\n    return json.loads(raw, object_pairs_hook=pairs,\
+    \ parse_constant=lambda _: (_ for _ in ()).throw(Stop('INVALID_JSON_NUMBER')))\n\
+    \ndef file_bytes(path, maximum):\n    with path.open('rb') as stream:\n      \
+    \  data = stream.read(maximum + 1)\n    if len(data) > maximum:\n        raise\
+    \ Stop('INPUT_SIZE')\n    return data\n\ndef source_lock():\n    lock = strict_json(file_bytes(ROOT\
+    \ / 'source-lock.json', 8192))\n    expected = {'KafkaAuthorizationProbe.java',\
+    \ 'run_probe.py', 'log4j2.properties'}\n    if set(lock['files']) != expected:\n\
+    \        raise Stop('SOURCE_LOCK_SHAPE')\n    for name, digest in lock['files'].items():\n\
+    \        if not re.fullmatch(r'[0-9a-f]{64}', digest) or hashlib.sha256(file_bytes(ROOT\
+    \ / name, 65536)).hexdigest() != digest:\n            raise Stop('SOURCE_DRIFT')\n\
+    \    return hashlib.sha256(file_bytes(ROOT / 'source-lock.json', 8192)).hexdigest()\n\
+    \ndef kill_group(process):\n    # Any timeout/forced termination is nonpassing.\
+    \ Killing a wait never proves\n    # SDK cancellation; termination itself must\
+    \ be externally observed later.\n    try:\n        os.killpg(process.pid, signal.SIGTERM)\n\
+    \    except ProcessLookupError:\n        pass\n    try:\n        process.wait(timeout=1)\n\
+    \    except subprocess.TimeoutExpired:\n        pass\n    try:\n        os.killpg(process.pid,\
+    \ signal.SIGKILL)\n    except ProcessLookupError:\n        pass\n    try:\n  \
+    \      process.wait(timeout=1)\n    except subprocess.TimeoutExpired:\n      \
+    \  raise Stop('PROCESS_TERMINATION_UNCONFIRMED')\n\ndef child_phase(kind, phase,\
+    \ role, supplied_password, sdk_version, address, deadline):\n    global ACTIVE_PROCESS\n\
+    \    remaining = deadline - time.monotonic()\n    if remaining < 3:\n        raise\
+    \ Stop('OVERALL_DEADLINE')\n    end = time.monotonic() + min(20, remaining - 2)\n\
+    \    command = ['java', '-Xms32m', '-Xmx128m', '-XX:MaxMetaspaceSize=128m',\n\
+    \               '-XX:ReservedCodeCacheSize=32m', '-XX:ActiveProcessorCount=1',\n\
+    \               '-Djava.io.tmpdir=/tmp', '-Dlog4j2.configurationFile=file:/probe/log4j2.properties',\n\
+    \               '-Dlog4j2.statusLoggerLevel=OFF', '--source', '17', '--class-path',\
+    \ '/opt/kafka/libs/*',\n               '/probe/KafkaAuthorizationProbe.java',\
+    \ kind, phase, role, sdk_version, address]\n    # No credentials in argv/environment/config\
+    \ files. Only this anonymous stdin\n    # pipe carries the selected password.\
+    \ JVM options from the parent are removed.\n    child_env = {'PATH': os.environ.get('PATH',\
+    \ '/usr/bin:/bin'), 'HOME': '/tmp', 'LANG': 'C.UTF-8'}\n    if 'JAVA_HOME' in\
+    \ os.environ:\n        child_env['JAVA_HOME'] = os.environ['JAVA_HOME']\n    previous_mask\
+    \ = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT})\n\
+    \    try:\n        process = subprocess.Popen(command, stdin=subprocess.PIPE,\
+    \ stdout=subprocess.PIPE,\n                                   stderr=subprocess.PIPE,\
+    \ start_new_session=True, env=child_env)\n        ACTIVE_PROCESS = process\n \
+    \   finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)\n\
+    \    streams = selectors.DefaultSelector()\n    output = bytearray()\n    error_count\
+    \ = 0\n    try:\n        process.stdin.write(supplied_password)\n        process.stdin.close()\n\
+    \        for stream, tag in [(process.stdout, 'out'), (process.stderr, 'err')]:\n\
+    \            os.set_blocking(stream.fileno(), False)\n            streams.register(stream,\
+    \ selectors.EVENT_READ, tag)\n        while streams.get_map():\n            if\
+    \ time.monotonic() >= end:\n                raise Stop('PHASE_DEADLINE')\n   \
+    \         for key, _ in streams.select(timeout=min(.1, max(0, end - time.monotonic()))):\n\
+    \                chunk = os.read(key.fileobj.fileno(), 4096)\n               \
+    \ if not chunk:\n                    streams.unregister(key.fileobj)\n       \
+    \             continue\n                if key.data == 'out':\n              \
+    \      output.extend(chunk)\n                    if len(output) > 8192:\n    \
+    \                    raise Stop('OUTPUT_LIMIT')\n                else:\n     \
+    \               error_count += len(chunk)  # Discard SDK text, never retain it.\n\
+    \                    if error_count > 65536:\n                        raise Stop('OUTPUT_LIMIT')\n\
+    \        code = process.wait(timeout=max(.01, end - time.monotonic()))\n     \
+    \   event = strict_json(output)\n        if set(event) != {'schema','case','phase','outcome','peer_ip','rpc_start_attempts','topic_value_bytes'}\
+    \ or event['schema']!='kaas-r3-authz-phase/v1' or event['case']!=kind or event['phase']!=phase\
+    \ or event['outcome'] not in OUTCOMES:\n            raise Stop('INVALID_PHASE_RESULT')\n\
+    \        if type(event['rpc_start_attempts']) is not int or not 0<=event['rpc_start_attempts']<=5\
+    \ or type(event['topic_value_bytes']) is not int or event['topic_value_bytes']!=0\
+    \ or event['peer_ip'] not in ['none',address]:\n            raise Stop('INVALID_PHASE_ACCOUNTING')\n\
+    \        expected_code=0 if event['outcome'] in ['OWN_METADATA_OK','DESCRIBE_CONFIGS_OK','FOREIGN_DESCRIBE_ALLOWED']\
+    \ else (20 if event['outcome'] in ['FOREIGN_DESCRIBE_DENIED','DESCRIBE_CONFIGS_DENIED']\
+    \ else 21)\n        if code!=expected_code or time.monotonic()>deadline:raise\
+    \ Stop('PHASE_EXIT_OR_DEADLINE')\n        event['sdk_stderr_bytes_discarded']=error_count\n\
+    \        return event\n    except Stop:\n        kill_group(process)\n       \
+    \ raise\n    except Exception:\n        kill_group(process)\n        raise Stop('CHILD_PROCESS_ERROR')\
+    \ from None\n    finally:\n        ACTIVE_PROCESS = None\n        streams.close()\n\
+    \        for stream in [process.stdout, process.stderr]:\n            stream.close()\n\
+    \        output[:] = b''\n\ndef atomic_evidence(name, data):\n    temp = EVIDENCE\
+    \ / ('.' + name + '.partial')\n    target = EVIDENCE / name\n    fd = os.open(temp,\
+    \ os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\n    try:\n   \
+    \     with os.fdopen(fd, 'wb') as stream:\n            stream.write(data)\n  \
+    \          stream.flush()\n            os.fsync(stream.fileno())\n        os.replace(temp,\
+    \ target)\n        parent = os.open(EVIDENCE, os.O_RDONLY | os.O_DIRECTORY)\n\
+    \        try:\n            os.fsync(parent)\n        finally:\n            os.close(parent)\n\
+    \    except Exception:\n        raise Stop('EVIDENCE_WRITE_FAILED') from None\n\
+    \ndef termination_evidence(data):\n    # Kubernetes can bind-mount the termination\
+    \ file. Renaming over that mount\n    # can fail with EBUSY; write this bounded\
+    \ nonsecret summary in place.\n    fd = os.open(EVIDENCE / 'termination.json',\
+    \ os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW)\n    try:\n        with os.fdopen(fd,\
+    \ 'wb') as stream:\n            stream.write(data)\n            stream.flush()\n\
+    \            os.fsync(stream.fileno())\n    except Exception:\n        raise Stop('EVIDENCE_WRITE_FAILED')\
+    \ from None\n\ndef backend(pin):\n    import ipaddress\n    if not isinstance(pin,dict)\
+    \ or set(pin)!={'address','pod_uid','service_uid','observed_epoch'}:raise Stop('PIN_SHAPE')\n\
+    \    try:address=ipaddress.IPv4Address(pin['address'])\n    except (ValueError,TypeError):raise\
+    \ Stop('PIN_ADDRESS') from None\n    if str(address)!=pin['address'] or not any(address\
+    \ in ipaddress.IPv4Network(n) for n in ['10.0.0.0/8','172.16.0.0/12','192.168.0.0/16']):raise\
+    \ Stop('PIN_ADDRESS')\n    for key in ['pod_uid','service_uid']:\n        if not\
+    \ isinstance(pin[key],str) or not re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',pin[key]):raise\
+    \ Stop('PIN_UID')\n    if type(pin['observed_epoch'])is not int or not -5<=time.time()-pin['observed_epoch']<=300:raise\
+    \ Stop('PIN_AGE')\n    return pin['address']\n\ndef main():\n    started=time.monotonic();deadline=started+90\n\
+    \    r={'schema':'kaas-r3-authz-result/v1','status':'INCONCLUSIVE','reason':'DISABLED','events':[],'topic_value_bytes':0,'phase_start_attempted':False};code=100\n\
+    \    passwords={}\n    try:\n        raw=file_bytes(ROOT/'profile.json',16384);p=strict_json(raw)\n\
+    \        if p.get('execution_enabled') is not True or p.get('deployment_enabled')\
+    \ is not True:raise Stop('DISABLED')\n        approval=os.environ.get('R3_AUTHZ_APPROVED_PROFILE_SHA256','')\n\
+    \        if not re.fullmatch(r'[0-9a-f]{64}',approval) or hashlib.sha256(raw).hexdigest()!=approval:raise\
+    \ Stop('APPROVAL')\n        if p.get('case') not in ['R3-02-META','R3-02-ADMIN']\
+    \ or p.get('deletion_enabled') is not False or p.get('external_notifications_enabled')\
+    \ is not False or p.get('protected_jobs_suspended') is not True:raise Stop('SCOPE')\n\
+    \        if p.get('runtime_image_reference')!='image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a':raise\
+    \ Stop('IMAGE')\n        if not isinstance(p.get('source_resource_commit'),str)\
+    \ or not re.fullmatch(r'[0-9a-f]{40}',p['source_resource_commit']) or not isinstance(p.get('authorization_reference'),str)\
+    \ or not p['authorization_reference']:raise Stop('AUTHORITY')\n        if not\
+    \ isinstance(p.get('run_id'),str) or not re.fullmatch(r'r3-(?:meta|admin)-[a-z0-9-]{1,40}',p['run_id']):raise\
+    \ Stop('RUN_ID')\n        a,b=p.get('window_start_epoch'),p.get('window_end_epoch')\n\
+    \        if type(a)is not int or type(b)is not int or not a<=time.time()<b or\
+    \ not 0<b-a<=600:raise Stop('WINDOW')\n        deadline=min(deadline,started+b-time.time());address=backend(p.get('backend_pin'))\n\
+    \        kind=p['case'][6:]\n        if kind=='ADMIN' and p.get('observer_provisioned_and_approved')\
+    \ is not True:raise Stop('OBSERVER_NOT_READY')\n        if p.get('expected_sdk_jar_sha256')!='5f13fa84c366c1b20388aadfea9b0539654563bc90bcacd2515c849e8d37e669'\
+    \ or hashlib.sha256(file_bytes(Path('/opt/kafka/libs/kafka-clients-4.2.1.redhat-00003.jar'),16777216)).hexdigest()!=p['expected_sdk_jar_sha256']:raise\
+    \ Stop('SDK_DRIFT')\n        lock=source_lock();ca=file_bytes(Path('/credentials/cluster-ca/ca.crt'),131072)\n\
+    \        if hashlib.sha256(ca).hexdigest()!=p.get('cluster_ca_sha256'):raise Stop('CA_DRIFT')\n\
+    \        for role in (['tenant'] if kind=='META' else ['tenant','observer']):\n\
+    \            value=bytearray(file_bytes(Path('/credentials')/role/'password',4096))\n\
+    \            if not value or any(c in value for c in [0,10,13]):raise Stop('CREDENTIAL_INPUT')\n\
+    \            passwords[role]=value\n        r.update(case=p['case'],run_id=p['run_id'],source_resource_commit=p['source_resource_commit'],profile_sha256=approval,source_lock_sha256=lock,backend_pin=p['backend_pin'])\n\
+    \        for phase in PHASES:\n            backend(p['backend_pin'])\n       \
+    \     if file_bytes(Path('/credentials/cluster-ca/ca.crt'),131072)!=ca:raise Stop('CA_CHANGED')\n\
+    \            role='observer' if kind=='ADMIN' and phase!='negative' else 'tenant'\n\
+    \            if file_bytes(Path('/credentials')/role/'password',4096)!=passwords[role]:raise\
+    \ Stop('CREDENTIAL_CHANGED')\n            r['phase_start_attempted']=True\n  \
+    \          e=child_phase(kind,phase,role,passwords[role],'4.2.1.redhat-00003',address,deadline);r['events'].append(e)\n\
+    \            expected=('FOREIGN_DESCRIBE_DENIED' if kind=='META' else 'DESCRIBE_CONFIGS_DENIED')\
+    \ if phase=='negative' else ('OWN_METADATA_OK' if kind=='META' else 'DESCRIBE_CONFIGS_OK')\n\
+    \            if e['outcome']!=expected:\n                if phase=='negative'\
+    \ and e['outcome'] in ['FOREIGN_DESCRIBE_ALLOWED','DESCRIBE_CONFIGS_OK']:r['status']='FAIL'\n\
+    \                raise Stop('UNEXPECTED_SUCCESS_OR_WRONG_LAYER')\n           \
+    \ count=5 if kind=='ADMIN' and phase=='negative' else 4\n            if e['peer_ip']!=address\
+    \ or e['rpc_start_attempts']!=count:raise Stop('PEER_OR_RPC_MISMATCH')\n     \
+    \   if time.monotonic()>=deadline:raise Stop('DEADLINE')\n        r.update(status='AUTHORIZATION_BOUNDARY_OBSERVED',reason='EXACT_RESOURCE_TYPED_DENIAL_AND_PAIRED_CONTROLS');code=0\n\
+    \    except Stop as e:r['reason']=e.args[0]\n    except Exception:r['reason']='LOCAL_OR_UNCLASSIFIED_ERROR'\n\
+    \    finally:\n        for value in passwords.values():value[:]=b'\\0'*len(value)\n\
+    \    r['elapsed_ms']=round((time.monotonic()-started)*1000)\n    data=(json.dumps(r,sort_keys=True,separators=(',',':'))+'\\\
+    n').encode()\n    if len(data)>3072:raise Stop('RESULT_SIZE')\n    atomic_evidence('result.json',data);termination_evidence(data)\n\
+    \    if code==0 and time.monotonic()>=deadline:raise Stop('FINAL_DEADLINE')\n\
+    \    print(data.decode(),end='',flush=True);return code\n\ndef external_stop(signum,frame):\n\
+    \    if ACTIVE_PROCESS is not None:kill_group(ACTIVE_PROCESS)\n    raise Stop('EXTERNAL_STOP')\n\
+    if __name__=='__main__':\n    signal.signal(signal.SIGTERM,external_stop);signal.signal(signal.SIGINT,external_stop)\n\
+    \    try:code=main()\n    except BaseException:\n        print('{\"schema\":\"\
+    kaas-r3-authz-result/v1\",\"status\":\"INCONCLUSIVE\",\"reason\":\"FINALIZATION_OR_STOP\"\
+    }',flush=True);code=101\n    raise SystemExit(code)\n"
+  log4j2.properties: 'status = OFF
+
+    rootLogger.level = OFF
+
+    '
+  source-lock.json: "{\n  \"schema\": \"kaas-r3-authz-source-lock/v1\",\n  \"files\"\
+    : {\n    \"KafkaAuthorizationProbe.java\": \"762953bebccb75d8d6f6e24411d03dffd0586eee13a116f66867756189679966\"\
+    ,\n    \"run_probe.py\": \"85af4fae46787c2318a9534c2309d32ffc94e51801570e6c981d1054c2aa085a\"\
+    ,\n    \"log4j2.properties\": \"a10f28bc03e2804ca55bfe6e7ca17be4d0c7763b822bf37d01a120e77b4bb576\"\
+    \n  }\n}\n"
+  profile.json: "{\n  \"schema\": \"kaas-r3-authz-profile/v1\",\n  \"status\": \"\
+    AUTHORIZED_ONE_FIRST_TIME_ADMIN_ATTEMPT\",\n  \"case\": \"R3-02-ADMIN\",\n  \"\
+    run_id\": \"r3-admin-v1-r1\",\n  \"execution_enabled\": true,\n  \"deployment_enabled\"\
+    : true,\n  \"deletion_enabled\": false,\n  \"external_notifications_enabled\"\
+    : false,\n  \"protected_jobs_suspended\": true,\n  \"source_resource_commit\"\
+    : \"f34b9b50e88864db07a220a47c463e1adb51fde7\",\n  \"authorization_reference\"\
+    : \"user-2026-12-01-one-ADMIN-check-prepared-observer-f34b9b5\",\n  \"window_start_epoch\"\
+    : 1796112378,\n  \"window_end_epoch\": 1796112978,\n  \"backend_pin\": {\n   \
+    \ \"address\": \"10.131.0.19\",\n    \"pod_uid\": \"256b20a4-c4a8-4858-b787-760e8074ea96\"\
+    ,\n    \"service_uid\": \"eacfd7a3-6608-44d5-8ede-ba568ac9a4d7\",\n    \"observed_epoch\"\
+    : 1796112380\n  },\n  \"cluster_ca_sha256\": \"be02ed41422ce6af7a6aa734573bdb514168e3e87118b19d2e27ad58e5fdcb46\"\
+    ,\n  \"observer_provisioned_and_approved\": true,\n  \"runtime_image_reference\"\
+    : \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\"\
+    ,\n  \"expected_sdk_jar_sha256\": \"5f13fa84c366c1b20388aadfea9b0539654563bc90bcacd2515c849e8d37e669\"\
+    ,\n  \"fixed_scope\": {\n    \"principal\": \"kaas-sbx-a-producer\",\n    \"own_topic\"\
+    : \"kaas-sbx-a-events\",\n    \"foreign_topic\": \"kaas-sbx-b-events\",\n    \"\
+    observer_proposed\": \"kaas-r3-config-observer\",\n    \"DescribeConfigs_keys\"\
+    : [\n      \"retention.ms\"\n    ],\n    \"allow_auto_topic_creation\": false,\n\
+    \    \"Produce\": false,\n    \"Fetch\": false,\n    \"mutating_Admin_APIs\":\
+    \ false\n  },\n  \"bounds\": {\n    \"client_seconds\": 90,\n    \"phase_seconds\"\
+    : 20,\n    \"Job_seconds\": 120,\n    \"cold_phase_processes\": 3,\n    \"RPC_start_attempts_max\"\
+    : 13,\n    \"application_retries\": 0,\n    \"negative_invocations\": 1,\n   \
+    \ \"topic_value_bytes\": 0\n  }\n}\n"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kaas-r3-admin-v1-r1
+  namespace: kaas-demo
+  labels: &id001
+    kaas.example.com/r3-probe: admin-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-first-time-admin-attempt
+    kaas.example.com/source-commit: f34b9b50e88864db07a220a47c463e1adb51fde7
+spec:
+  podSelector:
+    matchLabels: *id001
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kaas-kafka
+      podSelector:
+        matchLabels:
+          strimzi.io/name: kaas-dev-kafka
+    ports:
+    - protocol: TCP
+      port: 9093
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r3-admin-v1-r1
+  namespace: kaas-demo
+  labels: &id001
+    kaas.example.com/r3-probe: admin-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-first-time-admin-attempt
+    kaas.example.com/source-commit: f34b9b50e88864db07a220a47c463e1adb51fde7
+spec:
+  suspend: true
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: kaas-r3-admin-v1-r1
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 3
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 1000770000
+      containers:
+      - name: authz-probe
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a
+        imagePullPolicy: IfNotPresent
+        command:
+        - timeout
+        - --signal=TERM
+        - --kill-after=2s
+        - 90s
+        - python3
+        - -I
+        - /probe/run_probe.py
+        env:
+        - name: R3_AUTHZ_APPROVED_PROFILE_SHA256
+          value: ebaf0419e9d5c4f9cda0eafe929f3c394224a2356fa8a7ee0049d0ec7550a8ea
+        - name: PYTHONDONTWRITEBYTECODE
+          value: '1'
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: HOME
+          value: /tmp
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: source
+          mountPath: /probe
+          readOnly: true
+        - name: cluster-ca
+          mountPath: /credentials/cluster-ca
+          readOnly: true
+        - name: tenant
+          mountPath: /credentials/tenant
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: evidence
+          mountPath: /evidence
+        - name: observer
+          mountPath: /credentials/observer
+          readOnly: true
+        terminationMessagePath: /evidence/termination.json
+        terminationMessagePolicy: File
+      volumes:
+      - name: source
+        configMap:
+          name: kaas-r3-admin-v1-r1-armed-20261201
+          defaultMode: 292
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: tenant
+        secret:
+          secretName: kaas-sbx-a-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: tmp
+        emptyDir:
+          medium: Memory
+          sizeLimit: 64Mi
+      - name: evidence
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
+      - name: observer
+        secret:
+          secretName: kaas-r3-config-observer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288

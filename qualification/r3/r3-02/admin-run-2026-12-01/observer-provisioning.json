@@ -1,0 +1,14 @@
+{
+  "status": "PASS_PINNED_MANUAL_GITOPS_OBSERVER_READY_CREDENTIAL_DELIVERED",
+  "source_commit": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+  "application": "kaas-r3-config-observer",
+  "new_KafkaUsers": 1,
+  "tenant_ACL_changes": false,
+  "Read_Write_group_cluster_wildcard_grants": false,
+  "automatic_sync": false,
+  "prune": false,
+  "force": false,
+  "secret_delivery": "CREATE_ONLY_MEMORY_STDIN_IMMUTABLE",
+  "observer_provisioned_and_approved": true,
+  "probe_starts": 0
+}

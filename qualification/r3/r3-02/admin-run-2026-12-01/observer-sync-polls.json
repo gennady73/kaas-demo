@@ -1,0 +1,40 @@
+[
+  {
+    "at_UTC": "2026-12-01T08:05:50.234249+00:00",
+    "application_phase": "Succeeded",
+    "sync": {
+      "comparedTo": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "source": {
+          "directory": {
+            "include": "user.yaml"
+          },
+          "path": "candidates/r3-admin-observer",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3"
+        }
+      },
+      "revision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+      "status": "Synced"
+    },
+    "health": {
+      "lastTransitionTime": "2026-12-01T08:05:49Z",
+      "status": "Progressing"
+    },
+    "user_status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T08:05:49.451259637Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "secret": "kaas-r3-config-observer",
+      "username": "kaas-r3-config-observer"
+    }
+  }
+]

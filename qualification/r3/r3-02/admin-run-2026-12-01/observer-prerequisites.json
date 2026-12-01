@@ -1,0 +1,79 @@
+{
+  "status": "PASS_EXACT_PINNED_ONE_USER_REVIEW",
+  "resource_commit": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+  "registration_commit": "58e30338cabd85ce9556ae6a2a11f5e3d631638c",
+  "resource_sha256": "32badee18bb88bf2b18d6d943f0a3263994fc46877d9a5d76e6a009c9025a1ee",
+  "registration_sha256": "3908baa53d81e54c4ba6d076cf31dc2a3d3ba5682cbdf02940c4ee1aee8cc942",
+  "controller_permissions": [
+    {
+      "controller_SA": "openshift-gitops-argocd-application-controller",
+      "verb": "get",
+      "resource": "kafkausers",
+      "namespace": "kaas-kafka",
+      "allowed": true
+    },
+    {
+      "controller_SA": "openshift-gitops-argocd-application-controller",
+      "verb": "list",
+      "resource": "kafkausers",
+      "namespace": "kaas-kafka",
+      "allowed": true
+    },
+    {
+      "controller_SA": "openshift-gitops-argocd-application-controller",
+      "verb": "watch",
+      "resource": "kafkausers",
+      "namespace": "kaas-kafka",
+      "allowed": true
+    },
+    {
+      "controller_SA": "openshift-gitops-argocd-application-controller",
+      "verb": "create",
+      "resource": "kafkausers",
+      "namespace": "kaas-kafka",
+      "allowed": true
+    },
+    {
+      "controller_SA": "openshift-gitops-argocd-application-controller",
+      "verb": "patch",
+      "resource": "kafkausers",
+      "namespace": "kaas-kafka",
+      "allowed": true
+    },
+    {
+      "controller_SA": "openshift-gitops-argocd-application-controller",
+      "verb": "update",
+      "resource": "kafkausers",
+      "namespace": "kaas-kafka",
+      "allowed": true
+    }
+  ],
+  "observer_source_spec": {
+    "authentication": {
+      "type": "scram-sha-512"
+    },
+    "authorization": {
+      "type": "simple",
+      "acls": [
+        {
+          "resource": {
+            "type": "topic",
+            "name": "kaas-sbx-a-events",
+            "patternType": "literal"
+          },
+          "operations": [
+            "Describe",
+            "DescribeConfigs"
+          ]
+        }
+      ]
+    }
+  },
+  "tenant_ACL_changes": false,
+  "new_controller_grants": false,
+  "automatic_sync": false,
+  "prune": false,
+  "force": false,
+  "deletion": false,
+  "topic_value_bytes": 0
+}

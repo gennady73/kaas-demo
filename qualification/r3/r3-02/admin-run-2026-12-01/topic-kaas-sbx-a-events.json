@@ -1,0 +1,46 @@
+{
+  "apiVersion": "kafka.strimzi.io/v1",
+  "kind": "KafkaTopic",
+  "metadata": {
+    "annotations": {
+      "argocd.argoproj.io/tracking-id": "kaas-sbx-tenants-a:kafka.strimzi.io/KafkaTopic:kaas-kafka/kaas-sbx-a-events",
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kafka.strimzi.io/v1\",\"kind\":\"KafkaTopic\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"kaas-sbx-tenants-a:kafka.strimzi.io/KafkaTopic:kaas-kafka/kaas-sbx-a-events\"},\"labels\":{\"kaas.example.com/tenant\":\"kaas-sbx-a\",\"strimzi.io/cluster\":\"kaas-dev\"},\"name\":\"kaas-sbx-a-events\",\"namespace\":\"kaas-kafka\"},\"spec\":{\"config\":{\"cleanup.policy\":\"delete\",\"max.message.bytes\":3145728,\"min.insync.replicas\":2,\"retention.ms\":21600000},\"partitions\":1,\"replicas\":2,\"topicName\":\"kaas-sbx-a-events\"}}\n"
+    },
+    "creationTimestamp": "2026-11-25T15:41:29Z",
+    "finalizers": [
+      "strimzi.io/topic-operator"
+    ],
+    "generation": 1,
+    "labels": {
+      "kaas.example.com/tenant": "kaas-sbx-a",
+      "strimzi.io/cluster": "kaas-dev"
+    },
+    "name": "kaas-sbx-a-events",
+    "namespace": "kaas-kafka",
+    "resourceVersion": "984263",
+    "uid": "c6adc499-8e0c-4b15-9ff8-9e3734ea40a7"
+  },
+  "spec": {
+    "config": {
+      "cleanup.policy": "delete",
+      "max.message.bytes": 3145728,
+      "min.insync.replicas": 2,
+      "retention.ms": 21600000
+    },
+    "partitions": 1,
+    "replicas": 2,
+    "topicName": "kaas-sbx-a-events"
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-25T15:41:30.246310767Z",
+        "status": "True",
+        "type": "Ready"
+      }
+    ],
+    "observedGeneration": 1,
+    "topicId": "CPJaJPdnS9itsQe7JfjdbA",
+    "topicName": "kaas-sbx-a-events"
+  }
+}

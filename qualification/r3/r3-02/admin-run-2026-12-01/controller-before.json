@@ -1,0 +1,296 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "StatefulSet",
+  "metadata": {
+    "creationTimestamp": "2026-11-19T11:57:16Z",
+    "generation": 3,
+    "labels": {
+      "app.kubernetes.io/component": "application-controller",
+      "app.kubernetes.io/managed-by": "openshift-gitops",
+      "app.kubernetes.io/name": "openshift-gitops-application-controller",
+      "app.kubernetes.io/part-of": "argocd"
+    },
+    "name": "openshift-gitops-application-controller",
+    "namespace": "openshift-gitops",
+    "ownerReferences": [
+      {
+        "apiVersion": "argoproj.io/v1beta1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ArgoCD",
+        "name": "openshift-gitops",
+        "uid": "57f4d798-6952-4032-bc83-a9670d027d16"
+      }
+    ],
+    "resourceVersion": "1608913",
+    "uid": "376a67f5-a8d6-40e9-aafc-49d5aa5980b9"
+  },
+  "spec": {
+    "persistentVolumeClaimRetentionPolicy": {
+      "whenDeleted": "Retain",
+      "whenScaled": "Retain"
+    },
+    "podManagementPolicy": "OrderedReady",
+    "replicas": 1,
+    "revisionHistoryLimit": 10,
+    "selector": {
+      "matchLabels": {
+        "app.kubernetes.io/name": "openshift-gitops-application-controller"
+      }
+    },
+    "serviceName": "openshift-gitops-application-controller",
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/name": "openshift-gitops-application-controller",
+          "image.upgraded": "11222026-100526-UTC"
+        }
+      },
+      "spec": {
+        "affinity": {
+          "podAntiAffinity": {
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+              {
+                "podAffinityTerm": {
+                  "labelSelector": {
+                    "matchLabels": {
+                      "app.kubernetes.io/name": "openshift-gitops-argocd-application-controller"
+                    }
+                  },
+                  "topologyKey": "kubernetes.io/hostname"
+                },
+                "weight": 100
+              },
+              {
+                "podAffinityTerm": {
+                  "labelSelector": {
+                    "matchLabels": {
+                      "app.kubernetes.io/part-of": "argocd"
+                    }
+                  },
+                  "topologyKey": "kubernetes.io/hostname"
+                },
+                "weight": 5
+              }
+            ]
+          }
+        },
+        "containers": [
+          {
+            "command": [
+              "argocd-application-controller",
+              "--operation-processors",
+              "10",
+              "--redis",
+              "openshift-gitops-redis.openshift-gitops.svc.cluster.local.:6379",
+              "--repo-server",
+              "openshift-gitops-repo-server.openshift-gitops.svc.cluster.local.:8081",
+              "--status-processors",
+              "20",
+              "--kubectl-parallelism-limit",
+              "10",
+              "--loglevel",
+              "info",
+              "--logformat",
+              "text",
+              "--persist-resource-health"
+            ],
+            "env": [
+              {
+                "name": "ARGOCD_APPLICATION_CONTROLLER_PERSIST_RESOURCE_HEALTH",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "controller.resource.health.persist",
+                    "name": "argocd-cmd-params-cm"
+                  }
+                }
+              },
+              {
+                "name": "ARGOCD_RECONCILIATION_TIMEOUT",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "timeout.reconciliation",
+                    "name": "argocd-cm",
+                    "optional": true
+                  }
+                }
+              },
+              {
+                "name": "HOME",
+                "value": "/home/argocd"
+              },
+              {
+                "name": "REDIS_CREDS_DIR_PATH",
+                "value": "/app/config/redis-auth/"
+              }
+            ],
+            "image": "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:f63aa7526ebd6f6413a44dc43b111b5b77c2e27d9c1813a1655f1c9e999076ca",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "argocd-application-controller",
+            "ports": [
+              {
+                "containerPort": 8082,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/healthz",
+                "port": 8082,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "2",
+                "memory": "2Gi"
+              },
+              "requests": {
+                "cpu": "250m",
+                "memory": "1Gi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/app/config/controller/tls",
+                "name": "argocd-repo-server-tls"
+              },
+              {
+                "mountPath": "/app/config/controller/tls/redis",
+                "name": "argocd-operator-redis-tls"
+              },
+              {
+                "mountPath": "/home/argocd",
+                "name": "argocd-home"
+              },
+              {
+                "mountPath": "/home/argocd/params",
+                "name": "argocd-cmd-params-cm"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "argocd-application-controller-tmp"
+              },
+              {
+                "mountPath": "/app/config/redis-auth/",
+                "name": "redis-initial-pass"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "nodeSelector": {
+          "kubernetes.io/os": "linux"
+        },
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "openshift-gitops-argocd-application-controller",
+        "serviceAccountName": "openshift-gitops-argocd-application-controller",
+        "terminationGracePeriodSeconds": 30,
+        "volumes": [
+          {
+            "name": "argocd-repo-server-tls",
+            "secret": {
+              "defaultMode": 420,
+              "optional": true,
+              "secretName": "argocd-repo-server-tls"
+            }
+          },
+          {
+            "name": "argocd-operator-redis-tls",
+            "secret": {
+              "defaultMode": 420,
+              "optional": true,
+              "secretName": "argocd-operator-redis-tls"
+            }
+          },
+          {
+            "emptyDir": {},
+            "name": "argocd-home"
+          },
+          {
+            "configMap": {
+              "defaultMode": 420,
+              "items": [
+                {
+                  "key": "controller.profile.enabled",
+                  "path": "profiler.enabled"
+                },
+                {
+                  "key": "controller.resource.health.persist",
+                  "path": "controller.resource.health.persist"
+                }
+              ],
+              "name": "argocd-cmd-params-cm",
+              "optional": true
+            },
+            "name": "argocd-cmd-params-cm"
+          },
+          {
+            "emptyDir": {},
+            "name": "argocd-application-controller-tmp"
+          },
+          {
+            "name": "redis-initial-pass",
+            "secret": {
+              "defaultMode": 420,
+              "items": [
+                {
+                  "key": "auth",
+                  "path": "auth"
+                },
+                {
+                  "key": "auth_username",
+                  "path": "auth_username"
+                }
+              ],
+              "secretName": "openshift-gitops-redis-initial-password"
+            }
+          }
+        ]
+      }
+    },
+    "updateStrategy": {
+      "rollingUpdate": {
+        "partition": 0
+      },
+      "type": "RollingUpdate"
+    }
+  },
+  "status": {
+    "availableReplicas": 1,
+    "collisionCount": 0,
+    "currentReplicas": 1,
+    "currentRevision": "openshift-gitops-application-controller-8c78c4f9b",
+    "observedGeneration": 3,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "updateRevision": "openshift-gitops-application-controller-8c78c4f9b",
+    "updatedReplicas": 1
+  }
+}
