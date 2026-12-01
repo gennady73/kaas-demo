@@ -1,0 +1,73 @@
+{
+  "schema": "kaas-recovery-preparation/v1",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "workloads_enabled": false,
+  "deletion_enabled": false,
+  "rf": 2,
+  "minimum_isr_observed_dev": 2,
+  "retention_seconds": 21600,
+  "recovery_target_seconds": 10800,
+  "no_data_loss_required": true,
+  "owner": "gunger, sandbox owner/approver",
+  "category_records": [
+    {
+      "id": "RST-01",
+      "variant": null,
+      "authorization": null,
+      "runtime_result": "NOT_RUN",
+      "selected_failure_resources": [],
+      "stable_window_seconds": null
+    },
+    {
+      "id": "RST-02",
+      "variant": null,
+      "authorization": null,
+      "runtime_result": "NOT_RUN",
+      "selected_failure_resources": [],
+      "stable_window_seconds": null
+    },
+    {
+      "id": "RST-03",
+      "variant": null,
+      "authorization": null,
+      "runtime_result": "NOT_RUN",
+      "selected_failure_resources": [],
+      "stable_window_seconds": null
+    },
+    {
+      "id": "RST-04",
+      "variant": null,
+      "authorization": null,
+      "runtime_result": "NOT_RUN",
+      "selected_failure_resources": [],
+      "stable_window_seconds": null
+    }
+  ],
+  "clock": "t0=min(first disruption,observed service impact);t1 includes restored required health,client reconnect,catch-up,reconciliation and accepted stable window",
+  "DEP_PERSIST_01": {
+    "supplying_project": null,
+    "owner": null,
+    "version": null,
+    "evidence_reference": null,
+    "covered_storage_failure_boundary": null,
+    "applies_to_Kafka_PVs": null,
+    "note": "Inherited interface; do not duplicate infrastructure survival campaign. Actual target VSAN/ODF evidence cannot be replaced by gp3 sandbox."
+  },
+  "prohibited_automatic_actions": [
+    "delete CR/PVC",
+    "reduce minISR",
+    "unclean leader election",
+    "offset reset to latest",
+    "retention truncation",
+    "parallel faults without explicit selection"
+  ],
+  "stop_conditions": [
+    "evidence unavailable",
+    "unexpected missing persistent copy or lost quorum",
+    "shrinking retention margin",
+    "unexpected record/offset change",
+    "previous step not fully recovered"
+  ],
+  "selected_fault_commands": []
+}

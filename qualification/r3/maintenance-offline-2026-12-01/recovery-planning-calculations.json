@@ -1,0 +1,31 @@
+{
+  "status": "DERIVED_NOT_RUNTIME_EVIDENCE",
+  "units": "decimal original value bytes",
+  "workload_alternatives": [
+    {
+      "daily_bytes": 2000000000000,
+      "mean_ingress_Bps": 23148148.14814815,
+      "six_hour_original_value_bytes": 500000000000,
+      "RF2_six_hour_replica_payload_bytes": 1000000000000
+    },
+    {
+      "daily_bytes": 20000000000000,
+      "mean_ingress_Bps": 231481481.4814815,
+      "six_hour_original_value_bytes": 5000000000000,
+      "RF2_six_hour_replica_payload_bytes": 10000000000000
+    }
+  ],
+  "exclusions": [
+    "keys,headers,protocol,indexes,segments,internal topics,skew,free-space/rebuild reserve,storage-layer redundancy,evidence",
+    "No burst factor or unknown application schedule inferred"
+  ],
+  "retention_seconds": 21600,
+  "target_total_recovery_seconds": 10800,
+  "critical_budget_fact": "Outage10800s+catchup1800s=12600s before stable-window/reconciliation: does not meet3h,even if6hretention marginpositive",
+  "known_missing_inputs": [
+    "DEP-PERSIST-01project/owner/scope/evidence/applicability",
+    "Specific controlled/abrupt restartvariant,resources/window and stableperiod",
+    "Actual oldest unread age/backlog,netcatchupcapacity/effectivehistory",
+    "Appropriate target/budget for2TBor20TB;not sandbox"
+  ]
+}

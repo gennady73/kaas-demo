@@ -1,0 +1,189 @@
+[
+  {
+    "label": "toolchain",
+    "command": [
+      "/home/gunger/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.4.linux-amd64/bin/go",
+      "version"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.009
+  },
+  {
+    "label": "promtool-version",
+    "command": [
+      "/tmp/kaas-promtool-3.7.3/promtool",
+      "--version"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.028
+  },
+  {
+    "label": "operations-regressions",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "operations",
+      "-p",
+      "test_qualification_offline.py",
+      "-v"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.128
+  },
+  {
+    "label": "generator-regressions",
+    "command": [
+      "node",
+      "tests/r3-data/payload/test-adapter.mjs"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 2.697
+  },
+  {
+    "label": "driver-regressions",
+    "command": [
+      "node",
+      "tests/r3-data/test-driver.mjs"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 9.673
+  },
+  {
+    "label": "native-policy-journal-tests",
+    "command": [
+      "/home/gunger/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.4.linux-amd64/bin/go",
+      "test",
+      "-v",
+      "./..."
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-data/native",
+    "exit_code": 0,
+    "elapsed_seconds": 1.826
+  },
+  {
+    "label": "native-build",
+    "command": [
+      "/home/gunger/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.4.linux-amd64/bin/go",
+      "build",
+      "-trimpath",
+      "-o",
+      "/tmp/kaas-maintenance-offline-final-20261201/k6-r3-candidate",
+      "./cmd/k6"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-data/native",
+    "exit_code": 0,
+    "elapsed_seconds": 4.154
+  },
+  {
+    "label": "k6-api-inspect",
+    "command": [
+      "/tmp/kaas-maintenance-offline-final-20261201/k6-r3-candidate",
+      "inspect",
+      "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-data/inspect.js"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.017
+  },
+  {
+    "label": "disabled-entrypoint-inspect",
+    "command": [
+      "/tmp/kaas-maintenance-offline-final-20261201/k6-r3-candidate",
+      "inspect",
+      "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-data/entrypoint.js"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.018
+  },
+  {
+    "label": "rule-syntax",
+    "command": [
+      "/tmp/kaas-promtool-3.7.3/promtool",
+      "check",
+      "rules",
+      "/home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-maintenance-offline/monitoring/broker.rules.yaml",
+      "/home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-maintenance-offline/monitoring/evidence-platform.rules.yaml"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.024
+  },
+  {
+    "label": "rule-behavior",
+    "command": [
+      "/tmp/kaas-promtool-3.7.3/promtool",
+      "test",
+      "rules",
+      "/home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-maintenance-offline/monitoring/fixtures.yaml"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.227
+  },
+  {
+    "label": "recovery-record-1",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "operations/record_check.py",
+      "packaging/r3-maintenance-offline/recovery-records/RST-01.json",
+      "--templates",
+      "docs/operations/templates"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.053
+  },
+  {
+    "label": "recovery-record-2",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "operations/record_check.py",
+      "packaging/r3-maintenance-offline/recovery-records/RST-02.json",
+      "--templates",
+      "docs/operations/templates"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.044
+  },
+  {
+    "label": "recovery-record-3",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "operations/record_check.py",
+      "packaging/r3-maintenance-offline/recovery-records/RST-03.json",
+      "--templates",
+      "docs/operations/templates"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.04
+  },
+  {
+    "label": "recovery-record-4",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "operations/record_check.py",
+      "packaging/r3-maintenance-offline/recovery-records/RST-04.json",
+      "--templates",
+      "docs/operations/templates"
+    ],
+    "cwd": "/home/gunger/Projects/kaas-solution/kaas-demo",
+    "exit_code": 0,
+    "elapsed_seconds": 0.037
+  }
+]

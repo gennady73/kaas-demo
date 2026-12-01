@@ -1,0 +1,19 @@
+{
+  "schema": "kaas-maintenance-offline-selection/v1",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "workloads_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "automatic_sync": false,
+  "prune": false,
+  "runtime_image_digest": null,
+  "runtime_source_commit": null,
+  "environment_freshness": "Sandbox unavailable for owner-reported maintenance; no connection attempted",
+  "authority": "Existing owner selections retained; no authorization to run from this package",
+  "data_profiles": [
+    "payload.disabled.json",
+    "quota.disabled.json"
+  ],
+  "no_active_Kustomization": true
+}

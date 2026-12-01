@@ -732,5 +732,26 @@
     "tests_run": 0,
     "workloads_enabled": false,
     "publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT"
+  },
+  "maintenance_offline_2026_12_01": {
+    "status": "OFFLINE_PREPARATION_LOCAL_CHECKS_PASS_RUNTIME_OPEN",
+    "record": "../../docs/r3-maintenance-offline-2026-12-01.md",
+    "evidence": "maintenance-offline-2026-12-01/validation/validation.json",
+    "remaining_runtime_areas": [
+      "R3-03",
+      "R3-04",
+      "R3-05",
+      "R3-07",
+      "R3-08",
+      "R3-09"
+    ],
+    "sandbox_access": "NOT_ATTEMPTED_OWNER_REPORTED_MAINTENANCE",
+    "execution_enabled": false,
+    "workloads_enabled": false,
+    "deletion_enabled": false,
+    "live_tests": 0,
+    "topic_data_bytes": 0,
+    "publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT",
+    "later_readonly_authentication": "maintenance-offline-publication-2026-12-01/readiness.json"
   }
 }

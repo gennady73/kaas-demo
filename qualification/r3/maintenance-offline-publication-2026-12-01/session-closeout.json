@@ -1,0 +1,8 @@
+{
+  "memory_only_session_closed": true,
+  "persistent_credentials_written": false,
+  "cluster_mutations": 0,
+  "live_tests_run": 0,
+  "Kafka_topic_data": 0,
+  "deletion_enabled": false
+}

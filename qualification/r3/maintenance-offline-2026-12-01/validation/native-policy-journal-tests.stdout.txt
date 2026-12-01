@@ -1,0 +1,17 @@
+=== RUN   TestValueBoundsAndAggregate
+--- PASS: TestValueBoundsAndAggregate (0.00s)
+=== RUN   TestBoundedCandidateConfig
+--- PASS: TestBoundedCandidateConfig (0.00s)
+=== RUN   TestThrottleRedactionAndNoMissingAsZero
+--- PASS: TestThrottleRedactionAndNoMissingAsZero (0.00s)
+=== RUN   TestThrottleStaysBoundToOriginatingHandle
+--- PASS: TestThrottleStaysBoundToOriginatingHandle (0.00s)
+=== RUN   TestJournalNoOverwriteAndDurableAck
+--- PASS: TestJournalNoOverwriteAndDurableAck (0.00s)
+=== RUN   TestJournalRejectsSecretFieldsAndCrossRun
+--- PASS: TestJournalRejectsSecretFieldsAndCrossRun (0.00s)
+=== RUN   TestJournalWriteFailureLatches
+--- PASS: TestJournalWriteFailureLatches (0.00s)
+PASS
+ok  	kaas.local/r3-data-native	0.005s
+?   	kaas.local/r3-data-native/cmd/k6	[no test files]

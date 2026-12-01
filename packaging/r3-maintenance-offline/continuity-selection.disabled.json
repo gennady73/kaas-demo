@@ -1,0 +1,41 @@
+{
+  "schema": "kaas-continuity-reentry/v1",
+  "execution_enabled": false,
+  "execution_ready": false,
+  "deployment_enabled": false,
+  "workloads_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "stage": "24h",
+  "original_value_bytes": 100000000,
+  "value_bytes": 1000,
+  "record_count": 100000,
+  "generation_seconds": 86400,
+  "deadline_seconds": 86880,
+  "source_plan": "tests/continuity/generated/24h/worker-0.json",
+  "source_plan_sha256": "bbf822512c3f6b6583be7ff9be14b9d6b3fbc3f5375af77f0097f83a8388dd7d",
+  "historical_owner_stop": "qualification/launch/continuity-history/owner-stop-reconciliation-2026-11-25.json",
+  "historical_stop_is_24h_pass": false,
+  "existing_15m_pass_reused": true,
+  "60m_repetition": "Only if changed runtime path or unresolved prerequisite warrants; not automatic",
+  "fresh_inputs_needed_at_live_boundary": [
+    "Unique run ID/seed/UTC start and immutable runtime+image pins",
+    "Current client/collector/observer resource and storage-free-space checks",
+    "Current strict TLS/SCRAM/ACL/topic/group/offset health",
+    "Distinct evidence run registration; never reopen old sealed export",
+    "Manual run authority and functioning stop/export custody path"
+  ],
+  "acceptance": {
+    "original_records": 100000,
+    "original_value_bytes": 100000000,
+    "all_eight_clients_complete": true,
+    "unresolved_or_missing_or_duplicate_or_integrity_errors_allowed": 0,
+    "max_ack_gap_seconds": 60,
+    "max_receipt_gap_seconds": 60,
+    "no_retention_endofday_reread": true,
+    "continuous_durable_evidence_before_commit": true,
+    "complete_export_and_independent_reconciliation": true
+  },
+  "high_volume_profiles_generated": false,
+  "2TB_20TB": "Deferred until successful final continuity and suitable target/budget; no synthetic peak assumption"
+}

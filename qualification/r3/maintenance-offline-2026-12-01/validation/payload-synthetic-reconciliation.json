@@ -1,0 +1,11 @@
+{
+  "status": "OFFLINE_METADATA_LEDGER_COMPLETE",
+  "expected_records": 8,
+  "expected_original_value_bytes": 8392608,
+  "complete_records": 8,
+  "raw_value_validation": "REQUIRES_NATIVE_BINDER_HASH_OF_RECEIVED_BYTES",
+  "broker_provenance_and_durable_custody": "NOT_ATTESTED_BY_THIS_LOCAL_TOOL",
+  "runtime_acceptance": "NOT_ASSESSED",
+  "release_qualified": false,
+  "execution_enabled": false
+}

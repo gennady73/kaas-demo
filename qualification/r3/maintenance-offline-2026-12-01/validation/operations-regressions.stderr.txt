@@ -1,0 +1,21 @@
+test_bad_offset_boolean_and_duplicate_and_integrity (test_qualification_offline.QualificationOffline.test_bad_offset_boolean_and_duplicate_and_integrity) ... ok
+test_boolean_negative_counters_rejected (test_qualification_offline.QualificationOffline.test_boolean_negative_counters_rejected) ... ok
+test_budget_and_schedule (test_qualification_offline.QualificationOffline.test_budget_and_schedule) ... ok
+test_export_chain_seal_and_corruption (test_qualification_offline.QualificationOffline.test_export_chain_seal_and_corruption) ... ok
+test_final_offsets_and_member_boolean (test_qualification_offline.QualificationOffline.test_final_offsets_and_member_boolean) ... ok
+test_missing_ack_incomplete (test_qualification_offline.QualificationOffline.test_missing_ack_incomplete) ... ok
+test_nonzero_offsets_and_no_runtime_pass (test_qualification_offline.QualificationOffline.test_nonzero_offsets_and_no_runtime_pass) ... ok
+test_overbudget_and_arming_rejected (test_qualification_offline.QualificationOffline.test_overbudget_and_arming_rejected) ... ok
+test_quota_boolean_or_nan_rejected (test_qualification_offline.QualificationOffline.test_quota_boolean_or_nan_rejected) ... ok
+test_quota_criterion_not_acceptance (test_qualification_offline.QualificationOffline.test_quota_criterion_not_acceptance) ... ok
+test_quota_observations_fail_closed (test_qualification_offline.QualificationOffline.test_quota_observations_fail_closed) ... ok
+test_receipt_must_precede_commit (test_qualification_offline.QualificationOffline.test_receipt_must_precede_commit) ... ok
+test_redaction_unknown_fields (test_qualification_offline.QualificationOffline.test_redaction_unknown_fields) ... ok
+test_retention_equality_unsafe (test_qualification_offline.QualificationOffline.test_retention_equality_unsafe) ... ok
+test_roundup_not_permitted (test_qualification_offline.QualificationOffline.test_roundup_not_permitted) ... ok
+test_three_hour_outage_leaves_no_catchup_budget (test_qualification_offline.QualificationOffline.test_three_hour_outage_leaves_no_catchup_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.003s
+
+OK

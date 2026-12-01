@@ -1,0 +1,6 @@
+{
+  "username": "admin",
+  "CA_verified_TLS": true,
+  "authentication": "memory-only kubeconfig;no persistent oc login",
+  "token_saved": false
+}

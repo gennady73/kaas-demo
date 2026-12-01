@@ -1,0 +1,6 @@
+Checking /home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-maintenance-offline/monitoring/broker.rules.yaml
+  SUCCESS: 6 rules found
+
+Checking /home/gunger/Projects/kaas-solution/kaas-demo/packaging/r3-maintenance-offline/monitoring/evidence-platform.rules.yaml
+  SUCCESS: 3 rules found
+

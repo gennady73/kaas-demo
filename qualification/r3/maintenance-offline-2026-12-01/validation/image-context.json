@@ -1,0 +1,11 @@
+{
+  "status": "OFFLINE_CONTEXT_ASSEMBLED_AND_REOPEN_VERIFIED",
+  "archive_sha256": "d00988d2b54669596f4f6af10c0e9637029ef4292d8b3fdbee8a64be9ea4dadf",
+  "files": 9,
+  "base_image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+  "binary_sha256": "74527da108d6f1955d8f7a9fcc8e3e6c1e4d05a5f01101dd647d7ac7198a9ac4",
+  "actual_image_build": false,
+  "deployment_enabled": false,
+  "workloads_enabled": false,
+  "entrypoint": "Always stops with r3_candidate_deployment_and_workloads_disabled; no runtime activation shipped"
+}

@@ -1,0 +1,32 @@
+{
+  "positive_retention_but_recovery_overrun": {
+    "status": "DERIVED_NOT_RUNTIME_EVIDENCE",
+    "retention_margin_seconds": 3600,
+    "retention_screen": "POSITIVE_MARGIN_NOT_NO_LOSS_PROOF",
+    "recovery_before_stability_and_reconciliation_seconds": 12600,
+    "remaining_within_3h_for_stability_and_reconciliation_seconds": -1800,
+    "recovery_budget_possible_before_extra_work": false,
+    "effective_history_assumed_not_measured": true,
+    "release_qualified": false
+  },
+  "exact_retention_rejected": {
+    "status": "DERIVED_NOT_RUNTIME_EVIDENCE",
+    "retention_margin_seconds": 0,
+    "retention_screen": "UNSAFE",
+    "recovery_before_stability_and_reconciliation_seconds": 12600,
+    "remaining_within_3h_for_stability_and_reconciliation_seconds": -1800,
+    "recovery_budget_possible_before_extra_work": false,
+    "effective_history_assumed_not_measured": true,
+    "release_qualified": false
+  },
+  "illustrative_within_budget_before_stability": {
+    "status": "DERIVED_NOT_RUNTIME_EVIDENCE",
+    "retention_margin_seconds": 7200,
+    "retention_screen": "POSITIVE_MARGIN_NOT_NO_LOSS_PROOF",
+    "recovery_before_stability_and_reconciliation_seconds": 9000,
+    "remaining_within_3h_for_stability_and_reconciliation_seconds": 1800,
+    "recovery_budget_possible_before_extra_work": true,
+    "effective_history_assumed_not_measured": true,
+    "release_qualified": false
+  }
+}

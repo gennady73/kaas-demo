@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-01",
+  "reason": "Owner reports sandbox unavailable for maintenance; no API attempt made",
+  "source_baseline": "3de5eec0683d35b7e4cffc48a63bb343a005c3e9",
+  "offline_tasks": [
+    {
+      "id": "R3-03",
+      "area": "Monitoring",
+      "offline_work": "Prepare recording-only rule candidate, synthetic evaluation fixtures, coverage and manual owner response; no alert/send routing",
+      "runtime_acceptance": "PENDING",
+      "execution_enabled": false,
+      "offline_disposition": "LOCAL_PREPARATION_COMPLETED_WITH_EXPLICIT_CONTRACT_GAPS",
+      "report": "docs/r3-maintenance-offline-2026-12-01.md"
+    },
+    {
+      "id": "R3-04",
+      "area": "Payload",
+      "offline_work": "Reuse existing size-capable generator; complete disabled finite plan, bounded native derivative and independent offset reconciliation",
+      "runtime_acceptance": "PENDING",
+      "execution_enabled": false,
+      "offline_disposition": "LOCAL_PREPARATION_COMPLETED_WITH_EXPLICIT_CONTRACT_GAPS",
+      "report": "docs/r3-maintenance-offline-2026-12-01.md"
+    },
+    {
+      "id": "R3-05",
+      "area": "Quotas",
+      "offline_work": "Compile exact bounded offered-load schedule, instrument broker throttle observations, retain proposed fairness criterion",
+      "runtime_acceptance": "PENDING",
+      "execution_enabled": false,
+      "offline_disposition": "LOCAL_PREPARATION_COMPLETED_WITH_EXPLICIT_CONTRACT_GAPS",
+      "report": "docs/r3-maintenance-offline-2026-12-01.md"
+    },
+    {
+      "id": "R3-07",
+      "area": "Recovery",
+      "offline_work": "Consolidate category procedures and inherited-storage input contract; derive catch-up/retention gates",
+      "runtime_acceptance": "PENDING",
+      "execution_enabled": false,
+      "offline_disposition": "LOCAL_PREPARATION_COMPLETED_WITH_EXPLICIT_CONTRACT_GAPS",
+      "report": "docs/r3-maintenance-offline-2026-12-01.md"
+    },
+    {
+      "id": "R3-08",
+      "area": "Continuity",
+      "offline_work": "Freeze disabled 24h100MB package, reconcile historical stop, review deadlines and custody; no high-volume generation",
+      "runtime_acceptance": "PENDING",
+      "execution_enabled": false,
+      "offline_disposition": "LOCAL_PREPARATION_COMPLETED_WITH_EXPLICIT_CONTRACT_GAPS",
+      "report": "docs/r3-maintenance-offline-2026-12-01.md"
+    },
+    {
+      "id": "R3-09",
+      "area": "Operations/release",
+      "offline_work": "Reconcile current release matrix, owner/custody/known limitations and postmaintenance execution order",
+      "runtime_acceptance": "PENDING",
+      "execution_enabled": false,
+      "offline_disposition": "LOCAL_PREPARATION_COMPLETED_WITH_EXPLICIT_CONTRACT_GAPS",
+      "report": "docs/r3-maintenance-offline-2026-12-01.md"
+    }
+  ],
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "workloads_enabled": false,
+  "existing_four_clients": "Do not modify; last recorded suspended, not freshly observed during maintenance",
+  "unresolved_non_environment_inputs": [
+    "Quota fairness/actor criterion remains proposed; concurrent runtime cannot be frozen as accepted until selected",
+    "Recovery variant/window/stability choice and supplying DEP-PERSIST-01owner/evidence",
+    "Production target/support/capacity inputs for laterpromotion"
+  ],
+  "no_runtime_case_closed_by_offline_work": true
+}

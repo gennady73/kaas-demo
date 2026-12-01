@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: exact byte size and checksum over interior values and both endpoints
+ok 1 - exact byte size and checksum over interior values and both endpoints
+  ---
+  duration_ms: 1052.174228
+  ...
+# Subtest: same inputs reproduce identities, values, checksums and plan hash; seed changes content
+ok 2 - same inputs reproduce identities, values, checksums and plan hash; seed changes content
+  ---
+  duration_ms: 2.044289
+  ...
+# Subtest: four boundary values plus controls use one exact cross-topic producer budget
+ok 3 - four boundary values plus controls use one exact cross-topic producer budget
+  ---
+  duration_ms: 1482.244189
+  ...
+# Subtest: outcome sets conserve originals; receipts do not manufacture ACKs or commits
+ok 4 - outcome sets conserve originals; receipts do not manufacture ACKs or commits
+  ---
+  duration_ms: 1.282264
+  ...
+# Subtest: unreturned attempt remains unresolved; cutoff stops new work and late settlement remains visible
+ok 5 - unreturned attempt remains unresolved; cutoff stops new work and late settlement remains visible
+  ---
+  duration_ms: 0.76128
+  ...
+# Subtest: receipt bytes, topic, ID and safe location must actually match; multibyte substitution rejects
+ok 6 - receipt bytes, topic, ID and safe location must actually match; multibyte substitution rejects
+  ---
+  duration_ms: 0.806707
+  ...
+# Subtest: disabled compiler rejects unsupported sizes, armed/unknown inputs and oversized profiles
+ok 7 - disabled compiler rejects unsupported sizes, armed/unknown inputs and oversized profiles
+  ---
+  duration_ms: 1.362397
+  ...
+# Subtest: plans require explicit compilation and cannot be rehashed or cloned into accounting authority
+ok 8 - plans require explicit compilation and cannot be rehashed or cloned into accounting authority
+  ---
+  duration_ms: 0.798873
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2581.137979

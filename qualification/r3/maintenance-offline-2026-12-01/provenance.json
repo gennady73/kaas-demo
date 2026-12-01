@@ -1,0 +1,28 @@
+{
+  "source_baseline_commit": "3de5eec0683d35b7e4cffc48a63bb343a005c3e9",
+  "generator_source": "Exact inspected utility workingtree files; no claim all were published",
+  "utility_HEAD": "888276c20ad5eecdaaa2f40a98592118acc4a184",
+  "generator_files": {
+    "preflight/core.mjs": "afae5cc4378a22a182448bc69f9e08a26e463e213c86d9fb3df4ad62c9974183",
+    "preflight/r3-payload/adapter.mjs": "ec9fb5b0bed5c07f27257e6212c0c9e05ab9558b487abeecbc17bcb95e107dff",
+    "preflight/r3-payload/sample.disabled.json": "2c5bb14e1f23b44e9422f03fa99a5410fa1166dc517bfb019339369be7a5535e",
+    "preflight/r3-payload/test-adapter.mjs": "bc2ae8586f51f5e34cb8528491ac0c5acdfbd9b5e7d7f0e590daf9c685e5b58c"
+  },
+  "primary_sources": [
+    {
+      "url": "https://github.com/confluentinc/librdkafka/blob/v2.14.0/STATISTICS.md",
+      "version": "2.14.0",
+      "checked_date": "2026-12-01",
+      "mapping": "Per-broker rolling throttle.avg/max in milliseconds,cnt samples;source ts/internalmonotonic microseconds/time wall seconds. Internal async statistics not exact global tenant accounting."
+    },
+    {
+      "url": "https://github.com/confluentinc/librdkafka/blob/v2.14.0/CONFIGURATION.md",
+      "version": "2.14.0",
+      "checked_date": "2026-12-01",
+      "mapping": "statistics.interval.ms,delivery/request timeout configuration;runtime behavior untested"
+    }
+  ],
+  "local_primary_code": "Go module cache confluent-kafka-go/v2@v2.14.0;newmodule go.mod/go.sum pinned",
+  "independent_reviewer": false,
+  "images_or_compatibility_qualified": false
+}

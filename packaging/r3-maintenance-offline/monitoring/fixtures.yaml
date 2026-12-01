@@ -1,0 +1,423 @@
+rule_files:
+- broker.rules.yaml
+- evidence-platform.rules.yaml
+evaluation_interval: 30s
+tests:
+- name: healthy-scrapes
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_scrape_problem
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_scrape_problem{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 0
+- name: healthy-families
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_family_missing
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_family_missing{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 0
+- name: one-scrape-down
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_scrape_problem
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_scrape_problem{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 1
+- name: all-scrapes-absent
+  interval: 1m
+  input_series:
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_scrape_problem
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_scrape_problem{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 1
+- name: one-family-on-one-broker-missing
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_family_missing
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_family_missing{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 1
+- name: whole-family-missing
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_family_missing
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_family_missing{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 1
+- name: under-min-isr
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 2+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_under_min_isr
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_under_min_isr{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 2
+- name: under-replicated
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 2+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_under_replicated
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_under_replicated{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 2
+- name: offline-partitions
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 2+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_offline_partitions
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_offline_partitions{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 2
+- name: active-controller
+  interval: 1m
+  input_series:
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-0"}
+    values: 1+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-1"}
+    values: 0+0x10
+  - series: up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 1+0x10
+  - series: kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  - series: kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker",pod="broker-2"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:broker_active_controllers
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:broker_active_controllers{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 1
+- name: evidence-free-space
+  interval: 1m
+  input_series:
+  - series: kubelet_volume_stats_available_bytes{namespace="kaas-demo",persistentvolumeclaim="kaas-r2-native-evidence"}
+    values: 1073741824+0x10
+  promql_expr_test:
+  - expr: kaas:evidence_available_bytes
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:evidence_available_bytes{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 1073741824
+- name: evidence-low-space
+  interval: 1m
+  input_series:
+  - series: kubelet_volume_stats_available_bytes{namespace="kaas-demo",persistentvolumeclaim="kaas-r2-native-evidence"}
+    values: 60000000+0x10
+  promql_expr_test:
+  - expr: kaas:evidence_available_bytes
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:evidence_available_bytes{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 60000000
+- name: evidence-unavailable
+  interval: 1m
+  input_series:
+  - series: kube_deployment_status_replicas_available{namespace="kaas-demo",deployment="kaas-r2-evidence"}
+    values: 0+0x10
+  promql_expr_test:
+  - expr: kaas:evidence_replicas_available
+    eval_time: 5m
+    exp_samples:
+    - labels: kaas:evidence_replicas_available{kaas_service="kaas-dev",kaas_use="dashboard-only"}
+      value: 0
+- name: evidence-metrics-absent
+  interval: 1m
+  input_series: []
+  promql_expr_test:
+  - expr: max(kaas:evidence_series_missing)
+    eval_time: 5m
+    exp_samples:
+    - labels: '{}'
+      value: 1

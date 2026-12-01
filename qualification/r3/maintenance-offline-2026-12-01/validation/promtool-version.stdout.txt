@@ -1,0 +1,6 @@
+promtool, version 3.7.3 (branch: HEAD, revision: 0a41f0000705c69ab8e0f9a723fc73e39ed62b07)
+  build user:       root@08c890a84441
+  build date:       20251030-07:26:10
+  go version:       go1.25.3
+  platform:         linux/amd64
+  tags:             netgo,builtinassets

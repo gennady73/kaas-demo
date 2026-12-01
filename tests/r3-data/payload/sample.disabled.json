@@ -1,0 +1,22 @@
+{
+  "schema": "r3-payload-offline/v1",
+  "run_id": "r3-payload-proposed-boundary",
+  "seed": 261104,
+  "content": "seeded_ascii",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "workloads_enabled": false,
+  "maximum_total_seconds": 300,
+  "send_cutoff_seconds": 240,
+  "maximum_original_value_bytes": 10000000,
+  "records": [
+    {"topic": "kaas-sbx-a-events", "purpose": "control", "value_bytes": 1000},
+    {"topic": "kaas-sbx-a-audit", "purpose": "control", "value_bytes": 1000},
+    {"topic": "kaas-sbx-b-events", "purpose": "control", "value_bytes": 1000},
+    {"topic": "kaas-sbx-b-audit", "purpose": "control", "value_bytes": 1000},
+    {"topic": "kaas-sbx-a-events", "purpose": "boundary", "value_bytes": 2097152},
+    {"topic": "kaas-sbx-a-audit", "purpose": "boundary", "value_bytes": 2097152},
+    {"topic": "kaas-sbx-b-events", "purpose": "boundary", "value_bytes": 2097152},
+    {"topic": "kaas-sbx-b-audit", "purpose": "boundary", "value_bytes": 2097152}
+  ]
+}

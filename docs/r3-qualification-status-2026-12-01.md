@@ -1,5 +1,8 @@
 # Qualification status — December 1, 2026
 
+**Maintenance-window offline completion:** [six-area package](r3-maintenance-offline-2026-12-01.md) now includes recording-only monitoring, size-capable native/payload candidate, finite quota diagnostics, recovery drafts, continuity re-entry and current release matrix. Local checks/compile passed; no sandbox request, image build, live test or Kafka data. All deployment/execution flags remain false. Live qualification remains open; quota concurrent runtime/criterion and inherited recovery inputs are not invented. The environment is owner-reported unavailable, so previous Ready observations are historical. See the later [publication/authentication addendum](r3-maintenance-publication-2026-12-01.md): API authentication and four suspended Jobs refreshed without changing resources or running tests.
+
+
 **The sandbox launch milestone is met.** The [current launch handoff](sandbox-launch-handoff-2026-12-01.md) records running services, intentionally held test traffic and the subsequently [resolved bootstrap status exception](keycloak-import-status-resolution-2026-12-01.md). This page tracks later qualification; its remaining cases are not a reason to repeat deployment or passed tests merely to inspect the control UIs.
 
 The shared sandbox is deployed. R1 tenant configuration, bounded R2 producer/consumer qualification and Registry role/schema checks are complete for their recorded scopes. Nine security cases now have scoped passing evidence: AUTH, KCA, KHOST, META, ADMIN, HCA, HHOST, NET-K and NET-H. Completed checks are reused rather than repeated.

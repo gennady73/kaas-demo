@@ -1,0 +1,25 @@
+{
+  "source": "tests/tenant-r2-native/native at3de5eec",
+  "derivative": "tests/r3-data/native",
+  "frozen_source_edited": false,
+  "build_or_deployment_enabled": false,
+  "changes": [
+    "separate k6 module and Go module",
+    "1000..2097152 value bounds,10MB aggregate/5000 IDs; no retries",
+    "90s native delivery and95s maximum facade wait within270s mutation cutoff",
+    "delivery-report topic/partition/offset returned",
+    "allowlisted per-broker numeric throttle observations, raw Stats discarded"
+  ],
+  "risks": [
+    "New candidate is not accepted by frozen R2 sink/auditor; separate evidence integration is required",
+    "SDK bounded facade is not cancellation; forced process deadline and external final offsets required",
+    "No workload, latency, quota or storage behavior is runtime qualified"
+  ],
+  "base_files_sha256": {
+    "module.go": "79d3d770eb25c4644db14b027ab42e8ae00292cae8aa26fc0f3c160b0b5592b3",
+    "inputs.go": "06c3b2c2d77a5c58bbaeec58a62fc37a2e003ace3eac040b46b8387a536e2a2e",
+    "bounded.go": "3d41aedf0ddd4c844f9ecc937fc62bcf9e628f505429743e7812b83248dceb0a",
+    "go.mod": "49399556957d141bd0fcfa2acbd5d3b39209c863edd8d2955cd09591c60acfb2",
+    "go.sum": "619a9938e5e4aa486341a537d807bab46e7a09141667d327ecbb4b629b901f1e"
+  }
+}

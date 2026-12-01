@@ -1,0 +1,423 @@
+{
+  "mode": "SYNTHETIC_OFFLINE_ONLY",
+  "plan": {
+    "schema": "r3-payload-plan/v1",
+    "mode": "OFFLINE_ONLY",
+    "execution_enabled": false,
+    "deployment_enabled": false,
+    "workloads_enabled": false,
+    "run_id": "r3-payload-proposed-boundary",
+    "seed": 261104,
+    "content": "seeded_ascii",
+    "generator": "preflight-core-ascii-xorshift32/fnv1a-record-seed-v1",
+    "maximum_total_seconds": 300,
+    "send_cutoff_seconds": 240,
+    "maximum_original_value_bytes": 10000000,
+    "planned_original_value_bytes": 8392608,
+    "records": [
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/0",
+        "sequence": 0,
+        "topic": "kaas-sbx-a-events",
+        "purpose": "control",
+        "value_bytes": 1000,
+        "checksum": "358e5fef196f86c9c1183b3beeb8cb04e12d87023cd28db9d2e54f71b0618067"
+      },
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/1",
+        "sequence": 1,
+        "topic": "kaas-sbx-a-audit",
+        "purpose": "control",
+        "value_bytes": 1000,
+        "checksum": "4858b3ddb6dc656af43da18ab8c3479fb0d67f15c8bd191aeccff3814d3f81df"
+      },
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/2",
+        "sequence": 2,
+        "topic": "kaas-sbx-b-events",
+        "purpose": "control",
+        "value_bytes": 1000,
+        "checksum": "347e423f7f8604599ce520d8cafbc7a60a933df5037d800e573b01743db4acf2"
+      },
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/3",
+        "sequence": 3,
+        "topic": "kaas-sbx-b-audit",
+        "purpose": "control",
+        "value_bytes": 1000,
+        "checksum": "e6874f873939a6c04d9874d872ec3edb989785ebcf9437dbbe0fddbf6264b24d"
+      },
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/4",
+        "sequence": 4,
+        "topic": "kaas-sbx-a-events",
+        "purpose": "boundary",
+        "value_bytes": 2097152,
+        "checksum": "8c2beeb9b519e2be6c2f027ce10735043445e821177c6294a46c3d04ae975ac0"
+      },
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/5",
+        "sequence": 5,
+        "topic": "kaas-sbx-a-audit",
+        "purpose": "boundary",
+        "value_bytes": 2097152,
+        "checksum": "13a64a9518d25ad5a6ef04aa07bba6b2315ecb098a51031b83c3ab0c92855543"
+      },
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/6",
+        "sequence": 6,
+        "topic": "kaas-sbx-b-events",
+        "purpose": "boundary",
+        "value_bytes": 2097152,
+        "checksum": "e8f340f85697664ecf97820dc40fb7673e4bd834137fbd6dacc2a179e2778ceb"
+      },
+      {
+        "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/7",
+        "sequence": 7,
+        "topic": "kaas-sbx-b-audit",
+        "purpose": "boundary",
+        "value_bytes": 2097152,
+        "checksum": "14bf96b65d42fc308e3ad43accc3a57c9cc364ec0d3f54fd5bbc75cd2ae5ad97"
+      }
+    ],
+    "plan_sha256": "e199a863c3f8cb3a45da5187a5592ad2ccba80fe0d6ff2d5be65603877e88cf8"
+  },
+  "events": [
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/0",
+      "type": "intent",
+      "elapsed_ms": 2,
+      "topic": "kaas-sbx-a-events",
+      "value_bytes": 1000,
+      "checksum": "358e5fef196f86c9c1183b3beeb8cb04e12d87023cd28db9d2e54f71b0618067",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/0",
+      "type": "ack",
+      "elapsed_ms": 4,
+      "topic": "kaas-sbx-a-events",
+      "partition": 0,
+      "offset": 41,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/1",
+      "type": "intent",
+      "elapsed_ms": 7,
+      "topic": "kaas-sbx-a-audit",
+      "value_bytes": 1000,
+      "checksum": "4858b3ddb6dc656af43da18ab8c3479fb0d67f15c8bd191aeccff3814d3f81df",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/1",
+      "type": "ack",
+      "elapsed_ms": 9,
+      "topic": "kaas-sbx-a-audit",
+      "partition": 0,
+      "offset": 41,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/2",
+      "type": "intent",
+      "elapsed_ms": 12,
+      "topic": "kaas-sbx-b-events",
+      "value_bytes": 1000,
+      "checksum": "347e423f7f8604599ce520d8cafbc7a60a933df5037d800e573b01743db4acf2",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/2",
+      "type": "ack",
+      "elapsed_ms": 14,
+      "topic": "kaas-sbx-b-events",
+      "partition": 0,
+      "offset": 41,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/3",
+      "type": "intent",
+      "elapsed_ms": 17,
+      "topic": "kaas-sbx-b-audit",
+      "value_bytes": 1000,
+      "checksum": "e6874f873939a6c04d9874d872ec3edb989785ebcf9437dbbe0fddbf6264b24d",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/3",
+      "type": "ack",
+      "elapsed_ms": 19,
+      "topic": "kaas-sbx-b-audit",
+      "partition": 0,
+      "offset": 41,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/4",
+      "type": "intent",
+      "elapsed_ms": 22,
+      "topic": "kaas-sbx-a-events",
+      "value_bytes": 2097152,
+      "checksum": "8c2beeb9b519e2be6c2f027ce10735043445e821177c6294a46c3d04ae975ac0",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/4",
+      "type": "ack",
+      "elapsed_ms": 24,
+      "topic": "kaas-sbx-a-events",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/5",
+      "type": "intent",
+      "elapsed_ms": 27,
+      "topic": "kaas-sbx-a-audit",
+      "value_bytes": 2097152,
+      "checksum": "13a64a9518d25ad5a6ef04aa07bba6b2315ecb098a51031b83c3ab0c92855543",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/5",
+      "type": "ack",
+      "elapsed_ms": 29,
+      "topic": "kaas-sbx-a-audit",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/6",
+      "type": "intent",
+      "elapsed_ms": 32,
+      "topic": "kaas-sbx-b-events",
+      "value_bytes": 2097152,
+      "checksum": "e8f340f85697664ecf97820dc40fb7673e4bd834137fbd6dacc2a179e2778ceb",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/6",
+      "type": "ack",
+      "elapsed_ms": 34,
+      "topic": "kaas-sbx-b-events",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/7",
+      "type": "intent",
+      "elapsed_ms": 37,
+      "topic": "kaas-sbx-b-audit",
+      "value_bytes": 2097152,
+      "checksum": "14bf96b65d42fc308e3ad43accc3a57c9cc364ec0d3f54fd5bbc75cd2ae5ad97",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/7",
+      "type": "ack",
+      "elapsed_ms": 39,
+      "topic": "kaas-sbx-b-audit",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/0",
+      "type": "receipt",
+      "elapsed_ms": 41,
+      "topic": "kaas-sbx-a-events",
+      "partition": 0,
+      "offset": 41,
+      "value_bytes": 1000,
+      "checksum": "358e5fef196f86c9c1183b3beeb8cb04e12d87023cd28db9d2e54f71b0618067",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/0",
+      "type": "commit",
+      "elapsed_ms": 43,
+      "topic": "kaas-sbx-a-events",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/4",
+      "type": "receipt",
+      "elapsed_ms": 45,
+      "topic": "kaas-sbx-a-events",
+      "partition": 0,
+      "offset": 42,
+      "value_bytes": 2097152,
+      "checksum": "8c2beeb9b519e2be6c2f027ce10735043445e821177c6294a46c3d04ae975ac0",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-events/r3-payload/4",
+      "type": "commit",
+      "elapsed_ms": 47,
+      "topic": "kaas-sbx-a-events",
+      "partition": 0,
+      "offset": 43,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/1",
+      "type": "receipt",
+      "elapsed_ms": 49,
+      "topic": "kaas-sbx-a-audit",
+      "partition": 0,
+      "offset": 41,
+      "value_bytes": 1000,
+      "checksum": "4858b3ddb6dc656af43da18ab8c3479fb0d67f15c8bd191aeccff3814d3f81df",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/1",
+      "type": "commit",
+      "elapsed_ms": 51,
+      "topic": "kaas-sbx-a-audit",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/5",
+      "type": "receipt",
+      "elapsed_ms": 53,
+      "topic": "kaas-sbx-a-audit",
+      "partition": 0,
+      "offset": 42,
+      "value_bytes": 2097152,
+      "checksum": "13a64a9518d25ad5a6ef04aa07bba6b2315ecb098a51031b83c3ab0c92855543",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-a-audit/r3-payload/5",
+      "type": "commit",
+      "elapsed_ms": 55,
+      "topic": "kaas-sbx-a-audit",
+      "partition": 0,
+      "offset": 43,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/2",
+      "type": "receipt",
+      "elapsed_ms": 57,
+      "topic": "kaas-sbx-b-events",
+      "partition": 0,
+      "offset": 41,
+      "value_bytes": 1000,
+      "checksum": "347e423f7f8604599ce520d8cafbc7a60a933df5037d800e573b01743db4acf2",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/2",
+      "type": "commit",
+      "elapsed_ms": 59,
+      "topic": "kaas-sbx-b-events",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/6",
+      "type": "receipt",
+      "elapsed_ms": 61,
+      "topic": "kaas-sbx-b-events",
+      "partition": 0,
+      "offset": 42,
+      "value_bytes": 2097152,
+      "checksum": "e8f340f85697664ecf97820dc40fb7673e4bd834137fbd6dacc2a179e2778ceb",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-events/r3-payload/6",
+      "type": "commit",
+      "elapsed_ms": 63,
+      "topic": "kaas-sbx-b-events",
+      "partition": 0,
+      "offset": 43,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/3",
+      "type": "receipt",
+      "elapsed_ms": 65,
+      "topic": "kaas-sbx-b-audit",
+      "partition": 0,
+      "offset": 41,
+      "value_bytes": 1000,
+      "checksum": "e6874f873939a6c04d9874d872ec3edb989785ebcf9437dbbe0fddbf6264b24d",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/3",
+      "type": "commit",
+      "elapsed_ms": 67,
+      "topic": "kaas-sbx-b-audit",
+      "partition": 0,
+      "offset": 42,
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/7",
+      "type": "receipt",
+      "elapsed_ms": 69,
+      "topic": "kaas-sbx-b-audit",
+      "partition": 0,
+      "offset": 42,
+      "value_bytes": 2097152,
+      "checksum": "14bf96b65d42fc308e3ad43accc3a57c9cc364ec0d3f54fd5bbc75cd2ae5ad97",
+      "durable": true
+    },
+    {
+      "id": "r3-payload-proposed-boundary/kaas-sbx-b-audit/r3-payload/7",
+      "type": "commit",
+      "elapsed_ms": 71,
+      "topic": "kaas-sbx-b-audit",
+      "partition": 0,
+      "offset": 43,
+      "durable": true
+    }
+  ],
+  "final": {
+    "kaas-sbx-a-events": {
+      "log_start": 40,
+      "log_end": 43,
+      "committed": 43,
+      "members": 0
+    },
+    "kaas-sbx-a-audit": {
+      "log_start": 40,
+      "log_end": 43,
+      "committed": 43,
+      "members": 0
+    },
+    "kaas-sbx-b-events": {
+      "log_start": 40,
+      "log_end": 43,
+      "committed": 43,
+      "members": 0
+    },
+    "kaas-sbx-b-audit": {
+      "log_start": 40,
+      "log_end": 43,
+      "committed": 43,
+      "members": 0
+    }
+  },
+  "driver_result": {
+    "status": "DRIVER_FINISHED_REQUIRES_EXTERNAL_OFFSET_AND_CUSTODY_AUDIT",
+    "attempted": 8,
+    "received": 8,
+    "runtime_acceptance": "NOT_ASSESSED"
+  }
+}

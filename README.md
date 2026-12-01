@@ -6,6 +6,8 @@
 
 The historical Keycloak RealmImport API-timeout warning is [resolved](docs/keycloak-import-status-resolution-2026-12-01.md): the operator reports Done=True/HasErrors=False after a metadata-only refresh of its retained completed Job. The realm/users/credentials were not edited. The [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) retains the historical exception and its resolution and supplies service URLs, ownership, source pins and the finite work after launch.
 
+[Maintenance-window offline preparation](docs/r3-maintenance-offline-2026-12-01.md) is included with its candidate, tests and saved validation in the owning documentation commit. [Publication/authentication addendum](docs/r3-maintenance-publication-2026-12-01.md) records a later CA-verified admin login and four suspended/active0 client Jobs; no comprehensive postmaintenance health or live-test result is claimed. Earlier maintenance-time receipts retain their original descriptions.
+
 Start with the [login guide](docs/sandbox-login-guide.md) and [separate qualification status](docs/r3-qualification-status-2026-12-01.md). All four client Jobs remain suspended; deletion is disabled and no data case is armed. Full service/production acceptance is separate. Older sections below are historical.
 
 

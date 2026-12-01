@@ -1,0 +1,13 @@
+{
+  "status": "AUTHENTICATED_READONLY_FOUR_JOBS_SUSPENDED_UNCHANGED",
+  "observed_UTC": "2026-12-01T15:13:24.843230+00:00",
+  "identity": "admin",
+  "four_Jobs_suspended_active0": true,
+  "UID_resourceVersions_unchanged": true,
+  "CA_verified_TLS": true,
+  "persistent_credentials_written": false,
+  "cluster_mutations": 0,
+  "deployment_or_deletion": 0,
+  "live_tests_or_Kafka_data": 0,
+  "scope": "Identity and four Jobs only;not comprehensive postmaintenance service health"
+}

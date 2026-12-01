@@ -1,0 +1,12 @@
+{
+  "status": "EXACT_HASH_PRESERVATION",
+  "files": 86,
+  "all_frozen_R2_continuity_active_roots_unchanged": true,
+  "existing_cluster_Jobs_contacted_or_changed": false,
+  "current_suspension": "Not newly observed during maintenance;lastsaved21suspended/active0includingfourR2",
+  "sandbox_requests": 0,
+  "local_tests_only": true,
+  "Kafka_topic_value_bytes_sent": 0,
+  "deletion_enabled": false,
+  "automatic_sync_or_workload_arming": false
+}

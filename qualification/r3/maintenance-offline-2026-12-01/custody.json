@@ -1,0 +1,8 @@
+{
+  "prepared_UTC": "2026-12-01T14:58:14.994163+00:00",
+  "retain_until_at_least_UTC": "2026-12-08T14:58:14.994163+00:00",
+  "second_copy": "docs/reviews/kaas-r3-maintenance-offline-2026-12-01/",
+  "independent_failure_domain_backup": false,
+  "automatic_deletion": false,
+  "publication": "LOCAL_UNCOMMITTED"
+}

@@ -1,0 +1,23 @@
+{
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "automatic_sync": false,
+  "prune": false,
+  "external_notifications_enabled": false,
+  "recording_rules_only": true,
+  "broker_rules": 6,
+  "platform_evidence_rules": 3,
+  "platform_evidence_rules_activation": "HOLD until exact evaluation-plane ownership/series and namespace admission are refreshed",
+  "root_kustomization_reference": null,
+  "broker_rollout_required": false,
+  "added_Pods_PVCs": 0,
+  "added_CPU_RAM_requests": 0,
+  "resource_limitations": "Rules consume existing evaluator CPU/series storage; incremental cost not measured. No new resource reservation or budget increase.",
+  "refresh_required": [
+    "3 expected broker targets and exact five-family labels",
+    "Rule selection and evaluation plane",
+    "Default/existing recording-name collisions",
+    "Existing resource/RBAC ownership; manual pinned GitOps package"
+  ],
+  "no_receiver_or_Alertmanager_edits": true
+}

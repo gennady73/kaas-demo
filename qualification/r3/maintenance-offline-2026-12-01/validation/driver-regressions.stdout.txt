@@ -1,0 +1,5 @@
+PASS: eight records including four2MiB values, durable receipt before each commit
+PASS: evidence failure prevents sends
+PASS: corrupt receipt prevents commit
+PASS: ambiguous send stops without retry
+PASS: evidence cost charged before native invocation
