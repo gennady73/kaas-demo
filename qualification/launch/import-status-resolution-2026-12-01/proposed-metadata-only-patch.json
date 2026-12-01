@@ -1,0 +1,39 @@
+{
+  "target": "batch/v1 Job keycloak/kaas-c5-poc-import",
+  "annotation": "kaas.example.com/status-refresh-requested-at",
+  "value": "2026-12-01T12:43:05.032692+00:00",
+  "JSON_patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "cd222e16-56d8-4773-9e9f-338dc297088e"
+    },
+    {
+      "op": "test",
+      "path": "/metadata/resourceVersion",
+      "value": "1354767"
+    },
+    {
+      "op": "test",
+      "path": "/status/succeeded",
+      "value": 1
+    },
+    {
+      "op": "add",
+      "path": "/metadata/annotations/kaas.example.com~1status-refresh-requested-at",
+      "value": "2026-12-01T12:43:05.032692+00:00"
+    }
+  ],
+  "changed_fields": [
+    "metadata.annotations.kaas.example.com/status-refresh-requested-at"
+  ],
+  "source": "Exact installed operator26.4.18 and SDK5.1.5-redhat static disassembly",
+  "why_completed_Job_not_primary_spec": "SecondaryJobwatch maps ownerUID to import; no JobUpdater, existingCompleteJob remains; bypasses any primary generation-only filtering without touching realm/spec/status.",
+  "max_mutation_attempts": 1,
+  "no_direct_status_edit": true,
+  "no_spec_change": true,
+  "no_Secret_or_Keycloak_Admin_write": true,
+  "deletion_enabled": false,
+  "stop": "Conflict/identity/spec drift or unexpected Pod/Secret changes stops; no retries/deletion/reimport/operatorrestart",
+  "verification_deadline_seconds": 120
+}

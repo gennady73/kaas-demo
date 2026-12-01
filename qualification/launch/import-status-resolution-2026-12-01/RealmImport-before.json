@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "kaas-c5-poc-import",
+    "namespace": "keycloak",
+    "uid": "72e87011-4ff2-47b7-bc27-7aa1d7f5808d",
+    "resourceVersion": "1607813",
+    "generation": 1,
+    "creationTimestamp": "2026-11-29T13:35:16Z"
+  },
+  "status": {
+    "conditions": [
+      {
+        "message": "",
+        "status": "False",
+        "type": "Done"
+      },
+      {
+        "message": "",
+        "status": "False",
+        "type": "Started"
+      },
+      {
+        "message": "Error performing operations:\nThe timeout period of 10000ms has been exceeded while executing GET /apis/apps/v1/namespaces/keycloak/statefulsets/keycloak for server 172.30.0.1:443",
+        "status": "True",
+        "type": "HasErrors"
+      }
+    ]
+  },
+  "keycloakCRName": "keycloak",
+  "realm_name": "kaas-c5-poc",
+  "account_or_credential_fields_saved": false
+}

@@ -1,0 +1,13 @@
+{
+  "status": "WARNING_RESOLVED_PRESERVATION_VERIFIED",
+  "all21qualificationJobs_unchanged_suspended": true,
+  "one_bootstrap_Job_annotation": true,
+  "realm_or_user_or_credential_changes": false,
+  "new_workloads_tests_Kafka_topicdata": 0,
+  "explicit_deletes": 0,
+  "next_case_enabled": false,
+  "authenticated_memory_session_closed": true,
+  "memory_only_kubeconfig_descriptor_closed": true,
+  "credentials_written_to_disk": false,
+  "final_21_Job_close_check_matches_initial": true
+}

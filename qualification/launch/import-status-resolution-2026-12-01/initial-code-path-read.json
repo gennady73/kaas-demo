@@ -1,0 +1,6 @@
+{
+  "command": "find /deployments -maxdepth4 -typef -name *.jar",
+  "exit_code": 1,
+  "stderr": "find: \u2018/deployments\u2019: No such file or directory\ncommand terminated with exit code 1\n",
+  "mutations": 0
+}

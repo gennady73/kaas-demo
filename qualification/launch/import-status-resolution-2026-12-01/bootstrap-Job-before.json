@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "name": "kaas-c5-poc-import",
+    "namespace": "keycloak",
+    "uid": "cd222e16-56d8-4773-9e9f-338dc297088e",
+    "resourceVersion": "1354767",
+    "generation": 1,
+    "creationTimestamp": "2026-11-29T13:35:16Z",
+    "ownerReferences": [
+      {
+        "apiVersion": "k8s.keycloak.org/v2alpha1",
+        "kind": "KeycloakRealmImport",
+        "name": "kaas-c5-poc-import",
+        "uid": "72e87011-4ff2-47b7-bc27-7aa1d7f5808d"
+      }
+    ]
+  },
+  "spec_control_fields": {
+    "completions": 1,
+    "parallelism": 1,
+    "backoffLimit": 6,
+    "suspend": false,
+    "activeDeadlineSeconds": null,
+    "ttlSecondsAfterFinished": null
+  },
+  "Pod_images": [
+    "registry.redhat.io/rhbk/keycloak-rhel9@sha256:7134edb28e27bbdaea860ea4a026e9745394ad474d1261c61ce1a85b978c02a5"
+  ],
+  "env_commands_and_credential_fields_not_saved": true,
+  "status": {
+    "completionTime": "2026-11-29T13:36:29Z",
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-29T13:36:29Z",
+        "lastTransitionTime": "2026-11-29T13:36:29Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-29T13:36:29Z",
+        "lastTransitionTime": "2026-11-29T13:36:29Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-11-29T13:35:16Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  }
+}

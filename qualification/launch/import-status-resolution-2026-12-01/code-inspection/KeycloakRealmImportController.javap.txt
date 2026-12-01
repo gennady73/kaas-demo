@@ -1,0 +1,914 @@
+Classfile jar:file:///tmp/kaas-import-status-fix-20261201/installed-operator.jar!/org/keycloak/operator/controllers/KeycloakRealmImportController.class
+  Last modified Nov 6, 2026; size 12164 bytes
+  SHA-256 checksum 006ea8e15d850568d0314e4ebdf64e1d30bc64957138d2e51e95c453b53c9495
+  Compiled from "KeycloakRealmImportController.java"
+public class org.keycloak.operator.controllers.KeycloakRealmImportController extends java.lang.Object implements io.javaoperatorsdk.operator.api.reconciler.Reconciler<org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport>
+  minor version: 0
+  major version: 61
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #98                         // org/keycloak/operator/controllers/KeycloakRealmImportController
+  super_class: #2                         // java/lang/Object
+  interfaces: 1, fields: 1, methods: 8, attributes: 5
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Methodref          #8.#9         // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+    #8 = Class              #10           // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport
+    #9 = NameAndType        #11:#12       // getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+   #10 = Utf8               org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport
+   #11 = Utf8               getMetadata
+   #12 = Utf8               ()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+   #13 = Methodref          #14.#15       // io/fabric8/kubernetes/api/model/ObjectMeta.getName:()Ljava/lang/String;
+   #14 = Class              #16           // io/fabric8/kubernetes/api/model/ObjectMeta
+   #15 = NameAndType        #17:#18       // getName:()Ljava/lang/String;
+   #16 = Utf8               io/fabric8/kubernetes/api/model/ObjectMeta
+   #17 = Utf8               getName
+   #18 = Utf8               ()Ljava/lang/String;
+   #19 = Methodref          #14.#20       // io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+   #20 = NameAndType        #21:#18       // getNamespace:()Ljava/lang/String;
+   #21 = Utf8               getNamespace
+   #22 = String             #23           // --- Reconciling Keycloak Realm: %s in namespace: %s
+   #23 = Utf8               --- Reconciling Keycloak Realm: %s in namespace: %s
+   #24 = Methodref          #25.#26       // io/quarkus/logging/Log.infof:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+   #25 = Class              #27           // io/quarkus/logging/Log
+   #26 = NameAndType        #28:#29       // infof:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+   #27 = Utf8               io/quarkus/logging/Log
+   #28 = Utf8               infof
+   #29 = Utf8               (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+   #30 = Class              #31           // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder
+   #31 = Utf8               org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder
+   #32 = Methodref          #30.#3        // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder."<init>":()V
+   #33 = Class              #34           // io/fabric8/kubernetes/api/model/batch/v1/Job
+   #34 = Utf8               io/fabric8/kubernetes/api/model/batch/v1/Job
+   #35 = InterfaceMethodref #36.#37       // io/javaoperatorsdk/operator/api/reconciler/Context.getSecondaryResource:(Ljava/lang/Class;)Ljava/util/Optional;
+   #36 = Class              #38           // io/javaoperatorsdk/operator/api/reconciler/Context
+   #37 = NameAndType        #39:#40       // getSecondaryResource:(Ljava/lang/Class;)Ljava/util/Optional;
+   #38 = Utf8               io/javaoperatorsdk/operator/api/reconciler/Context
+   #39 = Utf8               getSecondaryResource
+   #40 = Utf8               (Ljava/lang/Class;)Ljava/util/Optional;
+   #41 = InvokeDynamic      #0:#42        // #0:test:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;)Ljava/util/function/Predicate;
+   #42 = NameAndType        #43:#44       // test:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;)Ljava/util/function/Predicate;
+   #43 = Utf8               test
+   #44 = Utf8               (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;)Ljava/util/function/Predicate;
+   #45 = Methodref          #46.#47       // java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+   #46 = Class              #48           // java/util/Optional
+   #47 = NameAndType        #49:#50       // filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+   #48 = Utf8               java/util/Optional
+   #49 = Utf8               filter
+   #50 = Utf8               (Ljava/util/function/Predicate;)Ljava/util/Optional;
+   #51 = Methodref          #46.#52       // java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+   #52 = NameAndType        #53:#54       // orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+   #53 = Utf8               orElse
+   #54 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #55 = InterfaceMethodref #36.#56       // io/javaoperatorsdk/operator/api/reconciler/Context.getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+   #56 = NameAndType        #57:#58       // getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+   #57 = Utf8               getClient
+   #58 = Utf8               ()Lio/fabric8/kubernetes/client/KubernetesClient;
+   #59 = Class              #60           // io/fabric8/kubernetes/api/model/apps/StatefulSet
+   #60 = Utf8               io/fabric8/kubernetes/api/model/apps/StatefulSet
+   #61 = InterfaceMethodref #62.#63       // io/fabric8/kubernetes/client/KubernetesClient.resources:(Ljava/lang/Class;)Lio/fabric8/kubernetes/client/dsl/MixedOperation;
+   #62 = Class              #64           // io/fabric8/kubernetes/client/KubernetesClient
+   #63 = NameAndType        #65:#66       // resources:(Ljava/lang/Class;)Lio/fabric8/kubernetes/client/dsl/MixedOperation;
+   #64 = Utf8               io/fabric8/kubernetes/client/KubernetesClient
+   #65 = Utf8               resources
+   #66 = Utf8               (Ljava/lang/Class;)Lio/fabric8/kubernetes/client/dsl/MixedOperation;
+   #67 = InterfaceMethodref #68.#69       // io/fabric8/kubernetes/client/dsl/MixedOperation.inNamespace:(Ljava/lang/String;)Ljava/lang/Object;
+   #68 = Class              #70           // io/fabric8/kubernetes/client/dsl/MixedOperation
+   #69 = NameAndType        #71:#72       // inNamespace:(Ljava/lang/String;)Ljava/lang/Object;
+   #70 = Utf8               io/fabric8/kubernetes/client/dsl/MixedOperation
+   #71 = Utf8               inNamespace
+   #72 = Utf8               (Ljava/lang/String;)Ljava/lang/Object;
+   #73 = Class              #74           // io/fabric8/kubernetes/client/dsl/NonNamespaceOperation
+   #74 = Utf8               io/fabric8/kubernetes/client/dsl/NonNamespaceOperation
+   #75 = Methodref          #8.#76        // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getSpec:()Ljava/lang/Object;
+   #76 = NameAndType        #77:#78       // getSpec:()Ljava/lang/Object;
+   #77 = Utf8               getSpec
+   #78 = Utf8               ()Ljava/lang/Object;
+   #79 = Class              #80           // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec
+   #80 = Utf8               org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec
+   #81 = Methodref          #79.#82       // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec.getKeycloakCRName:()Ljava/lang/String;
+   #82 = NameAndType        #83:#18       // getKeycloakCRName:()Ljava/lang/String;
+   #83 = Utf8               getKeycloakCRName
+   #84 = InterfaceMethodref #73.#85       // io/fabric8/kubernetes/client/dsl/NonNamespaceOperation.withName:(Ljava/lang/String;)Ljava/lang/Object;
+   #85 = NameAndType        #86:#72       // withName:(Ljava/lang/String;)Ljava/lang/Object;
+   #86 = Utf8               withName
+   #87 = Class              #88           // io/fabric8/kubernetes/client/dsl/Resource
+   #88 = Utf8               io/fabric8/kubernetes/client/dsl/Resource
+   #89 = InterfaceMethodref #87.#90       // io/fabric8/kubernetes/client/dsl/Resource.get:()Ljava/lang/Object;
+   #90 = NameAndType        #91:#78       // get:()Ljava/lang/Object;
+   #91 = Utf8               get
+   #92 = Class              #93           // org/keycloak/operator/crds/v2alpha1/deployment/Keycloak
+   #93 = Utf8               org/keycloak/operator/crds/v2alpha1/deployment/Keycloak
+   #94 = InterfaceMethodref #87.#95       // io/fabric8/kubernetes/client/dsl/Resource.require:()Ljava/lang/Object;
+   #95 = NameAndType        #96:#78       // require:()Ljava/lang/Object;
+   #96 = Utf8               require
+   #97 = Fieldref           #98.#99       // org/keycloak/operator/controllers/KeycloakRealmImportController.config:Lorg/keycloak/operator/Config;
+   #98 = Class              #100          // org/keycloak/operator/controllers/KeycloakRealmImportController
+   #99 = NameAndType        #101:#102     // config:Lorg/keycloak/operator/Config;
+  #100 = Utf8               org/keycloak/operator/controllers/KeycloakRealmImportController
+  #101 = Utf8               config
+  #102 = Utf8               Lorg/keycloak/operator/Config;
+  #103 = Methodref          #104.#105     // org/keycloak/operator/ContextUtils.storeOperatorConfig:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/Config;)V
+  #104 = Class              #106          // org/keycloak/operator/ContextUtils
+  #105 = NameAndType        #107:#108     // storeOperatorConfig:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/Config;)V
+  #106 = Utf8               org/keycloak/operator/ContextUtils
+  #107 = Utf8               storeOperatorConfig
+  #108 = Utf8               (Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/Config;)V
+  #109 = Methodref          #104.#110     // org/keycloak/operator/ContextUtils.storeCurrentStatefulSet:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)V
+  #110 = NameAndType        #111:#112     // storeCurrentStatefulSet:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)V
+  #111 = Utf8               storeCurrentStatefulSet
+  #112 = Utf8               (Lio/javaoperatorsdk/operator/api/reconciler/Context;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)V
+  #113 = Methodref          #104.#114     // org/keycloak/operator/ContextUtils.storeKeycloak:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;)V
+  #114 = NameAndType        #115:#116     // storeKeycloak:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;)V
+  #115 = Utf8               storeKeycloak
+  #116 = Utf8               (Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;)V
+  #117 = Methodref          #98.#118      // org/keycloak/operator/controllers/KeycloakRealmImportController.getReadyReplicas:(Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)Ljava/lang/Integer;
+  #118 = NameAndType        #119:#120     // getReadyReplicas:(Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)Ljava/lang/Integer;
+  #119 = Utf8               getReadyReplicas
+  #120 = Utf8               (Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)Ljava/lang/Integer;
+  #121 = Methodref          #122.#123     // java/lang/Integer.intValue:()I
+  #122 = Class              #124          // java/lang/Integer
+  #123 = NameAndType        #125:#126     // intValue:()I
+  #124 = Utf8               java/lang/Integer
+  #125 = Utf8               intValue
+  #126 = Utf8               ()I
+  #127 = InterfaceMethodref #36.#128      // io/javaoperatorsdk/operator/api/reconciler/Context.managedWorkflowAndDependentResourceContext:()Lio/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext;
+  #128 = NameAndType        #129:#130     // managedWorkflowAndDependentResourceContext:()Lio/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext;
+  #129 = Utf8               managedWorkflowAndDependentResourceContext
+  #130 = Utf8               ()Lio/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext;
+  #131 = InterfaceMethodref #132.#133     // io/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext.reconcileManagedWorkflow:()Lio/javaoperatorsdk/operator/processing/dependent/workflow/WorkflowReconcileResult;
+  #132 = Class              #134          // io/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext
+  #133 = NameAndType        #135:#136     // reconcileManagedWorkflow:()Lio/javaoperatorsdk/operator/processing/dependent/workflow/WorkflowReconcileResult;
+  #134 = Utf8               io/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext
+  #135 = Utf8               reconcileManagedWorkflow
+  #136 = Utf8               ()Lio/javaoperatorsdk/operator/processing/dependent/workflow/WorkflowReconcileResult;
+  #137 = Methodref          #98.#138      // org/keycloak/operator/controllers/KeycloakRealmImportController.updateStatus:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;Lio/fabric8/kubernetes/client/KubernetesClient;)V
+  #138 = NameAndType        #139:#140     // updateStatus:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;Lio/fabric8/kubernetes/client/KubernetesClient;)V
+  #139 = Utf8               updateStatus
+  #140 = Utf8               (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;Lio/fabric8/kubernetes/client/KubernetesClient;)V
+  #141 = Methodref          #30.#142      // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.build:()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+  #142 = NameAndType        #143:#144     // build:()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+  #143 = Utf8               build
+  #144 = Utf8               ()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+  #145 = String             #146          // --- Realm reconciliation finished successfully
+  #146 = Utf8               --- Realm reconciliation finished successfully
+  #147 = Methodref          #25.#148      // io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+  #148 = NameAndType        #149:#150     // info:(Ljava/lang/Object;)V
+  #149 = Utf8               info
+  #150 = Utf8               (Ljava/lang/Object;)V
+  #151 = Methodref          #8.#152       // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getStatus:()Ljava/lang/Object;
+  #152 = NameAndType        #153:#78      // getStatus:()Ljava/lang/Object;
+  #153 = Utf8               getStatus
+  #154 = Methodref          #155.#156     // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus.equals:(Ljava/lang/Object;)Z
+  #155 = Class              #157          // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus
+  #156 = NameAndType        #158:#159     // equals:(Ljava/lang/Object;)Z
+  #157 = Utf8               org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus
+  #158 = Utf8               equals
+  #159 = Utf8               (Ljava/lang/Object;)Z
+  #160 = Methodref          #161.#162     // io/javaoperatorsdk/operator/api/reconciler/UpdateControl.noUpdate:()Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #161 = Class              #163          // io/javaoperatorsdk/operator/api/reconciler/UpdateControl
+  #162 = NameAndType        #164:#165     // noUpdate:()Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #163 = Utf8               io/javaoperatorsdk/operator/api/reconciler/UpdateControl
+  #164 = Utf8               noUpdate
+  #165 = Utf8               ()Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #166 = Methodref          #8.#167       // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.setStatus:(Ljava/lang/Object;)V
+  #167 = NameAndType        #168:#150     // setStatus:(Ljava/lang/Object;)V
+  #168 = Utf8               setStatus
+  #169 = Methodref          #161.#170     // io/javaoperatorsdk/operator/api/reconciler/UpdateControl.patchStatus:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #170 = NameAndType        #171:#172     // patchStatus:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #171 = Utf8               patchStatus
+  #172 = Utf8               (Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #173 = Methodref          #155.#174     // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus.isDone:()Z
+  #174 = NameAndType        #175:#176     // isDone:()Z
+  #175 = Utf8               isDone
+  #176 = Utf8               ()Z
+  #177 = Long               10l
+  #179 = Fieldref           #180.#181     // java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+  #180 = Class              #182          // java/util/concurrent/TimeUnit
+  #181 = NameAndType        #183:#184     // SECONDS:Ljava/util/concurrent/TimeUnit;
+  #182 = Utf8               java/util/concurrent/TimeUnit
+  #183 = Utf8               SECONDS
+  #184 = Utf8               Ljava/util/concurrent/TimeUnit;
+  #185 = Methodref          #161.#186     // io/javaoperatorsdk/operator/api/reconciler/UpdateControl.rescheduleAfter:(JLjava/util/concurrent/TimeUnit;)Lio/javaoperatorsdk/operator/api/reconciler/BaseControl;
+  #186 = NameAndType        #187:#188     // rescheduleAfter:(JLjava/util/concurrent/TimeUnit;)Lio/javaoperatorsdk/operator/api/reconciler/BaseControl;
+  #187 = Utf8               rescheduleAfter
+  #188 = Utf8               (JLjava/util/concurrent/TimeUnit;)Lio/javaoperatorsdk/operator/api/reconciler/BaseControl;
+  #189 = String             #190          // --- Error reconciling
+  #190 = Utf8               --- Error reconciling
+  #191 = Methodref          #25.#192      // io/quarkus/logging/Log.debug:(Ljava/lang/Object;Ljava/lang/Throwable;)V
+  #192 = NameAndType        #193:#194     // debug:(Ljava/lang/Object;Ljava/lang/Throwable;)V
+  #193 = Utf8               debug
+  #194 = Utf8               (Ljava/lang/Object;Ljava/lang/Throwable;)V
+  #195 = Methodref          #196.#197     // java/lang/Exception.getMessage:()Ljava/lang/String;
+  #196 = Class              #198          // java/lang/Exception
+  #197 = NameAndType        #199:#18      // getMessage:()Ljava/lang/String;
+  #198 = Utf8               java/lang/Exception
+  #199 = Utf8               getMessage
+  #200 = InvokeDynamic      #1:#201       // #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+  #201 = NameAndType        #202:#203     // makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+  #202 = Utf8               makeConcatWithConstants
+  #203 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #204 = Methodref          #30.#205      // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addErrorMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #205 = NameAndType        #206:#207     // addErrorMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #206 = Utf8               addErrorMessage
+  #207 = Utf8               (Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #208 = Methodref          #209.#210     // io/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl.patchStatus:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+  #209 = Class              #211          // io/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl
+  #210 = NameAndType        #171:#212     // patchStatus:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+  #211 = Utf8               io/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl
+  #212 = Utf8               (Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+  #213 = String             #214          // No existing Deployment found, waiting for it to be created
+  #214 = Utf8               No existing Deployment found, waiting for it to be created
+  #215 = String             #216          // Job about to start
+  #216 = Utf8               Job about to start
+  #217 = String             #218          // Import Job will start soon
+  #218 = Utf8               Import Job will start soon
+  #219 = Methodref          #30.#220      // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addStartedMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #220 = NameAndType        #221:#207     // addStartedMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #221 = Utf8               addStartedMessage
+  #222 = String             #223          // Deployment not yet ready
+  #223 = Utf8               Deployment not yet ready
+  #224 = String             #225          // Job already executed - not recreating
+  #225 = Utf8               Job already executed - not recreating
+  #226 = Methodref          #33.#227      // io/fabric8/kubernetes/api/model/batch/v1/Job.getStatus:()Lio/fabric8/kubernetes/api/model/batch/v1/JobStatus;
+  #227 = NameAndType        #153:#228     // getStatus:()Lio/fabric8/kubernetes/api/model/batch/v1/JobStatus;
+  #228 = Utf8               ()Lio/fabric8/kubernetes/api/model/batch/v1/JobStatus;
+  #229 = String             #230          // Job started
+  #230 = Utf8               Job started
+  #231 = String             #232          // Import Job started
+  #232 = Utf8               Import Job started
+  #233 = Methodref          #234.#235     // io/fabric8/kubernetes/api/model/batch/v1/JobStatus.getSucceeded:()Ljava/lang/Integer;
+  #234 = Class              #236          // io/fabric8/kubernetes/api/model/batch/v1/JobStatus
+  #235 = NameAndType        #237:#238     // getSucceeded:()Ljava/lang/Integer;
+  #236 = Utf8               io/fabric8/kubernetes/api/model/batch/v1/JobStatus
+  #237 = Utf8               getSucceeded
+  #238 = Utf8               ()Ljava/lang/Integer;
+  #239 = String             #240          // Job finished
+  #240 = Utf8               Job finished
+  #241 = Methodref          #30.#242      // org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addDone:()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #242 = NameAndType        #243:#244     // addDone:()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #243 = Utf8               addDone
+  #244 = Utf8               ()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #245 = Methodref          #234.#246     // io/fabric8/kubernetes/api/model/batch/v1/JobStatus.getFailed:()Ljava/lang/Integer;
+  #246 = NameAndType        #247:#238     // getFailed:()Ljava/lang/Integer;
+  #247 = Utf8               getFailed
+  #248 = String             #249          // Job Failed
+  #249 = Utf8               Job Failed
+  #250 = String             #251          // Import Job failed
+  #251 = Utf8               Import Job failed
+  #252 = String             #253          // Job running
+  #253 = Utf8               Job running
+  #254 = String             #255          // Import Job running
+  #255 = Utf8               Import Job running
+  #256 = Methodref          #59.#257      // io/fabric8/kubernetes/api/model/apps/StatefulSet.getStatus:()Lio/fabric8/kubernetes/api/model/apps/StatefulSetStatus;
+  #257 = NameAndType        #153:#258     // getStatus:()Lio/fabric8/kubernetes/api/model/apps/StatefulSetStatus;
+  #258 = Utf8               ()Lio/fabric8/kubernetes/api/model/apps/StatefulSetStatus;
+  #259 = Methodref          #46.#260      // java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+  #260 = NameAndType        #261:#262     // ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+  #261 = Utf8               ofNullable
+  #262 = Utf8               (Ljava/lang/Object;)Ljava/util/Optional;
+  #263 = InvokeDynamic      #2:#264       // #2:apply:()Ljava/util/function/Function;
+  #264 = NameAndType        #265:#266     // apply:()Ljava/util/function/Function;
+  #265 = Utf8               apply
+  #266 = Utf8               ()Ljava/util/function/Function;
+  #267 = Methodref          #46.#268      // java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+  #268 = NameAndType        #269:#270     // map:(Ljava/util/function/Function;)Ljava/util/Optional;
+  #269 = Utf8               map
+  #270 = Utf8               (Ljava/util/function/Function;)Ljava/util/Optional;
+  #271 = Methodref          #122.#272     // java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+  #272 = NameAndType        #273:#274     // valueOf:(I)Ljava/lang/Integer;
+  #273 = Utf8               valueOf
+  #274 = Utf8               (I)Ljava/lang/Integer;
+  #275 = Methodref          #98.#276      // org/keycloak/operator/controllers/KeycloakRealmImportController.updateErrorStatus:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+  #276 = NameAndType        #277:#278     // updateErrorStatus:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+  #277 = Utf8               updateErrorStatus
+  #278 = Utf8               (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+  #279 = Methodref          #98.#280      // org/keycloak/operator/controllers/KeycloakRealmImportController.reconcile:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #280 = NameAndType        #281:#282     // reconcile:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #281 = Utf8               reconcile
+  #282 = Utf8               (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #283 = Methodref          #33.#284      // io/fabric8/kubernetes/api/model/batch/v1/Job.hasOwnerReferenceFor:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Z
+  #284 = NameAndType        #285:#286     // hasOwnerReferenceFor:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Z
+  #285 = Utf8               hasOwnerReferenceFor
+  #286 = Utf8               (Lio/fabric8/kubernetes/api/model/HasMetadata;)Z
+  #287 = Class              #288          // io/javaoperatorsdk/operator/api/reconciler/Reconciler
+  #288 = Utf8               io/javaoperatorsdk/operator/api/reconciler/Reconciler
+  #289 = Utf8               RuntimeVisibleAnnotations
+  #290 = Utf8               Ljakarta/inject/Inject;
+  #291 = Utf8               Code
+  #292 = Utf8               LineNumberTable
+  #293 = Utf8               LocalVariableTable
+  #294 = Utf8               this
+  #295 = Utf8               Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+  #296 = Utf8               updateControl
+  #297 = Utf8               Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #298 = Utf8               realm
+  #299 = Utf8               Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;
+  #300 = Utf8               context
+  #301 = Utf8               Lio/javaoperatorsdk/operator/api/reconciler/Context;
+  #302 = Utf8               realmName
+  #303 = Utf8               Ljava/lang/String;
+  #304 = Utf8               realmNamespace
+  #305 = Utf8               statusBuilder
+  #306 = Utf8               Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+  #307 = Utf8               existingJob
+  #308 = Utf8               Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+  #309 = Utf8               existingDeployment
+  #310 = Utf8               Lio/fabric8/kubernetes/api/model/apps/StatefulSet;
+  #311 = Utf8               existingKeycloak
+  #312 = Utf8               Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;
+  #313 = Utf8               status
+  #314 = Utf8               Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+  #315 = Utf8               LocalVariableTypeTable
+  #316 = Utf8               Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+  #317 = Utf8               Lio/javaoperatorsdk/operator/api/reconciler/Context<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+  #318 = Utf8               StackMapTable
+  #319 = Class              #320          // java/lang/String
+  #320 = Utf8               java/lang/String
+  #321 = Utf8               MethodParameters
+  #322 = Utf8               Signature
+  #323 = Utf8               (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+  #324 = Utf8               e
+  #325 = Utf8               Ljava/lang/Exception;
+  #326 = Utf8               (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+  #327 = Utf8               realmCR
+  #328 = Utf8               client
+  #329 = Utf8               Lio/fabric8/kubernetes/client/KubernetesClient;
+  #330 = Utf8               oldStatus
+  #331 = Utf8               Lio/fabric8/kubernetes/api/model/batch/v1/JobStatus;
+  #332 = Utf8               lastReportedStatus
+  #333 = Utf8               (Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+  #334 = Utf8               (Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+  #335 = Utf8               Exceptions
+  #336 = Utf8               lambda$reconcile$0
+  #337 = Utf8               (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+  #338 = Utf8               job
+  #339 = Utf8               Ljava/lang/Object;Lio/javaoperatorsdk/operator/api/reconciler/Reconciler<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+  #340 = Utf8               SourceFile
+  #341 = Utf8               KeycloakRealmImportController.java
+  #342 = Utf8               Lio/javaoperatorsdk/operator/api/reconciler/Workflow;
+  #343 = Utf8               explicitInvocation
+  #344 = Integer            1
+  #345 = Utf8               dependents
+  #346 = Utf8               Lio/javaoperatorsdk/operator/api/reconciler/dependent/Dependent;
+  #347 = Utf8               type
+  #348 = Utf8               Lorg/keycloak/operator/controllers/KeycloakRealmImportJobDependentResource;
+  #349 = Utf8               dependsOn
+  #350 = Utf8               realm-import-secret
+  #351 = Utf8               Lorg/keycloak/operator/controllers/KeycloakRealmImportSecretDependentResource;
+  #352 = Utf8               name
+  #353 = Utf8               BootstrapMethods
+  #354 = MethodHandle       6:#355        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #355 = Methodref          #356.#357     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #356 = Class              #358          // java/lang/invoke/LambdaMetafactory
+  #357 = NameAndType        #359:#360     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #358 = Utf8               java/lang/invoke/LambdaMetafactory
+  #359 = Utf8               metafactory
+  #360 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #361 = MethodType         #159          //  (Ljava/lang/Object;)Z
+  #362 = MethodHandle       6:#363        // REF_invokeStatic org/keycloak/operator/controllers/KeycloakRealmImportController.lambda$reconcile$0:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+  #363 = Methodref          #98.#364      // org/keycloak/operator/controllers/KeycloakRealmImportController.lambda$reconcile$0:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+  #364 = NameAndType        #336:#337     // lambda$reconcile$0:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+  #365 = MethodType         #366          //  (Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+  #366 = Utf8               (Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+  #367 = MethodHandle       6:#368        // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #368 = Methodref          #369.#370     // java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #369 = Class              #371          // java/lang/invoke/StringConcatFactory
+  #370 = NameAndType        #202:#372     // makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #371 = Utf8               java/lang/invoke/StringConcatFactory
+  #372 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #373 = String             #374          // Error performing operations:\n\u0001
+  #374 = Utf8               Error performing operations:\n\u0001
+  #375 = MethodType         #54           //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #376 = MethodHandle       5:#377        // REF_invokeVirtual io/fabric8/kubernetes/api/model/apps/StatefulSetStatus.getReadyReplicas:()Ljava/lang/Integer;
+  #377 = Methodref          #378.#379     // io/fabric8/kubernetes/api/model/apps/StatefulSetStatus.getReadyReplicas:()Ljava/lang/Integer;
+  #378 = Class              #380          // io/fabric8/kubernetes/api/model/apps/StatefulSetStatus
+  #379 = NameAndType        #119:#238     // getReadyReplicas:()Ljava/lang/Integer;
+  #380 = Utf8               io/fabric8/kubernetes/api/model/apps/StatefulSetStatus
+  #381 = MethodType         #382          //  (Lio/fabric8/kubernetes/api/model/apps/StatefulSetStatus;)Ljava/lang/Integer;
+  #382 = Utf8               (Lio/fabric8/kubernetes/api/model/apps/StatefulSetStatus;)Ljava/lang/Integer;
+  #383 = Utf8               InnerClasses
+  #384 = Class              #385          // java/lang/invoke/MethodHandles$Lookup
+  #385 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #386 = Class              #387          // java/lang/invoke/MethodHandles
+  #387 = Utf8               java/lang/invoke/MethodHandles
+  #388 = Utf8               Lookup
+{
+  org.keycloak.operator.Config config;
+    descriptor: Lorg/keycloak/operator/Config;
+    flags: (0x0000)
+    RuntimeVisibleAnnotations:
+      0: #290()
+        jakarta.inject.Inject
+
+  public org.keycloak.operator.controllers.KeycloakRealmImportController();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 47: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+
+  public io.javaoperatorsdk.operator.api.reconciler.UpdateControl<org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport> reconcile(org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport, io.javaoperatorsdk.operator.api.reconciler.Context<org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport>);
+    descriptor: (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=6, locals=11, args_size=3
+         0: aload_1
+         1: invokevirtual #7                  // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+         4: invokevirtual #13                 // Method io/fabric8/kubernetes/api/model/ObjectMeta.getName:()Ljava/lang/String;
+         7: astore_3
+         8: aload_1
+         9: invokevirtual #7                  // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        12: invokevirtual #19                 // Method io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+        15: astore        4
+        17: ldc           #22                 // String --- Reconciling Keycloak Realm: %s in namespace: %s
+        19: aload_3
+        20: aload         4
+        22: invokestatic  #24                 // Method io/quarkus/logging/Log.infof:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        25: new           #30                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder
+        28: dup
+        29: invokespecial #32                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder."<init>":()V
+        32: astore        5
+        34: aload_2
+        35: ldc           #33                 // class io/fabric8/kubernetes/api/model/batch/v1/Job
+        37: invokeinterface #35,  2           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getSecondaryResource:(Ljava/lang/Class;)Ljava/util/Optional;
+        42: aload_1
+        43: invokedynamic #41,  0             // InvokeDynamic #0:test:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;)Ljava/util/function/Predicate;
+        48: invokevirtual #45                 // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+        51: aconst_null
+        52: invokevirtual #51                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        55: checkcast     #33                 // class io/fabric8/kubernetes/api/model/batch/v1/Job
+        58: astore        6
+        60: aload_2
+        61: invokeinterface #55,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+        66: ldc           #59                 // class io/fabric8/kubernetes/api/model/apps/StatefulSet
+        68: invokeinterface #61,  2           // InterfaceMethod io/fabric8/kubernetes/client/KubernetesClient.resources:(Ljava/lang/Class;)Lio/fabric8/kubernetes/client/dsl/MixedOperation;
+        73: aload_1
+        74: invokevirtual #7                  // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        77: invokevirtual #19                 // Method io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+        80: invokeinterface #67,  2           // InterfaceMethod io/fabric8/kubernetes/client/dsl/MixedOperation.inNamespace:(Ljava/lang/String;)Ljava/lang/Object;
+        85: checkcast     #73                 // class io/fabric8/kubernetes/client/dsl/NonNamespaceOperation
+        88: aload_1
+        89: invokevirtual #75                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getSpec:()Ljava/lang/Object;
+        92: checkcast     #79                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec
+        95: invokevirtual #81                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec.getKeycloakCRName:()Ljava/lang/String;
+        98: invokeinterface #84,  2           // InterfaceMethod io/fabric8/kubernetes/client/dsl/NonNamespaceOperation.withName:(Ljava/lang/String;)Ljava/lang/Object;
+       103: checkcast     #87                 // class io/fabric8/kubernetes/client/dsl/Resource
+       106: invokeinterface #89,  1           // InterfaceMethod io/fabric8/kubernetes/client/dsl/Resource.get:()Ljava/lang/Object;
+       111: checkcast     #59                 // class io/fabric8/kubernetes/api/model/apps/StatefulSet
+       114: astore        7
+       116: aload_2
+       117: invokeinterface #55,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+       122: ldc           #92                 // class org/keycloak/operator/crds/v2alpha1/deployment/Keycloak
+       124: invokeinterface #61,  2           // InterfaceMethod io/fabric8/kubernetes/client/KubernetesClient.resources:(Ljava/lang/Class;)Lio/fabric8/kubernetes/client/dsl/MixedOperation;
+       129: aload_1
+       130: invokevirtual #7                  // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+       133: invokevirtual #19                 // Method io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+       136: invokeinterface #67,  2           // InterfaceMethod io/fabric8/kubernetes/client/dsl/MixedOperation.inNamespace:(Ljava/lang/String;)Ljava/lang/Object;
+       141: checkcast     #73                 // class io/fabric8/kubernetes/client/dsl/NonNamespaceOperation
+       144: aload_1
+       145: invokevirtual #75                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getSpec:()Ljava/lang/Object;
+       148: checkcast     #79                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec
+       151: invokevirtual #81                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec.getKeycloakCRName:()Ljava/lang/String;
+       154: invokeinterface #84,  2           // InterfaceMethod io/fabric8/kubernetes/client/dsl/NonNamespaceOperation.withName:(Ljava/lang/String;)Ljava/lang/Object;
+       159: checkcast     #87                 // class io/fabric8/kubernetes/client/dsl/Resource
+       162: invokeinterface #94,  1           // InterfaceMethod io/fabric8/kubernetes/client/dsl/Resource.require:()Ljava/lang/Object;
+       167: checkcast     #92                 // class org/keycloak/operator/crds/v2alpha1/deployment/Keycloak
+       170: astore        8
+       172: aload         7
+       174: ifnull        221
+       177: aload_2
+       178: aload_0
+       179: getfield      #97                 // Field config:Lorg/keycloak/operator/Config;
+       182: invokestatic  #103                // Method org/keycloak/operator/ContextUtils.storeOperatorConfig:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/Config;)V
+       185: aload_2
+       186: aload         7
+       188: invokestatic  #109                // Method org/keycloak/operator/ContextUtils.storeCurrentStatefulSet:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)V
+       191: aload_2
+       192: aload         8
+       194: invokestatic  #113                // Method org/keycloak/operator/ContextUtils.storeKeycloak:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;)V
+       197: aload_0
+       198: aload         7
+       200: invokevirtual #117                // Method getReadyReplicas:(Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)Ljava/lang/Integer;
+       203: invokevirtual #121                // Method java/lang/Integer.intValue:()I
+       206: ifle          221
+       209: aload_2
+       210: invokeinterface #127,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.managedWorkflowAndDependentResourceContext:()Lio/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext;
+       215: invokeinterface #131,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/dependent/managed/ManagedWorkflowAndDependentResourceContext.reconcileManagedWorkflow:()Lio/javaoperatorsdk/operator/processing/dependent/workflow/WorkflowReconcileResult;
+       220: pop
+       221: aload_0
+       222: aload         5
+       224: aload_1
+       225: aload         6
+       227: aload         7
+       229: aload_2
+       230: invokeinterface #55,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+       235: invokevirtual #137                // Method updateStatus:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;Lio/fabric8/kubernetes/client/KubernetesClient;)V
+       238: aload         5
+       240: invokevirtual #141                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.build:()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+       243: astore        9
+       245: ldc           #145                // String --- Realm reconciliation finished successfully
+       247: invokestatic  #147                // Method io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+       250: aload         9
+       252: aload_1
+       253: invokevirtual #151                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getStatus:()Ljava/lang/Object;
+       256: invokevirtual #154                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus.equals:(Ljava/lang/Object;)Z
+       259: ifeq          270
+       262: invokestatic  #160                // Method io/javaoperatorsdk/operator/api/reconciler/UpdateControl.noUpdate:()Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+       265: astore        10
+       267: goto          282
+       270: aload_1
+       271: aload         9
+       273: invokevirtual #166                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.setStatus:(Ljava/lang/Object;)V
+       276: aload_1
+       277: invokestatic  #169                // Method io/javaoperatorsdk/operator/api/reconciler/UpdateControl.patchStatus:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+       280: astore        10
+       282: aload         9
+       284: invokevirtual #173                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus.isDone:()Z
+       287: ifne          302
+       290: aload         10
+       292: ldc2_w        #177                // long 10l
+       295: getstatic     #179                // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+       298: invokevirtual #185                // Method io/javaoperatorsdk/operator/api/reconciler/UpdateControl.rescheduleAfter:(JLjava/util/concurrent/TimeUnit;)Lio/javaoperatorsdk/operator/api/reconciler/BaseControl;
+       301: pop
+       302: aload         10
+       304: areturn
+      LineNumberTable:
+        line 54: 0
+        line 55: 8
+        line 57: 17
+        line 59: 25
+        line 61: 34
+        line 62: 60
+        line 63: 89
+        line 65: 116
+        line 66: 145
+        line 68: 172
+        line 69: 177
+        line 70: 185
+        line 71: 191
+        line 72: 197
+        line 73: 209
+        line 77: 221
+        line 79: 238
+        line 81: 245
+        line 84: 250
+        line 85: 262
+        line 87: 270
+        line 88: 276
+        line 91: 282
+        line 92: 290
+        line 95: 302
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          267       3    10 updateControl   Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+            0     305     0  this   Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+            0     305     1 realm   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;
+            0     305     2 context   Lio/javaoperatorsdk/operator/api/reconciler/Context;
+            8     297     3 realmName   Ljava/lang/String;
+           17     288     4 realmNamespace   Ljava/lang/String;
+           34     271     5 statusBuilder   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+           60     245     6 existingJob   Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+          116     189     7 existingDeployment   Lio/fabric8/kubernetes/api/model/apps/StatefulSet;
+          172     133     8 existingKeycloak   Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;
+          245      60     9 status   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+          282      23    10 updateControl   Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+          267       3    10 updateControl   Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+            0     305     2 context   Lio/javaoperatorsdk/operator/api/reconciler/Context<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+          282      23    10 updateControl   Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+      StackMapTable: number_of_entries = 4
+        frame_type = 255 /* full_frame */
+          offset_delta = 221
+          locals = [ class org/keycloak/operator/controllers/KeycloakRealmImportController, class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport, class io/javaoperatorsdk/operator/api/reconciler/Context, class java/lang/String, class java/lang/String, class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder, class io/fabric8/kubernetes/api/model/batch/v1/Job, class io/fabric8/kubernetes/api/model/apps/StatefulSet, class org/keycloak/operator/crds/v2alpha1/deployment/Keycloak ]
+          stack = []
+        frame_type = 252 /* append */
+          offset_delta = 48
+          locals = [ class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus ]
+        frame_type = 252 /* append */
+          offset_delta = 11
+          locals = [ class io/javaoperatorsdk/operator/api/reconciler/UpdateControl ]
+        frame_type = 19 /* same */
+    MethodParameters:
+      Name                           Flags
+      realm
+      context
+    Signature: #323                         // (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+
+  public io.javaoperatorsdk.operator.api.reconciler.ErrorStatusUpdateControl<org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport> updateErrorStatus(org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport, io.javaoperatorsdk.operator.api.reconciler.Context<org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport>, java.lang.Exception);
+    descriptor: (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=5, args_size=4
+         0: ldc           #189                // String --- Error reconciling
+         2: aload_3
+         3: invokestatic  #191                // Method io/quarkus/logging/Log.debug:(Ljava/lang/Object;Ljava/lang/Throwable;)V
+         6: new           #30                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder
+         9: dup
+        10: invokespecial #32                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder."<init>":()V
+        13: aload_3
+        14: invokevirtual #195                // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+        17: invokedynamic #200,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        22: invokevirtual #204                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addErrorMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+        25: invokevirtual #141                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.build:()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+        28: astore        4
+        30: aload_1
+        31: aload         4
+        33: invokevirtual #166                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.setStatus:(Ljava/lang/Object;)V
+        36: aload_1
+        37: invokestatic  #208                // Method io/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl.patchStatus:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+        40: areturn
+      LineNumberTable:
+        line 100: 0
+        line 101: 6
+        line 102: 14
+        line 103: 25
+        line 105: 30
+        line 106: 36
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+            0      41     1 realm   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;
+            0      41     2 context   Lio/javaoperatorsdk/operator/api/reconciler/Context;
+            0      41     3     e   Ljava/lang/Exception;
+           30      11     4 status   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      41     2 context   Lio/javaoperatorsdk/operator/api/reconciler/Context<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+    MethodParameters:
+      Name                           Flags
+      realm
+      context
+      e
+    Signature: #326                         // (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+
+  public void updateStatus(org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImportStatusBuilder, org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport, io.fabric8.kubernetes.api.model.batch.v1.Job, io.fabric8.kubernetes.api.model.apps.StatefulSet, io.fabric8.kubernetes.client.KubernetesClient);
+    descriptor: (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;Lio/fabric8/kubernetes/api/model/apps/StatefulSet;Lio/fabric8/kubernetes/client/KubernetesClient;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=8, args_size=6
+         0: aload         4
+         2: ifnonnull     13
+         5: aload_1
+         6: ldc           #213                // String No existing Deployment found, waiting for it to be created
+         8: invokevirtual #204                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addErrorMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+        11: pop
+        12: return
+        13: aload_3
+        14: ifnonnull     50
+        17: ldc           #215                // String Job about to start
+        19: invokestatic  #147                // Method io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+        22: aload_1
+        23: ldc           #217                // String Import Job will start soon
+        25: invokevirtual #219                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addStartedMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+        28: pop
+        29: aload_0
+        30: aload         4
+        32: invokevirtual #117                // Method getReadyReplicas:(Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)Ljava/lang/Integer;
+        35: invokevirtual #121                // Method java/lang/Integer.intValue:()I
+        38: iconst_1
+        39: if_icmpge     49
+        42: aload_1
+        43: ldc           #222                // String Deployment not yet ready
+        45: invokevirtual #204                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addErrorMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+        48: pop
+        49: return
+        50: ldc           #224                // String Job already executed - not recreating
+        52: invokestatic  #147                // Method io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+        55: aload_3
+        56: invokevirtual #226                // Method io/fabric8/kubernetes/api/model/batch/v1/Job.getStatus:()Lio/fabric8/kubernetes/api/model/batch/v1/JobStatus;
+        59: astore        6
+        61: aload_2
+        62: invokevirtual #151                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getStatus:()Ljava/lang/Object;
+        65: checkcast     #155                // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus
+        68: astore        7
+        70: aload         6
+        72: ifnonnull     90
+        75: ldc           #229                // String Job started
+        77: invokestatic  #147                // Method io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+        80: aload_1
+        81: ldc           #231                // String Import Job started
+        83: invokevirtual #219                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addStartedMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+        86: pop
+        87: goto          176
+        90: aload         6
+        92: invokevirtual #233                // Method io/fabric8/kubernetes/api/model/batch/v1/JobStatus.getSucceeded:()Ljava/lang/Integer;
+        95: ifnull        130
+        98: aload         6
+       100: invokevirtual #233                // Method io/fabric8/kubernetes/api/model/batch/v1/JobStatus.getSucceeded:()Ljava/lang/Integer;
+       103: invokevirtual #121                // Method java/lang/Integer.intValue:()I
+       106: ifle          130
+       109: aload         7
+       111: invokevirtual #173                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus.isDone:()Z
+       114: ifne          122
+       117: ldc           #239                // String Job finished
+       119: invokestatic  #147                // Method io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+       122: aload_1
+       123: invokevirtual #241                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addDone:()Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+       126: pop
+       127: goto          176
+       130: aload         6
+       132: invokevirtual #245                // Method io/fabric8/kubernetes/api/model/batch/v1/JobStatus.getFailed:()Ljava/lang/Integer;
+       135: ifnull        164
+       138: aload         6
+       140: invokevirtual #245                // Method io/fabric8/kubernetes/api/model/batch/v1/JobStatus.getFailed:()Ljava/lang/Integer;
+       143: invokevirtual #121                // Method java/lang/Integer.intValue:()I
+       146: ifle          164
+       149: ldc           #248                // String Job Failed
+       151: invokestatic  #147                // Method io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+       154: aload_1
+       155: ldc           #250                // String Import Job failed
+       157: invokevirtual #204                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addErrorMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+       160: pop
+       161: goto          176
+       164: ldc           #252                // String Job running
+       166: invokestatic  #147                // Method io/quarkus/logging/Log.info:(Ljava/lang/Object;)V
+       169: aload_1
+       170: ldc           #254                // String Import Job running
+       172: invokevirtual #219                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder.addStartedMessage:(Ljava/lang/String;)Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+       175: pop
+       176: return
+      LineNumberTable:
+        line 110: 0
+        line 111: 5
+        line 112: 12
+        line 115: 13
+        line 116: 17
+        line 117: 22
+        line 118: 29
+        line 119: 42
+        line 121: 49
+        line 124: 50
+        line 125: 55
+        line 126: 61
+        line 128: 70
+        line 129: 75
+        line 130: 80
+        line 131: 90
+        line 132: 109
+        line 134: 117
+        line 136: 122
+        line 137: 130
+        line 138: 149
+        line 139: 154
+        line 141: 164
+        line 142: 169
+        line 144: 176
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     177     0  this   Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+            0     177     1 status   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatusBuilder;
+            0     177     2 realmCR   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;
+            0     177     3 existingJob   Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+            0     177     4 existingDeployment   Lio/fabric8/kubernetes/api/model/apps/StatefulSet;
+            0     177     5 client   Lio/fabric8/kubernetes/client/KubernetesClient;
+           61     116     6 oldStatus   Lio/fabric8/kubernetes/api/model/batch/v1/JobStatus;
+           70     107     7 lastReportedStatus   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus;
+      StackMapTable: number_of_entries = 8
+        frame_type = 13 /* same */
+        frame_type = 35 /* same */
+        frame_type = 0 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 39
+          locals = [ class io/fabric8/kubernetes/api/model/batch/v1/JobStatus, class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportStatus ]
+        frame_type = 31 /* same */
+        frame_type = 7 /* same */
+        frame_type = 33 /* same */
+        frame_type = 11 /* same */
+    MethodParameters:
+      Name                           Flags
+      status
+      realmCR
+      existingJob
+      existingDeployment
+      client
+
+  private java.lang.Integer getReadyReplicas(io.fabric8.kubernetes.api.model.apps.StatefulSet);
+    descriptor: (Lio/fabric8/kubernetes/api/model/apps/StatefulSet;)Ljava/lang/Integer;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #256                // Method io/fabric8/kubernetes/api/model/apps/StatefulSet.getStatus:()Lio/fabric8/kubernetes/api/model/apps/StatefulSetStatus;
+         4: invokestatic  #259                // Method java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+         7: invokedynamic #263,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+        12: invokevirtual #267                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        15: iconst_0
+        16: invokestatic  #271                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        19: invokevirtual #51                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        22: checkcast     #122                // class java/lang/Integer
+        25: areturn
+      LineNumberTable:
+        line 147: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+            0      26     1 existingDeployment   Lio/fabric8/kubernetes/api/model/apps/StatefulSet;
+    MethodParameters:
+      Name                           Flags
+      existingDeployment
+
+  public io.javaoperatorsdk.operator.api.reconciler.ErrorStatusUpdateControl updateErrorStatus(io.fabric8.kubernetes.api.model.HasMetadata, io.javaoperatorsdk.operator.api.reconciler.Context, java.lang.Exception);
+    descriptor: (Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: checkcast     #8                  // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport
+         5: aload_2
+         6: aload_3
+         7: invokevirtual #275                // Method updateErrorStatus:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;Ljava/lang/Exception;)Lio/javaoperatorsdk/operator/api/reconciler/ErrorStatusUpdateControl;
+        10: areturn
+      LineNumberTable:
+        line 41: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+    MethodParameters:
+      Name                           Flags
+      realm                          synthetic
+      context                        synthetic
+      e                              synthetic
+
+  public io.javaoperatorsdk.operator.api.reconciler.UpdateControl reconcile(io.fabric8.kubernetes.api.model.HasMetadata, io.javaoperatorsdk.operator.api.reconciler.Context) throws java.lang.Exception;
+    descriptor: (Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: checkcast     #8                  // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport
+         5: aload_2
+         6: invokevirtual #279                // Method reconcile:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/api/reconciler/UpdateControl;
+         9: areturn
+      LineNumberTable:
+        line 41: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lorg/keycloak/operator/controllers/KeycloakRealmImportController;
+    Exceptions:
+      throws java.lang.Exception
+    MethodParameters:
+      Name                           Flags
+      realm                          synthetic
+      context                        synthetic
+
+  private static boolean lambda$reconcile$0(org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport, io.fabric8.kubernetes.api.model.batch.v1.Job);
+    descriptor: (Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_1
+         1: aload_0
+         2: invokevirtual #283                // Method io/fabric8/kubernetes/api/model/batch/v1/Job.hasOwnerReferenceFor:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Z
+         5: ireturn
+      LineNumberTable:
+        line 61: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       6     0 realm   Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;
+            0       6     1   job   Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+}
+Signature: #339                         // Ljava/lang/Object;Lio/javaoperatorsdk/operator/api/reconciler/Reconciler<Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;>;
+SourceFile: "KeycloakRealmImportController.java"
+RuntimeVisibleAnnotations:
+  0: #342(#343=Z#344,#345=[@#346(#347=c#348,#349=[s#350]),@#346(#347=c#351,#352=s#350)])
+    io.javaoperatorsdk.operator.api.reconciler.Workflow(
+      explicitInvocation=true
+      dependents=[@io.javaoperatorsdk.operator.api.reconciler.dependent.Dependent(
+        type=class Lorg/keycloak/operator/controllers/KeycloakRealmImportJobDependentResource;
+        dependsOn=["realm-import-secret"]
+      ),@io.javaoperatorsdk.operator.api.reconciler.dependent.Dependent(
+        type=class Lorg/keycloak/operator/controllers/KeycloakRealmImportSecretDependentResource;
+        name="realm-import-secret"
+      )]
+    )
+BootstrapMethods:
+  0: #354 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #361 (Ljava/lang/Object;)Z
+      #362 REF_invokeStatic org/keycloak/operator/controllers/KeycloakRealmImportController.lambda$reconcile$0:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+      #365 (Lio/fabric8/kubernetes/api/model/batch/v1/Job;)Z
+  1: #367 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #373 Error performing operations:\n\u0001
+  2: #354 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #375 (Ljava/lang/Object;)Ljava/lang/Object;
+      #376 REF_invokeVirtual io/fabric8/kubernetes/api/model/apps/StatefulSetStatus.getReadyReplicas:()Ljava/lang/Integer;
+      #381 (Lio/fabric8/kubernetes/api/model/apps/StatefulSetStatus;)Ljava/lang/Integer;
+InnerClasses:
+  public static final #388= #384 of #386; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

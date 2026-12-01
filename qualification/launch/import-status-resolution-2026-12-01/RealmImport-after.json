@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "name": "kaas-c5-poc-import",
+    "namespace": "keycloak",
+    "uid": "72e87011-4ff2-47b7-bc27-7aa1d7f5808d",
+    "resourceVersion": "1716008",
+    "generation": 1,
+    "creationTimestamp": "2026-11-29T13:35:16Z"
+  },
+  "status": {
+    "conditions": [
+      {
+        "message": "",
+        "status": "True",
+        "type": "Done"
+      },
+      {
+        "message": "",
+        "status": "False",
+        "type": "Started"
+      },
+      {
+        "message": "",
+        "status": "False",
+        "type": "HasErrors"
+      }
+    ]
+  },
+  "keycloakCRName": "keycloak",
+  "realm_name": "kaas-c5-poc",
+  "account_or_credential_fields_saved": false
+}

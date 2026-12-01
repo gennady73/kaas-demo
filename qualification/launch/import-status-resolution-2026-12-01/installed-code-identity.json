@@ -1,0 +1,9 @@
+{
+  "operator_Pod_UID": "759d9537-15ce-46f7-9548-917184f70e73",
+  "operator_image_digest": "sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9",
+  "application_jar_path": "/opt/keycloak/app/keycloak-operator-26.4.18.redhat-00001.jar",
+  "application_jar_bytes": 325035,
+  "application_jar_sha256": "1d310ebea0ff386669cd41c768a9f040b8a116bba4cf21b6f1252e5a80721e70",
+  "method": "Read only exact running image application jar; local static disassembly; no operator code execution locally or tests",
+  "jar_retained_only_in_tmp_not_publication": true
+}

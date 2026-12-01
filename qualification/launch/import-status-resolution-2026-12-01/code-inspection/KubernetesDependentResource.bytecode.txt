@@ -1,0 +1,700 @@
+Compiled from "KubernetesDependentResource.java"
+public abstract class io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResource<R extends io.fabric8.kubernetes.api.model.HasMetadata, P extends io.fabric8.kubernetes.api.model.HasMetadata> extends io.javaoperatorsdk.operator.processing.dependent.AbstractEventSourceHolderDependentResource<R, P, io.javaoperatorsdk.operator.processing.event.source.informer.InformerEventSource<R, P>> implements io.javaoperatorsdk.operator.api.reconciler.dependent.managed.ConfiguredDependentResource<io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResourceConfig<R>> {
+  private static final org.slf4j.Logger log;
+
+  private final boolean garbageCollected;
+
+  private io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResourceConfig<R> kubernetesDependentResourceConfig;
+
+  private volatile java.lang.Boolean useSSA;
+
+  private volatile java.lang.Boolean usePreviousAnnotationForEventFiltering;
+
+  public io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResource();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method io/javaoperatorsdk/operator/processing/dependent/AbstractEventSourceHolderDependentResource."<init>":()V
+         4: aload_0
+         5: aload_0
+         6: instanceof    #7                  // class io/javaoperatorsdk/operator/api/reconciler/dependent/GarbageCollected
+         9: putfield      #9                  // Field garbageCollected:Z
+        12: return
+
+  public io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResource(java.lang.Class<R>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: invokespecial #15                 // Method "<init>":(Ljava/lang/Class;Ljava/lang/String;)V
+         6: return
+
+  public io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResource(java.lang.Class<R>, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #18                 // Method io/javaoperatorsdk/operator/processing/dependent/AbstractEventSourceHolderDependentResource."<init>":(Ljava/lang/Class;Ljava/lang/String;)V
+         6: aload_0
+         7: aload_0
+         8: instanceof    #7                  // class io/javaoperatorsdk/operator/api/reconciler/dependent/GarbageCollected
+        11: putfield      #9                  // Field garbageCollected:Z
+        14: return
+
+  public void configureWith(io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResourceConfig<R>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #19                 // Field kubernetesDependentResourceConfig:Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;
+         5: return
+
+  public R create(R, P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: aload_3
+         2: invokevirtual #23                 // Method useSSA:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Z
+         5: ifeq          44
+         8: aload_0
+         9: getfield      #19                 // Field kubernetesDependentResourceConfig:Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;
+        12: ifnonnull     19
+        15: iconst_1
+        16: goto          26
+        19: aload_0
+        20: getfield      #19                 // Field kubernetesDependentResourceConfig:Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;
+        23: invokevirtual #29                 // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig.createResourceOnlyIfNotExistingWithSSA:()Z
+        26: istore        4
+        28: iload         4
+        30: ifeq          44
+        33: aload_1
+        34: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        39: ldc           #39                 // String 1
+        41: invokevirtual #41                 // Method io/fabric8/kubernetes/api/model/ObjectMeta.setResourceVersion:(Ljava/lang/String;)V
+        44: aload_0
+        45: iconst_0
+        46: aconst_null
+        47: aload_1
+        48: aload_2
+        49: aload_3
+        50: invokevirtual #47                 // Method addMetadata:(ZLio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)V
+        53: aload_0
+        54: aload_3
+        55: aload_1
+        56: aload_2
+        57: ldc           #51                 // String Creating
+        59: invokevirtual #53                 // Method prepare:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Ljava/lang/String;)Lio/fabric8/kubernetes/client/dsl/Resource;
+        62: astore        4
+        64: aload_0
+        65: aload_3
+        66: invokevirtual #23                 // Method useSSA:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Z
+        69: ifeq          106
+        72: aload         4
+        74: aload_3
+        75: invokeinterface #57,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getControllerConfiguration:()Lio/javaoperatorsdk/operator/api/config/ControllerConfiguration;
+        80: invokeinterface #63,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/config/ControllerConfiguration.fieldManager:()Ljava/lang/String;
+        85: invokeinterface #69,  2           // InterfaceMethod io/fabric8/kubernetes/client/dsl/Resource.fieldManager:(Ljava/lang/String;)Lio/fabric8/kubernetes/client/dsl/ServerSideApplicable;
+        90: invokeinterface #74,  1           // InterfaceMethod io/fabric8/kubernetes/client/dsl/ServerSideApplicable.forceConflicts:()Lio/fabric8/kubernetes/client/dsl/ServerSideApplicable;
+        95: invokeinterface #80,  1           // InterfaceMethod io/fabric8/kubernetes/client/dsl/ServerSideApplicable.serverSideApply:()Ljava/lang/Object;
+       100: checkcast     #34                 // class io/fabric8/kubernetes/api/model/HasMetadata
+       103: goto          116
+       106: aload         4
+       108: invokeinterface #84,  1           // InterfaceMethod io/fabric8/kubernetes/client/dsl/Resource.create:()Ljava/lang/Object;
+       113: checkcast     #34                 // class io/fabric8/kubernetes/api/model/HasMetadata
+       116: areturn
+
+  public R update(R, R, P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: aload         4
+         3: invokevirtual #23                 // Method useSSA:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Z
+         6: istore        5
+         8: getstatic     #87                 // Field log:Lorg/slf4j/Logger;
+        11: invokeinterface #91,  1           // InterfaceMethod org/slf4j/Logger.isDebugEnabled:()Z
+        16: ifeq          60
+        19: getstatic     #87                 // Field log:Lorg/slf4j/Logger;
+        22: ldc           #96                 // String Updating actual resource: {} version: {}; SSA: {}
+        24: iconst_3
+        25: anewarray     #98                 // class java/lang/Object
+        28: dup
+        29: iconst_0
+        30: aload_1
+        31: invokestatic  #100                // Method io/javaoperatorsdk/operator/processing/event/ResourceID.fromResource:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/processing/event/ResourceID;
+        34: aastore
+        35: dup
+        36: iconst_1
+        37: aload_1
+        38: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        43: invokevirtual #106                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getResourceVersion:()Ljava/lang/String;
+        46: aastore
+        47: dup
+        48: iconst_2
+        49: iload         5
+        51: invokestatic  #109                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        54: aastore
+        55: invokeinterface #115,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+        60: aload_0
+        61: iconst_0
+        62: aload_1
+        63: aload_2
+        64: aload_3
+        65: aload         4
+        67: invokevirtual #47                 // Method addMetadata:(ZLio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)V
+        70: iload         5
+        72: ifeq          120
+        75: aload_0
+        76: aload         4
+        78: aload_2
+        79: aload_3
+        80: ldc           #119                // String Updating
+        82: invokevirtual #53                 // Method prepare:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Ljava/lang/String;)Lio/fabric8/kubernetes/client/dsl/Resource;
+        85: aload         4
+        87: invokeinterface #57,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getControllerConfiguration:()Lio/javaoperatorsdk/operator/api/config/ControllerConfiguration;
+        92: invokeinterface #63,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/config/ControllerConfiguration.fieldManager:()Ljava/lang/String;
+        97: invokeinterface #69,  2           // InterfaceMethod io/fabric8/kubernetes/client/dsl/Resource.fieldManager:(Ljava/lang/String;)Lio/fabric8/kubernetes/client/dsl/ServerSideApplicable;
+       102: invokeinterface #74,  1           // InterfaceMethod io/fabric8/kubernetes/client/dsl/ServerSideApplicable.forceConflicts:()Lio/fabric8/kubernetes/client/dsl/ServerSideApplicable;
+       107: invokeinterface #80,  1           // InterfaceMethod io/fabric8/kubernetes/client/dsl/ServerSideApplicable.serverSideApply:()Ljava/lang/Object;
+       112: checkcast     #34                 // class io/fabric8/kubernetes/api/model/HasMetadata
+       115: astore        6
+       117: goto          150
+       120: aload_1
+       121: aload_2
+       122: aload         4
+       124: invokestatic  #121                // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/GenericResourceUpdater.updateResource:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/fabric8/kubernetes/api/model/HasMetadata;
+       127: astore        7
+       129: aload_0
+       130: aload         4
+       132: aload         7
+       134: aload_3
+       135: ldc           #119                // String Updating
+       137: invokevirtual #53                 // Method prepare:(Lio/javaoperatorsdk/operator/api/reconciler/Context;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Ljava/lang/String;)Lio/fabric8/kubernetes/client/dsl/Resource;
+       140: invokeinterface #127,  1          // InterfaceMethod io/fabric8/kubernetes/client/dsl/Resource.update:()Ljava/lang/Object;
+       145: checkcast     #34                 // class io/fabric8/kubernetes/api/model/HasMetadata
+       148: astore        6
+       150: getstatic     #87                 // Field log:Lorg/slf4j/Logger;
+       153: ldc           #130                // String Resource version after update: {}
+       155: aload         6
+       157: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+       162: invokevirtual #106                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getResourceVersion:()Ljava/lang/String;
+       165: invokeinterface #132,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+       170: aload         6
+       172: areturn
+
+  public io.javaoperatorsdk.operator.processing.dependent.Matcher$Result<R> match(R, P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: aload_3
+         3: invokevirtual #135                // Method desired:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/fabric8/kubernetes/api/model/HasMetadata;
+         6: astore        4
+         8: aload_0
+         9: aload_1
+        10: aload         4
+        12: aload_2
+        13: aload_3
+        14: invokevirtual #139                // Method match:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/processing/dependent/Matcher$Result;
+        17: areturn
+
+  public io.javaoperatorsdk.operator.processing.dependent.Matcher$Result<R> match(R, R, P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: aload_1
+         3: aload_2
+         4: aload_3
+         5: aload         4
+         7: invokevirtual #47                 // Method addMetadata:(ZLio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)V
+        10: aload_0
+        11: aload         4
+        13: invokevirtual #23                 // Method useSSA:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Z
+        16: ifeq          52
+        19: aload_0
+        20: invokevirtual #143                // Method configuration:()Ljava/util/Optional;
+        23: invokedynamic #147,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        28: invokevirtual #151                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        31: invokestatic  #157                // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/SSABasedGenericKubernetesResourceMatcher.getInstance:()Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/SSABasedGenericKubernetesResourceMatcher;
+        34: invokevirtual #163                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        37: checkcast     #158                // class io/javaoperatorsdk/operator/processing/dependent/kubernetes/SSABasedGenericKubernetesResourceMatcher
+        40: aload_1
+        41: aload_2
+        42: aload         4
+        44: invokevirtual #167                // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/SSABasedGenericKubernetesResourceMatcher.matches:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Z
+        47: istore        5
+        49: goto          68
+        52: aload_2
+        53: aload_1
+        54: iconst_0
+        55: iconst_0
+        56: aload         4
+        58: invokestatic  #171                // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/GenericKubernetesResourceMatcher.match:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;ZZLio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/processing/dependent/Matcher$Result;
+        61: invokeinterface #176,  1          // InterfaceMethod io/javaoperatorsdk/operator/processing/dependent/Matcher$Result.matched:()Z
+        66: istore        5
+        68: iload         5
+        70: aload_2
+        71: invokestatic  #181                // InterfaceMethod io/javaoperatorsdk/operator/processing/dependent/Matcher$Result.computed:(ZLjava/lang/Object;)Lio/javaoperatorsdk/operator/processing/dependent/Matcher$Result;
+        74: areturn
+
+  protected void addMetadata(boolean, R, R, P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: iload_1
+         1: ifeq          69
+         4: aload_2
+         5: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        10: invokevirtual #185                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getAnnotations:()Ljava/util/Map;
+        13: ldc           #191                // String javaoperatorsdk.io/previous
+        15: invokeinterface #193,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        20: checkcast     #198                // class java/lang/String
+        23: astore        6
+        25: aload_3
+        26: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        31: invokevirtual #185                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getAnnotations:()Ljava/util/Map;
+        34: astore        7
+        36: aload         6
+        38: ifnull        56
+        41: aload         7
+        43: ldc           #191                // String javaoperatorsdk.io/previous
+        45: aload         6
+        47: invokeinterface #200,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        52: pop
+        53: goto          66
+        56: aload         7
+        58: ldc           #191                // String javaoperatorsdk.io/previous
+        60: invokeinterface #204,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+        65: pop
+        66: goto          112
+        69: aload_0
+        70: aload         5
+        72: invokevirtual #207                // Method usePreviousAnnotation:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Z
+        75: ifeq          112
+        78: aload_0
+        79: invokevirtual #210                // Method eventSource:()Ljava/util/Optional;
+        82: invokevirtual #213                // Method java/util/Optional.orElseThrow:()Ljava/lang/Object;
+        85: checkcast     #189                // class io/javaoperatorsdk/operator/processing/event/source/informer/InformerEventSource
+        88: aload_2
+        89: invokestatic  #216                // Method java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+        92: invokedynamic #220,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+        97: invokevirtual #151                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+       100: aconst_null
+       101: invokevirtual #163                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+       104: checkcast     #198                // class java/lang/String
+       107: aload_3
+       108: invokevirtual #221                // Method io/javaoperatorsdk/operator/processing/event/source/informer/InformerEventSource.addPreviousAnnotation:(Ljava/lang/String;Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/fabric8/kubernetes/api/model/HasMetadata;
+       111: pop
+       112: aload_0
+       113: aload_3
+       114: aload         4
+       116: invokevirtual #225                // Method addReferenceHandlingMetadata:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;)V
+       119: return
+
+  protected boolean useSSA(io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: getfield      #229                // Field useSSA:Ljava/lang/Boolean;
+         4: ifnonnull     49
+         7: aload_0
+         8: aload_1
+         9: invokeinterface #57,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getControllerConfiguration:()Lio/javaoperatorsdk/operator/api/config/ControllerConfiguration;
+        14: invokeinterface #232,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/config/ControllerConfiguration.getConfigurationService:()Lio/javaoperatorsdk/operator/api/config/ConfigurationService;
+        19: aload_0
+        20: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        23: aload_0
+        24: invokevirtual #240                // Method resourceType:()Ljava/lang/Class;
+        27: aload_0
+        28: invokevirtual #143                // Method configuration:()Ljava/util/Optional;
+        31: aconst_null
+        32: invokevirtual #163                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        35: checkcast     #27                 // class io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig
+        38: invokeinterface #243,  4          // InterfaceMethod io/javaoperatorsdk/operator/api/config/ConfigurationService.shouldUseSSA:(Ljava/lang/Class;Ljava/lang/Class;Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;)Z
+        43: invokestatic  #109                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        46: putfield      #229                // Field useSSA:Ljava/lang/Boolean;
+        49: aload_0
+        50: getfield      #229                // Field useSSA:Ljava/lang/Boolean;
+        53: invokevirtual #249                // Method java/lang/Boolean.booleanValue:()Z
+        56: ireturn
+
+  private boolean usePreviousAnnotation(io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: getfield      #252                // Field usePreviousAnnotationForEventFiltering:Ljava/lang/Boolean;
+         4: ifnonnull     66
+         7: aload_0
+         8: aload_1
+         9: invokeinterface #57,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getControllerConfiguration:()Lio/javaoperatorsdk/operator/api/config/ControllerConfiguration;
+        14: invokeinterface #232,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/config/ControllerConfiguration.getConfigurationService:()Lio/javaoperatorsdk/operator/api/config/ConfigurationService;
+        19: invokeinterface #255,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/config/ConfigurationService.previousAnnotationForDependentResourcesEventFiltering:()Z
+        24: ifeq          59
+        27: aload_1
+        28: invokeinterface #57,  1           // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getControllerConfiguration:()Lio/javaoperatorsdk/operator/api/config/ControllerConfiguration;
+        33: invokeinterface #232,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/config/ControllerConfiguration.getConfigurationService:()Lio/javaoperatorsdk/operator/api/config/ConfigurationService;
+        38: invokeinterface #258,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/config/ConfigurationService.withPreviousAnnotationForDependentResourcesBlocklist:()Ljava/util/Set;
+        43: aload_0
+        44: invokevirtual #240                // Method resourceType:()Ljava/lang/Class;
+        47: invokeinterface #262,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        52: ifne          59
+        55: iconst_1
+        56: goto          60
+        59: iconst_0
+        60: invokestatic  #109                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        63: putfield      #252                // Field usePreviousAnnotationForEventFiltering:Ljava/lang/Boolean;
+        66: aload_0
+        67: getfield      #252                // Field usePreviousAnnotationForEventFiltering:Ljava/lang/Boolean;
+        70: invokevirtual #249                // Method java/lang/Boolean.booleanValue:()Z
+        73: ireturn
+
+  protected void handleDelete(P, R, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_2
+         1: ifnull        22
+         4: aload_3
+         5: invokeinterface #268,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+        10: aload_2
+        11: invokeinterface #272,  2          // InterfaceMethod io/fabric8/kubernetes/client/KubernetesClient.resource:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/fabric8/kubernetes/client/dsl/NamespaceableResource;
+        16: invokeinterface #278,  1          // InterfaceMethod io/fabric8/kubernetes/client/dsl/NamespaceableResource.delete:()Ljava/util/List;
+        21: pop
+        22: return
+
+  public void deleteTargetResource(P, R, java.lang.String, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload         4
+         2: invokeinterface #268,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+         7: aload_2
+         8: invokeinterface #272,  2          // InterfaceMethod io/fabric8/kubernetes/client/KubernetesClient.resource:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/fabric8/kubernetes/client/dsl/NamespaceableResource;
+        13: invokeinterface #278,  1          // InterfaceMethod io/fabric8/kubernetes/client/dsl/NamespaceableResource.delete:()Ljava/util/List;
+        18: pop
+        19: return
+
+  protected io.fabric8.kubernetes.client.dsl.Resource<R> prepare(io.javaoperatorsdk.operator.api.reconciler.Context<P>, R, P, java.lang.String);
+    Code:
+         0: getstatic     #87                 // Field log:Lorg/slf4j/Logger;
+         3: ldc_w         #284                // String {} target resource with type: {}, with id: {}
+         6: iconst_3
+         7: anewarray     #98                 // class java/lang/Object
+        10: dup
+        11: iconst_0
+        12: aload         4
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: aload_2
+        18: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        21: aastore
+        22: dup
+        23: iconst_2
+        24: aload_2
+        25: invokestatic  #100                // Method io/javaoperatorsdk/operator/processing/event/ResourceID.fromResource:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/processing/event/ResourceID;
+        28: aastore
+        29: invokeinterface #115,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+        34: aload_1
+        35: invokeinterface #268,  1          // InterfaceMethod io/javaoperatorsdk/operator/api/reconciler/Context.getClient:()Lio/fabric8/kubernetes/client/KubernetesClient;
+        40: aload_2
+        41: invokeinterface #272,  2          // InterfaceMethod io/fabric8/kubernetes/client/KubernetesClient.resource:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/fabric8/kubernetes/client/dsl/NamespaceableResource;
+        46: areturn
+
+  protected void addReferenceHandlingMetadata(R, P);
+    Code:
+         0: aload_0
+         1: invokevirtual #286                // Method addOwnerReference:()Z
+         4: ifeq          23
+         7: aload_2
+         8: aload_1
+         9: invokestatic  #289                // Method io/javaoperatorsdk/operator/ReconcilerUtils.checkIfCanAddOwnerReference:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;)V
+        12: aload_1
+        13: aload_2
+        14: invokeinterface #294,  2          // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.addOwnerReference:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/fabric8/kubernetes/api/model/OwnerReference;
+        19: pop
+        20: goto          36
+        23: aload_0
+        24: invokevirtual #297                // Method useNonOwnerRefBasedSecondaryToPrimaryMapping:()Z
+        27: ifeq          36
+        30: aload_0
+        31: aload_1
+        32: aload_2
+        33: invokevirtual #300                // Method addSecondaryToPrimaryMapperAnnotations:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;)V
+        36: return
+
+  protected io.javaoperatorsdk.operator.processing.event.source.informer.InformerEventSource<R, P> createEventSource(io.javaoperatorsdk.operator.api.reconciler.EventSourceContext<P>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #303                // Method informerConfigurationBuilder:(Lio/javaoperatorsdk/operator/api/reconciler/EventSourceContext;)Lio/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder;
+         5: aload_0
+         6: aload_1
+         7: invokevirtual #307                // Method getSecondaryToPrimaryMapper:(Lio/javaoperatorsdk/operator/api/reconciler/EventSourceContext;)Ljava/util/Optional;
+        10: invokevirtual #213                // Method java/util/Optional.orElseThrow:()Ljava/lang/Object;
+        13: checkcast     #311                // class io/javaoperatorsdk/operator/processing/event/source/SecondaryToPrimaryMapper
+        16: invokevirtual #313                // Method io/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder.withSecondaryToPrimaryMapper:(Lio/javaoperatorsdk/operator/processing/event/source/SecondaryToPrimaryMapper;)Lio/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder;
+        19: aload_0
+        20: invokevirtual #319                // Method name:()Ljava/lang/String;
+        23: invokevirtual #322                // Method io/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder.withName:(Ljava/lang/String;)Lio/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder;
+        26: astore_2
+        27: aload_0
+        28: getfield      #19                 // Field kubernetesDependentResourceConfig:Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;
+        31: ifnull        55
+        34: aload_0
+        35: getfield      #19                 // Field kubernetesDependentResourceConfig:Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;
+        38: invokevirtual #326                // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig.informerConfig:()Lio/javaoperatorsdk/operator/api/config/informer/InformerConfiguration;
+        41: ifnull        55
+        44: aload_2
+        45: aload_0
+        46: getfield      #19                 // Field kubernetesDependentResourceConfig:Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;
+        49: invokevirtual #326                // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig.informerConfig:()Lio/javaoperatorsdk/operator/api/config/informer/InformerConfiguration;
+        52: invokevirtual #330                // Method io/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder.updateFrom:(Lio/javaoperatorsdk/operator/api/config/informer/InformerConfiguration;)V
+        55: new           #189                // class io/javaoperatorsdk/operator/processing/event/source/informer/InformerEventSource
+        58: dup
+        59: aload_2
+        60: invokevirtual #334                // Method io/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder.build:()Lio/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration;
+        63: aload_1
+        64: invokespecial #338                // Method io/javaoperatorsdk/operator/processing/event/source/informer/InformerEventSource."<init>":(Lio/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration;Lio/javaoperatorsdk/operator/api/reconciler/EventSourceContext;)V
+        67: astore_3
+        68: aload_0
+        69: aload_3
+        70: invokevirtual #341                // Method setEventSource:(Lio/javaoperatorsdk/operator/processing/event/source/EventSource;)V
+        73: aload_0
+        74: invokevirtual #210                // Method eventSource:()Ljava/util/Optional;
+        77: invokevirtual #213                // Method java/util/Optional.orElseThrow:()Ljava/lang/Object;
+        80: checkcast     #189                // class io/javaoperatorsdk/operator/processing/event/source/informer/InformerEventSource
+        83: areturn
+
+  protected io.javaoperatorsdk.operator.api.config.informer.InformerEventSourceConfiguration$Builder<R> informerConfigurationBuilder(io.javaoperatorsdk.operator.api.reconciler.EventSourceContext<P>);
+    Code:
+         0: aload_0
+         1: invokevirtual #240                // Method resourceType:()Ljava/lang/Class;
+         4: aload_1
+         5: invokevirtual #345                // Method io/javaoperatorsdk/operator/api/reconciler/EventSourceContext.getPrimaryResourceClass:()Ljava/lang/Class;
+         8: invokestatic  #350                // InterfaceMethod io/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration.from:(Ljava/lang/Class;Ljava/lang/Class;)Lio/javaoperatorsdk/operator/api/config/informer/InformerEventSourceConfiguration$Builder;
+        11: areturn
+
+  private boolean useNonOwnerRefBasedSecondaryToPrimaryMapping();
+    Code:
+         0: aload_0
+         1: getfield      #9                  // Field garbageCollected:Z
+         4: ifne          18
+         7: aload_0
+         8: invokevirtual #356                // Method isCreatable:()Z
+        11: ifeq          18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  protected void addSecondaryToPrimaryMapperAnnotations(R, P);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: ldc_w         #361                // String io.javaoperatorsdk/primary-name
+         6: ldc_w         #363                // String io.javaoperatorsdk/primary-namespace
+         9: ldc_w         #365                // String io.javaoperatorsdk/primary-type
+        12: invokevirtual #367                // Method addSecondaryToPrimaryMapperAnnotations:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        15: return
+
+  protected void addSecondaryToPrimaryMapperAnnotations(R, P, java.lang.String, java.lang.String, java.lang.String);
+    Code:
+         0: aload_1
+         1: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+         6: invokevirtual #185                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getAnnotations:()Ljava/util/Map;
+         9: astore        6
+        11: aload         6
+        13: aload_3
+        14: aload_2
+        15: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        20: invokevirtual #370                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getName:()Ljava/lang/String;
+        23: invokeinterface #200,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        28: pop
+        29: aload_2
+        30: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        35: invokevirtual #373                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+        38: astore        7
+        40: aload         7
+        42: ifnull        64
+        45: aload         6
+        47: aload         4
+        49: aload_2
+        50: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        55: invokevirtual #373                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+        58: invokeinterface #200,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        63: pop
+        64: aload         6
+        66: aload         5
+        68: aload_2
+        69: invokevirtual #236                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        72: invokestatic  #376                // Method io/javaoperatorsdk/operator/processing/GroupVersionKind.gvkFor:(Ljava/lang/Class;)Lio/javaoperatorsdk/operator/processing/GroupVersionKind;
+        75: invokevirtual #382                // Method io/javaoperatorsdk/operator/processing/GroupVersionKind.toGVKString:()Ljava/lang/String;
+        78: invokeinterface #200,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        83: pop
+        84: return
+
+  protected java.util.Optional<R> selectTargetSecondaryResource(java.util.Set<R>, P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: aload_3
+         3: invokevirtual #385                // Method targetSecondaryResourceID:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/processing/event/ResourceID;
+         6: astore        4
+         8: aload_1
+         9: invokeinterface #389,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+        14: aload         4
+        16: invokedynamic #393,  0            // InvokeDynamic #2:test:(Lio/javaoperatorsdk/operator/processing/event/ResourceID;)Ljava/util/function/Predicate;
+        21: invokeinterface #397,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        26: invokeinterface #403,  1          // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+        31: areturn
+
+  protected io.javaoperatorsdk.operator.processing.event.ResourceID targetSecondaryResourceID(P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #135                // Method desired:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/fabric8/kubernetes/api/model/HasMetadata;
+         6: invokestatic  #100                // Method io/javaoperatorsdk/operator/processing/event/ResourceID.fromResource:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Lio/javaoperatorsdk/operator/processing/event/ResourceID;
+         9: areturn
+
+  protected boolean addOwnerReference();
+    Code:
+         0: aload_0
+         1: getfield      #9                  // Field garbageCollected:Z
+         4: ireturn
+
+  protected R desired(P, io.javaoperatorsdk.operator.api.reconciler.Context<P>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #406                // Method io/javaoperatorsdk/operator/processing/dependent/AbstractEventSourceHolderDependentResource.desired:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Ljava/lang/Object;
+         6: checkcast     #34                 // class io/fabric8/kubernetes/api/model/HasMetadata
+         9: areturn
+
+  public java.util.Optional<io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResourceConfig<R>> configuration();
+    Code:
+         0: aload_0
+         1: getfield      #19                 // Field kubernetesDependentResourceConfig:Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;
+         4: invokestatic  #216                // Method java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+         7: areturn
+
+  public boolean isDeletable();
+    Code:
+         0: aload_0
+         1: invokespecial #409                // Method io/javaoperatorsdk/operator/processing/dependent/AbstractEventSourceHolderDependentResource.isDeletable:()Z
+         4: ifeq          18
+         7: aload_0
+         8: getfield      #9                  // Field garbageCollected:Z
+        11: ifne          18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: ireturn
+
+  protected java.util.Optional<io.javaoperatorsdk.operator.processing.event.source.SecondaryToPrimaryMapper<R>> getSecondaryToPrimaryMapper(io.javaoperatorsdk.operator.api.reconciler.EventSourceContext<P>);
+    Code:
+         0: aload_0
+         1: instanceof    #311                // class io/javaoperatorsdk/operator/processing/event/source/SecondaryToPrimaryMapper
+         4: ifeq          15
+         7: aload_0
+         8: checkcast     #311                // class io/javaoperatorsdk/operator/processing/event/source/SecondaryToPrimaryMapper
+        11: invokestatic  #412                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+        14: areturn
+        15: ldc_w         #415                // class io/fabric8/kubernetes/api/model/Namespaced
+        18: aload_1
+        19: invokevirtual #345                // Method io/javaoperatorsdk/operator/api/reconciler/EventSourceContext.getPrimaryResourceClass:()Ljava/lang/Class;
+        22: invokevirtual #417                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        25: ifne          32
+        28: iconst_1
+        29: goto          33
+        32: iconst_0
+        33: istore_2
+        34: aload_0
+        35: getfield      #9                  // Field garbageCollected:Z
+        38: ifeq          53
+        41: aload_1
+        42: invokevirtual #345                // Method io/javaoperatorsdk/operator/api/reconciler/EventSourceContext.getPrimaryResourceClass:()Ljava/lang/Class;
+        45: iload_2
+        46: invokestatic  #423                // Method io/javaoperatorsdk/operator/processing/event/source/informer/Mappers.fromOwnerReferences:(Ljava/lang/Class;Z)Lio/javaoperatorsdk/operator/processing/event/source/SecondaryToPrimaryMapper;
+        49: invokestatic  #412                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+        52: areturn
+        53: aload_0
+        54: invokevirtual #356                // Method isCreatable:()Z
+        57: ifeq          71
+        60: aload_1
+        61: invokevirtual #345                // Method io/javaoperatorsdk/operator/api/reconciler/EventSourceContext.getPrimaryResourceClass:()Ljava/lang/Class;
+        64: invokestatic  #427                // Method io/javaoperatorsdk/operator/processing/event/source/informer/Mappers.fromDefaultAnnotations:(Ljava/lang/Class;)Lio/javaoperatorsdk/operator/processing/event/source/SecondaryToPrimaryMapper;
+        67: invokestatic  #412                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+        70: areturn
+        71: invokestatic  #431                // Method java/util/Optional.empty:()Ljava/util/Optional;
+        74: areturn
+
+  protected io.javaoperatorsdk.operator.processing.event.source.EventSource createEventSource(io.javaoperatorsdk.operator.api.reconciler.EventSourceContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #434                // Method createEventSource:(Lio/javaoperatorsdk/operator/api/reconciler/EventSourceContext;)Lio/javaoperatorsdk/operator/processing/event/source/informer/InformerEventSource;
+         5: areturn
+
+  protected void handleDelete(io.fabric8.kubernetes.api.model.HasMetadata, java.lang.Object, io.javaoperatorsdk.operator.api.reconciler.Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: checkcast     #34                 // class io/fabric8/kubernetes/api/model/HasMetadata
+         6: aload_3
+         7: invokevirtual #438                // Method handleDelete:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)V
+        10: return
+
+  protected java.lang.Object desired(io.fabric8.kubernetes.api.model.HasMetadata, io.javaoperatorsdk.operator.api.reconciler.Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokevirtual #135                // Method desired:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/fabric8/kubernetes/api/model/HasMetadata;
+         6: areturn
+
+  public io.javaoperatorsdk.operator.processing.dependent.Matcher$Result match(java.lang.Object, io.fabric8.kubernetes.api.model.HasMetadata, io.javaoperatorsdk.operator.api.reconciler.Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #34                 // class io/fabric8/kubernetes/api/model/HasMetadata
+         5: aload_2
+         6: aload_3
+         7: invokevirtual #442                // Method match:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/javaoperatorsdk/operator/processing/dependent/Matcher$Result;
+        10: areturn
+
+  public void configureWith(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #27                 // class io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig
+         5: invokevirtual #445                // Method configureWith:(Lio/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResourceConfig;)V
+         8: return
+
+  private static boolean lambda$selectTargetSecondaryResource$1(io.javaoperatorsdk.operator.processing.event.ResourceID, io.fabric8.kubernetes.api.model.HasMetadata);
+    Code:
+         0: aload_1
+         1: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+         6: invokevirtual #370                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getName:()Ljava/lang/String;
+         9: aload_0
+        10: invokevirtual #449                // Method io/javaoperatorsdk/operator/processing/event/ResourceID.getName:()Ljava/lang/String;
+        13: invokevirtual #450                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        16: ifeq          46
+        19: aload_1
+        20: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        25: invokevirtual #373                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+        28: aload_0
+        29: invokevirtual #453                // Method io/javaoperatorsdk/operator/processing/event/ResourceID.getNamespace:()Ljava/util/Optional;
+        32: aconst_null
+        33: invokevirtual #163                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        36: invokestatic  #455                // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        39: ifeq          46
+        42: iconst_1
+        43: goto          47
+        46: iconst_0
+        47: ireturn
+
+  private static java.lang.String lambda$addMetadata$0(io.fabric8.kubernetes.api.model.HasMetadata);
+    Code:
+         0: aload_0
+         1: invokeinterface #33,  1           // InterfaceMethod io/fabric8/kubernetes/api/model/HasMetadata.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+         6: invokevirtual #106                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getResourceVersion:()Ljava/lang/String;
+         9: areturn
+
+  static {};
+    Code:
+         0: ldc           #10                 // class io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResource
+         2: invokestatic  #460                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+         5: putstatic     #87                 // Field log:Lorg/slf4j/Logger;
+         8: return
+}

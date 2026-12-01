@@ -1,0 +1,392 @@
+Compiled from "KeycloakRealmImportJobDependentResource.java"
+public class org.keycloak.operator.controllers.KeycloakRealmImportJobDependentResource extends io.javaoperatorsdk.operator.processing.dependent.kubernetes.KubernetesDependentResource<io.fabric8.kubernetes.api.model.batch.v1.Job, org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport> implements io.javaoperatorsdk.operator.processing.dependent.Creator<io.fabric8.kubernetes.api.model.batch.v1.Job, org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport>, io.javaoperatorsdk.operator.api.reconciler.dependent.GarbageCollected<org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport> {
+  org.keycloak.operator.controllers.KeycloakRealmImportJobDependentResource();
+    Code:
+         0: aload_0
+         1: ldc           #1                  // class io/fabric8/kubernetes/api/model/batch/v1/Job
+         3: invokespecial #3                  // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResource."<init>":(Ljava/lang/Class;)V
+         6: return
+
+  public io.fabric8.kubernetes.api.model.batch.v1.Job desired(org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport, io.javaoperatorsdk.operator.api.reconciler.Context<org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport>);
+    Code:
+         0: aload_2
+         1: invokestatic  #9                  // Method org/keycloak/operator/ContextUtils.getOperatorConfig:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lorg/keycloak/operator/Config;
+         4: astore_3
+         5: aload_2
+         6: invokestatic  #15                 // Method org/keycloak/operator/ContextUtils.getCurrentStatefulSet:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Ljava/util/Optional;
+         9: invokevirtual #19                 // Method java/util/Optional.orElseThrow:()Ljava/lang/Object;
+        12: checkcast     #25                 // class io/fabric8/kubernetes/api/model/apps/StatefulSet
+        15: astore        4
+        17: aload_1
+        18: invokevirtual #27                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getSpec:()Ljava/lang/Object;
+        21: checkcast     #32                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec
+        24: invokevirtual #34                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec.getPlaceholders:()Ljava/util/Map;
+        27: astore        5
+        29: aload         5
+        31: ifnull        48
+        34: aload         5
+        36: invokeinterface #38,  1           // InterfaceMethod java/util/Map.isEmpty:()Z
+        41: ifne          48
+        44: iconst_1
+        45: goto          49
+        48: iconst_0
+        49: istore        6
+        51: aload         4
+        53: invokevirtual #44                 // Method io/fabric8/kubernetes/api/model/apps/StatefulSet.getSpec:()Lio/fabric8/kubernetes/api/model/apps/StatefulSetSpec;
+        56: invokevirtual #47                 // Method io/fabric8/kubernetes/api/model/apps/StatefulSetSpec.getTemplate:()Lio/fabric8/kubernetes/api/model/PodTemplateSpec;
+        59: astore        7
+        61: aload_1
+        62: invokestatic  #53                 // Method org/keycloak/operator/controllers/KeycloakRealmImportSecretDependentResource.getSecretName:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;)Ljava/lang/String;
+        65: astore        8
+        67: aload         8
+        69: invokedynamic #59,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        74: invokestatic  #63                 // Method io/fabric8/kubernetes/client/utils/KubernetesResourceUtil.sanitizeName:(Ljava/lang/String;)Ljava/lang/String;
+        77: astore        9
+        79: aload_0
+        80: aload         7
+        82: invokevirtual #68                 // Method io/fabric8/kubernetes/api/model/PodTemplateSpec.getSpec:()Lio/fabric8/kubernetes/api/model/PodSpec;
+        85: invokevirtual #73                 // Method io/fabric8/kubernetes/api/model/PodSpec.getContainers:()Ljava/util/List;
+        88: iconst_0
+        89: invokeinterface #79,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        94: checkcast     #85                 // class io/fabric8/kubernetes/api/model/Container
+        97: aload_1
+        98: aload         9
+       100: aload_3
+       101: invokevirtual #87                 // Method buildKeycloakJobContainer:(Lio/fabric8/kubernetes/api/model/Container;Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Ljava/lang/String;Lorg/keycloak/operator/Config;)V
+       104: aload         7
+       106: invokevirtual #68                 // Method io/fabric8/kubernetes/api/model/PodTemplateSpec.getSpec:()Lio/fabric8/kubernetes/api/model/PodSpec;
+       109: invokevirtual #93                 // Method io/fabric8/kubernetes/api/model/PodSpec.getVolumes:()Ljava/util/List;
+       112: aload_0
+       113: aload         9
+       115: aload         8
+       117: invokevirtual #96                 // Method buildSecretVolume:(Ljava/lang/String;Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/Volume;
+       120: invokeinterface #100,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       125: pop
+       126: aload         7
+       128: invokevirtual #104                // Method io/fabric8/kubernetes/api/model/PodTemplateSpec.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+       131: invokevirtual #108                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getLabels:()Ljava/util/Map;
+       134: astore        10
+       136: aload         10
+       138: ldc           #113                // String app
+       140: ldc           #115                // String keycloak-realm-import
+       142: invokeinterface #117,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       147: pop
+       148: aload_2
+       149: invokestatic  #121                // Method org/keycloak/operator/ContextUtils.getKeycloak:(Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;
+       152: astore        11
+       154: aload         11
+       156: aload         11
+       158: invokevirtual #125                // Method org/keycloak/operator/crds/v2alpha1/deployment/Keycloak.getSpec:()Ljava/lang/Object;
+       161: checkcast     #128                // class org/keycloak/operator/crds/v2alpha1/deployment/KeycloakSpec
+       164: invokevirtual #130                // Method org/keycloak/operator/crds/v2alpha1/deployment/KeycloakSpec.getImportSpec:()Lorg/keycloak/operator/crds/v2alpha1/deployment/spec/ImportSpec;
+       167: invokestatic  #134                // Method java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;
+       170: invokedynamic #138,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+       175: invokevirtual #142                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+       178: aload         7
+       180: invokevirtual #68                 // Method io/fabric8/kubernetes/api/model/PodTemplateSpec.getSpec:()Lio/fabric8/kubernetes/api/model/PodSpec;
+       183: invokestatic  #146                // Method handleJobScheduling:(Lorg/keycloak/operator/crds/v2alpha1/deployment/Keycloak;Ljava/util/Optional;Lio/fabric8/kubernetes/api/model/PodSpec;)V
+       186: aload         7
+       188: invokevirtual #68                 // Method io/fabric8/kubernetes/api/model/PodTemplateSpec.getSpec:()Lio/fabric8/kubernetes/api/model/PodSpec;
+       191: invokevirtual #73                 // Method io/fabric8/kubernetes/api/model/PodSpec.getContainers:()Ljava/util/List;
+       194: iconst_0
+       195: invokeinterface #79,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       200: checkcast     #85                 // class io/fabric8/kubernetes/api/model/Container
+       203: invokevirtual #150                // Method io/fabric8/kubernetes/api/model/Container.getEnv:()Ljava/util/List;
+       206: astore        12
+       208: ldc           #153                // String cache
+       210: invokestatic  #155                // Method org/keycloak/operator/controllers/KeycloakDistConfigurator.getKeycloakOptionEnvVarName:(Ljava/lang/String;)Ljava/lang/String;
+       213: astore        13
+       215: ldc           #160                // String health-enabled
+       217: invokestatic  #155                // Method org/keycloak/operator/controllers/KeycloakDistConfigurator.getKeycloakOptionEnvVarName:(Ljava/lang/String;)Ljava/lang/String;
+       220: astore        14
+       222: ldc           #162                // String cache-stack
+       224: invokestatic  #155                // Method org/keycloak/operator/controllers/KeycloakDistConfigurator.getKeycloakOptionEnvVarName:(Ljava/lang/String;)Ljava/lang/String;
+       227: astore        15
+       229: aload         13
+       231: aload         14
+       233: aload         15
+       235: invokestatic  #164                // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Set;
+       238: astore        16
+       240: aload         12
+       242: aload         16
+       244: invokedynamic #170,  0            // InvokeDynamic #2:test:(Ljava/util/Set;)Ljava/util/function/Predicate;
+       249: invokeinterface #174,  2          // InterfaceMethod java/util/List.removeIf:(Ljava/util/function/Predicate;)Z
+       254: pop
+       255: aload         12
+       257: new           #178                // class io/fabric8/kubernetes/api/model/EnvVarBuilder
+       260: dup
+       261: invokespecial #180                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder."<init>":()V
+       264: aload         13
+       266: invokevirtual #183                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder.withName:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/EnvVarFluent;
+       269: checkcast     #178                // class io/fabric8/kubernetes/api/model/EnvVarBuilder
+       272: ldc           #187                // String local
+       274: invokevirtual #189                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder.withValue:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/EnvVarFluent;
+       277: checkcast     #178                // class io/fabric8/kubernetes/api/model/EnvVarBuilder
+       280: invokevirtual #192                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder.build:()Lio/fabric8/kubernetes/api/model/EnvVar;
+       283: invokeinterface #100,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       288: pop
+       289: iload         6
+       291: ifeq          447
+       294: aload_1
+       295: invokevirtual #27                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getSpec:()Ljava/lang/Object;
+       298: checkcast     #32                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec
+       301: invokevirtual #34                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec.getPlaceholders:()Ljava/util/Map;
+       304: invokeinterface #196,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       309: invokeinterface #200,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       314: astore        17
+       316: aload         17
+       318: invokeinterface #204,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       323: ifeq          447
+       326: aload         17
+       328: invokeinterface #209,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       333: checkcast     #212                // class java/util/Map$Entry
+       336: astore        18
+       338: aload         12
+       340: new           #178                // class io/fabric8/kubernetes/api/model/EnvVarBuilder
+       343: dup
+       344: invokespecial #180                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder."<init>":()V
+       347: aload         18
+       349: invokeinterface #214,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       354: checkcast     #217                // class java/lang/String
+       357: invokevirtual #183                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder.withName:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/EnvVarFluent;
+       360: checkcast     #178                // class io/fabric8/kubernetes/api/model/EnvVarBuilder
+       363: invokevirtual #219                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder.withNewValueFrom:()Lio/fabric8/kubernetes/api/model/EnvVarFluent$ValueFromNested;
+       366: invokevirtual #223                // Method io/fabric8/kubernetes/api/model/EnvVarFluent$ValueFromNested.withNewSecretKeyRef:()Lio/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested;
+       369: aload         18
+       371: invokeinterface #229,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       376: checkcast     #232                // class org/keycloak/operator/crds/v2alpha1/realmimport/Placeholder
+       379: invokevirtual #234                // Method org/keycloak/operator/crds/v2alpha1/realmimport/Placeholder.getSecret:()Lio/fabric8/kubernetes/api/model/SecretKeySelector;
+       382: invokevirtual #238                // Method io/fabric8/kubernetes/api/model/SecretKeySelector.getName:()Ljava/lang/String;
+       385: invokevirtual #244                // Method io/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested.withName:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/SecretKeySelectorFluent;
+       388: checkcast     #245                // class io/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested
+       391: aload         18
+       393: invokeinterface #229,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       398: checkcast     #232                // class org/keycloak/operator/crds/v2alpha1/realmimport/Placeholder
+       401: invokevirtual #234                // Method org/keycloak/operator/crds/v2alpha1/realmimport/Placeholder.getSecret:()Lio/fabric8/kubernetes/api/model/SecretKeySelector;
+       404: invokevirtual #249                // Method io/fabric8/kubernetes/api/model/SecretKeySelector.getKey:()Ljava/lang/String;
+       407: invokevirtual #251                // Method io/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested.withKey:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/SecretKeySelectorFluent;
+       410: checkcast     #245                // class io/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested
+       413: iconst_0
+       414: invokestatic  #254                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       417: invokevirtual #260                // Method io/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested.withOptional:(Ljava/lang/Boolean;)Lio/fabric8/kubernetes/api/model/SecretKeySelectorFluent;
+       420: checkcast     #245                // class io/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested
+       423: invokevirtual #264                // Method io/fabric8/kubernetes/api/model/EnvVarSourceFluent$SecretKeyRefNested.endSecretKeyRef:()Ljava/lang/Object;
+       426: checkcast     #224                // class io/fabric8/kubernetes/api/model/EnvVarFluent$ValueFromNested
+       429: invokevirtual #267                // Method io/fabric8/kubernetes/api/model/EnvVarFluent$ValueFromNested.endValueFrom:()Ljava/lang/Object;
+       432: checkcast     #178                // class io/fabric8/kubernetes/api/model/EnvVarBuilder
+       435: invokevirtual #192                // Method io/fabric8/kubernetes/api/model/EnvVarBuilder.build:()Lio/fabric8/kubernetes/api/model/EnvVar;
+       438: invokeinterface #100,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       443: pop
+       444: goto          316
+       447: aload_0
+       448: aload         7
+       450: aload_1
+       451: invokevirtual #270                // Method buildJob:(Lio/fabric8/kubernetes/api/model/PodTemplateSpec;Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;)Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+       454: areturn
+
+  private io.fabric8.kubernetes.api.model.batch.v1.Job buildJob(io.fabric8.kubernetes.api.model.PodTemplateSpec, org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport);
+    Code:
+         0: aload_1
+         1: invokevirtual #68                 // Method io/fabric8/kubernetes/api/model/PodTemplateSpec.getSpec:()Lio/fabric8/kubernetes/api/model/PodSpec;
+         4: ldc_w         #274                // String Never
+         7: invokevirtual #276                // Method io/fabric8/kubernetes/api/model/PodSpec.setRestartPolicy:(Ljava/lang/String;)V
+        10: new           #280                // class io/fabric8/kubernetes/api/model/batch/v1/JobBuilder
+        13: dup
+        14: invokespecial #282                // Method io/fabric8/kubernetes/api/model/batch/v1/JobBuilder."<init>":()V
+        17: invokevirtual #283                // Method io/fabric8/kubernetes/api/model/batch/v1/JobBuilder.withNewMetadata:()Lio/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested;
+        20: aload_2
+        21: invokevirtual #287                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        24: invokevirtual #288                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getName:()Ljava/lang/String;
+        27: invokevirtual #289                // Method io/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested.withName:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/ObjectMetaFluent;
+        30: checkcast     #290                // class io/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested
+        33: aload_2
+        34: invokevirtual #287                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getMetadata:()Lio/fabric8/kubernetes/api/model/ObjectMeta;
+        37: invokevirtual #294                // Method io/fabric8/kubernetes/api/model/ObjectMeta.getNamespace:()Ljava/lang/String;
+        40: invokevirtual #297                // Method io/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested.withNamespace:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/ObjectMetaFluent;
+        43: checkcast     #290                // class io/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested
+        46: aload_2
+        47: invokestatic  #300                // Method org/keycloak/operator/Utils.allInstanceLabels:(Lio/fabric8/kubernetes/api/model/HasMetadata;)Ljava/util/Map;
+        50: invokevirtual #306                // Method io/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested.withLabels:(Ljava/util/Map;)Lio/fabric8/kubernetes/api/model/ObjectMetaFluent;
+        53: checkcast     #290                // class io/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested
+        56: invokevirtual #310                // Method io/fabric8/kubernetes/api/model/batch/v1/JobFluent$MetadataNested.endMetadata:()Ljava/lang/Object;
+        59: checkcast     #280                // class io/fabric8/kubernetes/api/model/batch/v1/JobBuilder
+        62: invokevirtual #313                // Method io/fabric8/kubernetes/api/model/batch/v1/JobBuilder.withNewSpec:()Lio/fabric8/kubernetes/api/model/batch/v1/JobFluent$SpecNested;
+        65: aload_1
+        66: invokevirtual #317                // Method io/fabric8/kubernetes/api/model/batch/v1/JobFluent$SpecNested.withTemplate:(Lio/fabric8/kubernetes/api/model/PodTemplateSpec;)Lio/fabric8/kubernetes/api/model/batch/v1/JobSpecFluent;
+        69: checkcast     #318                // class io/fabric8/kubernetes/api/model/batch/v1/JobFluent$SpecNested
+        72: invokevirtual #323                // Method io/fabric8/kubernetes/api/model/batch/v1/JobFluent$SpecNested.endSpec:()Ljava/lang/Object;
+        75: checkcast     #280                // class io/fabric8/kubernetes/api/model/batch/v1/JobBuilder
+        78: invokevirtual #326                // Method io/fabric8/kubernetes/api/model/batch/v1/JobBuilder.build:()Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+        81: areturn
+
+  private io.fabric8.kubernetes.api.model.Volume buildSecretVolume(java.lang.String, java.lang.String);
+    Code:
+         0: new           #329                // class io/fabric8/kubernetes/api/model/VolumeBuilder
+         3: dup
+         4: invokespecial #331                // Method io/fabric8/kubernetes/api/model/VolumeBuilder."<init>":()V
+         7: aload_1
+         8: invokevirtual #332                // Method io/fabric8/kubernetes/api/model/VolumeBuilder.withName:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/VolumeFluent;
+        11: checkcast     #329                // class io/fabric8/kubernetes/api/model/VolumeBuilder
+        14: new           #335                // class io/fabric8/kubernetes/api/model/SecretVolumeSourceBuilder
+        17: dup
+        18: invokespecial #337                // Method io/fabric8/kubernetes/api/model/SecretVolumeSourceBuilder."<init>":()V
+        21: aload_2
+        22: invokevirtual #338                // Method io/fabric8/kubernetes/api/model/SecretVolumeSourceBuilder.withSecretName:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/SecretVolumeSourceFluent;
+        25: checkcast     #335                // class io/fabric8/kubernetes/api/model/SecretVolumeSourceBuilder
+        28: invokevirtual #342                // Method io/fabric8/kubernetes/api/model/SecretVolumeSourceBuilder.build:()Lio/fabric8/kubernetes/api/model/SecretVolumeSource;
+        31: invokevirtual #345                // Method io/fabric8/kubernetes/api/model/VolumeBuilder.withSecret:(Lio/fabric8/kubernetes/api/model/SecretVolumeSource;)Lio/fabric8/kubernetes/api/model/VolumeFluent;
+        34: checkcast     #329                // class io/fabric8/kubernetes/api/model/VolumeBuilder
+        37: invokevirtual #349                // Method io/fabric8/kubernetes/api/model/VolumeBuilder.build:()Lio/fabric8/kubernetes/api/model/Volume;
+        40: areturn
+
+  private void buildKeycloakJobContainer(io.fabric8.kubernetes.api.model.Container, org.keycloak.operator.crds.v2alpha1.realmimport.KeycloakRealmImport, java.lang.String, org.keycloak.operator.Config);
+    Code:
+         0: ldc_w         #352                // String /mnt/realm-import/
+         3: astore        5
+         5: ldc_w         #354                // String /bin/bash
+         8: invokestatic  #356                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+        11: astore        6
+        13: ldc_w         #359                // String --override=false
+        16: astore        7
+        18: aload_1
+        19: invokevirtual #361                // Method io/fabric8/kubernetes/api/model/Container.getArgs:()Ljava/util/List;
+        22: ldc_w         #366                // String --optimized
+        25: invokeinterface #368,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+        30: ifne          39
+        33: ldc_w         #371                // String /opt/keycloak/bin/kc.sh --verbose build &&
+        36: goto          42
+        39: ldc_w         #373                // String
+        42: astore        8
+        44: ldc_w         #375                // String -c
+        47: aload         8
+        49: aload         5
+        51: aload_2
+        52: invokevirtual #377                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getRealmName:()Ljava/lang/String;
+        55: aload         7
+        57: invokedynamic #380,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        62: invokestatic  #383                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+        65: astore        9
+        67: aload_1
+        68: aload         6
+        70: invokevirtual #386                // Method io/fabric8/kubernetes/api/model/Container.setCommand:(Ljava/util/List;)V
+        73: aload_1
+        74: aload         9
+        76: invokevirtual #390                // Method io/fabric8/kubernetes/api/model/Container.setArgs:(Ljava/util/List;)V
+        79: new           #393                // class io/fabric8/kubernetes/api/model/VolumeMountBuilder
+        82: dup
+        83: invokespecial #395                // Method io/fabric8/kubernetes/api/model/VolumeMountBuilder."<init>":()V
+        86: aload_3
+        87: invokevirtual #396                // Method io/fabric8/kubernetes/api/model/VolumeMountBuilder.withName:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/VolumeMountFluent;
+        90: checkcast     #393                // class io/fabric8/kubernetes/api/model/VolumeMountBuilder
+        93: iconst_1
+        94: invokestatic  #254                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        97: invokevirtual #399                // Method io/fabric8/kubernetes/api/model/VolumeMountBuilder.withReadOnly:(Ljava/lang/Boolean;)Lio/fabric8/kubernetes/api/model/VolumeMountFluent;
+       100: checkcast     #393                // class io/fabric8/kubernetes/api/model/VolumeMountBuilder
+       103: aload         5
+       105: invokevirtual #403                // Method io/fabric8/kubernetes/api/model/VolumeMountBuilder.withMountPath:(Ljava/lang/String;)Lio/fabric8/kubernetes/api/model/VolumeMountFluent;
+       108: checkcast     #393                // class io/fabric8/kubernetes/api/model/VolumeMountBuilder
+       111: invokevirtual #406                // Method io/fabric8/kubernetes/api/model/VolumeMountBuilder.build:()Lio/fabric8/kubernetes/api/model/VolumeMount;
+       114: astore        10
+       116: aload_1
+       117: invokevirtual #409                // Method io/fabric8/kubernetes/api/model/Container.getVolumeMounts:()Ljava/util/List;
+       120: aload         10
+       122: invokeinterface #100,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       127: pop
+       128: aload_1
+       129: aconst_null
+       130: invokevirtual #412                // Method io/fabric8/kubernetes/api/model/Container.setReadinessProbe:(Lio/fabric8/kubernetes/api/model/Probe;)V
+       133: aload_1
+       134: aconst_null
+       135: invokevirtual #416                // Method io/fabric8/kubernetes/api/model/Container.setLivenessProbe:(Lio/fabric8/kubernetes/api/model/Probe;)V
+       138: aload_1
+       139: aconst_null
+       140: invokevirtual #419                // Method io/fabric8/kubernetes/api/model/Container.setStartupProbe:(Lio/fabric8/kubernetes/api/model/Probe;)V
+       143: aload_2
+       144: invokevirtual #27                 // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport.getSpec:()Ljava/lang/Object;
+       147: checkcast     #32                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec
+       150: invokevirtual #422                // Method org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImportSpec.getResourceRequirements:()Lio/fabric8/kubernetes/api/model/ResourceRequirements;
+       153: aload         4
+       155: aload_1
+       156: invokestatic  #426                // Method org/keycloak/operator/Utils.addResources:(Lio/fabric8/kubernetes/api/model/ResourceRequirements;Lorg/keycloak/operator/Config;Lio/fabric8/kubernetes/api/model/Container;)V
+       159: return
+
+  static void handleJobScheduling(org.keycloak.operator.crds.v2alpha1.deployment.Keycloak, java.util.Optional<org.keycloak.operator.crds.v2alpha1.deployment.spec.SchedulingSpec>, io.fabric8.kubernetes.api.model.PodSpec);
+    Code:
+         0: aload_1
+         1: invokevirtual #430                // Method java/util/Optional.isPresent:()Z
+         4: ifne          20
+         7: aload_0
+         8: invokevirtual #125                // Method org/keycloak/operator/crds/v2alpha1/deployment/Keycloak.getSpec:()Ljava/lang/Object;
+        11: checkcast     #128                // class org/keycloak/operator/crds/v2alpha1/deployment/KeycloakSpec
+        14: invokevirtual #433                // Method org/keycloak/operator/crds/v2alpha1/deployment/KeycloakSpec.getSchedulingSpec:()Lorg/keycloak/operator/crds/v2alpha1/deployment/spec/SchedulingSpec;
+        17: ifnonnull     100
+        20: aload_2
+        21: aload_1
+        22: invokedynamic #437,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+        27: invokevirtual #142                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        30: aconst_null
+        31: invokevirtual #438                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        34: checkcast     #217                // class java/lang/String
+        37: invokevirtual #442                // Method io/fabric8/kubernetes/api/model/PodSpec.setPriorityClassName:(Ljava/lang/String;)V
+        40: aload_2
+        41: aload_1
+        42: invokedynamic #445,  0            // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+        47: invokevirtual #142                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        50: aconst_null
+        51: invokevirtual #438                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        54: checkcast     #446                // class io/fabric8/kubernetes/api/model/Affinity
+        57: invokevirtual #448                // Method io/fabric8/kubernetes/api/model/PodSpec.setAffinity:(Lio/fabric8/kubernetes/api/model/Affinity;)V
+        60: aload_2
+        61: aload_1
+        62: invokedynamic #452,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+        67: invokevirtual #142                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        70: aconst_null
+        71: invokevirtual #438                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        74: checkcast     #80                 // class java/util/List
+        77: invokevirtual #453                // Method io/fabric8/kubernetes/api/model/PodSpec.setTolerations:(Ljava/util/List;)V
+        80: aload_2
+        81: aload_1
+        82: invokedynamic #456,  0            // InvokeDynamic #7:apply:()Ljava/util/function/Function;
+        87: invokevirtual #142                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+        90: aconst_null
+        91: invokevirtual #438                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+        94: checkcast     #80                 // class java/util/List
+        97: invokevirtual #457                // Method io/fabric8/kubernetes/api/model/PodSpec.setTopologySpreadConstraints:(Ljava/util/List;)V
+       100: return
+
+  public io.fabric8.kubernetes.api.model.HasMetadata desired(io.fabric8.kubernetes.api.model.HasMetadata, io.javaoperatorsdk.operator.api.reconciler.Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #28                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport
+         5: aload_2
+         6: invokevirtual #460                // Method desired:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+         9: areturn
+
+  public java.lang.Object desired(io.fabric8.kubernetes.api.model.HasMetadata, io.javaoperatorsdk.operator.api.reconciler.Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #28                 // class org/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport
+         5: aload_2
+         6: invokevirtual #460                // Method desired:(Lorg/keycloak/operator/crds/v2alpha1/realmimport/KeycloakRealmImport;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/fabric8/kubernetes/api/model/batch/v1/Job;
+         9: areturn
+
+  public java.lang.Object create(java.lang.Object, io.fabric8.kubernetes.api.model.HasMetadata, io.javaoperatorsdk.operator.api.reconciler.Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #464                // class io/fabric8/kubernetes/api/model/HasMetadata
+         5: aload_2
+         6: aload_3
+         7: invokespecial #466                // Method io/javaoperatorsdk/operator/processing/dependent/kubernetes/KubernetesDependentResource.create:(Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/fabric8/kubernetes/api/model/HasMetadata;Lio/javaoperatorsdk/operator/api/reconciler/Context;)Lio/fabric8/kubernetes/api/model/HasMetadata;
+        10: areturn
+
+  private static boolean lambda$desired$0(java.util.Set, io.fabric8.kubernetes.api.model.EnvVar);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #470                // Method io/fabric8/kubernetes/api/model/EnvVar.getName:()Ljava/lang/String;
+         5: invokeinterface #473,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        10: ireturn
+}

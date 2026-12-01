@@ -1,6 +1,6 @@
 # Qualification status — December 1, 2026
 
-**The sandbox launch milestone is met.** The [current launch handoff](sandbox-launch-handoff-2026-12-01.md) records running services, intentionally held test traffic and one explicit bootstrap status exception. This page tracks later qualification; its remaining cases are not a reason to repeat deployment or passed tests merely to inspect the control UIs.
+**The sandbox launch milestone is met.** The [current launch handoff](sandbox-launch-handoff-2026-12-01.md) records running services, intentionally held test traffic and the subsequently [resolved bootstrap status exception](keycloak-import-status-resolution-2026-12-01.md). This page tracks later qualification; its remaining cases are not a reason to repeat deployment or passed tests merely to inspect the control UIs.
 
 The shared sandbox is deployed. R1 tenant configuration, bounded R2 producer/consumer qualification and Registry role/schema checks are complete for their recorded scopes. Nine security cases now have scoped passing evidence: AUTH, KCA, KHOST, META, ADMIN, HCA, HHOST, NET-K and NET-H. Completed checks are reused rather than repeated.
 

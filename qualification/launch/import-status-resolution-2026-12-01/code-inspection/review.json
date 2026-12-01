@@ -1,0 +1,31 @@
+{
+  "status": "EXACT_INSTALLED_BYTECODE_INSPECTED_BEFORE_CHANGE",
+  "operator_version": "26.4.18.redhat-00001",
+  "SDK_version": "5.1.5.redhat-00001",
+  "image_digest": "sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9",
+  "checks": {
+    "controller_reads_Job_from_owned_secondary_cache": true,
+    "controller_updates_status_Done_when_Job_succeeded_positive": true,
+    "Job_dependent_implements_Creator_and_not_Updater": true,
+    "SDK_existing_nonUpdater_resource_noOperation": true,
+    "Job_secondary_Informer_onUpdate_is_not_primary_generation_filter": true,
+    "secondary_mapper_uses_owner_references": true,
+    "no_spec_or_JobTemplate_or_realm_admin_change_proposed": true
+  },
+  "preservation": "Refresh completed Job metadata only; keep owner UID/spec/pods/completion; compare credential SecretUID/RVmetadata without requesting data before/after",
+  "unit_or_behavioral_tests_executed": false,
+  "Jar_files_not_in_repository": true,
+  "command": "javap -p -c [-v] against copied running-image application/SDK jars, no class execution",
+  "source_excerpts_sha256": {
+    "KeycloakRealmImportController.javap.txt": "6b64ff7311cdb46b42d9e823ef8810ac46b566b7afe7f117172c26f40add234e",
+    "job-dependent.bytecode.txt": "b3d05333482980939937548cea1203df28cedbd623de2af356cc33a7722de7c7",
+    "KeycloakRealmImportSecretDependentResource.javap.txt": "b4843909f1c67ea40ff8626b35a47da8362c1bae09cf346236b8a5379f08fd55",
+    "InformerEventSource.bytecode.txt": "5c03c167622a18e2e3eccd75badefed3c00df2d820b0a4d0f2efe40f1691b039",
+    "KubernetesDependentResource.bytecode.txt": "8ebe66089881cfeb68b9cd98dbddd7c579337b5f8bfdf5197baea8dea49d0985",
+    "AbstractDependentResource.bytecode.txt": "59d632a1293bbd54bf1f0d42f3312006f64edabcdb2d6d07bc1e7d8705b98a1f",
+    "installed-application.properties": "a1e29bed9ec9f38d37e050d17ce75462460b93e1cc3ef6d2b4bca76137c6f8f2"
+  },
+  "vendor_primary_reference": "https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.4/html-single/operator_guide/operator_guide",
+  "vendor_document_caveat": "Bootstrap creation only; documented deletion cleanup is intentionally not used because owner requires deletion disabled. Exact installed bytecode, not upstream main, determines refresh safety.",
+  "inspection": "C0 technical code review, not independent concurrence"
+}

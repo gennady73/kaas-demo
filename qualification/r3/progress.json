@@ -723,5 +723,14 @@
       "workloads_enabled": false
     }
   },
-  "status_interpretation": "plan.json and older top-level phase labels are historical. Use current_case_dispositions plus exact nested result receipts; launch is achieved, future qualification remains scoped. No remaining row automatically arms a workload."
+  "status_interpretation": "plan.json and older top-level phase labels are historical. Use current_case_dispositions plus exact nested result receipts; launch is achieved, future qualification remains scoped. No remaining row automatically arms a workload.",
+  "import_status_resolution_2026_12_01": {
+    "status": "RESOLVED_BY_OPERATOR",
+    "evidence": "../launch/import-status-resolution-2026-12-01/conclusion.json",
+    "all_four_clients_suspended": true,
+    "deletion_enabled": false,
+    "tests_run": 0,
+    "workloads_enabled": false,
+    "publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT"
+  }
 }

@@ -2,7 +2,7 @@
 
 **The selected shared sandbox is launched and available for owner inspection.** First healthy deployment completed on November 29. A fresh read-only snapshot at **13:00:37 Israel time on December 1** confirms the running services. Application traffic is intentionally held. Full service qualification and production acceptance are separate milestones.
 
-**One status exception remains:** the historical Keycloak realm-import resource reports a Kubernetes API timeout. Its original import Job is Complete, Keycloak is Ready, the realm serves discovery, and Registry is Ready. The exception is documented below; it has not been silently marked healthy or repaired by recreating the realm.
+**Status exception resolved later December 1:** [operator-reconciled resolution](keycloak-import-status-resolution-2026-12-01.md) now records `Done=True`, `HasErrors=False`. One metadata annotation refreshed the retained completed bootstrap Job; no realm/user/credential edit, reimport, deletion, restart or test occurred. All four clients remain suspended. The earlier audit below is historical.
 
 ## Running services
 

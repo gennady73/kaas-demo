@@ -1,0 +1,7 @@
+{
+  "image_Pod_UID": "759d9537-15ce-46f7-9548-917184f70e73",
+  "path": "/opt/keycloak/lib/main/io.quarkiverse.operatorsdk.quarkus-operator-sdk-7.2.3.redhat-00001.jar",
+  "bytes": 80522,
+  "sha256": "d8b5a8bc5f2fc21188c230696b93a2c2407d43ab5f6468b263fe2c54a9243e99",
+  "static_bytecode_only": true
+}

@@ -3,7 +3,7 @@
   "date": "2026-12-01",
   "source_baseline": "6762185491631e83d4728572e9764804e59b9624",
   "launch_milestone_met": true,
-  "runtime_state": "RUNTIME_LAUNCHED_WITH_BOOTSTRAP_STATUS_EXCEPTION",
+  "runtime_state": "RUNTIME_LAUNCHED_IMPORT_STATUS_WARNING_RESOLVED",
   "full_service_release_qualified": false,
   "owner_scope": "Accepted shared trusted-owner sandbox",
   "current_case_dispositions": {
@@ -129,13 +129,14 @@
     },
     "R3-09": {
       "current_disposition": "SANDBOX_LAUNCH_HANDOFF_PREPARED_FULL_RELEASE_OPEN",
-      "qualified_scope": "Current shared runtime launched; source pins/health/limits/custody and bootstrap exception recorded",
+      "qualified_scope": "Current shared runtime launched; source pins/health/limits/custody recorded; historical import status warning subsequently resolved by operator",
       "evidence": [
         "docs/sandbox-launch-handoff-2026-12-01.md",
         "qualification/launch/2026-12-01/launch-disposition.json",
-        "qualification/r3/c0-operations-join-2026-12-01/record-validation.json"
+        "qualification/r3/c0-operations-join-2026-12-01/record-validation.json",
+        "qualification/launch/import-status-resolution-2026-12-01/conclusion.json"
       ],
-      "remaining": "Current runtime Ready is not all-bootstrap-resources-green or full SRS/production signoff. Retain import status exception and complete applicable qualification/operational acceptance for selected release.",
+      "remaining": "Complete applicable qualification/operational acceptance for selected release; repaired bootstrap status alone is not full SRS/production signoff.",
       "execution_enabled": false,
       "workloads_enabled": false
     }
@@ -151,5 +152,15 @@
   "deletion_enabled": false,
   "new_workloads_or_tests_armed": false,
   "test_data_authorized": false,
-  "new_publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT"
+  "new_publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT",
+  "import_status_resolution": {
+    "result": "qualification/launch/import-status-resolution-2026-12-01/conclusion.json",
+    "Done": true,
+    "HasErrors": false,
+    "realm_recreated": false,
+    "users_or_credentials_edited": false,
+    "tests_run": 0,
+    "all_four_clients_suspended": true,
+    "publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT"
+  }
 }

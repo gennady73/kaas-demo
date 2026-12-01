@@ -1,0 +1,34 @@
+{
+  "b615cce4-b32b-4393-a3a4-e926ed6b5cf2": {
+    "name": "kaas-c5-poc-import-rp7sx",
+    "phase": "Succeeded",
+    "startTime": "2026-11-29T13:35:16Z",
+    "restart_counts": [
+      0
+    ]
+  },
+  "8f55955a-2dc7-4c6d-a4f2-3ef1cef7651c": {
+    "name": "keycloak-0",
+    "phase": "Running",
+    "startTime": "2026-11-25T00:41:41Z",
+    "restart_counts": [
+      19
+    ]
+  },
+  "b5c28cc9-6700-4aaa-a63c-fe44a12b6f70": {
+    "name": "keycloak-pgsql-7546c6dd9d-mkn5j",
+    "phase": "Running",
+    "startTime": "2026-11-26T17:13:47Z",
+    "restart_counts": [
+      4
+    ]
+  },
+  "759d9537-15ce-46f7-9548-917184f70e73": {
+    "name": "rhbk-operator-6cccd54f6-99tl6",
+    "phase": "Running",
+    "startTime": "2026-11-25T00:41:21Z",
+    "restart_counts": [
+      6
+    ]
+  }
+}

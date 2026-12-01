@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "name": "kaas-c5-poc-import",
+    "namespace": "keycloak",
+    "uid": "72e87011-4ff2-47b7-bc27-7aa1d7f5808d",
+    "resourceVersion": "1716008",
+    "generation": 1,
+    "creationTimestamp": "2026-11-29T13:35:16Z"
+  },
+  "status_managers": [
+    {
+      "manager": "keycloakrealmimportcontroller",
+      "operation": "Apply",
+      "time": "2026-12-01T12:44:47Z",
+      "subresource": "status"
+    }
+  ],
+  "no_managed_account_fields_saved": true
+}

@@ -1,0 +1,5 @@
+{
+  "type": "AssertionError",
+  "reason": "unexpected_Secret_metadata_change",
+  "disposition": "Investigated: five platform image-pull Secret version updates; see incidental metadata and final scoped preservation receipt."
+}

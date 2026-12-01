@@ -4,7 +4,7 @@
 
 **The selected shared sandbox is deployed and running.** Kafka and tenants, Cruise Control, Registry API/UI with PostgreSQL, Keycloak Registry SSO, Argo CD and monitoring collection are present. Current read-only snapshot: ten manual Applications Synced/Healthy, 22 controllers Ready, 27 nonterminal Pods Ready and 11 PVCs Bound.
 
-One historical Keycloak RealmImport resource has an API-timeout status exception; its original import Job is Complete and the current realm serves discovery. The [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) keeps that exception visible and supplies service URLs, ownership, source pins and the finite work after launch.
+The historical Keycloak RealmImport API-timeout warning is [resolved](docs/keycloak-import-status-resolution-2026-12-01.md): the operator reports Done=True/HasErrors=False after a metadata-only refresh of its retained completed Job. The realm/users/credentials were not edited. The [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) retains the historical exception and its resolution and supplies service URLs, ownership, source pins and the finite work after launch.
 
 Start with the [login guide](docs/sandbox-login-guide.md) and [separate qualification status](docs/r3-qualification-status-2026-12-01.md). All four client Jobs remain suspended; deletion is disabled and no data case is armed. Full service/production acceptance is separate. Older sections below are historical.
 

@@ -1,0 +1,28 @@
+{
+  "status": "PASS_RETAINED_COMPLETED_JOB_AND_READY_RUNTIME",
+  "RealmImport_current_conditions": [
+    {
+      "message": "",
+      "status": "False",
+      "type": "Done"
+    },
+    {
+      "message": "",
+      "status": "False",
+      "type": "Started"
+    },
+    {
+      "message": "Error performing operations:\nThe timeout period of 10000ms has been exceeded while executing GET /apis/apps/v1/namespaces/keycloak/statefulsets/keycloak for server 172.30.0.1:443",
+      "status": "True",
+      "type": "HasErrors"
+    }
+  ],
+  "bootstrap_Job_UID": "cd222e16-56d8-4773-9e9f-338dc297088e",
+  "bootstrap_Job_Complete": true,
+  "same_owner_UID": true,
+  "runtime_Ready": true,
+  "all21qualificationJobs_unchanged_suspended": true,
+  "credentials_or_Secret_reads": 0,
+  "mutations": 0,
+  "pending": "Inspect exact installed controller/dependent informer code before selecting a metadata-only refresh."
+}

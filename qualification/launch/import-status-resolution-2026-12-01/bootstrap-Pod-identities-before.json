@@ -1,0 +1,20 @@
+[
+  {
+    "name": "kaas-c5-poc-import-rp7sx",
+    "namespace": "keycloak",
+    "uid": "b615cce4-b32b-4393-a3a4-e926ed6b5cf2",
+    "resourceVersion": "1472881",
+    "generation": 1,
+    "creationTimestamp": "2026-11-29T13:35:16Z",
+    "ownerReferences": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "kaas-c5-poc-import",
+        "uid": "cd222e16-56d8-4773-9e9f-338dc297088e"
+      }
+    ]
+  }
+]

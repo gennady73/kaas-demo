@@ -1,0 +1,7 @@
+{
+  "image_Pod_UID": "759d9537-15ce-46f7-9548-917184f70e73",
+  "path": "/opt/keycloak/lib/main/io.javaoperatorsdk.operator-framework-core-5.1.5.redhat-00001.jar",
+  "bytes": 451688,
+  "sha256": "80e97e76e51607283774ee61466d699083b041bad82aa6b29e6a5b41ebcca9f3",
+  "static_bytecode_only": true
+}

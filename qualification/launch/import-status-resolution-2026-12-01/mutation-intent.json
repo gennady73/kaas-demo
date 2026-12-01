@@ -1,0 +1,10 @@
+{
+  "operation": "one JSONPatch on metadata.annotations of retained completed bootstrapJob",
+  "target": "keycloak/kaas-c5-poc-import",
+  "Job_UID": "cd222e16-56d8-4773-9e9f-338dc297088e",
+  "authority": "User: resolve status warning without recreating realm or changing users/credentials; deletiondisabled/clientJobssuspended/no tests or Kafka topicdata",
+  "patch_receipt": "proposed-metadata-only-patch.json",
+  "application_or_Secret_mutation": false,
+  "retries": 0,
+  "at_UTC": "2026-12-01T12:44:47.032359+00:00"
+}

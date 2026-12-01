@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "name": "keycloak",
+    "namespace": "keycloak",
+    "uid": "7d31d511-1f72-4951-aadb-6f8ec6c7b028",
+    "resourceVersion": "1610733",
+    "generation": 2,
+    "creationTimestamp": "2026-11-17T18:05:14Z",
+    "ownerReferences": [
+      {
+        "apiVersion": "k8s.keycloak.org/v2alpha1",
+        "kind": "Keycloak",
+        "name": "keycloak",
+        "uid": "a0b40170-8cbd-4c11-8963-7fffcd4421b9"
+      }
+    ]
+  },
+  "status": {
+    "availableReplicas": 1,
+    "collisionCount": 0,
+    "currentReplicas": 1,
+    "currentRevision": "keycloak-86d7488b",
+    "observedGeneration": 2,
+    "readyReplicas": 1,
+    "replicas": 1,
+    "updateRevision": "keycloak-86d7488b",
+    "updatedReplicas": 1
+  }
+}
