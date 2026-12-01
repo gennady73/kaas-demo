@@ -1,0 +1,110 @@
+[
+  {
+    "addressType": "IPv4",
+    "apiVersion": "discovery.k8s.io/v1",
+    "endpoints": [
+      {
+        "addresses": [
+          "10.131.0.19"
+        ],
+        "conditions": {
+          "ready": true,
+          "serving": true,
+          "terminating": false
+        },
+        "nodeName": "ip-10-0-29-133.us-east-2.compute.internal",
+        "targetRef": {
+          "kind": "Pod",
+          "name": "kaas-dev-dual-role-0",
+          "namespace": "kaas-kafka",
+          "uid": "256b20a4-c4a8-4858-b787-760e8074ea96"
+        },
+        "zone": "us-east-2a"
+      },
+      {
+        "addresses": [
+          "10.128.0.45"
+        ],
+        "conditions": {
+          "ready": true,
+          "serving": true,
+          "terminating": false
+        },
+        "nodeName": "ip-10-0-89-147.us-east-2.compute.internal",
+        "targetRef": {
+          "kind": "Pod",
+          "name": "kaas-dev-dual-role-2",
+          "namespace": "kaas-kafka",
+          "uid": "eb01d080-79d4-405c-b956-a2733de42f28"
+        },
+        "zone": "us-east-2c"
+      },
+      {
+        "addresses": [
+          "10.130.0.16"
+        ],
+        "conditions": {
+          "ready": true,
+          "serving": true,
+          "terminating": false
+        },
+        "nodeName": "ip-10-0-38-189.us-east-2.compute.internal",
+        "targetRef": {
+          "kind": "Pod",
+          "name": "kaas-dev-dual-role-1",
+          "namespace": "kaas-kafka",
+          "uid": "a37dd96a-ff4d-48a0-892c-809bdd145120"
+        },
+        "zone": "us-east-2b"
+      }
+    ],
+    "kind": "EndpointSlice",
+    "metadata": {
+      "annotations": {
+        "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-01T07:38:33Z"
+      },
+      "creationTimestamp": "2026-11-23T11:32:41Z",
+      "generateName": "kaas-dev-kafka-bootstrap-",
+      "generation": 79,
+      "labels": {
+        "app.kubernetes.io/instance": "kaas-dev",
+        "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+        "app.kubernetes.io/name": "kafka",
+        "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+        "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+        "kubernetes.io/service-name": "kaas-dev-kafka-bootstrap",
+        "strimzi.io/cluster": "kaas-dev",
+        "strimzi.io/component-type": "kafka",
+        "strimzi.io/discovery": "true",
+        "strimzi.io/kind": "Kafka",
+        "strimzi.io/name": "kaas-dev-kafka"
+      },
+      "name": "kaas-dev-kafka-bootstrap-4lt79",
+      "namespace": "kaas-kafka",
+      "ownerReferences": [
+        {
+          "apiVersion": "v1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Service",
+          "name": "kaas-dev-kafka-bootstrap",
+          "uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7"
+        }
+      ],
+      "resourceVersion": "1610697",
+      "uid": "88c7ff2c-13ac-4cd6-a351-976d013e0d71"
+    },
+    "ports": [
+      {
+        "name": "tcp-clientstls",
+        "port": 9093,
+        "protocol": "TCP"
+      },
+      {
+        "name": "tcp-replication",
+        "port": 9091,
+        "protocol": "TCP"
+      }
+    ]
+  }
+]

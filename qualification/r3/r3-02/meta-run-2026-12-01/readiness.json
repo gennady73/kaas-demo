@@ -1,0 +1,28 @@
+{
+  "status": "PASS_READ_ONLY_PRECONDITIONS",
+  "at_UTC": "2026-12-01T07:50:57.230503+00:00",
+  "source_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "known_foreign_topic_current_Ready": true,
+  "tenant_user_matches_R1_spec": true,
+  "credential_delivery_matches_in_memory": true,
+  "cluster_CA_matches_operator": true,
+  "broker_count_Ready": 3,
+  "backend_pin": {
+    "address": "10.131.0.19",
+    "port": 9093,
+    "namespace": "kaas-kafka",
+    "pod_name": "kaas-dev-dual-role-0",
+    "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+    "service_name": "kaas-dev-kafka-bootstrap",
+    "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7",
+    "endpoint_slice_name": "kaas-dev-kafka-bootstrap-4lt79",
+    "endpoint_slice_uid": "88c7ff2c-13ac-4cd6-a351-976d013e0d71",
+    "endpoint_slice_resource_version": "1610697",
+    "observed_epoch": 1796111451,
+    "snapshot_sha256": "9518022334bd60f7a1cf8af8e0d6c1a811c06482f920bcbccec52d016dbcd164"
+  },
+  "protected_eight_jobs_suspended_unchanged": true,
+  "producer_consumer_tests": false,
+  "Kafka_topic_value_bytes": 0,
+  "new_probe_started": false
+}

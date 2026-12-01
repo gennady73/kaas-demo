@@ -1,0 +1,11 @@
+{
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "kaas-r3-meta-v1-r1-armed-20261201",
+    "namespace": "kaas-demo",
+    "uid": "387fd1ea-a69d-48ff-850f-048f774be24d",
+    "resourceVersion": "1615836"
+  },
+  "suspend": null,
+  "immutable": true
+}

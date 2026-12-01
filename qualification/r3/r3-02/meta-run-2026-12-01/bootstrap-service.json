@@ -1,0 +1,71 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "annotations": {
+      "strimzi.io/discovery": "[ {\n  \"port\" : 9093,\n  \"tls\" : true,\n  \"protocol\" : \"kafka\",\n  \"auth\" : \"scram-sha-512\"\n} ]"
+    },
+    "creationTimestamp": "2026-11-23T11:32:41Z",
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "kafka",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "kafka",
+      "strimzi.io/discovery": "true",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka"
+    },
+    "name": "kaas-dev-kafka-bootstrap",
+    "namespace": "kaas-kafka",
+    "ownerReferences": [
+      {
+        "apiVersion": "kafka.strimzi.io/v1beta2",
+        "blockOwnerDeletion": true,
+        "controller": false,
+        "kind": "Kafka",
+        "name": "kaas-dev",
+        "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d"
+      }
+    ],
+    "resourceVersion": "422060",
+    "uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7"
+  },
+  "spec": {
+    "clusterIP": "172.30.10.0",
+    "clusterIPs": [
+      "172.30.10.0"
+    ],
+    "internalTrafficPolicy": "Cluster",
+    "ipFamilies": [
+      "IPv4"
+    ],
+    "ipFamilyPolicy": "SingleStack",
+    "ports": [
+      {
+        "name": "tcp-replication",
+        "port": 9091,
+        "protocol": "TCP",
+        "targetPort": "tcp-replication"
+      },
+      {
+        "name": "tcp-clientstls",
+        "port": 9093,
+        "protocol": "TCP",
+        "targetPort": "tcp-clientstls"
+      }
+    ],
+    "selector": {
+      "strimzi.io/broker-role": "true",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka"
+    },
+    "sessionAffinity": "None",
+    "type": "ClusterIP"
+  },
+  "status": {
+    "loadBalancer": {}
+  }
+}

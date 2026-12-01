@@ -1,0 +1,23 @@
+{
+  "case": "R3-02-META",
+  "source_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "authorization_reference": "user-2026-12-01-one-metadata-only-probe-f34b9b5",
+  "window_start_epoch": 1796111480,
+  "window_end_epoch": 1796112080,
+  "profile_sha256": "198561b40adf0fcbdf924ba0e1a2dd6f2be3806d97a993b14e4c036a79d2cf2f",
+  "Job": "kaas-r3-meta-v1-r1",
+  "client_seconds": 90,
+  "Job_seconds": 120,
+  "phase_seconds": 20,
+  "cold_phase_processes": 3,
+  "Kafka_RPC_start_attempts_max": 12,
+  "metadata_requests_max": 3,
+  "topic_value_bytes": 0,
+  "application_retries": 0,
+  "credential_mounts": "only existing tenant A producer, plus public CA",
+  "stop": "Only new named Job may be suspended; no automatic retry. Missing/failed control, wrong-layer response, unexpected foreign access, source/peer/evidence drift or deadline is nonpassing.",
+  "existing_eight_Jobs": "preserve UID/RV and suspendtrue/active0",
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "custody": "7days in sandbox; exported shared-workspace copy"
+}

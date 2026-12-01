@@ -1,5 +1,7 @@
 # R3 autonomous checkpoint
 
+**December 1 overlay:** API access restored; one META probe from f34b9b5 passed. Original eight Jobs unchanged/suspended; new META Job suspended; no topic values. Eight runtime area items remain. See [December 1 result](r3-meta-run-result-2026-12-01.md). The remainder below preserves the November 30 historical checkpoint.
+
 The requested KCA/KHOST results, scoped permission evidence and documentation are published and verified at `98fa182756beec7a5aa6e6653bf9d1312f642cce`.
 
 Further work has prepared the remaining paths, but **nine runtime acceptance items remain open**. No fixture/unit result is counted as a sandbox security pass. The sandbox API became unreachable before the new META readiness identity check; no new probe resource or live attempt was created. Existing Job/deletion/notification configuration has not been changed. Current Job/cluster health could not be refreshed; the preceding sealed all-eight-suspended receipt remains the latest successful observation.

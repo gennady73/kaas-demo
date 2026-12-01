@@ -1,0 +1,584 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "creationTimestamp": "2026-11-24T16:35:04Z",
+        "generation": 1,
+        "name": "kaas-continuity-collector-ingress",
+        "namespace": "kaas-demo",
+        "resourceVersion": "556842",
+        "uid": "528b9667-7be1-448f-8ff0-b12a141aa2ee"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "kaas-continuity-client": "true"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8443,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "kaas-continuity-collector"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "creationTimestamp": "2026-11-26T11:42:57Z",
+        "generation": 1,
+        "labels": {
+          "kaas.example.com/package": "r2-native-disabled"
+        },
+        "name": "kaas-r2-evidence",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1051123",
+        "uid": "9e681840-1cca-44ef-9161-debac8b375ec"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-demo"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "kaas.example.com/r2-component": "client"
+                  }
+                }
+              },
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-demo"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "kaas.example.com/r2-evidence-owner": "true"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8443,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "kaas.example.com/r2-component": "evidence"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"labels\":{\"kaas.example.com/package\":\"r2-native-disabled\"},\"name\":\"kaas-r2-native-client\",\"namespace\":\"kaas-demo\"},\"spec\":{\"egress\":[{\"ports\":[{\"port\":53,\"protocol\":\"UDP\"},{\"port\":53,\"protocol\":\"TCP\"},{\"port\":5353,\"protocol\":\"UDP\"},{\"port\":5353,\"protocol\":\"TCP\"}],\"to\":[{\"namespaceSelector\":{\"matchLabels\":{\"kubernetes.io/metadata.name\":\"openshift-dns\"}},\"podSelector\":{\"matchLabels\":{\"dns.operator.openshift.io/daemonset-dns\":\"default\"}}}]},{\"ports\":[{\"port\":9093,\"protocol\":\"TCP\"}],\"to\":[{\"namespaceSelector\":{\"matchLabels\":{\"kubernetes.io/metadata.name\":\"kaas-kafka\"}},\"podSelector\":{\"matchLabels\":{\"strimzi.io/cluster\":\"kaas-dev\",\"strimzi.io/name\":\"kaas-dev-kafka\"}}}]},{\"ports\":[{\"port\":8443,\"protocol\":\"TCP\"}],\"to\":[{\"namespaceSelector\":{\"matchLabels\":{\"kubernetes.io/metadata.name\":\"kaas-demo\"}},\"podSelector\":{\"matchLabels\":{\"kaas.example.com/r2-component\":\"evidence\"}}}]}],\"ingress\":[],\"podSelector\":{\"matchLabels\":{\"kaas.example.com/r2-component\":\"client\"}},\"policyTypes\":[\"Ingress\",\"Egress\"]}}\n"
+        },
+        "creationTimestamp": "2026-11-26T11:42:56Z",
+        "generation": 2,
+        "labels": {
+          "kaas.example.com/package": "r2-native-disabled"
+        },
+        "name": "kaas-r2-native-client",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1062328",
+        "uid": "c64acb7f-16d7-4381-b41d-2e1f7f7359da"
+      },
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 53,
+                "protocol": "UDP"
+              },
+              {
+                "port": 53,
+                "protocol": "TCP"
+              },
+              {
+                "port": 5353,
+                "protocol": "UDP"
+              },
+              {
+                "port": 5353,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "openshift-dns"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "dns.operator.openshift.io/daemonset-dns": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 9093,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-kafka"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/cluster": "kaas-dev",
+                    "strimzi.io/name": "kaas-dev-kafka"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 8443,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-demo"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "kaas.example.com/r2-component": "evidence"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "kaas.example.com/r2-component": "client"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/activation": "authorized-single-metadata-only-AUTH-2026-11-30",
+          "kaas.example.com/source-commit": "96b046d44a671b2d2aaaa77cdc0aa035e9a4b644"
+        },
+        "creationTimestamp": "2026-11-30T10:10:31Z",
+        "generation": 1,
+        "labels": {
+          "kaas.example.com/r3-probe": "auth-96b046d-r1"
+        },
+        "name": "kaas-r3-auth-96b046d-r1",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1515276",
+        "uid": "bf08d93c-fa5f-4f40-9290-4e9cf2ef5ded"
+      },
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 53,
+                "protocol": "UDP"
+              },
+              {
+                "port": 5353,
+                "protocol": "UDP"
+              },
+              {
+                "port": 53,
+                "protocol": "TCP"
+              },
+              {
+                "port": 5353,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "openshift-dns"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "dns.operator.openshift.io/daemonset-dns": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 9093,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-kafka"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/cluster": "kaas-dev",
+                    "strimzi.io/name": "kaas-dev-kafka"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "kaas.example.com/r3-probe": "auth-96b046d-r1"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/activation": "authorized-single-wrong-CA-attempt",
+          "kaas.example.com/reused-auth-evidence": "bf261d4a164b726b7f626e533b4e97948fcb3f08",
+          "kaas.example.com/source": "uncommitted-TLS-candidate-not-AUTH-source",
+          "kaas.example.com/source-commit": "65738ed66c673d9843a085c9eebcd670e2832a99"
+        },
+        "creationTimestamp": "2026-11-30T13:36:13Z",
+        "generation": 1,
+        "labels": {
+          "kaas.example.com/r3-probe": "kca-v1-r1"
+        },
+        "name": "kaas-r3-kca-v1-r1",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1585304",
+        "uid": "5df4d1e5-5e81-4bde-b3fb-4e4b6f4cf610"
+      },
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 53,
+                "protocol": "UDP"
+              },
+              {
+                "port": 5353,
+                "protocol": "UDP"
+              },
+              {
+                "port": 53,
+                "protocol": "TCP"
+              },
+              {
+                "port": 5353,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "openshift-dns"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "dns.operator.openshift.io/daemonset-dns": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 9093,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-kafka"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/cluster": "kaas-dev",
+                    "strimzi.io/name": "kaas-dev-kafka"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "kaas.example.com/r3-probe": "kca-v1-r1"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/activation": "authorized-single-wrong-CA-attempt",
+          "kaas.example.com/reused-auth-evidence": "bf261d4a164b726b7f626e533b4e97948fcb3f08",
+          "kaas.example.com/source": "unpublished-backend-pin-fix-disabled",
+          "kaas.example.com/source-commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191"
+        },
+        "creationTimestamp": "2026-11-30T14:09:45Z",
+        "generation": 1,
+        "labels": {
+          "kaas.example.com/r3-probe": "kca-v2-r1"
+        },
+        "name": "kaas-r3-kca-v2-r1",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1596717",
+        "uid": "5460cfea-2b10-47f6-b0d6-4d5a020b8d32"
+      },
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 53,
+                "protocol": "UDP"
+              },
+              {
+                "port": 5353,
+                "protocol": "UDP"
+              },
+              {
+                "port": 53,
+                "protocol": "TCP"
+              },
+              {
+                "port": 5353,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "openshift-dns"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "dns.operator.openshift.io/daemonset-dns": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 9093,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-kafka"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/cluster": "kaas-dev",
+                    "strimzi.io/name": "kaas-dev-kafka"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "kaas.example.com/r3-probe": "kca-v2-r1"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/activation": "authorized-single-hostname-attempt",
+          "kaas.example.com/reused-auth-evidence": "bf261d4a164b726b7f626e533b4e97948fcb3f08",
+          "kaas.example.com/source": "unpublished-backend-pin-fix-disabled",
+          "kaas.example.com/source-commit": "ca940ed14ae2b9c2249cbfef09fe9ff7276ae191"
+        },
+        "creationTimestamp": "2026-11-30T14:12:10Z",
+        "generation": 1,
+        "labels": {
+          "kaas.example.com/r3-probe": "khost-v2-r1"
+        },
+        "name": "kaas-r3-khost-v2-r1",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1597522",
+        "uid": "8137080b-d29a-4142-9f26-6a4fb6462604"
+      },
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 53,
+                "protocol": "UDP"
+              },
+              {
+                "port": 5353,
+                "protocol": "UDP"
+              },
+              {
+                "port": 53,
+                "protocol": "TCP"
+              },
+              {
+                "port": 5353,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "openshift-dns"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "dns.operator.openshift.io/daemonset-dns": "default"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 9093,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-kafka"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "strimzi.io/cluster": "kaas-dev",
+                    "strimzi.io/name": "kaas-dev-kafka"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "kaas.example.com/r3-probe": "khost-v2-r1"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

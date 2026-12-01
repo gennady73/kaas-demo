@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "nine_Jobs_suspended_active0": true,
+  "original_eight_UID_RV_unchanged": true,
+  "client_Job_mutations": 0,
+  "new_probe_Job_suspended": true,
+  "deletion_policy_changes": 0,
+  "Registry_API_operations": 0,
+  "external_notifications": 0,
+  "Kafka_topic_value_bytes": 0,
+  "case_attempts": 1,
+  "case_retries": 0,
+  "further_cases_enabled": false
+}

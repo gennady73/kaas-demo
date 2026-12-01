@@ -1,0 +1,11 @@
+{
+  "kind": "NetworkPolicy",
+  "metadata": {
+    "name": "kaas-r3-meta-v1-r1",
+    "namespace": "kaas-demo",
+    "uid": "87c40b83-528f-4c02-aa0d-986f272b2880",
+    "resourceVersion": "1615843"
+  },
+  "suspend": null,
+  "immutable": null
+}

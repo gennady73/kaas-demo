@@ -1,0 +1,77 @@
+{
+  "apiVersion": "kafka.strimzi.io/v1",
+  "kind": "KafkaUser",
+  "metadata": {
+    "annotations": {
+      "argocd.argoproj.io/tracking-id": "kaas-sbx-tenants-a:kafka.strimzi.io/KafkaUser:kaas-kafka/kaas-sbx-a-producer",
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kafka.strimzi.io/v1\",\"kind\":\"KafkaUser\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"kaas-sbx-tenants-a:kafka.strimzi.io/KafkaUser:kaas-kafka/kaas-sbx-a-producer\"},\"labels\":{\"kaas.example.com/tenant\":\"kaas-sbx-a\",\"strimzi.io/cluster\":\"kaas-dev\"},\"name\":\"kaas-sbx-a-producer\",\"namespace\":\"kaas-kafka\"},\"spec\":{\"authentication\":{\"type\":\"scram-sha-512\"},\"authorization\":{\"acls\":[{\"operations\":[\"Write\",\"Describe\"],\"resource\":{\"name\":\"kaas-sbx-a-events\",\"patternType\":\"literal\",\"type\":\"topic\"}},{\"operations\":[\"Write\",\"Describe\"],\"resource\":{\"name\":\"kaas-sbx-a-audit\",\"patternType\":\"literal\",\"type\":\"topic\"}},{\"operations\":[\"IdempotentWrite\"],\"resource\":{\"type\":\"cluster\"}}],\"type\":\"simple\"},\"quotas\":{\"consumerByteRate\":65536,\"producerByteRate\":65536,\"requestPercentage\":5}}}\n"
+    },
+    "creationTimestamp": "2026-11-25T15:41:29Z",
+    "generation": 1,
+    "labels": {
+      "kaas.example.com/tenant": "kaas-sbx-a",
+      "strimzi.io/cluster": "kaas-dev"
+    },
+    "name": "kaas-sbx-a-producer",
+    "namespace": "kaas-kafka",
+    "resourceVersion": "984258",
+    "uid": "517396b8-813a-4b75-9c1d-6bc34dfa2965"
+  },
+  "spec": {
+    "authentication": {
+      "type": "scram-sha-512"
+    },
+    "authorization": {
+      "acls": [
+        {
+          "operations": [
+            "Write",
+            "Describe"
+          ],
+          "resource": {
+            "name": "kaas-sbx-a-events",
+            "patternType": "literal",
+            "type": "topic"
+          }
+        },
+        {
+          "operations": [
+            "Write",
+            "Describe"
+          ],
+          "resource": {
+            "name": "kaas-sbx-a-audit",
+            "patternType": "literal",
+            "type": "topic"
+          }
+        },
+        {
+          "operations": [
+            "IdempotentWrite"
+          ],
+          "resource": {
+            "type": "cluster"
+          }
+        }
+      ],
+      "type": "simple"
+    },
+    "quotas": {
+      "consumerByteRate": 65536,
+      "producerByteRate": 65536,
+      "requestPercentage": 5
+    }
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-25T15:41:30.133368159Z",
+        "status": "True",
+        "type": "Ready"
+      }
+    ],
+    "observedGeneration": 1,
+    "secret": "kaas-sbx-a-producer",
+    "username": "kaas-sbx-a-producer"
+  }
+}

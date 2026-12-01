@@ -1,0 +1,29 @@
+{
+  "status": "PASS_ARTIFACT_AND_SCOPE_VALIDATION",
+  "date": "2026-12-01",
+  "checks": {
+    "nine_jobs_suspended_original_eight_UID_RV_unchanged": true,
+    "three_result_channels_phase_accounting": true,
+    "profile_and_source_pins": true,
+    "normal_exit_imageID_and_termination": true,
+    "backend_binding_before_after": true,
+    "all_17_runtime_package_fingerprints_at_f34b9b5": 17,
+    "published_profile_defaults_disabled": true,
+    "one_start_one_suspend_four_new_resources_no_existing_mutations": true,
+    "sanitized_pattern_scan_no_bearer_JWT_private_key": true,
+    "sealed_evidence_files": 52,
+    "second_copy_files_byte_identical": 53
+  },
+  "capsule": "qualification/r3/r3-02/meta-run-2026-12-01",
+  "second_copy": "docs/reviews/r3-meta-v1-r1-2026-12-01",
+  "manifest_sha256": "91a5fdfd9b3361747504a9e0654d3522593d5425572e50821b0280cb88343436",
+  "behavioral_or_live_tests_repeated": false,
+  "scope": "C0 source/artifact validation; not an independent reviewer or new runtime case",
+  "limitations": [
+    "Pattern scan is not a general secret detector",
+    "Ephemeral result file not independently read",
+    "Registry deletion policy evidence reused, no Registry API operation",
+    "Future seven-day survival is custody obligation, not tested"
+  ],
+  "publication": "PRE_PUBLICATION_VALIDATION_HISTORICAL_RECEIPT_INCLUDED_IN_OWNING_COMMIT"
+}

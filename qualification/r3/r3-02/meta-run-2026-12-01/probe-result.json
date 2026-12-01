@@ -1,0 +1,51 @@
+{
+  "backend_pin": {
+    "address": "10.131.0.19",
+    "observed_epoch": 1796111482,
+    "pod_uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+    "service_uid": "eacfd7a3-6608-44d5-8ede-ba568ac9a4d7"
+  },
+  "case": "R3-02-META",
+  "elapsed_ms": 39198,
+  "events": [
+    {
+      "case": "META",
+      "outcome": "OWN_METADATA_OK",
+      "peer_ip": "10.131.0.19",
+      "phase": "positive_before",
+      "rpc_start_attempts": 4,
+      "schema": "kaas-r3-authz-phase/v1",
+      "sdk_stderr_bytes_discarded": 0,
+      "topic_value_bytes": 0
+    },
+    {
+      "case": "META",
+      "outcome": "FOREIGN_DESCRIBE_DENIED",
+      "peer_ip": "10.131.0.19",
+      "phase": "negative",
+      "rpc_start_attempts": 4,
+      "schema": "kaas-r3-authz-phase/v1",
+      "sdk_stderr_bytes_discarded": 0,
+      "topic_value_bytes": 0
+    },
+    {
+      "case": "META",
+      "outcome": "OWN_METADATA_OK",
+      "peer_ip": "10.131.0.19",
+      "phase": "positive_after",
+      "rpc_start_attempts": 4,
+      "schema": "kaas-r3-authz-phase/v1",
+      "sdk_stderr_bytes_discarded": 0,
+      "topic_value_bytes": 0
+    }
+  ],
+  "phase_start_attempted": true,
+  "profile_sha256": "198561b40adf0fcbdf924ba0e1a2dd6f2be3806d97a993b14e4c036a79d2cf2f",
+  "reason": "EXACT_RESOURCE_TYPED_DENIAL_AND_PAIRED_CONTROLS",
+  "run_id": "r3-meta-v1-r1",
+  "schema": "kaas-r3-authz-result/v1",
+  "source_lock_sha256": "7d21eb96309deb386896f63d7a833d4f023676d614af38c23c64d1e252058e86",
+  "source_resource_commit": "f34b9b50e88864db07a220a47c463e1adb51fde7",
+  "status": "AUTHORIZATION_BOUNDARY_OBSERVED",
+  "topic_value_bytes": 0
+}
