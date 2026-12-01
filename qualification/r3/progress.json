@@ -1,5 +1,5 @@
 {
-  "revision": "0.42",
+  "revision": "0.44",
   "date": "2026-12-01",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -577,5 +577,151 @@
     "all_eighteen_named_Jobs_suspended": true,
     "Kafka_topic_data_sent": false,
     "background_execution_armed": false
-  }
+  },
+  "sandbox_launch_handoff_2026_12_01": {
+    "status": "RUNTIME_LAUNCHED_WITH_BOOTSTRAP_STATUS_EXCEPTION",
+    "record": "../../docs/sandbox-launch-handoff-2026-12-01.md",
+    "snapshot": "../launch/2026-12-01/launch-disposition.json",
+    "launch_milestone_met": true,
+    "full_release_qualified": false,
+    "new_workloads_or_tests": 0,
+    "all21namedJobs_unchanged_suspended": true,
+    "publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT_NO_EXECUTION",
+    "bootstrap_diagnostic": "../launch/bootstrap-log-summary-2026-12-01/diagnostic-disposition.json"
+  },
+  "current_case_dispositions": {
+    "R3-00": {
+      "current_disposition": "COMPLETE_OFFLINE_AUDITOR_SCOPE",
+      "qualified_scope": "Corrected auditor and re-audit of original sealed R2 export; no new runtime fixture",
+      "evidence": [
+        "qualification/r3/r3-00/result.json"
+      ],
+      "remaining": "No repetition needed for the recorded exact source/export; new source changes require appropriate review.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-10": {
+      "current_disposition": "COMPLETE_OFFLINE_COVERAGE_SCOPE",
+      "qualified_scope": "Evidence sink failure-boundary source/coverage regressions reviewed",
+      "evidence": [
+        "qualification/r3/r3-10-11/result.json"
+      ],
+      "remaining": "Any selected future adapter/runtime containment claim is scoped to that implementation, not a blanket repeat of completed tests.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-11": {
+      "current_disposition": "COMPLETE_OFFLINE_COVERAGE_SCOPE",
+      "qualified_scope": "Deadline and ambiguous-outcome source/coverage regressions reviewed",
+      "evidence": [
+        "qualification/r3/r3-10-11/result.json"
+      ],
+      "remaining": "Selected future implementation/runtime failure-path evidence remains distinct from offline assurance.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-01": {
+      "current_disposition": "COMPLETE_SELECTED_OWNER_CONTRACT_SCOPE",
+      "qualified_scope": "Shared owner-only configuration/authority/GitOps contract and fresh read-only authority evidence",
+      "evidence": [
+        "qualification/r3/r3-01/result.json",
+        "qualification/r3/r3-02/secret-boundary-review-2026-12-01/conclusion.json"
+      ],
+      "remaining": "Production delegation/revocation and hostile tenant policy are not inferred; no extra owner decision is needed merely to retain accepted sandbox scope.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-02": {
+      "current_disposition": "NINE_SCOPED_RUNTIME_PASSES_READONLY_SECRET_COMPLETE_BROADER_CLAIM_OPEN",
+      "qualified_scope": "AUTH,KCA,KHOST,META,ADMIN,HCA,HHOST,NET-K,NET-H passed for saved scopes; actual harness/sink authority review complete",
+      "evidence": [
+        "docs/r3-qualification-status-2026-12-01.md",
+        "qualification/r3/r3-02/secret-boundary-review-2026-12-01/conclusion.json"
+      ],
+      "remaining": "Hostile Kubernetes tenant SECRET isolation remains unqualified/not claimed for the accepted owner harness. A real tenant/workload/admission contract is needed only when broadening that claim. No retry of passed probes is queued.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-03": {
+      "current_disposition": "COLLECTION_RUNNING_OPERATIONAL_SIGNAL_ACCEPTANCE_OPEN",
+      "qualified_scope": "Broker collection and persistent UWM active; current controllers/PVCs/24h retention configured; owner/custody selections recorded",
+      "evidence": [
+        "qualification/r3/r3-03/collection-activation-2026-11-27/result.json",
+        "qualification/launch/2026-12-01/Monitoring-retention.json",
+        "qualification/launch/2026-12-01/Monitoring-podmonitors.json"
+      ],
+      "remaining": "Live rule/actionable-signal and broader service coverage not qualified. Email deferred; no receiver test or new backup choice is imposed for sandbox launch.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-04": {
+      "current_disposition": "HISTORICAL_2MIB_SMOKE_PASS_CURRENT_TENANT_PATH_CONDITIONAL",
+      "qualified_scope": "Historical custom xk6 smoke delivered 2MiB; current four tenant topics configured with 3MiB ceiling",
+      "evidence": [
+        "docs/xk6-build-and-smoke-2026-11-24.md",
+        "qualification/launch/2026-12-01/Tenant-kafkatopics.json",
+        "qualification/r3/offline-closure-2026-11-30/payload-proposal.disabled.json"
+      ],
+      "remaining": "If claiming 2MiB on the later tenant/evidence path, adapt a capable existing integration and authorize finite data scope. Frozen native R2 1000-byte guard is not a general custom-xk6 limit. Up-to10M target is separate.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-05": {
+      "current_disposition": "CONFIGURATION_PRESENT_ENFORCEMENT_FAIRNESS_NOT_QUALIFIED",
+      "qualified_scope": "Current tenant quota configuration and disabled finite diagnostic proposal",
+      "evidence": [
+        "qualification/launch/2026-12-01/Tenant-kafkausers.json",
+        "qualification/r3/offline-closure-2026-11-30/quota-proposal.disabled.json"
+      ],
+      "remaining": "Select same-broker/leader and measurable offered-load/fairness scope; implement capable bounded adapter and run only when data scope is authorized.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-06": {
+      "current_disposition": "COMPLETE_BOUNDED_REGISTRY_SCOPE_DELETION_DISABLED",
+      "qualified_scope": "Admin/writer/reader, schema compatibility/lifecycle and no-role follow-up accepted; deletion405 explained by selected disabled policy",
+      "evidence": [
+        "qualification/r3/r3-06/registry-bounded-2026-11-30/summary.json",
+        "qualification/r3/r3-06/denied-delete-followup-2026-11-30/result.json",
+        "docs/registry-denied-delete-followup-2026-11-30.md"
+      ],
+      "remaining": "Original partial result is retained, superseded only for REG-01/02 by follow-up/owner disposition. Deletion-enabled lifecycle is outside selected scope, not an unresolved permission defect.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-07": {
+      "current_disposition": "RECOVERY_NO_LOSS_NOT_QUALIFIED",
+      "qualified_scope": "No restart/fault experiment executed by this launch refresh",
+      "evidence": [
+        "docs/operations/recovery-qualification.md"
+      ],
+      "remaining": "Select failure scope/window and obtain inherited DEP-PERSIST-01 owner/evidence; reconcile acknowledgements, offsets, lag/retention and recovery. No duplicate infrastructure campaign imposed.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-08": {
+      "current_disposition": "OWNER_STOP_RECONCILED_FULL_CONTINUITY_AND_CAPACITY_OPEN",
+      "qualified_scope": "Earlier owner-stopped run reconciled 16011records/16011000valuebytes; not active or24hPASS",
+      "evidence": [
+        "qualification/launch/continuity-history/owner-stop-reconciliation-2026-11-25.json",
+        "qualification/launch/2026-12-01/continuity-service-disposition.json"
+      ],
+      "remaining": "Final24h100MB continuity remains;2TB/20TB qualification belongs on an appropriate target/budget. Existing collector service is not an active client run.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    },
+    "R3-09": {
+      "current_disposition": "SANDBOX_LAUNCH_HANDOFF_PREPARED_FULL_RELEASE_OPEN",
+      "qualified_scope": "Current shared runtime launched; source pins/health/limits/custody and bootstrap exception recorded",
+      "evidence": [
+        "docs/sandbox-launch-handoff-2026-12-01.md",
+        "qualification/launch/2026-12-01/launch-disposition.json",
+        "qualification/r3/c0-operations-join-2026-12-01/record-validation.json"
+      ],
+      "remaining": "Current runtime Ready is not all-bootstrap-resources-green or full SRS/production signoff. Retain import status exception and complete applicable qualification/operational acceptance for selected release.",
+      "execution_enabled": false,
+      "workloads_enabled": false
+    }
+  },
+  "status_interpretation": "plan.json and older top-level phase labels are historical. Use current_case_dispositions plus exact nested result receipts; launch is achieved, future qualification remains scoped. No remaining row automatically arms a workload."
 }

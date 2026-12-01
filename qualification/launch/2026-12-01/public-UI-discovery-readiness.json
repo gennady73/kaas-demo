@@ -1,0 +1,42 @@
+[
+  {
+    "component": "Registry_UI",
+    "URL": "https://kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com/",
+    "at_UTC": "2026-12-01T10:58:48.626263+00:00",
+    "HTTP_status": 200,
+    "content_type": "text/html",
+    "CA_and_hostname_verified": true,
+    "authenticated": false,
+    "redirect_followed": false,
+    "body_saved": false,
+    "cookies_or_headers_saved": false
+  },
+  {
+    "component": "Keycloak_issuer_discovery",
+    "URL": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc/.well-known/openid-configuration",
+    "at_UTC": "2026-12-01T10:58:49.265656+00:00",
+    "HTTP_status": 200,
+    "content_type": "application/json",
+    "CA_and_hostname_verified": true,
+    "authenticated": false,
+    "redirect_followed": false,
+    "body_saved": false,
+    "cookies_or_headers_saved": false,
+    "issuer": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc",
+    "authorization_endpoint": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc/protocol/openid-connect/auth",
+    "token_endpoint": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc/protocol/openid-connect/token",
+    "jwks_uri": "https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc/protocol/openid-connect/certs"
+  },
+  {
+    "component": "ArgoCD_UI",
+    "URL": "https://openshift-gitops-server-openshift-gitops.apps.ocp.rddgh.sandbox3088.opentlc.com/",
+    "at_UTC": "2026-12-01T10:58:49.840507+00:00",
+    "HTTP_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "CA_and_hostname_verified": true,
+    "authenticated": false,
+    "redirect_followed": false,
+    "body_saved": false,
+    "cookies_or_headers_saved": false
+  }
+]

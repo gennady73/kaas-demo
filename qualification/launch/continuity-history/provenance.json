@@ -1,0 +1,10 @@
+{
+  "source_workspace_path": "docs/testing/runs/collector-fix-20261125/user-stop-20261125/reconciliation.json",
+  "source_sha256": "245d0031398bf85144c3137373cb4b6a21c7f632cb0e0fe844e5870d9dea31a9",
+  "copied_bytes_unchanged": true,
+  "utility_version": "963db2d41b6dc140d661c96e108f1c09a7c76da5",
+  "demo_run_baseline": "12b68bae90cf504747ada7cab5c7de4e7d64036b",
+  "run_id": "continuity-24h-20261125083551-5d08",
+  "reconciliation_or_auditor_executed_now": false,
+  "publication": "LOCAL_UNPUBLISHED_SMALL_PORTABLE_HISTORY_SUMMARY_ONLY"
+}

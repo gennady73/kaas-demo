@@ -1,0 +1,49 @@
+[
+  {
+    "metadata": {
+      "name": "user-workload",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "6aaed783-75cf-4685-aad0-683d60fc4f1f",
+      "resourceVersion": "1673090",
+      "generation": 1
+    },
+    "retention": "24h",
+    "replicas": 2,
+    "status": {
+      "availableReplicas": 2,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T10:38:23Z",
+          "message": "",
+          "observedGeneration": 1,
+          "reason": "",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T10:38:23Z",
+          "message": "",
+          "observedGeneration": 1,
+          "reason": "",
+          "status": "True",
+          "type": "Reconciled"
+        }
+      ],
+      "paused": false,
+      "replicas": 2,
+      "selector": "app.kubernetes.io/instance=user-workload,app.kubernetes.io/managed-by=prometheus-operator,app.kubernetes.io/name=prometheus,operator.prometheus.io/name=user-workload,prometheus=user-workload",
+      "shardStatuses": [
+        {
+          "availableReplicas": 2,
+          "replicas": 2,
+          "shardID": "0",
+          "unavailableReplicas": 0,
+          "updatedReplicas": 2
+        }
+      ],
+      "shards": 1,
+      "unavailableReplicas": 0,
+      "updatedReplicas": 2
+    }
+  }
+]

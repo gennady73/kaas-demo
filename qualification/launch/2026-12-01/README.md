@@ -1,0 +1,7 @@
+# Sandbox launch health snapshot and handoff
+
+Existing services launched; current22controllers generation-current/Ready,27nonterminalPodsReady,10manualAppsHealthySynced,11PVCBound. Three normal unauthenticated UI/issuerGETs returned200 with verifiedCA/hostname; no body/cookie/token persisted. No login/schema/security/load/producer/consumer suite was run. No Kafka protocol/application-topic data or storedresourcemutation; all21protectedJobs held. Historicalfailed/completedcontinuityJobs are retained, noneactive. ExistingcontinuitycollectorReady is not an active24hourclientrun.
+
+Authoritative launch-disposition.json explicitly retains the Keycloak one-time RealmImportstatus exception found during followup. Original importJobComplete/sameownerUID and currentrealmHTTP200 do not make the CR HasErrorstrue disappear. CurrentruntimeReady is distinct from allbootstrapresourcesgreen and fullservice/productionqualification. Bootstrap audit is separately sealed; no reimport/reset/deletion/retry triggered. ActualApppins/sourcepaths are resolved against localGit, no render/sync/deploy/build executed.
+
+Original acquisition directory was moved only after descriptorclosure to separate launch health from security cases. ExistingAPI/session source is archived unchanged. Atleast7daycustody/sharedworkspace exactcopy; notindependentfailure-domainbackup. No credentials exported/SecretAPI, no automaticnotification/cleanup, no furthercasearmed. C0source/artifactassessment only. Localunpublished.

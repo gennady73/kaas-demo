@@ -1,0 +1,12 @@
+{
+  "status": "BOOTSTRAP_STATUS_EXCEPTION_READ_ONLY_AUDIT_COMPLETE",
+  "RealmImport_status_error_preserved": true,
+  "Keycloak_runtime_Ready": true,
+  "workloads_started_or_changed": 0,
+  "Secret_API_calls": 0,
+  "Realm_or_account_changes": 0,
+  "all21protectedJobs_unchanged_suspended": true,
+  "explicit_deletes": 0,
+  "topic_values": 0,
+  "no_reimport_or_retry_triggered": true
+}

@@ -1,0 +1,8 @@
+{
+  "runtime_snapshot_original_output_path": "qualification/r3/r3-02/launch-readiness-2026-12-01",
+  "moved_after_session_closed_to": "qualification/launch/2026-12-01",
+  "reason": "This is a launch health handoff, not another R3 security case or acceptance campaign. Original observed bytes retained.",
+  "bootstrap_followup": "qualification/launch/bootstrap-audit-2026-12-01",
+  "live_credential_sessions": "CLOSED",
+  "tests_or_runtime_source_changes": false
+}

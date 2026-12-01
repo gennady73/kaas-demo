@@ -1,0 +1,45 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-dev-broker-metrics",
+      "namespace": "kaas-kafka",
+      "uid": "ac0ffca3-e9f1-4ed7-84ac-4dba42e9eaea",
+      "resourceVersion": "1243144",
+      "generation": 1
+    },
+    "spec": {
+      "namespaceSelector": {
+        "matchNames": [
+          "kaas-kafka"
+        ]
+      },
+      "podMetricsEndpoints": [
+        {
+          "interval": "30s",
+          "path": "/metrics",
+          "port": "tcp-prometheus",
+          "relabelings": [
+            {
+              "action": "replace",
+              "replacement": "kaas-dev",
+              "targetLabel": "kaas_cluster"
+            },
+            {
+              "action": "replace",
+              "replacement": "broker",
+              "targetLabel": "kaas_component"
+            }
+          ],
+          "scrapeTimeout": "10s"
+        }
+      ],
+      "selector": {
+        "matchLabels": {
+          "strimzi.io/cluster": "kaas-dev",
+          "strimzi.io/component-type": "kafka",
+          "strimzi.io/name": "kaas-dev-kafka"
+        }
+      }
+    }
+  }
+]

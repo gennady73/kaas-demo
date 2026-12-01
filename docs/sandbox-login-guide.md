@@ -1,5 +1,7 @@
 # Sandbox Registry UI and Keycloak login
 
+**Current evidence overlay, December 1:** use the [launch handoff](sandbox-launch-handoff-2026-12-01.md) for current URLs/health and the Keycloak bootstrap status exception. The later [Registry role/schema acceptance](registry-role-schema-validation-2026-11-30.md) and [no-role/deletion follow-up](registry-denied-delete-followup-2026-11-30.md) supersede older “login only/unqualified permissions” wording for their exact accepted scopes. No login, role or schema test was repeated by this update. Credential commands below are owner guidance, not commands executed here; no passwords or tokens are included.
+
 Updated29November2026. These instructions describe the deployed sandbox. Passwords remain in namespace-local Kubernetes Secrets; this guide contains references and retrieval commands only.
 
 ## Prerequisite: authenticate oc
@@ -71,7 +73,7 @@ The configured issuer is https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/real
 
 **Access restored:** the [applied owner-group mapping](argocd-owner-access-result-2026-11-29.md) now permits OpenShiftadmin through kaas-sandbox-argocd-admins →role:admin. Sign out/back in through OpenShift to refresh an older session. All9Applications were visibly Healthy/Synced after this refresh; no tests ran.
 
-**Read-only follow-up,29November:** the [diagnosis](argocd-visibility-diagnosis-2026-11-29.md) confirmed all9Applications exist/Healthy/Synced. The signed-in OpenShiftadmin lacks the two groups mapped by Argo RBAC, with no default role. No permission change was made. The screenshot-only observations below retain their original scope.
+**Historical diagnosis before the mapping fix, November 29:** the [diagnosis](argocd-visibility-diagnosis-2026-11-29.md) confirmed all9Applications exist/Healthy/Synced. The signed-in OpenShiftadmin lacks the two groups mapped by Argo RBAC, with no default role. No permission change was made. The screenshot-only observations below retain their original scope.
 
 The deployed GitOps instance is [openshift-gitops](https://openshift-gitops-server-openshift-gitops.apps.ocp.rddgh.sandbox3088.opentlc.com).
 

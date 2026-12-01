@@ -1,0 +1,147 @@
+{
+  "status": "SAVED_APP_PINS_MATCH_SPEC_AND_RESOLVED_SOURCE_TREES",
+  "application_count": 10,
+  "applications": [
+    {
+      "application": "kaas-c5-operator",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+      "source_path": "governance/c5-registry/rendered/operator",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-c5-registry",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-c5-postgres",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+      "source_path": "governance/c5-registry/rendered/postgres",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-c5-registry",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-c5-registry",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7",
+      "source_path": "deployment/first-healthy-2026-11-27/registry",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-c5-registry",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-demo-kafka",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "a6abc438f42d4b23476b9e7fd16f253217b19406",
+      "source_path": "environments/dev/kafka",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-kafka",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-demo-monitoring-platform",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+      "source_path": "qualification/r3/r3-03/activation-execution/candidate/platform",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "openshift-monitoring",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-demo-observability",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+      "source_path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-kafka",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-demo-operator",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "7542a93c5aee9aad281c62ba074e1de7db7b7624",
+      "source_path": "environments/dev/operator",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kafka-operator",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-r3-config-observer",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+      "source_path": "candidates/r3-admin-observer",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-kafka",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-sbx-tenants-a",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+      "source_path": "environments/sandbox-tenants/a",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-kafka",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    },
+    {
+      "application": "kaas-sbx-tenants-b",
+      "repo": "https://github.com/gennady73/kaas-demo.git",
+      "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+      "source_path": "environments/sandbox-tenants/b",
+      "path_is_local_git_tree": true,
+      "destination": {
+        "namespace": "kaas-kafka",
+        "server": "https://kubernetes.default.svc"
+      },
+      "auto_sync": false,
+      "sync": "Synced",
+      "health": "Healthy"
+    }
+  ],
+  "tests_or_kustomize_or_sync_executed": false
+}

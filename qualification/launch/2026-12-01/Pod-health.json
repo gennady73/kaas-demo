@@ -1,0 +1,2117 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-dev-cruise-control-5448bfc77b-ntjh4",
+      "namespace": "kaas-kafka",
+      "uid": "c37d7dce-3736-45ec-8625-f81b81714484",
+      "resourceVersion": "1610924",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "cruise-control",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "com.company": "Red_Hat",
+      "pod-template-hash": "5448bfc77b",
+      "rht.comp": "AMQ_Streams",
+      "rht.comp_ver": "3.2.1",
+      "rht.prod_name": "Red_Hat_Application_Foundations",
+      "rht.prod_ver": "2026.Q3",
+      "rht.subcomp": "cruise-control",
+      "rht.subcomp_t": "application",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "cruise-control",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-cruise-control"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "cruise-control",
+        "ready": true,
+        "restartCount": 7,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+      "resourceVersion": "1610695",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "kafka",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "com.company": "Red_Hat",
+      "rht.comp": "AMQ_Streams",
+      "rht.comp_ver": "3.2.1",
+      "rht.prod_name": "Red_Hat_Application_Foundations",
+      "rht.prod_ver": "2026.Q3",
+      "rht.subcomp": "kafka-broker",
+      "rht.subcomp_t": "application",
+      "strimzi.io/broker-role": "true",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "kafka",
+      "strimzi.io/controller": "strimzipodset",
+      "strimzi.io/controller-name": "kaas-dev-dual-role",
+      "strimzi.io/controller-role": "true",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka",
+      "strimzi.io/pod-name": "kaas-dev-dual-role-0",
+      "strimzi.io/pool-name": "dual-role"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "kafka",
+        "ready": true,
+        "restartCount": 2,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "a37dd96a-ff4d-48a0-892c-809bdd145120",
+      "resourceVersion": "1610489",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "kafka",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "com.company": "Red_Hat",
+      "rht.comp": "AMQ_Streams",
+      "rht.comp_ver": "3.2.1",
+      "rht.prod_name": "Red_Hat_Application_Foundations",
+      "rht.prod_ver": "2026.Q3",
+      "rht.subcomp": "kafka-broker",
+      "rht.subcomp_t": "application",
+      "strimzi.io/broker-role": "true",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "kafka",
+      "strimzi.io/controller": "strimzipodset",
+      "strimzi.io/controller-name": "kaas-dev-dual-role",
+      "strimzi.io/controller-role": "true",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka",
+      "strimzi.io/pod-name": "kaas-dev-dual-role-1",
+      "strimzi.io/pool-name": "dual-role"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-38-189.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "kafka",
+        "ready": true,
+        "restartCount": 2,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "eb01d080-79d4-405c-b956-a2733de42f28",
+      "resourceVersion": "1610499",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "kafka",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "com.company": "Red_Hat",
+      "rht.comp": "AMQ_Streams",
+      "rht.comp_ver": "3.2.1",
+      "rht.prod_name": "Red_Hat_Application_Foundations",
+      "rht.prod_ver": "2026.Q3",
+      "rht.subcomp": "kafka-broker",
+      "rht.subcomp_t": "application",
+      "strimzi.io/broker-role": "true",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "kafka",
+      "strimzi.io/controller": "strimzipodset",
+      "strimzi.io/controller-name": "kaas-dev-dual-role",
+      "strimzi.io/controller-role": "true",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka",
+      "strimzi.io/pod-name": "kaas-dev-dual-role-2",
+      "strimzi.io/pool-name": "dual-role"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-89-147.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "kafka",
+        "ready": true,
+        "restartCount": 2,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-entity-operator-59d9d9785b-87f5q",
+      "namespace": "kaas-kafka",
+      "uid": "fd7f401d-9f22-43ac-9733-cf2b51129407",
+      "resourceVersion": "1610794",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "entity-operator",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "com.company": "Red_Hat",
+      "pod-template-hash": "59d9d9785b",
+      "rht.comp": "AMQ_Streams",
+      "rht.comp_ver": "3.2.1",
+      "rht.prod_name": "Red_Hat_Application_Foundations",
+      "rht.prod_ver": "2026.Q3",
+      "rht.subcomp": "entity-operator",
+      "rht.subcomp_t": "infrastructure",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "entity-operator",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-entity-operator"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "topic-operator",
+        "ready": true,
+        "restartCount": 5,
+        "imageID": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:464727b8c5a57d58f86d3f5e5c704ed283b890951a7fa0f0f45fe039afee3f6b",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "user-operator",
+        "ready": true,
+        "restartCount": 5,
+        "imageID": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:464727b8c5a57d58f86d3f5e5c704ed283b890951a7fa0f0f45fe039afee3f6b",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "apicurio-registry-operator-v3.3.4-r1-785d7bfbc9-pv47l",
+      "namespace": "kaas-c5-registry",
+      "uid": "868b9d88-b1df-42d9-b6f4-5f1ee780e878",
+      "resourceVersion": "1607923",
+      "generation": 1
+    },
+    "labels": {
+      "app": "apicurio-registry-operator",
+      "app.kubernetes.io/component": "operator",
+      "app.kubernetes.io/instance": "apicurio-registry-operator",
+      "app.kubernetes.io/name": "apicurio-registry-operator",
+      "app.kubernetes.io/part-of": "apicurio-registry",
+      "app.kubernetes.io/version": "3.3.4.redhat-00007",
+      "pod-template-hash": "785d7bfbc9"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "apicurio-registry-operator",
+        "ready": true,
+        "restartCount": 2,
+        "imageID": "registry.redhat.io/apicurio/apicurio-registry-rhel9-operator@sha256:6dcdfe40fc349cec9308a67f349b5e6964cfafd4c043c14caf3c3a381fee29a9",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-c5-registry-app-deployment-79cb6cd67b-9tdzx",
+      "namespace": "kaas-c5-registry",
+      "uid": "fe0e6e0a-94d8-4195-9798-8f881dc038f5",
+      "resourceVersion": "1610719",
+      "generation": 1
+    },
+    "labels": {
+      "app": "kaas-c5-registry",
+      "app.kubernetes.io/component": "app",
+      "app.kubernetes.io/instance": "kaas-c5-registry",
+      "app.kubernetes.io/managed-by": "apicurio-registry-operator",
+      "app.kubernetes.io/name": "apicurio-registry",
+      "app.kubernetes.io/part-of": "apicurio-registry",
+      "app.kubernetes.io/version": "3.3.4.redhat-00007",
+      "pod-template-hash": "79cb6cd67b"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "apicurio-registry-app",
+        "ready": true,
+        "restartCount": 5,
+        "imageID": "registry.redhat.io/apicurio/apicurio-registry-rhel9@sha256:73a58499f0c827ecb958de02753962ab951ddc39bfa3c17f692fed8cded3f4b5",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-c5-registry-ui-deployment-666bd547d4-lhbsz",
+      "namespace": "kaas-c5-registry",
+      "uid": "d09d7837-d278-49f6-8983-a174682f84de",
+      "resourceVersion": "1608012",
+      "generation": 1
+    },
+    "labels": {
+      "app": "kaas-c5-registry",
+      "app.kubernetes.io/component": "ui",
+      "app.kubernetes.io/instance": "kaas-c5-registry",
+      "app.kubernetes.io/managed-by": "apicurio-registry-operator",
+      "app.kubernetes.io/name": "apicurio-registry",
+      "app.kubernetes.io/part-of": "apicurio-registry",
+      "app.kubernetes.io/version": "3.3.4.redhat-00007",
+      "pod-template-hash": "666bd547d4"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "apicurio-registry-ui",
+        "ready": true,
+        "restartCount": 2,
+        "imageID": "registry.redhat.io/apicurio/apicurio-registry-ui-rhel9@sha256:5a8172555af86537e99e9ed0985a7b57602a77ce5734ccac6fd51cf347797402",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "registry-postgres-8694cb55bb-mm4fh",
+      "namespace": "kaas-c5-registry",
+      "uid": "67444d17-0781-4b8c-b34c-8ee71574d5c5",
+      "resourceVersion": "1608178",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "c5-registry-postgres",
+      "pod-template-hash": "8694cb55bb"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "postgres",
+        "ready": true,
+        "restartCount": 2,
+        "imageID": "registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-c5-poc-import-rp7sx",
+      "namespace": "keycloak",
+      "uid": "b615cce4-b32b-4393-a3a4-e926ed6b5cf2",
+      "resourceVersion": "1472881",
+      "generation": 1
+    },
+    "labels": {
+      "app": "keycloak-realm-import",
+      "app.kubernetes.io/component": "server",
+      "app.kubernetes.io/instance": "keycloak",
+      "app.kubernetes.io/managed-by": "keycloak-operator",
+      "batch.kubernetes.io/controller-uid": "cd222e16-56d8-4773-9e9f-338dc297088e",
+      "batch.kubernetes.io/job-name": "kaas-c5-poc-import",
+      "controller-uid": "cd222e16-56d8-4773-9e9f-338dc297088e",
+      "job-name": "kaas-c5-poc-import"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "keycloak",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "registry.redhat.io/rhbk/keycloak-rhel9@sha256:1ee7d1a8b5be8549bf91f377ffc46b5bd8a979dc977ce09698d09e2887649fbd",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "keycloak-0",
+      "namespace": "keycloak",
+      "uid": "8f55955a-2dc7-4c6d-a4f2-3ef1cef7651c",
+      "resourceVersion": "1610727",
+      "generation": 1
+    },
+    "labels": {
+      "app": "keycloak",
+      "app.kubernetes.io/component": "server",
+      "app.kubernetes.io/instance": "keycloak",
+      "app.kubernetes.io/managed-by": "keycloak-operator",
+      "apps.kubernetes.io/pod-index": "0",
+      "controller-revision-hash": "keycloak-86d7488b",
+      "statefulset.kubernetes.io/pod-name": "keycloak-0"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "keycloak",
+        "ready": true,
+        "restartCount": 19,
+        "imageID": "registry.redhat.io/rhbk/keycloak-rhel9@sha256:1ee7d1a8b5be8549bf91f377ffc46b5bd8a979dc977ce09698d09e2887649fbd",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "keycloak-pgsql-7546c6dd9d-mkn5j",
+      "namespace": "keycloak",
+      "uid": "b5c28cc9-6700-4aaa-a63c-fe44a12b6f70",
+      "resourceVersion": "1610364",
+      "generation": 1
+    },
+    "labels": {
+      "app": "keycloak-pgsql",
+      "pod-template-hash": "7546c6dd9d"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-26-44.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "pgsql",
+        "ready": true,
+        "restartCount": 4,
+        "imageID": "registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "rhbk-operator-6cccd54f6-99tl6",
+      "namespace": "keycloak",
+      "uid": "759d9537-15ce-46f7-9548-917184f70e73",
+      "resourceVersion": "1607257",
+      "generation": 1
+    },
+    "labels": {
+      "name": "rhbk-operator",
+      "pod-template-hash": "6cccd54f6"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "rhbk-operator",
+        "ready": true,
+        "restartCount": 6,
+        "imageID": "registry.redhat.io/rhbk/keycloak-rhel9-operator@sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "cluster-6bcdb9ff8-98vcs",
+      "namespace": "openshift-gitops",
+      "uid": "908f3806-9547-4a50-9098-5555be172571",
+      "resourceVersion": "1608355",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "cluster",
+      "openshift.io/required-scc": "restricted-v2",
+      "pod-template-hash": "6bcdb9ff8"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-38-189.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "cluster",
+        "ready": true,
+        "restartCount": 6,
+        "imageID": "registry.redhat.io/openshift-gitops-1/gitops-rhel9@sha256:4b0344037e328e9e0d958f39ef3ce2c2fb23245b35984023ae9c4797f8d06ca0",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "gitops-plugin-64df4bfd76-4p9dc",
+      "namespace": "openshift-gitops",
+      "uid": "84ee72a8-6678-40a4-9322-a9ac2a59b1e4",
+      "resourceVersion": "1608173",
+      "generation": 1
+    },
+    "labels": {
+      "app": "gitops-plugin",
+      "pod-template-hash": "64df4bfd76"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "gitops-plugin",
+        "ready": true,
+        "restartCount": 4,
+        "imageID": "registry.redhat.io/openshift-gitops-1/console-plugin-rhel9@sha256:0a98ba567f5426916f108d618160118a25f1fa5684e099113e57bebe2badf9fb",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-application-controller-0",
+      "namespace": "openshift-gitops",
+      "uid": "49428273-2d50-42f1-bacd-38a8d51a0066",
+      "resourceVersion": "1608274",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "openshift-gitops-application-controller",
+      "apps.kubernetes.io/pod-index": "0",
+      "controller-revision-hash": "openshift-gitops-application-controller-8c78c4f9b",
+      "image.upgraded": "11222026-100526-UTC",
+      "statefulset.kubernetes.io/pod-name": "openshift-gitops-application-controller-0"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "argocd-application-controller",
+        "ready": true,
+        "restartCount": 4,
+        "imageID": "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:a4492e603ffa70327ac27094723819e55f2b2b038338eea8eac2e7c2f425a420",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-applicationset-controller-557f867956-f8x9l",
+      "namespace": "openshift-gitops",
+      "uid": "55a066ac-92f7-4696-a828-1a67681fb4f3",
+      "resourceVersion": "1606896",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "openshift-gitops-applicationset-controller",
+      "pod-template-hash": "557f867956"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "argocd-applicationset-controller",
+        "ready": true,
+        "restartCount": 4,
+        "imageID": "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:a4492e603ffa70327ac27094723819e55f2b2b038338eea8eac2e7c2f425a420",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-dex-server-86f485cb7d-845v9",
+      "namespace": "openshift-gitops",
+      "uid": "65773d25-5a5b-4187-8d63-07e67836c08c",
+      "resourceVersion": "1611679",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "openshift-gitops-dex-server",
+      "image.upgraded": "11222026-100526-UTC",
+      "pod-template-hash": "86f485cb7d"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "dex",
+        "ready": true,
+        "restartCount": 7,
+        "imageID": "registry.redhat.io/openshift-gitops-1/dex-rhel9@sha256:8504e7a186e8b5b29553f71e185153026e29bd0a59531b2b858f9e84ae569257",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-redis-76bd9986d9-s7jrd",
+      "namespace": "openshift-gitops",
+      "uid": "e8ff8ad3-2712-471b-a5c0-56e615e507ff",
+      "resourceVersion": "1606877",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "openshift-gitops-redis",
+      "image.upgraded": "11222026-100526-UTC",
+      "pod-template-hash": "76bd9986d9"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "redis",
+        "ready": true,
+        "restartCount": 4,
+        "imageID": "registry.redhat.io/rhel9/redis-7@sha256:3ca6bea67f33241baba2ec27f90b270d368fe2de7ac94fac4b53fe6a221175ee",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-repo-server-6f694ccc5d-c8hrb",
+      "namespace": "openshift-gitops",
+      "uid": "9bd1454f-fc44-431c-98ba-99ee1c5f0785",
+      "resourceVersion": "1608288",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "openshift-gitops-repo-server",
+      "pod-template-hash": "6f694ccc5d"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "argocd-repo-server",
+        "ready": true,
+        "restartCount": 4,
+        "imageID": "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:a4492e603ffa70327ac27094723819e55f2b2b038338eea8eac2e7c2f425a420",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-server-67dffcd99c-qvlf6",
+      "namespace": "openshift-gitops",
+      "uid": "10ca053f-7dbd-4b19-93f5-49c76c976cfd",
+      "resourceVersion": "1610340",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "openshift-gitops-server",
+      "image.upgraded": "11222026-100526-UTC",
+      "pod-template-hash": "67dffcd99c"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "argocd-server",
+        "ready": true,
+        "restartCount": 4,
+        "imageID": "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:a4492e603ffa70327ac27094723819e55f2b2b038338eea8eac2e7c2f425a420",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "prometheus-operator-7f8c7c8654-5c2h8",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "486f4a77-17a4-46fe-afa3-925132923ca5",
+      "resourceVersion": "1608397",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/component": "controller",
+      "app.kubernetes.io/managed-by": "cluster-monitoring-operator",
+      "app.kubernetes.io/name": "prometheus-operator",
+      "app.kubernetes.io/part-of": "openshift-monitoring",
+      "app.kubernetes.io/version": "0.87.0",
+      "pod-template-hash": "7f8c7c8654"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-38-189.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "kube-rbac-proxy",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "prometheus-operator",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:02aa9fd5ad7cdd1094039833d238e2e376ba2d04c366942139ca6450f06f83ed",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "prometheus-user-workload-0",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "bfb5512a-1fa3-4eaf-b1ca-8d32373eed7c",
+      "resourceVersion": "1607889",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/component": "prometheus",
+      "app.kubernetes.io/instance": "user-workload",
+      "app.kubernetes.io/managed-by": "prometheus-operator",
+      "app.kubernetes.io/name": "prometheus",
+      "app.kubernetes.io/part-of": "openshift-monitoring",
+      "app.kubernetes.io/version": "3.7.3",
+      "apps.kubernetes.io/pod-index": "0",
+      "controller-revision-hash": "prometheus-user-workload-68fddd55b6",
+      "operator.prometheus.io/name": "user-workload",
+      "operator.prometheus.io/shard": "0",
+      "prometheus": "user-workload",
+      "statefulset.kubernetes.io/pod-name": "prometheus-user-workload-0"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-federate",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "prometheus",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "thanos-sidecar",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "prometheus-user-workload-1",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "cb3e7d47-48f5-4f9b-825e-94720cf7d9b5",
+      "resourceVersion": "1608191",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/component": "prometheus",
+      "app.kubernetes.io/instance": "user-workload",
+      "app.kubernetes.io/managed-by": "prometheus-operator",
+      "app.kubernetes.io/name": "prometheus",
+      "app.kubernetes.io/part-of": "openshift-monitoring",
+      "app.kubernetes.io/version": "3.7.3",
+      "apps.kubernetes.io/pod-index": "1",
+      "controller-revision-hash": "prometheus-user-workload-68fddd55b6",
+      "operator.prometheus.io/name": "user-workload",
+      "operator.prometheus.io/shard": "0",
+      "prometheus": "user-workload",
+      "statefulset.kubernetes.io/pod-name": "prometheus-user-workload-1"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-federate",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "prometheus",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "thanos-sidecar",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "thanos-ruler-user-workload-0",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "407e2bea-005d-4208-af95-b85fd21b6125",
+      "resourceVersion": "1607557",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/instance": "user-workload",
+      "app.kubernetes.io/managed-by": "prometheus-operator",
+      "app.kubernetes.io/name": "thanos-ruler",
+      "app.kubernetes.io/part-of": "openshift-monitoring",
+      "apps.kubernetes.io/pod-index": "0",
+      "controller-revision-hash": "thanos-ruler-user-workload-575669cd86",
+      "statefulset.kubernetes.io/pod-name": "thanos-ruler-user-workload-0",
+      "thanos-ruler": "user-workload"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "thanos-ruler",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "thanos-ruler-user-workload-1",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "590fe765-e928-444d-a467-52e956098392",
+      "resourceVersion": "1607149",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/instance": "user-workload",
+      "app.kubernetes.io/managed-by": "prometheus-operator",
+      "app.kubernetes.io/name": "thanos-ruler",
+      "app.kubernetes.io/part-of": "openshift-monitoring",
+      "apps.kubernetes.io/pod-index": "1",
+      "controller-revision-hash": "thanos-ruler-user-workload-575669cd86",
+      "statefulset.kubernetes.io/pod-name": "thanos-ruler-user-workload-1",
+      "thanos-ruler": "user-workload"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "config-reloader",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+        "state_types": [
+          "running"
+        ]
+      },
+      {
+        "name": "thanos-ruler",
+        "ready": true,
+        "restartCount": 3,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-15m-20261125074735-d966-r5pgx",
+      "namespace": "kaas-demo",
+      "uid": "fcedd177-c882-4482-bdf8-19fdf494b858",
+      "resourceVersion": "1017008",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "ad9228d5-95fe-45f2-8073-9a6a3162279f",
+      "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125074735-d966",
+      "controller-uid": "ad9228d5-95fe-45f2-8073-9a6a3162279f",
+      "job-name": "kaas-continuity-15m-20261125074735-d966",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-run": "continuity-15m-20261125074735-d966"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "continuity",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-15m-20261125074735-d966-watch-b2mj2",
+      "namespace": "kaas-demo",
+      "uid": "b04fd0bf-919a-4a49-aec2-21dd58c9c7eb",
+      "resourceVersion": "1017307",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "0b9a7c36-5755-4edd-b2d7-c44310e01bab",
+      "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125074735-d966-watch",
+      "controller-uid": "0b9a7c36-5755-4edd-b2d7-c44310e01bab",
+      "job-name": "kaas-continuity-15m-20261125074735-d966-watch",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-observer": "true"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "observer",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-15m-20261125081237-5917-rs5wd",
+      "namespace": "kaas-demo",
+      "uid": "3afff009-cb62-41e8-b49e-a6f1378b07c5",
+      "resourceVersion": "1016937",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "495fbe57-0671-4861-a631-fc4cb4bb1108",
+      "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125081237-5917",
+      "controller-uid": "495fbe57-0671-4861-a631-fc4cb4bb1108",
+      "job-name": "kaas-continuity-15m-20261125081237-5917",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-run": "continuity-15m-20261125081237-5917"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "continuity",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-15m-20261125081237-5917-watch-7lbkl",
+      "namespace": "kaas-demo",
+      "uid": "336da22a-73b4-43e4-8c3a-5b02d9c6f147",
+      "resourceVersion": "1017078",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "e4d1eebe-a958-4cc4-8227-d6e488793a26",
+      "batch.kubernetes.io/job-name": "kaas-continuity-15m-20261125081237-5917-watch",
+      "controller-uid": "e4d1eebe-a958-4cc4-8227-d6e488793a26",
+      "job-name": "kaas-continuity-15m-20261125081237-5917-watch",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-observer": "true"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "observer",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-24h-20261124170112-1a83-bwgb9",
+      "namespace": "kaas-demo",
+      "uid": "61c31ee6-e587-4572-8017-1e463a27a221",
+      "resourceVersion": "1017150",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "9f877733-2a34-4005-bb52-bc6c9faa1128",
+      "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261124170112-1a83",
+      "controller-uid": "9f877733-2a34-4005-bb52-bc6c9faa1128",
+      "job-name": "kaas-continuity-24h-20261124170112-1a83",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-run": "continuity-24h-20261124170112-1a83"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "continuity",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-24h-20261124170112-1a83-watch-bnwx7",
+      "namespace": "kaas-demo",
+      "uid": "fad6d634-8810-4603-92b4-d41016e387d1",
+      "resourceVersion": "1017205",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "acb39c10-4d8d-434c-bb92-d1997aa0bee0",
+      "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261124170112-1a83-watch",
+      "controller-uid": "acb39c10-4d8d-434c-bb92-d1997aa0bee0",
+      "job-name": "kaas-continuity-24h-20261124170112-1a83-watch",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-observer": "true"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "watch",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-24h-20261125083551-5d08-lbmz7",
+      "namespace": "kaas-demo",
+      "uid": "395b1ed6-0590-4940-9512-4627cc6be436",
+      "resourceVersion": "1017232",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "5b2d4498-75b6-43cf-8db2-81322dc2f1af",
+      "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261125083551-5d08",
+      "controller-uid": "5b2d4498-75b6-43cf-8db2-81322dc2f1af",
+      "job-name": "kaas-continuity-24h-20261125083551-5d08",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-run": "continuity-24h-20261125083551-5d08"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "continuity",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-24h-20261125083551-5d08-watch-x49kb",
+      "namespace": "kaas-demo",
+      "uid": "4f288f17-c67f-4a8c-98d3-2469d2a060c4",
+      "resourceVersion": "1016902",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "e0c9e354-e604-443a-a709-a9b78c93451a",
+      "batch.kubernetes.io/job-name": "kaas-continuity-24h-20261125083551-5d08-watch",
+      "controller-uid": "e0c9e354-e604-443a-a709-a9b78c93451a",
+      "job-name": "kaas-continuity-24h-20261125083551-5d08-watch",
+      "kaas-continuity-client": "true",
+      "kaas-continuity-observer": "true"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "observer",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-collector-6f59f9897f-fgwj7",
+      "namespace": "kaas-demo",
+      "uid": "8483842a-77b9-4fe0-bfba-ef1c03d21c18",
+      "resourceVersion": "1608249",
+      "generation": 1
+    },
+    "labels": {
+      "app.kubernetes.io/name": "kaas-continuity-collector",
+      "pod-template-hash": "6f59f9897f"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "collector",
+        "ready": true,
+        "restartCount": 6,
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-evidence-68fbdb6467-dkjbh",
+      "namespace": "kaas-demo",
+      "uid": "db320382-cda8-4a4b-8ea0-957e75cb9ec6",
+      "resourceVersion": "1608137",
+      "generation": 1
+    },
+    "labels": {
+      "kaas.example.com/r2-component": "evidence",
+      "pod-template-hash": "68fbdb6467"
+    },
+    "phase": "Running",
+    "deleting": false,
+    "Ready": true,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "evidence",
+        "ready": true,
+        "restartCount": 5,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25",
+        "state_types": [
+          "running"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-native-client-02e2e2f-r2-6rz8w",
+      "namespace": "kaas-demo",
+      "uid": "f94f0cc5-efd5-4a5b-b054-877ddce0687e",
+      "resourceVersion": "1132983",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+      "batch.kubernetes.io/job-name": "kaas-r2-native-client-02e2e2f-r2",
+      "controller-uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+      "job-name": "kaas-r2-native-client-02e2e2f-r2",
+      "kaas.example.com/r2-component": "client",
+      "kaas.example.com/r2-runner": "trusted"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "native-client",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-02e2e2f@sha256:d82a1444de832a824a135d66eef9c7486d8587299b54b5c490bccc194c42dabe",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-native-client-05a3f2d-r2-vdmvr",
+      "namespace": "kaas-demo",
+      "uid": "32e18f20-06dd-477e-a91a-0b23035cda54",
+      "resourceVersion": "1133078",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+      "batch.kubernetes.io/job-name": "kaas-r2-native-client-05a3f2d-r2",
+      "controller-uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+      "job-name": "kaas-r2-native-client-05a3f2d-r2",
+      "kaas.example.com/r2-component": "client",
+      "kaas.example.com/r2-runner": "trusted"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "native-client",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-native-client-351528d-r2-7knpd",
+      "namespace": "kaas-demo",
+      "uid": "8f7ae0a7-91a7-4a00-a231-c3a8284afcb0",
+      "resourceVersion": "1132995",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+      "batch.kubernetes.io/job-name": "kaas-r2-native-client-351528d-r2",
+      "controller-uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+      "job-name": "kaas-r2-native-client-351528d-r2",
+      "kaas.example.com/r2-component": "client",
+      "kaas.example.com/r2-runner": "trusted"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "native-client",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-351528d@sha256:7773f3ed708cbf8ab07703ed978afd478f05d9afcb13f888a27ef4159124b1af",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-native-client-btxgf",
+      "namespace": "kaas-demo",
+      "uid": "3432c54b-0808-480b-9767-ffa421c5c9ad",
+      "resourceVersion": "1133056",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+      "batch.kubernetes.io/job-name": "kaas-r2-native-client",
+      "controller-uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+      "job-name": "kaas-r2-native-client",
+      "kaas.example.com/r2-component": "client",
+      "kaas.example.com/r2-runner": "trusted"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "native-client",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner@sha256:dec50714130f1244403f8bb1a79847dc28821b7e87a02507bbd923d081fe2d8d",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-runner-02e2e2f-1-build",
+      "namespace": "kaas-demo",
+      "uid": "3b0a29bd-3f31-44d7-b523-a7f41622fed7",
+      "resourceVersion": "1133066",
+      "generation": 1
+    },
+    "labels": {
+      "openshift.io/build.name": "kaas-r2-runner-02e2e2f-1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "docker-build",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-runner-05a3f2d-1-build",
+      "namespace": "kaas-demo",
+      "uid": "0869a04f-09e3-433c-8f28-c149f33b432d",
+      "resourceVersion": "1133046",
+      "generation": 1
+    },
+    "labels": {
+      "openshift.io/build.name": "kaas-r2-runner-05a3f2d-1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "docker-build",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-runner-1-build",
+      "namespace": "kaas-demo",
+      "uid": "ab57bc2c-9918-44de-b49e-f06ce06bb5ea",
+      "resourceVersion": "1133106",
+      "generation": 1
+    },
+    "labels": {
+      "openshift.io/build.name": "kaas-r2-runner-1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "docker-build",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-runner-351528d-1-build",
+      "namespace": "kaas-demo",
+      "uid": "3c42b452-9f07-4640-bad1-12eaed4529b2",
+      "resourceVersion": "1133052",
+      "generation": 1
+    },
+    "labels": {
+      "openshift.io/build.name": "kaas-r2-runner-351528d-1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "docker-build",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-sink-1-build",
+      "namespace": "kaas-demo",
+      "uid": "ed800586-818b-4c93-bb3b-79df768d1e77",
+      "resourceVersion": "1133041",
+      "generation": 1
+    },
+    "labels": {
+      "openshift.io/build.name": "kaas-r2-sink-1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "docker-build",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-admin-v1-r1-wr2hx",
+      "namespace": "kaas-demo",
+      "uid": "29e9027c-3f8f-4954-8959-c558e946d09b",
+      "resourceVersion": "1621239",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "573ad171-66e9-4ecb-963c-f7a735a0d819",
+      "batch.kubernetes.io/job-name": "kaas-r3-admin-v1-r1",
+      "controller-uid": "573ad171-66e9-4ecb-963c-f7a735a0d819",
+      "job-name": "kaas-r3-admin-v1-r1",
+      "kaas.example.com/r3-probe": "admin-v1-r1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "authz-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-auth-96b046d-r1-gjphg",
+      "namespace": "kaas-demo",
+      "uid": "680e5cbf-2c90-42dd-867c-8d72f623788e",
+      "resourceVersion": "1602883",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "a8f345a7-3f41-485a-9636-0294f6b3f922",
+      "batch.kubernetes.io/job-name": "kaas-r3-auth-96b046d-r1",
+      "controller-uid": "a8f345a7-3f41-485a-9636-0294f6b3f922",
+      "job-name": "kaas-r3-auth-96b046d-r1",
+      "kaas.example.com/r3-probe": "auth-96b046d-r1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "auth-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-hca-v1-r1-x28wz",
+      "namespace": "kaas-demo",
+      "uid": "d676a550-41c7-40c6-9103-08d2dd2ec01a",
+      "resourceVersion": "1629000",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+      "batch.kubernetes.io/job-name": "kaas-r3-hca-v1-r1",
+      "controller-uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+      "job-name": "kaas-r3-hca-v1-r1",
+      "kaas.example.com/r2-evidence-owner": "true",
+      "kaas.example.com/r3-probe": "hca-v1-r1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "http-tls-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-hhost-v1-r1-6ctrj",
+      "namespace": "kaas-demo",
+      "uid": "b890646e-f887-41cf-935a-317ca593be0b",
+      "resourceVersion": "1632769",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "d8a08210-befa-4dba-8156-0ad07de52b92",
+      "batch.kubernetes.io/job-name": "kaas-r3-hhost-v1-r1",
+      "controller-uid": "d8a08210-befa-4dba-8156-0ad07de52b92",
+      "job-name": "kaas-r3-hhost-v1-r1",
+      "kaas.example.com/r2-evidence-owner": "true",
+      "kaas.example.com/r3-probe": "hhost-v1-r1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "http-tls-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-kca-v1-r1-gtfkp",
+      "namespace": "kaas-demo",
+      "uid": "15ffda0a-bc5f-4045-af7f-f345d715707b",
+      "resourceVersion": "1602558",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "b962eab9-c310-442a-aaaa-3059ce12730f",
+      "batch.kubernetes.io/job-name": "kaas-r3-kca-v1-r1",
+      "controller-uid": "b962eab9-c310-442a-aaaa-3059ce12730f",
+      "job-name": "kaas-r3-kca-v1-r1",
+      "kaas.example.com/r3-probe": "kca-v1-r1"
+    },
+    "phase": "Failed",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tls-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-kca-v2-r1-64xp4",
+      "namespace": "kaas-demo",
+      "uid": "d2873d57-c498-426d-8da6-c563cf6508e9",
+      "resourceVersion": "1602771",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "86943e8e-9098-497d-b1a9-d2ae3b17643f",
+      "batch.kubernetes.io/job-name": "kaas-r3-kca-v2-r1",
+      "controller-uid": "86943e8e-9098-497d-b1a9-d2ae3b17643f",
+      "job-name": "kaas-r3-kca-v2-r1",
+      "kaas.example.com/r3-probe": "kca-v2-r1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tls-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-khost-v2-r1-sw9bg",
+      "namespace": "kaas-demo",
+      "uid": "a758936e-439a-423a-bea0-293d2acfefed",
+      "resourceVersion": "1602673",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "b5bfebd2-de5c-4c5e-8464-8a425975d4fe",
+      "batch.kubernetes.io/job-name": "kaas-r3-khost-v2-r1",
+      "controller-uid": "b5bfebd2-de5c-4c5e-8464-8a425975d4fe",
+      "job-name": "kaas-r3-khost-v2-r1",
+      "kaas.example.com/r3-probe": "khost-v2-r1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tls-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-meta-v1-r1-8dwls",
+      "namespace": "kaas-demo",
+      "uid": "b2029bae-67c1-4122-a1a8-1d4e88106500",
+      "resourceVersion": "1616252",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "36276077-f96a-4feb-8e5d-a3665705edc3",
+      "batch.kubernetes.io/job-name": "kaas-r3-meta-v1-r1",
+      "controller-uid": "36276077-f96a-4feb-8e5d-a3665705edc3",
+      "job-name": "kaas-r3-meta-v1-r1",
+      "kaas.example.com/r3-probe": "meta-v1-r1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "authz-probe",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-net-h-negative-v2-phswk",
+      "namespace": "kaas-demo",
+      "uid": "de7d16aa-598a-433a-808d-67d5fb3d72bf",
+      "resourceVersion": "1667654",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "19edf525-8772-4122-a55d-370fe326ff59",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-h-negative-v2",
+      "controller-uid": "19edf525-8772-4122-a55d-370fe326ff59",
+      "job-name": "kaas-r3-net-h-negative-v2",
+      "kaas.example.com/r3-probe": "kaas-r3-net-h-negative-v2"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tcp-observation",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-net-h-positive-after-v2-kbz25",
+      "namespace": "kaas-demo",
+      "uid": "501db412-b77a-43f9-ad11-f4e4d03de163",
+      "resourceVersion": "1667836",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "bbf9adfd-3936-4822-8f15-47e424503ce8",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-h-positive-after-v2",
+      "controller-uid": "bbf9adfd-3936-4822-8f15-47e424503ce8",
+      "job-name": "kaas-r3-net-h-positive-after-v2",
+      "kaas.example.com/r2-evidence-owner": "true",
+      "kaas.example.com/r3-probe": "kaas-r3-net-h-positive-after-v2"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tcp-observation",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-net-h-positive-before-v2-ffxd8",
+      "namespace": "kaas-demo",
+      "uid": "79903a2d-5f8b-4f24-929b-59fb936aaec1",
+      "resourceVersion": "1667430",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "f46a8601-8e75-461f-959e-fb0354147160",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-h-positive-before-v2",
+      "controller-uid": "f46a8601-8e75-461f-959e-fb0354147160",
+      "job-name": "kaas-r3-net-h-positive-before-v2",
+      "kaas.example.com/r2-evidence-owner": "true",
+      "kaas.example.com/r3-probe": "kaas-r3-net-h-positive-before-v2"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tcp-observation",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-net-k-positive-after-v1-w9jd6",
+      "namespace": "kaas-demo",
+      "uid": "fffe70c2-94d8-480c-86b1-7eade8fb7868",
+      "resourceVersion": "1643997",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-k-positive-after-v1",
+      "controller-uid": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+      "job-name": "kaas-r3-net-k-positive-after-v1",
+      "kaas.example.com/r3-probe": "kaas-r3-net-k-positive-after-v1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tcp-observation",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-net-k-positive-before-v1-tms5t",
+      "namespace": "kaas-demo",
+      "uid": "094a30cd-b2cd-430f-8f20-0d2ad7782591",
+      "resourceVersion": "1642954",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+      "batch.kubernetes.io/job-name": "kaas-r3-net-k-positive-before-v1",
+      "controller-uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+      "job-name": "kaas-r3-net-k-positive-before-v1",
+      "kaas.example.com/r3-probe": "kaas-r3-net-k-positive-before-v1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-29-133.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "tcp-observation",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-smoke-20261124-c-p2rqb",
+      "namespace": "kaas-demo",
+      "uid": "7a4ff6a2-3811-4b2b-9562-dc4ed90136e0",
+      "resourceVersion": "1017291",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "09402267-32d0-4883-b994-a77860598c8c",
+      "batch.kubernetes.io/job-name": "kaas-smoke-20261124-c",
+      "controller-uid": "09402267-32d0-4883-b994-a77860598c8c",
+      "job-name": "kaas-smoke-20261124-c"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "smoke",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-xk6-config-probe-20261124-8xfmx",
+      "namespace": "kaas-demo",
+      "uid": "f8df1299-291a-4eed-a036-eb3bcd9b3ee6",
+      "resourceVersion": "1016956",
+      "generation": 1
+    },
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "6005ee6b-5ab5-4ec5-aa7f-32c9afd87491",
+      "batch.kubernetes.io/job-name": "kaas-xk6-config-probe-20261124",
+      "controller-uid": "6005ee6b-5ab5-4ec5-aa7f-32c9afd87491",
+      "job-name": "kaas-xk6-config-probe-20261124"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "smoke",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-xk6-verified-20261124@sha256:f66c3f86f2365b219c590d1d3c580ea41fcc4ab2ba74fc1efb2ae72d93be0df2",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-xk6-verified-20261124-1-build",
+      "namespace": "kaas-demo",
+      "uid": "dfdc320b-b215-497e-8063-1abb9aec0696",
+      "resourceVersion": "1017223",
+      "generation": 1
+    },
+    "labels": {
+      "openshift.io/build.name": "kaas-xk6-verified-20261124-1"
+    },
+    "phase": "Succeeded",
+    "deleting": false,
+    "Ready": false,
+    "node": "ip-10-0-50-65.us-east-2.compute.internal",
+    "containers": [
+      {
+        "name": "docker-build",
+        "ready": false,
+        "restartCount": 0,
+        "imageID": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ce79b69b8b8093b52f0b851d0975cb297b5128d8a72adf07c96ee233d956aaff",
+        "state_types": [
+          "terminated"
+        ]
+      }
+    ]
+  }
+]

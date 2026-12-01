@@ -1,0 +1,1121 @@
+[
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-15m-20261125074735-d966",
+    "UID": "ad9228d5-95fe-45f2-8073-9a6a3162279f",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T08:07:29Z",
+        "lastTransitionTime": "2026-11-25T08:07:29Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-25T08:07:29Z",
+        "lastTransitionTime": "2026-11-25T08:07:29Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-15m-20261125074735-d966-watch",
+    "UID": "0b9a7c36-5755-4edd-b2d7-c44310e01bab",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T08:07:35Z",
+        "lastTransitionTime": "2026-11-25T08:07:35Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-25T08:07:35Z",
+        "lastTransitionTime": "2026-11-25T08:07:35Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-15m-20261125081237-5917",
+    "UID": "495fbe57-0671-4861-a631-fc4cb4bb1108",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T08:34:11Z",
+        "lastTransitionTime": "2026-11-25T08:34:11Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-25T08:34:11Z",
+        "lastTransitionTime": "2026-11-25T08:34:11Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-15m-20261125081237-5917-watch",
+    "UID": "e4d1eebe-a958-4cc4-8227-d6e488793a26",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T08:34:29Z",
+        "lastTransitionTime": "2026-11-25T08:34:29Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-25T08:34:29Z",
+        "lastTransitionTime": "2026-11-25T08:34:29Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-24h-20261124170112-1a83",
+    "UID": "9f877733-2a34-4005-bb52-bc6c9faa1128",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T04:50:52Z",
+        "lastTransitionTime": "2026-11-25T04:50:52Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-25T04:50:52Z",
+        "lastTransitionTime": "2026-11-25T04:50:52Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-24h-20261124170112-1a83-watch",
+    "UID": "acb39c10-4d8d-434c-bb92-d1997aa0bee0",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T04:50:51Z",
+        "lastTransitionTime": "2026-11-25T04:50:51Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-25T04:50:51Z",
+        "lastTransitionTime": "2026-11-25T04:50:51Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-24h-20261125083551-5d08",
+    "UID": "5b2d4498-75b6-43cf-8db2-81322dc2f1af",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T12:27:58Z",
+        "lastTransitionTime": "2026-11-25T12:27:58Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-25T12:27:58Z",
+        "lastTransitionTime": "2026-11-25T12:27:58Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-continuity-24h-20261125083551-5d08-watch",
+    "UID": "e0c9e354-e604-443a-a709-a9b78c93451a",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T12:27:57Z",
+        "lastTransitionTime": "2026-11-25T12:27:57Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-25T12:27:57Z",
+        "lastTransitionTime": "2026-11-25T12:27:57Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r2-native-client",
+    "UID": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-26T13:08:54Z",
+        "lastTransitionTime": "2026-11-26T13:08:54Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-26T13:09:06Z",
+        "lastTransitionTime": "2026-11-26T13:09:06Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-26T13:09:06Z",
+        "lastTransitionTime": "2026-11-26T13:09:06Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r2-native-client-02e2e2f-r2",
+    "UID": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-26T13:49:04Z",
+        "lastTransitionTime": "2026-11-26T13:49:04Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-26T13:49:14Z",
+        "lastTransitionTime": "2026-11-26T13:49:14Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-26T13:49:14Z",
+        "lastTransitionTime": "2026-11-26T13:49:14Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r2-native-client-05a3f2d-r2",
+    "UID": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-26T15:11:40Z",
+        "lastTransitionTime": "2026-11-26T15:11:40Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-26T15:12:07Z",
+        "lastTransitionTime": "2026-11-26T15:12:07Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-26T15:12:07Z",
+        "lastTransitionTime": "2026-11-26T15:12:07Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r2-native-client-351528d-r2",
+    "UID": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-26T14:31:53Z",
+        "lastTransitionTime": "2026-11-26T14:31:53Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-26T14:32:18Z",
+        "lastTransitionTime": "2026-11-26T14:32:18Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-26T14:32:18Z",
+        "lastTransitionTime": "2026-11-26T14:32:18Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-admin-v1-r1",
+    "UID": "573ad171-66e9-4ecb-963c-f7a735a0d819",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T08:06:59Z",
+        "lastTransitionTime": "2026-12-01T08:06:59Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:07:42Z",
+        "lastTransitionTime": "2026-12-01T08:07:42Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:07:42Z",
+        "lastTransitionTime": "2026-12-01T08:07:42Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-auth-96b046d-r1",
+    "UID": "a8f345a7-3f41-485a-9636-0294f6b3f922",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-30T10:11:21Z",
+        "lastTransitionTime": "2026-11-30T10:11:21Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-30T10:12:02Z",
+        "lastTransitionTime": "2026-11-30T10:12:02Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-30T10:12:02Z",
+        "lastTransitionTime": "2026-11-30T10:12:02Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-hca-v1-r1",
+    "UID": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T08:29:52Z",
+        "lastTransitionTime": "2026-12-01T08:29:52Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:29:56Z",
+        "lastTransitionTime": "2026-12-01T08:29:56Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:29:56Z",
+        "lastTransitionTime": "2026-12-01T08:29:56Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-hhost-v1-r1",
+    "UID": "d8a08210-befa-4dba-8156-0ad07de52b92",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T08:41:18Z",
+        "lastTransitionTime": "2026-12-01T08:41:18Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:41:22Z",
+        "lastTransitionTime": "2026-12-01T08:41:22Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T08:41:22Z",
+        "lastTransitionTime": "2026-12-01T08:41:22Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-kca-v1-r1",
+    "UID": "b962eab9-c310-442a-aaaa-3059ce12730f",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-30T13:37:01Z",
+        "lastTransitionTime": "2026-11-30T13:37:01Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-30T13:37:17Z",
+        "lastTransitionTime": "2026-11-30T13:37:17Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-30T13:37:17Z",
+        "lastTransitionTime": "2026-11-30T13:37:17Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-kca-v2-r1",
+    "UID": "86943e8e-9098-497d-b1a9-d2ae3b17643f",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-30T14:10:02Z",
+        "lastTransitionTime": "2026-11-30T14:10:02Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-30T14:10:25Z",
+        "lastTransitionTime": "2026-11-30T14:10:25Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-30T14:10:25Z",
+        "lastTransitionTime": "2026-11-30T14:10:25Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-khost-v2-r1",
+    "UID": "b5bfebd2-de5c-4c5e-8464-8a425975d4fe",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-30T14:12:28Z",
+        "lastTransitionTime": "2026-11-30T14:12:28Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-11-30T14:12:51Z",
+        "lastTransitionTime": "2026-11-30T14:12:51Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-30T14:12:51Z",
+        "lastTransitionTime": "2026-11-30T14:12:51Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-meta-v1-r1",
+    "UID": "36276077-f96a-4feb-8e5d-a3665705edc3",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T07:51:50Z",
+        "lastTransitionTime": "2026-12-01T07:51:50Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T07:52:32Z",
+        "lastTransitionTime": "2026-12-01T07:52:32Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T07:52:33Z",
+        "lastTransitionTime": "2026-12-01T07:52:33Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-h-negative-v1",
+    "UID": "092f23b9-0a3a-4e5d-be6c-22933cacc44b",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T08:57:25Z",
+        "lastTransitionTime": "2026-12-01T08:57:25Z",
+        "message": "Job suspended",
+        "reason": "JobSuspended",
+        "status": "True",
+        "type": "Suspended"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-h-negative-v2",
+    "UID": "19edf525-8772-4122-a55d-370fe326ff59",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T10:22:57Z",
+        "lastTransitionTime": "2026-12-01T10:22:57Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T10:23:14Z",
+        "lastTransitionTime": "2026-12-01T10:23:14Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T10:23:14Z",
+        "lastTransitionTime": "2026-12-01T10:23:14Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-h-positive-after-v1",
+    "UID": "34a69aad-9f4b-404d-aefa-09a89c3d8468",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T08:57:31Z",
+        "lastTransitionTime": "2026-12-01T08:57:31Z",
+        "message": "Job suspended",
+        "reason": "JobSuspended",
+        "status": "True",
+        "type": "Suspended"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-h-positive-after-v2",
+    "UID": "bbf9adfd-3936-4822-8f15-47e424503ce8",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T10:23:32Z",
+        "lastTransitionTime": "2026-12-01T10:23:32Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T10:23:44Z",
+        "lastTransitionTime": "2026-12-01T10:23:44Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T10:23:44Z",
+        "lastTransitionTime": "2026-12-01T10:23:44Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-h-positive-before-v1",
+    "UID": "3217b929-46bb-4138-b840-adf40b1127a2",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T08:58:17Z",
+        "lastTransitionTime": "2026-12-01T08:58:17Z",
+        "message": "Job suspended",
+        "reason": "JobSuspended",
+        "status": "True",
+        "type": "Suspended"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-h-positive-before-v2",
+    "UID": "f46a8601-8e75-461f-959e-fb0354147160",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T10:22:24Z",
+        "lastTransitionTime": "2026-12-01T10:22:24Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T10:22:36Z",
+        "lastTransitionTime": "2026-12-01T10:22:36Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T10:22:36Z",
+        "lastTransitionTime": "2026-12-01T10:22:36Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-k-positive-after-v1",
+    "UID": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T09:13:40Z",
+        "lastTransitionTime": "2026-12-01T09:13:40Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T09:13:52Z",
+        "lastTransitionTime": "2026-12-01T09:13:52Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T09:13:52Z",
+        "lastTransitionTime": "2026-12-01T09:13:52Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-r3-net-k-positive-before-v1",
+    "UID": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T09:10:33Z",
+        "lastTransitionTime": "2026-12-01T09:10:33Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T09:10:48Z",
+        "lastTransitionTime": "2026-12-01T09:10:48Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T09:10:48Z",
+        "lastTransitionTime": "2026-12-01T09:10:48Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-smoke-20261123-a",
+    "UID": "1c873953-7a37-48ae-bad0-f3b77df1237d",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-23T13:56:05Z",
+        "lastTransitionTime": "2026-11-23T13:56:05Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-23T13:56:05Z",
+        "lastTransitionTime": "2026-11-23T13:56:05Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-smoke-20261123-b",
+    "UID": "5e2edc1a-2407-4f13-ae06-5dfe4b9c9db1",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-23T14:11:46Z",
+        "lastTransitionTime": "2026-11-23T14:11:46Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-23T14:11:46Z",
+        "lastTransitionTime": "2026-11-23T14:11:46Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-smoke-20261124-c",
+    "UID": "09402267-32d0-4883-b994-a77860598c8c",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-24T14:16:02Z",
+        "lastTransitionTime": "2026-11-24T14:16:02Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-24T14:16:02Z",
+        "lastTransitionTime": "2026-11-24T14:16:02Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-smoke-image-20261123",
+    "UID": "5dc31eae-52aa-46a9-8719-119d171a2f32",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 0,
+    "failed": 1,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-23T13:53:26Z",
+        "lastTransitionTime": "2026-11-23T13:53:26Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-11-23T13:53:26Z",
+        "lastTransitionTime": "2026-11-23T13:53:26Z",
+        "message": "Job has reached the specified backoff limit",
+        "reason": "BackoffLimitExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-smoke-image-20261123-b",
+    "UID": "ebf04ba5-baca-4a27-adad-d68a705a4f0c",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-23T13:54:15Z",
+        "lastTransitionTime": "2026-11-23T13:54:15Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-23T13:54:15Z",
+        "lastTransitionTime": "2026-11-23T13:54:15Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-smoke-java-tools-20261123",
+    "UID": "301a43ce-9435-4bfb-8c89-de6043e5911b",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-23T14:05:04Z",
+        "lastTransitionTime": "2026-11-23T14:05:04Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-23T14:05:04Z",
+        "lastTransitionTime": "2026-11-23T14:05:04Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-smoke-kafka-tools-20261123",
+    "UID": "a17e38ea-ae69-45e7-a1b8-becdfd2a2ee1",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-23T13:58:12Z",
+        "lastTransitionTime": "2026-11-23T13:58:12Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-23T13:58:12Z",
+        "lastTransitionTime": "2026-11-23T13:58:12Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-demo",
+    "name": "kaas-xk6-config-probe-20261124",
+    "UID": "6005ee6b-5ab5-4ec5-aa7f-32c9afd87491",
+    "suspend": false,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-24T14:10:22Z",
+        "lastTransitionTime": "2026-11-24T14:10:22Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-24T14:10:22Z",
+        "lastTransitionTime": "2026-11-24T14:10:22Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  },
+  {
+    "namespace": "kaas-r3-negative-peer",
+    "name": "kaas-r3-net-k-negative-v1",
+    "UID": "71a03fd7-09d6-4f21-822c-afcc663be5eb",
+    "suspend": true,
+    "active": 0,
+    "succeeded": 1,
+    "failed": 0,
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-01T09:12:42Z",
+        "lastTransitionTime": "2026-12-01T09:12:42Z",
+        "message": "Job resumed",
+        "reason": "JobResumed",
+        "status": "False",
+        "type": "Suspended"
+      },
+      {
+        "lastProbeTime": "2026-12-01T09:12:58Z",
+        "lastTransitionTime": "2026-12-01T09:12:58Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-01T09:12:58Z",
+        "lastTransitionTime": "2026-12-01T09:12:58Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ]
+  }
+]

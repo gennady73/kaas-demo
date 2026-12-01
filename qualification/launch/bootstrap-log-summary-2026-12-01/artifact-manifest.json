@@ -1,0 +1,18 @@
+{
+  "status": "SEALED_SANITIZED_BOUNDED_LOG_CLASSIFICATION_AND_OPERATOR_HEALTH",
+  "files": {
+    "README.md": "345e51c9867f5e987553f5f0acafc65699ad7ba115f2edccf8a39b1a5061ad78",
+    "bounded-operator-log-summary.json": "b13ec64969e4e13631cde72f17277b7012469ab914ebc07276238d8caffe30a3",
+    "closeout.json": "485fe503aa0d20eb57a9607642e8c612bd4e796f29da6c8f10cef8d7cf7aede8",
+    "diagnostic-disposition.json": "1eb084c6da1b8c6d576f8f90df52d0934a3659bf8cdf99d8f952585ae717fd21",
+    "installation-operator-health.json": "5f49194c54f1b1eee7c9f0b5477d5de732770b8f65b778f1d2d088b9458669ee",
+    "observer-scripts/manifest.json": "2b26da071d6bb25bdb841ef108b048f62868b2b71fe0d070bd6bf049185c8e80",
+    "observer-scripts/operator-health.py": "19b2e2919ac13dfe8811bd380bb37a0553dbac1e4a37878247314ccdc4f3c9a1",
+    "observer-scripts/session.py": "9ac38836680df5666f46d3e2d01d94aef453bb7777f6e4405e070161bf1392d9",
+    "observer-scripts/summary.py": "ebfb305fd115e1798c3cd6d58bb97c54ba70967fafb8697d1792a1a3637432e8",
+    "operations.json": "322a12bcf9f3d0e57d775a5e95d999d3f71288f206bdf2a9cdc4a21bc6b261a5",
+    "protected-jobs-after.json": "4e94fe7535600875eb5f86905d96a711fedf32334598ca6d1941b16c6e57be07",
+    "protected-jobs-before.json": "4e94fe7535600875eb5f86905d96a711fedf32334598ca6d1941b16c6e57be07",
+    "protected-jobs-close.json": "4e94fe7535600875eb5f86905d96a711fedf32334598ca6d1941b16c6e57be07"
+  }
+}

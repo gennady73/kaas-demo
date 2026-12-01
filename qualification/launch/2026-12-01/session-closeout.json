@@ -1,0 +1,10 @@
+{
+  "status": "READ_ONLY_HEALTH_PASS_SESSION_ENDING",
+  "all21namedJobs_unchanged_suspended": true,
+  "Job_mutations": 0,
+  "resource_mutations": 0,
+  "tests_or_workloads_started": 0,
+  "Kafka_topicdata": 0,
+  "explicit_deletes": 0,
+  "next_case_enabled": false
+}

@@ -1,12 +1,21 @@
 # KaaS demo
 
+## Current sandbox launch — December 1, 2026
+
+**The selected shared sandbox is deployed and running.** Kafka and tenants, Cruise Control, Registry API/UI with PostgreSQL, Keycloak Registry SSO, Argo CD and monitoring collection are present. Current read-only snapshot: ten manual Applications Synced/Healthy, 22 controllers Ready, 27 nonterminal Pods Ready and 11 PVCs Bound.
+
+One historical Keycloak RealmImport resource has an API-timeout status exception; its original import Job is Complete and the current realm serves discovery. The [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) keeps that exception visible and supplies service URLs, ownership, source pins and the finite work after launch.
+
+Start with the [login guide](docs/sandbox-login-guide.md) and [separate qualification status](docs/r3-qualification-status-2026-12-01.md). All four client Jobs remain suspended; deletion is disabled and no data case is armed. Full service/production acceptance is separate. Older sections below are historical.
+
+
 GitOps implementation repository for the KaaS OpenShift development sandbox.
 
 Status verified 2026-11-24: Kafka 4.2.0 dev cluster is Ready. The rebuilt custom xk6 passed the four-topic smoke: 16/16 records including 2 MiB values, within 268 seconds through container completion. See the [custom xk6 build audit and result](docs/xk6-build-and-smoke-2026-11-24.md), [earlier deployment result](docs/kafka-cluster-result-2026-11-23.md), and [historical Java smoke/old-image failure](docs/smoke-test-result-2026-11-23.md). The new image is sandbox-local; the original Docker Hub image is unchanged.
 
 ## Guides
 
-- [Current project position and remaining work](docs/project-status-2026-11-29.md).
+- [Current launch state and remaining qualification](docs/sandbox-launch-handoff-2026-12-01.md); [November 29 historical position](docs/project-status-2026-11-29.md).
 - [Applied Argo CD owner access and verification](docs/argocd-owner-access-result-2026-11-29.md).
 
 - [Registry UI and Keycloak login guide](docs/sandbox-login-guide.md), including credential retrieval, realm selection and the supplied Argo CD observation.
@@ -46,8 +55,8 @@ See [implementation status](docs/implementation-status.md) for the inputs needed
 
 ## Continuity evidence collection
 
-The user-authorized 24-hour/100 MB sandbox test is in progress, with no final PASS yet. See the [run checkpoint](docs/continuity-24h-run-2026-11-24.md) and [collector and one-run monitor guide](tests/continuity/collector/README.md). Publishing this source does not deploy, restart, or rerun the test; the committed stage profiles remain disabled.
+The 24-hour/100 MB sandbox run was owner-stopped on November 25 and reconciled; it is not in progress and is not a 24-hour PASS. See the current [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) and its saved stop reconciliation. The following run-checkpoint links are historical. See the [run checkpoint](docs/continuity-24h-run-2026-11-24.md) and [collector and one-run monitor guide](tests/continuity/collector/README.md). Publishing this source does not deploy, restart, or rerun the test; the committed stage profiles remain disabled.
 
-Latest: [collector fix, short validation PASS and fresh daily rerun](docs/collector-fix-validation-2026-11-25.md). Earlier daily-run checkpoints are historical.
+Historical November 25: [collector fix, short validation PASS and daily rerun](docs/collector-fix-validation-2026-11-25.md). Earlier daily-run checkpoints are historical.
 
 C7 offline support: [operations/recovery/release guides and templates](docs/operations/README.md), [helpers and regression commands](operations/README.md). These tools do not enable execution or qualify a release.

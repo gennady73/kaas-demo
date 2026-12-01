@@ -1,0 +1,10 @@
+{
+  "collector_Deployment": "kaas-demo/kaas-continuity-collector",
+  "Ready": true,
+  "existing_service_not_new_run": true,
+  "active_test_namespace_Jobs": 0,
+  "historical_run_result": "STOPPED_BY_USER_RECONCILED",
+  "historical_reference": "Parent docs/testing/continuity-user-stop-2026-11-25.md and retained exact reconciliation, no auditor rerun",
+  "no_24h_PASS_claim": true,
+  "collector_Service_or_PVC_changes": false
+}

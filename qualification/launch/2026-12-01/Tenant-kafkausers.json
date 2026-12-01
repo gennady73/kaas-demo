@@ -1,0 +1,294 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-sbx-a-consumer",
+      "namespace": "kaas-kafka",
+      "uid": "55e04530-39e6-4571-8a7f-83dd8ca62808",
+      "resourceVersion": "984255",
+      "generation": 1
+    },
+    "spec": {
+      "authentication": {
+        "type": "scram-sha-512"
+      },
+      "authorization": {
+        "acls": [
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-a-events",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-a-audit",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-a-events-group",
+              "patternType": "literal",
+              "type": "group"
+            }
+          },
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-a-audit-group",
+              "patternType": "literal",
+              "type": "group"
+            }
+          }
+        ],
+        "type": "simple"
+      },
+      "quotas": {
+        "consumerByteRate": 65536,
+        "producerByteRate": 65536,
+        "requestPercentage": 5
+      }
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:41:29.891662686Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "secret": "kaas-sbx-a-consumer",
+      "username": "kaas-sbx-a-consumer"
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-sbx-a-producer",
+      "namespace": "kaas-kafka",
+      "uid": "517396b8-813a-4b75-9c1d-6bc34dfa2965",
+      "resourceVersion": "984258",
+      "generation": 1
+    },
+    "spec": {
+      "authentication": {
+        "type": "scram-sha-512"
+      },
+      "authorization": {
+        "acls": [
+          {
+            "operations": [
+              "Write",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-a-events",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "Write",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-a-audit",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "IdempotentWrite"
+            ],
+            "resource": {
+              "type": "cluster"
+            }
+          }
+        ],
+        "type": "simple"
+      },
+      "quotas": {
+        "consumerByteRate": 65536,
+        "producerByteRate": 65536,
+        "requestPercentage": 5
+      }
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:41:30.133368159Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "secret": "kaas-sbx-a-producer",
+      "username": "kaas-sbx-a-producer"
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-sbx-b-consumer",
+      "namespace": "kaas-kafka",
+      "uid": "862937e3-8b60-4773-ad61-a0b84e689d6f",
+      "resourceVersion": "984522",
+      "generation": 1
+    },
+    "spec": {
+      "authentication": {
+        "type": "scram-sha-512"
+      },
+      "authorization": {
+        "acls": [
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-b-events",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-b-audit",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-b-events-group",
+              "patternType": "literal",
+              "type": "group"
+            }
+          },
+          {
+            "operations": [
+              "Read",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-b-audit-group",
+              "patternType": "literal",
+              "type": "group"
+            }
+          }
+        ],
+        "type": "simple"
+      },
+      "quotas": {
+        "consumerByteRate": 65536,
+        "producerByteRate": 65536,
+        "requestPercentage": 5
+      }
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:42:20.849636717Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "secret": "kaas-sbx-b-consumer",
+      "username": "kaas-sbx-b-consumer"
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-sbx-b-producer",
+      "namespace": "kaas-kafka",
+      "uid": "076ff566-88b9-44f1-bedd-b23c5df727ff",
+      "resourceVersion": "984538",
+      "generation": 1
+    },
+    "spec": {
+      "authentication": {
+        "type": "scram-sha-512"
+      },
+      "authorization": {
+        "acls": [
+          {
+            "operations": [
+              "Write",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-b-events",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "Write",
+              "Describe"
+            ],
+            "resource": {
+              "name": "kaas-sbx-b-audit",
+              "patternType": "literal",
+              "type": "topic"
+            }
+          },
+          {
+            "operations": [
+              "IdempotentWrite"
+            ],
+            "resource": {
+              "type": "cluster"
+            }
+          }
+        ],
+        "type": "simple"
+      },
+      "quotas": {
+        "consumerByteRate": 65536,
+        "producerByteRate": 65536,
+        "requestPercentage": 5
+      }
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-25T15:42:21.177066389Z",
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1,
+      "secret": "kaas-sbx-b-producer",
+      "username": "kaas-sbx-b-producer"
+    }
+  }
+]

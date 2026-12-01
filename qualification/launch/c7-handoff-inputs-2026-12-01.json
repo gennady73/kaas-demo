@@ -1,0 +1,25 @@
+{
+  "scope": "C0 launch input bridge, not a C7 concurrence or fullrelease approval",
+  "owner_and_approver": "User",
+  "primary_responder_and_custodian": "User",
+  "backup": "None explicitly selected for sandbox",
+  "evidence_retention": "7days plus exact shared-workspace export; deletiondisabled",
+  "metrics_retention": "24h configured in existing UWM",
+  "source_pins": "2026-12-01/pinned-source-index.json",
+  "health_and_exception": "2026-12-01/launch-disposition.json",
+  "existing_C7_copied_records": "../r3/c0-operations-join-2026-12-01/record-validation.json",
+  "current_claims": "current-claims-2026-12-01.json",
+  "email": "Deferred, no delivery or routing change",
+  "Helm": "Deferred, Kustomize remains current",
+  "Gravitino": "Cancelled",
+  "new_user_preferences_needed_to_retain_existing_launch": [],
+  "unknowns_not_fabricated": [
+    "Fullrelease acceptance/reviewer signoff",
+    "Inherited production persistence owner/evidence",
+    "Selected later traffic/fault/recovery scope",
+    "Independentfailure-domainbackup (not claimed)",
+    "Live actionable-rule/notification or fullservicecoverage evidence"
+  ],
+  "new_acceptance_gates_added": false,
+  "workloads_or_resource_mutations": 0
+}

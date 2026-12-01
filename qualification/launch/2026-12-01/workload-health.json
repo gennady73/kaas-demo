@@ -1,0 +1,714 @@
+[
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "kaas-dev-cruise-control",
+      "namespace": "kaas-kafka",
+      "uid": "a7fbe229-8edc-45b5-9fa9-06e1bccf4f97",
+      "resourceVersion": "1610934",
+      "generation": 1
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T13:36:58Z",
+        "lastUpdateTime": "2026-11-29T13:37:31Z",
+        "message": "ReplicaSet \"kaas-dev-cruise-control-5448bfc77b\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:39:00Z",
+        "lastUpdateTime": "2026-12-01T07:39:00Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "kaas-dev-entity-operator",
+      "namespace": "kaas-kafka",
+      "uid": "b205ffca-d243-46e9-a941-e53d2fb53974",
+      "resourceVersion": "1610797",
+      "generation": 2
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 2,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-23T11:33:33Z",
+        "lastUpdateTime": "2026-11-29T13:36:57Z",
+        "message": "ReplicaSet \"kaas-dev-entity-operator-59d9d9785b\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:44Z",
+        "lastUpdateTime": "2026-12-01T07:38:44Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:72da52b47b90fab432581ca8d1661e31d92fd090e883845ca5ce68fd23155589",
+      "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:72da52b47b90fab432581ca8d1661e31d92fd090e883845ca5ce68fd23155589"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "apicurio-registry-operator-v3.3.4-r1",
+      "namespace": "kaas-c5-registry",
+      "uid": "bcb81b78-9bb5-44c3-8c1c-50aefca39c9a",
+      "resourceVersion": "1609570",
+      "generation": 3
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 3,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T13:34:29Z",
+        "lastUpdateTime": "2026-11-29T13:34:59Z",
+        "message": "ReplicaSet \"apicurio-registry-operator-v3.3.4-r1-785d7bfbc9\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/apicurio/apicurio-registry-rhel9-operator@sha256:eac1d0ef4d709e6c27849a42e13d3bf5bae97c0a21d7cbd62dc94ed922d11008"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "kaas-c5-registry-app-deployment",
+      "namespace": "kaas-c5-registry",
+      "uid": "8300434a-6827-49dc-9017-54f8c6e1f05d",
+      "resourceVersion": "1610724",
+      "generation": 2
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 2,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T13:35:21Z",
+        "lastUpdateTime": "2026-11-29T13:38:42Z",
+        "message": "ReplicaSet \"kaas-c5-registry-app-deployment-79cb6cd67b\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:36Z",
+        "lastUpdateTime": "2026-12-01T07:38:36Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/apicurio/apicurio-registry-rhel9@sha256:73a58499f0c827ecb958de02753962ab951ddc39bfa3c17f692fed8cded3f4b5"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "kaas-c5-registry-ui-deployment",
+      "namespace": "kaas-c5-registry",
+      "uid": "44d962ca-a1db-4b04-8cee-31507e418797",
+      "resourceVersion": "1609078",
+      "generation": 2
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 2,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T13:35:21Z",
+        "lastUpdateTime": "2026-11-29T13:38:25Z",
+        "message": "ReplicaSet \"kaas-c5-registry-ui-deployment-666bd547d4\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/apicurio/apicurio-registry-ui-rhel9@sha256:6ff4b3a98498d8acd4249b8cf5e11926a86e7fe5969d13531255ec11d34e10fa"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "registry-postgres",
+      "namespace": "kaas-c5-registry",
+      "uid": "1c6793cf-7dc7-4475-8922-c135a9a0fcac",
+      "resourceVersion": "1609224",
+      "generation": 1
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-29T13:32:57Z",
+        "lastUpdateTime": "2026-11-29T13:33:19Z",
+        "message": "ReplicaSet \"registry-postgres-8694cb55bb\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "keycloak-pgsql",
+      "namespace": "keycloak",
+      "uid": "fbcb1892-9ace-43b5-865e-6fb28c0f35c9",
+      "resourceVersion": "1610374",
+      "generation": 1
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-18T09:42:34Z",
+        "lastUpdateTime": "2026-11-18T09:42:34Z",
+        "message": "ReplicaSet \"keycloak-pgsql-7546c6dd9d\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:20Z",
+        "lastUpdateTime": "2026-12-01T07:38:20Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/rhel9/postgresql-16:1-1754433677"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "rhbk-operator",
+      "namespace": "keycloak",
+      "uid": "ab8fc251-81e3-494c-92fd-34d7f4bc54d3",
+      "resourceVersion": "1607261",
+      "generation": 10
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 10,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-17T18:04:50Z",
+        "lastUpdateTime": "2026-11-25T00:41:28Z",
+        "message": "ReplicaSet \"rhbk-operator-6cccd54f6\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:37:12Z",
+        "lastUpdateTime": "2026-12-01T07:37:12Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/rhbk/keycloak-rhel9-operator@sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9"
+    ]
+  },
+  {
+    "kind": "StatefulSet",
+    "metadata": {
+      "name": "keycloak",
+      "namespace": "keycloak",
+      "uid": "7d31d511-1f72-4951-aadb-6f8ec6c7b028",
+      "resourceVersion": "1610733",
+      "generation": 2
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 2,
+    "conditions": [],
+    "images": [
+      "registry.redhat.io/rhbk/keycloak-rhel9@sha256:7134edb28e27bbdaea860ea4a026e9745394ad474d1261c61ce1a85b978c02a5"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "cluster",
+      "namespace": "openshift-gitops",
+      "uid": "3b078eef-6b42-40c8-b19a-dee5da067e79",
+      "resourceVersion": "1609342",
+      "generation": 3
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 3,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T11:57:14Z",
+        "lastUpdateTime": "2026-11-22T10:05:46Z",
+        "message": "ReplicaSet \"cluster-6bcdb9ff8\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/openshift-gitops-1/gitops-rhel9@sha256:e070a8e1bd0176c0075d436129a92e46d8899edee6c4ce377819b83e141847af"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "gitops-plugin",
+      "namespace": "openshift-gitops",
+      "uid": "43a2b79d-1274-4e28-b63e-c524f9c44cd5",
+      "resourceVersion": "1609050",
+      "generation": 3
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 3,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T11:57:14Z",
+        "lastUpdateTime": "2026-11-22T10:05:44Z",
+        "message": "ReplicaSet \"gitops-plugin-64df4bfd76\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/openshift-gitops-1/console-plugin-rhel9@sha256:0a98ba567f5426916f108d618160118a25f1fa5684e099113e57bebe2badf9fb"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "openshift-gitops-applicationset-controller",
+      "namespace": "openshift-gitops",
+      "uid": "82c9ec68-9ab7-47bd-bc34-89f8c1f32bcf",
+      "resourceVersion": "1606905",
+      "generation": 3
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 3,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T11:57:16Z",
+        "lastUpdateTime": "2026-11-22T10:05:44Z",
+        "message": "ReplicaSet \"openshift-gitops-applicationset-controller-557f867956\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:37:09Z",
+        "lastUpdateTime": "2026-12-01T07:37:09Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:f63aa7526ebd6f6413a44dc43b111b5b77c2e27d9c1813a1655f1c9e999076ca"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "openshift-gitops-dex-server",
+      "namespace": "openshift-gitops",
+      "uid": "f64aa5d3-7f51-424c-a9db-50f0fb42c559",
+      "resourceVersion": "1607266",
+      "generation": 5
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 5,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T11:57:14Z",
+        "lastUpdateTime": "2026-11-22T10:05:47Z",
+        "message": "ReplicaSet \"openshift-gitops-dex-server-86f485cb7d\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:37:12Z",
+        "lastUpdateTime": "2026-12-01T07:37:12Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/openshift-gitops-1/dex-rhel9@sha256:8504e7a186e8b5b29553f71e185153026e29bd0a59531b2b858f9e84ae569257"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "openshift-gitops-redis",
+      "namespace": "openshift-gitops",
+      "uid": "aed95a69-d838-4b90-9c6d-2fd639b3bdcd",
+      "resourceVersion": "1606884",
+      "generation": 3
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 3,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T11:57:15Z",
+        "lastUpdateTime": "2026-11-22T10:05:44Z",
+        "message": "ReplicaSet \"openshift-gitops-redis-76bd9986d9\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:37:09Z",
+        "lastUpdateTime": "2026-12-01T07:37:09Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/rhel9/redis-7@sha256:3ca6bea67f33241baba2ec27f90b270d368fe2de7ac94fac4b53fe6a221175ee"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "openshift-gitops-repo-server",
+      "namespace": "openshift-gitops",
+      "uid": "02f2d356-c1a2-4b82-8f08-8a7e57d0cc5f",
+      "resourceVersion": "1609134",
+      "generation": 3
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 3,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T11:57:15Z",
+        "lastUpdateTime": "2026-11-22T10:05:56Z",
+        "message": "ReplicaSet \"openshift-gitops-repo-server-6f694ccc5d\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:f63aa7526ebd6f6413a44dc43b111b5b77c2e27d9c1813a1655f1c9e999076ca"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "openshift-gitops-server",
+      "namespace": "openshift-gitops",
+      "uid": "8a809ddf-e2c2-40bd-bdc0-c770e74f4382",
+      "resourceVersion": "1610359",
+      "generation": 4
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 4,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-19T11:57:15Z",
+        "lastUpdateTime": "2026-11-22T10:06:15Z",
+        "message": "ReplicaSet \"openshift-gitops-server-67dffcd99c\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:20Z",
+        "lastUpdateTime": "2026-12-01T07:38:20Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:f63aa7526ebd6f6413a44dc43b111b5b77c2e27d9c1813a1655f1c9e999076ca"
+    ]
+  },
+  {
+    "kind": "StatefulSet",
+    "metadata": {
+      "name": "openshift-gitops-application-controller",
+      "namespace": "openshift-gitops",
+      "uid": "376a67f5-a8d6-40e9-aafc-49d5aa5980b9",
+      "resourceVersion": "1608913",
+      "generation": 3
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 3,
+    "conditions": [],
+    "images": [
+      "registry.redhat.io/openshift-gitops-1/argocd-rhel9@sha256:f63aa7526ebd6f6413a44dc43b111b5b77c2e27d9c1813a1655f1c9e999076ca"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "prometheus-operator",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "2544c02f-d2b7-43f0-95b8-29ef6d7b4a9c",
+      "resourceVersion": "1609377",
+      "generation": 1
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 1,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-27T06:46:40Z",
+        "lastUpdateTime": "2026-11-27T06:46:42Z",
+        "message": "ReplicaSet \"prometheus-operator-7f8c7c8654\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:02aa9fd5ad7cdd1094039833d238e2e376ba2d04c366942139ca6450f06f83ed",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    ]
+  },
+  {
+    "kind": "StatefulSet",
+    "metadata": {
+      "name": "prometheus-user-workload",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "1ee74f2d-6f50-42a9-975c-2d064dc8b534",
+      "resourceVersion": "1608914",
+      "generation": 1
+    },
+    "desired": 2,
+    "ready": 2,
+    "available": 2,
+    "observedGeneration": 1,
+    "conditions": [],
+    "images": [
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    ]
+  },
+  {
+    "kind": "StatefulSet",
+    "metadata": {
+      "name": "thanos-ruler-user-workload",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "7165a0c6-b082-45ea-91be-38d52925cfb6",
+      "resourceVersion": "1607563",
+      "generation": 1
+    },
+    "desired": 2,
+    "ready": 2,
+    "available": 2,
+    "observedGeneration": 1,
+    "conditions": [],
+    "images": [
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869",
+      "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "kaas-continuity-collector",
+      "namespace": "kaas-demo",
+      "uid": "03b0e229-7733-4d6f-93c8-dbf234842afb",
+      "resourceVersion": "1609159",
+      "generation": 4
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 4,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-24T16:35:03Z",
+        "lastUpdateTime": "2026-11-25T08:10:14Z",
+        "message": "ReplicaSet \"kaas-continuity-collector-6f59f9897f\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+    ]
+  },
+  {
+    "kind": "Deployment",
+    "metadata": {
+      "name": "kaas-r2-evidence",
+      "namespace": "kaas-demo",
+      "uid": "83db3eda-9250-404b-8283-36762b151c56",
+      "resourceVersion": "1609047",
+      "generation": 4
+    },
+    "desired": 1,
+    "ready": 1,
+    "available": 1,
+    "observedGeneration": 4,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-11-26T11:57:43Z",
+        "lastUpdateTime": "2026-11-26T15:10:47Z",
+        "message": "ReplicaSet \"kaas-r2-evidence-68fbdb6467\" has successfully progressed.",
+        "reason": "NewReplicaSetAvailable",
+        "status": "True",
+        "type": "Progressing"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T07:38:08Z",
+        "lastUpdateTime": "2026-12-01T07:38:08Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      }
+    ],
+    "images": [
+      "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25"
+    ]
+  }
+]

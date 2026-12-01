@@ -1,0 +1,18 @@
+{
+  "status": "PASS_STATIC_SOURCE_ARTIFACT_AND_DOCUMENT_REVIEW",
+  "sealed_fingerprints": 66,
+  "exact_second_copies": 3,
+  "local_relative_links_checked": 62,
+  "original_continuity_summary_copy_exact": true,
+  "original_R3_case_IDs_preserved": 12,
+  "new_cases_or_acceptance_gates_added": false,
+  "tracked_changes_are_docs_and_progress_only": true,
+  "old_test_source_or_sealed_evidence_changed": false,
+  "tests_or_builds_executed": 0,
+  "workloads_or_resource_changes": 0,
+  "new_traffic_or_fault_authority": false,
+  "bootstrap_status_exception_visible": true,
+  "source_baseline": "6762185491631e83d4728572e9764804e59b9624",
+  "full_release_qualified": false,
+  "review_type": "C0 static source/artifact/document review; not independent concurrence"
+}

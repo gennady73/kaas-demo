@@ -1,0 +1,7 @@
+# Keycloak bootstrap status exception: read-only audit
+
+The original kaas-c5-poc-import Job remains Complete with succeeded1, completion November29 13:36:29UTC, and its owner UID matches the current RealmImport. The CR now reports a timeout GETting its existing Keycloak StatefulSet, Donefalse/HasErrorstrue. Current Keycloak isReady; realm discovery was HTTP200 and RegistryReady in the separate launch snapshot. No root-cause timing or automatic retry behavior is established from status; eventlist was empty. Do not equate the CR error with a failed historical import or missing/currentlyhealthy realm accounts. No role/login behavior was retested.
+
+Installed operator26.4.18-opr.2 and exact relatedimage digests were recorded. Product26.4 docs identify import as bootstrapping rather than continuousrealmupdates. No annotation trick/statuspatch/reimport/reset/delete/operatorrestart was performed or prescribed as a verified repair. Existing accounts, credentials and data retained. This exception stays visible in the launch handoff; runtimeavailability is not an allresourcesgreen/fullreleaseclaim.
+
+Only public K8sstatus/Job/event/operator/Podmetadata read; no Secret API, tokenissuance, workloadstart, logs/exec, realm/accountwrite or topicdata. All21protectedJobs UID/RV/suspension unchanged. Memorysessionclosed. Source/artifact assessment byC0, not independentreview/qualifiedvendorfix. Localunpublished.

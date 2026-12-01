@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "name": "kaas-c5-registry",
+    "namespace": "kaas-c5-registry",
+    "uid": "0a311816-ddb5-4cdb-bf42-f52cb98f9a95",
+    "resourceVersion": "1610725",
+    "generation": 2
+  },
+  "status": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T07:38:36Z",
+        "lastUpdateTime": "2026-12-01T07:38:36Z",
+        "message": "All active Deployments are available.",
+        "reason": "ActiveDeploymentsAvailable",
+        "status": "True",
+        "type": "Ready"
+      }
+    ],
+    "observedGeneration": 2
+  }
+}

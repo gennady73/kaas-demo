@@ -1,0 +1,88 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-c5-poc-import",
+      "uid": "cd222e16-56d8-4773-9e9f-338dc297088e",
+      "resourceVersion": "1354767",
+      "creationTimestamp": "2026-11-29T13:35:16Z",
+      "ownerReferences": [
+        {
+          "apiVersion": "k8s.keycloak.org/v2alpha1",
+          "kind": "KeycloakRealmImport",
+          "name": "kaas-c5-poc-import",
+          "uid": "72e87011-4ff2-47b7-bc27-7aa1d7f5808d"
+        }
+      ]
+    },
+    "suspend": false,
+    "status": {
+      "completionTime": "2026-11-29T13:36:29Z",
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-29T13:36:29Z",
+          "lastTransitionTime": "2026-11-29T13:36:29Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-11-29T13:36:29Z",
+          "lastTransitionTime": "2026-11-29T13:36:29Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-11-29T13:35:16Z",
+      "succeeded": 1,
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    }
+  },
+  {
+    "metadata": {
+      "name": "sso",
+      "uid": "e8e0a5a3-8db1-4a49-9ca7-cf3f32fa2e52",
+      "resourceVersion": "52600",
+      "creationTimestamp": "2026-11-18T10:08:11Z",
+      "ownerReferences": [
+        {
+          "apiVersion": "k8s.keycloak.org/v2alpha1",
+          "kind": "KeycloakRealmImport",
+          "name": "sso",
+          "uid": "9e2a08e8-c916-445f-9ea7-a315dff1e1e9"
+        }
+      ]
+    },
+    "suspend": false,
+    "status": {
+      "completionTime": "2026-11-18T10:08:39Z",
+      "conditions": [
+        {
+          "lastProbeTime": "2026-11-18T10:08:39Z",
+          "lastTransitionTime": "2026-11-18T10:08:39Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-11-18T10:08:39Z",
+          "lastTransitionTime": "2026-11-18T10:08:39Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-11-18T10:08:11Z",
+      "succeeded": 1,
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    }
+  }
+]

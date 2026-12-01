@@ -1,0 +1,21 @@
+{
+  "status": "SEALED_READ_ONLY_LAUNCH_FACTS_WITH_EXPLICIT_EXCEPTION",
+  "files": {
+    "Keycloak-namespace-Job-status.json": "a52f8ad5128c10af10ee9e1999bd1242a886a3d6d75fa51f9845d08283f661ac",
+    "Keycloak-operator-Pod-metadata.json": "8179f166199ba58eb7fbe37c208079cdaaa5128c3e32b7a694dff01142a4de08",
+    "Keycloak-operator-version.json": "5c2fc19fe375cbf2cffeb3bebc4b0192a495fc4c497c4edd3460f263ab3cb265",
+    "Keycloak-runtime-status.json": "a955470fb81bbe96887030c6be0bf2e529e66968d180f20a27e9a66c7dffbd91",
+    "README.md": "08b739b518ae6dd427f269d75b0bc57bbe72fe8eecbec5afef35f1a8b10d22f0",
+    "RealmImport-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "RealmImport-public-status.json": "eae9e4e087e1ebd2879cbaf64703f97a61955fbd0c3662565e65aed175a5fecf",
+    "closeout.json": "f1cfdd796d0853557f510eb8b811a5bda3e060a2c531b12a2857f2fb2093ee51",
+    "observer-scripts/bootstrap-audit.py": "88befb46052179ea38ebc686fcc28abbbb4b382bc7802a1beb295ee55bd0e9bc",
+    "observer-scripts/bootstrap-session.py": "9b62f4fea3b4b449604be11601dcd49e45e99481cf7c07ea67daaa95409b54e0",
+    "observer-scripts/manifest.json": "fbc155e3bd2e5a06a4a40d5b5c9ec7245ac228c4263b9ac7ea477413777bce4c",
+    "operations.json": "d6ab9c26ad03c67b564c75a64101d49174ffa6dcdf1213fcc4493f0b01fbd86c",
+    "primary-source-disposition.json": "67738725d4aefba44eaa908d3a78fa4efc0ec971fcc3ae5439e11e174e462580",
+    "protected-jobs-after.json": "4e94fe7535600875eb5f86905d96a711fedf32334598ca6d1941b16c6e57be07",
+    "protected-jobs-before.json": "4e94fe7535600875eb5f86905d96a711fedf32334598ca6d1941b16c6e57be07",
+    "protected-jobs-close.json": "4e94fe7535600875eb5f86905d96a711fedf32334598ca6d1941b16c6e57be07"
+  }
+}

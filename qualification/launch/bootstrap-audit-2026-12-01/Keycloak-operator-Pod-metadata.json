@@ -1,0 +1,105 @@
+[
+  {
+    "name": "rhbk-operator-6cccd54f6-99tl6",
+    "uid": "759d9537-15ce-46f7-9548-917184f70e73",
+    "labels": {
+      "name": "rhbk-operator",
+      "pod-template-hash": "6cccd54f6"
+    },
+    "containers": [
+      {
+        "name": "rhbk-operator",
+        "image": "registry.redhat.io/rhbk/keycloak-rhel9-operator@sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9"
+      }
+    ],
+    "status": {
+      "phase": "Running",
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T07:37:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-25T00:41:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T07:37:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-01T07:37:12Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-25T00:41:21Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "containerStatuses": [
+        {
+          "allocatedResources": {
+            "cpu": "300m",
+            "memory": "450Mi"
+          },
+          "containerID": "cri-o://ea1e3b1575563242abf4b29f5a3a4549804ea6bf8889339f809380046efac227",
+          "image": "registry.redhat.io/rhbk/keycloak-rhel9-operator@sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9",
+          "imageID": "registry.redhat.io/rhbk/keycloak-rhel9-operator@sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9",
+          "lastState": {},
+          "name": "rhbk-operator",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "700m",
+              "memory": "450Mi"
+            },
+            "requests": {
+              "cpu": "300m",
+              "memory": "450Mi"
+            }
+          },
+          "restartCount": 6,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-01T07:37:11Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 0,
+              "supplementalGroups": [
+                0,
+                1000750000
+              ],
+              "uid": 1000750000
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-f72np",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

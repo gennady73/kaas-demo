@@ -1,0 +1,56 @@
+{
+  "status": "STREAMS_AND_GITOPS_INSTALLATION_CONTROLLERS_READY",
+  "at_UTC": "2026-12-01T11:17:49.115719+00:00",
+  "namespaces": [
+    {
+      "namespace": "kafka-operator",
+      "deployments": [
+        {
+          "name": "amq-streams-cluster-operator-v3.2.1-10",
+          "uid": "f308b851-8025-4e44-8a5c-a3ab2b101347",
+          "generation": 10,
+          "observedGeneration": 10,
+          "desired": 1,
+          "ready": 1,
+          "images": [
+            "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:72da52b47b90fab432581ca8d1661e31d92fd090e883845ca5ce68fd23155589"
+          ]
+        }
+      ],
+      "nonterminal_Pods": [
+        {
+          "name": "amq-streams-cluster-operator-v3.2.1-10-69d65f4f59-tj52g",
+          "uid": "ae50578e-6aff-40f1-add9-8fd672eb4f51",
+          "phase": "Running",
+          "Ready": true
+        }
+      ]
+    },
+    {
+      "namespace": "openshift-gitops-operator",
+      "deployments": [
+        {
+          "name": "openshift-gitops-operator-controller-manager",
+          "uid": "b312ef0f-cb5b-4fdd-8785-d7ea1d7b6dd9",
+          "generation": 23,
+          "observedGeneration": 23,
+          "desired": 1,
+          "ready": 1,
+          "images": [
+            "registry.redhat.io/openshift-gitops-1/gitops-rhel9-operator@sha256:31114e727281f626ea66c3a735222d459dfd2e2859c6c767e8f9a7928aa40fb8"
+          ]
+        }
+      ],
+      "nonterminal_Pods": [
+        {
+          "name": "openshift-gitops-operator-controller-manager-5b5cbc7c4-nmdb7",
+          "uid": "24706d0c-36e0-410a-926a-d4fd88027c43",
+          "phase": "Running",
+          "Ready": true
+        }
+      ]
+    }
+  ],
+  "additional_metadata_reads": 4,
+  "tests_workloads_or_mutations": 0
+}

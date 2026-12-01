@@ -1,0 +1,11 @@
+{
+  "status": "ONE_BOUNDED_OPERATOR_LOG_READ_COMPLETE",
+  "log_reads": 1,
+  "raw_log_saved": false,
+  "all21Jobs_unchanged_suspended": true,
+  "workloads_or_resource_mutations": 0,
+  "Secret_API_calls": 0,
+  "Kafka_topic_data": 0,
+  "reimport_or_reconcile_triggered": false,
+  "no_further_polling": true
+}

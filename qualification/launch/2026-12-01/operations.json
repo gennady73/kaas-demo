@@ -1,0 +1,716 @@
+[
+  {
+    "at_utc": "2026-12-01T10:55:57.177802+00:00",
+    "args": [
+      "whoami"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:55:58.840439+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:55:59.440367+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:25.572047+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:26.175402+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:27.093647+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:27.863528+00:00",
+    "args": [
+      "get",
+      "persistentvolumeclaims",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:28.779192+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:29.370602+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:30.300500+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:30.896854+00:00",
+    "args": [
+      "get",
+      "persistentvolumeclaims",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:32.513077+00:00",
+    "args": [
+      "get",
+      "routes.route.openshift.io",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:33.282457+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:34.027774+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:34.968141+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:35.556467+00:00",
+    "args": [
+      "get",
+      "persistentvolumeclaims",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:37.160589+00:00",
+    "args": [
+      "get",
+      "routes.route.openshift.io",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:38.062254+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:38.819434+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:39.774257+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:40.375340+00:00",
+    "args": [
+      "get",
+      "persistentvolumeclaims",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:41.922970+00:00",
+    "args": [
+      "get",
+      "routes.route.openshift.io",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:42.657700+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:43.572760+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:44.397847+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:45.147981+00:00",
+    "args": [
+      "get",
+      "persistentvolumeclaims",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:45.891245+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:46.489853+00:00",
+    "args": [
+      "get",
+      "statefulsets",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:47.508629+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:48.104706+00:00",
+    "args": [
+      "get",
+      "persistentvolumeclaims",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:48.869156+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:50.472098+00:00",
+    "args": [
+      "get",
+      "apicurioregistries3.registry.apicur.io",
+      "kaas-c5-registry",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:52.068223+00:00",
+    "args": [
+      "get",
+      "keycloaks.k8s.keycloak.org",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:53.678609+00:00",
+    "args": [
+      "get",
+      "keycloakrealmimports.k8s.keycloak.org",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:55.431063+00:00",
+    "args": [
+      "get",
+      "argocds.argoproj.io",
+      "openshift-gitops",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:57.208840+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:57:58.838028+00:00",
+    "args": [
+      "get",
+      "kafkatopics.kafka.strimzi.io",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:00.627655+00:00",
+    "args": [
+      "get",
+      "kafkausers.kafka.strimzi.io",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:02.403797+00:00",
+    "args": [
+      "get",
+      "clusterserviceversions.operators.coreos.com",
+      "-n",
+      "kafka-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:04.032601+00:00",
+    "args": [
+      "get",
+      "clusterserviceversions.operators.coreos.com",
+      "-n",
+      "openshift-gitops-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:05.804199+00:00",
+    "args": [
+      "get",
+      "clusterserviceversions.operators.coreos.com",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:07.575622+00:00",
+    "args": [
+      "get",
+      "prometheus.monitoring.coreos.com",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:09.482714+00:00",
+    "args": [
+      "get",
+      "podmonitors.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:11.197700+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:11.803062+00:00",
+    "args": [
+      "get",
+      "configmap",
+      "default-ingress-cert",
+      "-n",
+      "openshift-config-managed",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:12.635493+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T10:58:13.227297+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:00:34.009211+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:00:34.606359+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:00:35.416285+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:00:36.011831+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:00:36.839498+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:00:37.465046+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:01:00.773205+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:01:01.364354+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  }
+]

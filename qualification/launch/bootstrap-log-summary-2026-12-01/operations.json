@@ -1,0 +1,207 @@
+[
+  {
+    "at_utc": "2026-12-01T11:15:28.490203+00:00",
+    "args": [
+      "whoami"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:15:29.318149+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:15:29.938660+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:16:16.061105+00:00",
+    "args": [
+      "logs",
+      "deployment/rhbk-operator",
+      "-n",
+      "keycloak",
+      "--since=6h",
+      "--tail=300",
+      "--timestamps",
+      "--limit-bytes=65536"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:16:16.890469+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:16:17.479917+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:16:18.289268+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:16:18.880785+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:17:46.417579+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "kafka-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:17:47.211797+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kafka-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:17:48.150508+00:00",
+    "args": [
+      "get",
+      "deployments",
+      "-n",
+      "openshift-gitops-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:17:49.113925+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-gitops-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:17:49.951340+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:17:50.551496+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:18:57.838378+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:18:58.433564+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  }
+]

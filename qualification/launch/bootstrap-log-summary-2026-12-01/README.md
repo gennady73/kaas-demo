@@ -1,0 +1,5 @@
+# Bounded operator log and installation-controller supplement
+
+One existing rhbk-operator log read: since6h, tail300, limit65536bytes;153returnedlines. Raw messages/hash/cookies/credentials were not saved. Only timestamps and fixed boolean classifications were retained. One classification names kaas-c5-poc-import and theKeycloakStatefulSetpath with10000mstimeout at2026-12-01T07:37:47.617811373Z. This correlates the publicCRerror to an actual logged read failure; it does not establish the underlying maintenance cause, guarantee no later failures or prove any status repair. Reconciliation/reimport/account changes were not triggered.
+
+First direct metadata reads for the Kafka and GitOps installation namespaces in this launchrefresh also found their existing controllers/PodsReady. No workload creation/start/restart, sync, grant, Secret API, producer/consumer or topicdata. All21namedqualificationJobUID/RV/suspension/active states unchanged through sessionclosure. Memoryonly credentials discarded anddescriptorclosed. Source/artifact assessment, not an independent reviewer, raw-log archive or qualifiedvendorfix. Localunpublished at acquisition; no follow-on armed.

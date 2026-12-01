@@ -1,0 +1,76 @@
+{
+  "status": "STOPPED_BY_USER_RECONCILED",
+  "full_24h_acceptance": "NOT_COMPLETED_DEFERRED_TO_FINAL_QUALIFICATION",
+  "run_id": "continuity-24h-20261125083551-5d08",
+  "stopped_at_utc": "2026-11-25T12:27:55.231027+00:00",
+  "generation_start_utc": "2026-11-25T08:37:21.488000+00:00",
+  "observed_generation_seconds": 13833.743026855469,
+  "unique_records": 16011,
+  "value_bytes": 16011000,
+  "planned_unsent_records": 83989,
+  "per_topic": [
+    {
+      "topic": "kaas-dev-smoke-01",
+      "attempts": 4003,
+      "acknowledged": 4003,
+      "received": 4003,
+      "committed": 4003,
+      "value_bytes": 4003000
+    },
+    {
+      "topic": "kaas-dev-smoke-02",
+      "attempts": 4003,
+      "acknowledged": 4003,
+      "received": 4003,
+      "committed": 4003,
+      "value_bytes": 4003000
+    },
+    {
+      "topic": "kaas-dev-smoke-03",
+      "attempts": 4003,
+      "acknowledged": 4003,
+      "received": 4003,
+      "committed": 4003,
+      "value_bytes": 4003000
+    },
+    {
+      "topic": "kaas-dev-smoke-04",
+      "attempts": 4002,
+      "acknowledged": 4002,
+      "received": 4002,
+      "committed": 4002,
+      "value_bytes": 4002000
+    }
+  ],
+  "unmatched_or_duplicate_record_events": [],
+  "verified_receipt_commit_links": 16011,
+  "pre_stop_client_errors_or_unresolved": [],
+  "post_stop_client_error_events": [
+    [
+      "continuity-24h-20261125083551-5d08/producer_3/8466",
+      "client_error",
+      1795609675426.8318
+    ]
+  ],
+  "event_sequence_holes": {
+    "producer_3": [
+      8465
+    ]
+  },
+  "partial_auditor_issues_preserved": [
+    "ValueError: producer terminal count",
+    "client_or_collector_failure",
+    "event_sequence_gap producer_3"
+  ],
+  "export_sha256": "aa0018ae2a6af87e176787e34d249c6d42670f1f7aa973c30c943e2e44575915",
+  "export_bytes": 51403276,
+  "plan_sha256": "0bc991ccdbd548a11e3ec1b210e17d96690d095659a283c7213f2821ca3b6a9f",
+  "canonical_auditor_status": "FAIL_EXPECTED_FOR_CANCELLED_FULL_PLAN",
+  "independent_reviewer": false,
+  "limitations": [
+    "Cancellation caused HTTP409 rejection of next attempt, one generic client_error, one rejected event sequence number and incomplete lifecycles; original audit outputs retained.",
+    "No durability, recovery, tenant isolation, TB capacity or complete 24-hour qualification inferred.",
+    "Collector log tail also displayed TLS handshake record-layer errors without timestamps; not counted as absent or proven workload delivery failures."
+  ],
+  "checked_at_utc": "2026-11-25T12:29:44.408033+00:00"
+}

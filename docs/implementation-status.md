@@ -1,5 +1,13 @@
 # Implementation status
 
+## Current execution overlay — December 1, 2026
+
+**The shared sandbox is launched.** Use the [current launch handoff](sandbox-launch-handoff-2026-12-01.md) for service URLs, current health and source pins. First healthy deployment completed November 29; the fresh snapshot records ten manual Applications Synced/Healthy, 22 controllers Ready, 27 nonterminal Pods Ready and 11 PVCs Bound.
+
+One RealmImport status exception remains despite the matching completed import Job and current Ready Keycloak/working realm discovery. No reimport or reset was attempted. R1 and bounded R2 are complete for scope; Registry and nine scoped security cases passed. The SECRET read-only review is complete, while hostile tenant isolation remains unqualified for the accepted owner-run model.
+
+Recovery, final continuity/capacity and operational acceptance are separate. The old 24-hour run was owner-stopped and reconciled; it is not active or a 24-hour PASS. All four client Jobs remain suspended, deletion disabled and no further case armed. The [qualification status](r3-qualification-status-2026-12-01.md) tracks those later obligations. Older sections below are historical and do not reopen completed deployment or tests.
+
 ## Kafka cluster deployed, 2026-11-23
 
 Kafka 4.2.0/metadata 4.2-IV1 is Ready in kaas-kafka: three Ready broker/controller pods on distinct hosts, three Bound 20Gi claims, four Ready topics and a Ready scoped user. Application kaas-demo-kafka is Synced/Healthy at ea80ef8. The first sync permission failure was resolved by the published namespace-only Kafka CR Role/RoleBinding at 8c380a0. See [Kafka cluster result](kafka-cluster-result-2026-11-23.md). Six documentation files were published; producer/consumer and recovery tests remain unexecuted, and newer Kafka operator plan 3.2.2-9 remains unapproved. Earlier sections are historical.

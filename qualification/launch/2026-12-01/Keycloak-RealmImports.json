@@ -1,0 +1,58 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-c5-poc-import",
+      "namespace": "keycloak",
+      "uid": "72e87011-4ff2-47b7-bc27-7aa1d7f5808d",
+      "resourceVersion": "1607813",
+      "generation": 1
+    },
+    "status": {
+      "conditions": [
+        {
+          "message": "",
+          "status": "False",
+          "type": "Done"
+        },
+        {
+          "message": "",
+          "status": "False",
+          "type": "Started"
+        },
+        {
+          "message": "Error performing operations:\nThe timeout period of 10000ms has been exceeded while executing GET /apis/apps/v1/namespaces/keycloak/statefulsets/keycloak for server 172.30.0.1:443",
+          "status": "True",
+          "type": "HasErrors"
+        }
+      ]
+    }
+  },
+  {
+    "metadata": {
+      "name": "sso",
+      "namespace": "keycloak",
+      "uid": "9e2a08e8-c916-445f-9ea7-a315dff1e1e9",
+      "resourceVersion": "1607897",
+      "generation": 1
+    },
+    "status": {
+      "conditions": [
+        {
+          "message": "",
+          "status": "True",
+          "type": "Done"
+        },
+        {
+          "message": "",
+          "status": "False",
+          "type": "Started"
+        },
+        {
+          "message": "",
+          "status": "False",
+          "type": "HasErrors"
+        }
+      ]
+    }
+  }
+]

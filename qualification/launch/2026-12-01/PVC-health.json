@@ -1,0 +1,167 @@
+[
+  {
+    "metadata": {
+      "name": "data-kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "resourceVersion": "422174"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "20Gi",
+    "capacity": "20Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "data-kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "resourceVersion": "422178"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "20Gi",
+    "capacity": "20Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "data-kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "resourceVersion": "422171"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "20Gi",
+    "capacity": "20Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "registry-postgres-data",
+      "namespace": "kaas-c5-registry",
+      "uid": "4e137ae9-fb41-4574-b74b-b43467c35202",
+      "resourceVersion": "1353053"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "10Gi",
+    "capacity": "10Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "keycloak-pgsql-data",
+      "namespace": "keycloak",
+      "uid": "a2d94af5-eb0b-4c3e-8639-498061ec7e77",
+      "resourceVersion": "45704"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "50Gi",
+    "capacity": "50Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "prometheus-user-workload-db-prometheus-user-workload-0",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "21f5726a-4fef-4aed-9373-bf6390f66c2f",
+      "resourceVersion": "1240424"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "10Gi",
+    "capacity": "10Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "prometheus-user-workload-db-prometheus-user-workload-1",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "73d0f150-cccf-47e2-959f-0175e5d75920",
+      "resourceVersion": "1240421"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "10Gi",
+    "capacity": "10Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "thanos-ruler-user-workload-data-thanos-ruler-user-workload-0",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "80678758-4818-4c25-a62a-fb9b3bc189fa",
+      "resourceVersion": "1240446"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "2Gi",
+    "capacity": "2Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "thanos-ruler-user-workload-data-thanos-ruler-user-workload-1",
+      "namespace": "openshift-user-workload-monitoring",
+      "uid": "783f0d42-8d8c-43e4-86de-1be32607c462",
+      "resourceVersion": "1240443"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "2Gi",
+    "capacity": "2Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-continuity-collector-data",
+      "namespace": "kaas-demo",
+      "uid": "6885cc99-edd2-4a16-a0cf-f8e6bbd7c955",
+      "resourceVersion": "556859"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "2Gi",
+    "capacity": "2Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-native-evidence",
+      "namespace": "kaas-demo",
+      "uid": "d2cd40eb-6e4b-48d2-a2af-d4b5d10879a2",
+      "resourceVersion": "1057001"
+    },
+    "phase": "Bound",
+    "storageClass": "gp3-csi",
+    "requested": "1Gi",
+    "capacity": "1Gi",
+    "accessModes": [
+      "ReadWriteOnce"
+    ]
+  }
+]

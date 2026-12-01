@@ -1,0 +1,22 @@
+{
+  "status": "MATCHING_IMPORT_API_TIMEOUT_LOGGED_BOOTSTRAP_STATUS_REPAIR_NOT_EXECUTED",
+  "matching_timeout_UTC": "2026-12-01T07:37:47.617811373Z",
+  "log_scope": {
+    "since": "6h",
+    "tail_max": 300,
+    "byte_max": 65536,
+    "returned_lines": 153,
+    "raw_messages_saved": false
+  },
+  "matches_named_import_and_StatefulSet_10000ms_timeout": true,
+  "current_CR_condition_still_error_in_prior_direct_read": true,
+  "original_import_Job_complete": true,
+  "current_Keycloak_Ready": "Prior direct status read",
+  "current_realm_available": "Prior verifiedTLSissuerdiscovery200",
+  "maintenance_or_root_cause_proven": false,
+  "operator_retry_behavior_or_status_repair_proven": false,
+  "no_matching_later_line_is_not_absence_of_failure_proof": true,
+  "extra_installation_controller_health": "installation-operator-health.json",
+  "new_workloads_or_resource_changes": 0,
+  "further_polling_or_retry_armed": false
+}

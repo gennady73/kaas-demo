@@ -1,0 +1,62 @@
+[
+  {
+    "metadata": {
+      "name": "amqstreams.v3.2.1-10",
+      "namespace": "kafka-operator",
+      "uid": "d5d59f5a-ef43-4467-969c-69854e0f92a8",
+      "resourceVersion": "1609801",
+      "generation": 1
+    },
+    "version": "3.2.1-10",
+    "phase": "Succeeded",
+    "reason": "InstallSucceeded"
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-operator.v1.22.3",
+      "namespace": "kafka-operator",
+      "uid": "2bc3c292-5e4a-4117-a22a-91a8232d4529",
+      "resourceVersion": "1609971",
+      "generation": 1
+    },
+    "version": "1.22.3",
+    "phase": "Succeeded",
+    "reason": "Copied"
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-operator.v1.22.3",
+      "namespace": "openshift-gitops-operator",
+      "uid": "362eef77-a7e0-497b-aadb-636c3d6b8334",
+      "resourceVersion": "1609598",
+      "generation": 1
+    },
+    "version": "1.22.3",
+    "phase": "Succeeded",
+    "reason": "InstallSucceeded"
+  },
+  {
+    "metadata": {
+      "name": "apicurio-registry-3.v3.3.4-r1",
+      "namespace": "kaas-c5-registry",
+      "uid": "012a424f-7ac5-4b79-9807-5218045a0b00",
+      "resourceVersion": "1609728",
+      "generation": 1
+    },
+    "version": "3.3.4-r1",
+    "phase": "Succeeded",
+    "reason": "InstallSucceeded"
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-operator.v1.22.3",
+      "namespace": "kaas-c5-registry",
+      "uid": "4ab22d61-d8fe-4da7-8f37-5e441752a718",
+      "resourceVersion": "1610137",
+      "generation": 1
+    },
+    "version": "1.22.3",
+    "phase": "Succeeded",
+    "reason": "Copied"
+  }
+]

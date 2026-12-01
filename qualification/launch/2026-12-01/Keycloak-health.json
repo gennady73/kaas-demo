@@ -1,0 +1,45 @@
+[
+  {
+    "metadata": {
+      "name": "keycloak",
+      "namespace": "keycloak",
+      "uid": "a0b40170-8cbd-4c11-8963-7fffcd4421b9",
+      "resourceVersion": "1610736",
+      "generation": 1
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T07:38:37.207988174Z",
+          "message": "",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T07:38:21.512357908Z",
+          "message": "warning: A ServiceMonitor will not be created because `metrics-enabled` is not true.",
+          "observedGeneration": 1,
+          "status": "False",
+          "type": "HasErrors"
+        },
+        {
+          "lastTransitionTime": "2026-11-25T00:42:10.182284206Z",
+          "message": "",
+          "observedGeneration": 1,
+          "status": "False",
+          "type": "RollingUpdate"
+        },
+        {
+          "lastTransitionTime": "2026-11-17T18:05:13.725574735Z",
+          "observedGeneration": 1,
+          "status": "Unknown",
+          "type": "RecreateUpdateUsed"
+        }
+      ],
+      "instances": 1,
+      "observedGeneration": 1,
+      "selector": "app=keycloak,app.kubernetes.io/managed-by=keycloak-operator,app.kubernetes.io/instance=keycloak"
+    }
+  }
+]

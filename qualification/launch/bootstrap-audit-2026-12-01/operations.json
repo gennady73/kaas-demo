@@ -1,0 +1,196 @@
+[
+  {
+    "at_utc": "2026-12-01T11:03:38.743377+00:00",
+    "args": [
+      "whoami"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:03:39.552451+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:03:40.143667+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:29.546211+00:00",
+    "args": [
+      "get",
+      "keycloakrealmimports.k8s.keycloak.org",
+      "kaas-c5-poc-import",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:31.151172+00:00",
+    "args": [
+      "get",
+      "keycloaks.k8s.keycloak.org",
+      "keycloak",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:31.937112+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:32.522776+00:00",
+    "args": [
+      "get",
+      "events",
+      "-n",
+      "keycloak",
+      "--field-selector",
+      "involvedObject.uid=72e87011-4ff2-47b7-bc27-7aa1d7f5808d",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:34.917418+00:00",
+    "args": [
+      "get",
+      "clusterserviceversions.operators.coreos.com",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:35.863075+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:36.652258+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:37.242895+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:38.053459+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:04:38.648220+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:05:31.332961+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  },
+  {
+    "at_utc": "2026-12-01T11:05:31.942449+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-r3-negative-peer",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "sensitive_response_discarded": false
+  }
+]

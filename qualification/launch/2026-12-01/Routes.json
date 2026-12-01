@@ -1,0 +1,126 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-c5-registry-app",
+      "namespace": "kaas-c5-registry",
+      "uid": "8e51379f-f09d-47ca-9bec-fb1d38d70b74",
+      "resourceVersion": "1354240",
+      "generation": 1
+    },
+    "host": "kaas-c5-registry-api.apps.ocp.rddgh.sandbox3088.opentlc.com",
+    "service": {
+      "kind": "Service",
+      "name": "kaas-c5-registry-app-service",
+      "weight": 100
+    },
+    "tls_termination": "edge",
+    "status_ingress": [
+      {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-29T13:35:18Z",
+            "status": "True",
+            "type": "Admitted"
+          }
+        ],
+        "host": "kaas-c5-registry-api.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerCanonicalHostname": "router-default.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerName": "default",
+        "wildcardPolicy": "None"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-c5-registry-ui",
+      "namespace": "kaas-c5-registry",
+      "uid": "cf0891dc-6c77-4434-9a48-045524fbb961",
+      "resourceVersion": "1354238",
+      "generation": 1
+    },
+    "host": "kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com",
+    "service": {
+      "kind": "Service",
+      "name": "kaas-c5-registry-ui-service",
+      "weight": 100
+    },
+    "tls_termination": "edge",
+    "status_ingress": [
+      {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-29T13:35:18Z",
+            "status": "True",
+            "type": "Admitted"
+          }
+        ],
+        "host": "kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerCanonicalHostname": "router-default.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerName": "default",
+        "wildcardPolicy": "None"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "keycloak",
+      "namespace": "keycloak",
+      "uid": "664e8161-d59b-410b-851d-0a9d2e4465ff",
+      "resourceVersion": "38122",
+      "generation": 1
+    },
+    "host": "sso.apps.ocp.rddgh.sandbox3088.opentlc.com",
+    "service": {
+      "kind": "Service",
+      "name": "keycloak",
+      "weight": 100
+    },
+    "tls_termination": "reencrypt",
+    "status_ingress": [
+      {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-17T18:05:13Z",
+            "status": "True",
+            "type": "Admitted"
+          }
+        ],
+        "host": "sso.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerCanonicalHostname": "router-default.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerName": "default",
+        "wildcardPolicy": "None"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-server",
+      "namespace": "openshift-gitops",
+      "uid": "125e9a5c-982f-462b-88d2-09b2ecc83593",
+      "resourceVersion": "185070",
+      "generation": 1
+    },
+    "host": "openshift-gitops-server-openshift-gitops.apps.ocp.rddgh.sandbox3088.opentlc.com",
+    "service": {
+      "kind": "Service",
+      "name": "openshift-gitops-server",
+      "weight": 100
+    },
+    "tls_termination": "reencrypt",
+    "status_ingress": [
+      {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-19T11:57:16Z",
+            "status": "True",
+            "type": "Admitted"
+          }
+        ],
+        "host": "openshift-gitops-server-openshift-gitops.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerCanonicalHostname": "router-default.apps.ocp.rddgh.sandbox3088.opentlc.com",
+        "routerName": "default",
+        "wildcardPolicy": "None"
+      }
+    ]
+  }
+]

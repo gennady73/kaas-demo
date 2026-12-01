@@ -1,5 +1,7 @@
 # Project position and remaining work —29November2026
 
+**Historical November29snapshot.** For current launch health, completed Registry/security work and remaining qualification, use the [December 1 launch handoff](sandbox-launch-handoff-2026-12-01.md). Do not treat this older work-left/next-action table as a current execution queue.
+
 **The first healthy shared-sandbox deployment is complete and usable for inspection.** Kafka/tenants, Cruise Control, PostgreSQL-backed Registry API/UI, isolated Keycloak realm, Argo CD and collection-only monitoring are deployed. All9Applications were visibly Healthy/Synced after fixing the owner's SSO group-to-role mapping. Four client Jobs remain suspended; further tests are not authorized now.
 
 ## Completed
