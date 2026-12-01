@@ -1,0 +1,18 @@
+{
+  "status": "PASS_STATIC_PACKAGE_VALIDATION",
+  "command": "python3 kaas-demo/packaging/r3-http-run-5905484/validate_offline.py",
+  "observed_result": "All static assertions passed, exit0",
+  "behavioral_tests_executed_by_validator": 0,
+  "cluster_requests": 0,
+  "Kafka_requests": 0,
+  "runtime_source_files_verified": 4,
+  "disabled_case_bundles_verified": 2,
+  "protected_Jobs_listed_not_live_queried": 10,
+  "runtime_source_unchanged": true,
+  "entrypoints_disconnected": true,
+  "fresh_live_readiness": "PENDING_NOT_EXECUTED",
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false
+}

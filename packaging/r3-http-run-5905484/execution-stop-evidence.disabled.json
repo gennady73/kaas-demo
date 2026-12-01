@@ -1,0 +1,47 @@
+{
+  "status": "DISABLED_TEMPLATE_NOT_AN_EXECUTION_RECEIPT",
+  "case": null,
+  "source_package_publication_commit": null,
+  "runtime_source_commit": "5905484708f8e2bef22cb7754dd129e85eda4d0c",
+  "authority": null,
+  "readiness_receipt": null,
+  "new_Job_UID": null,
+  "before_existing_Job_snapshot": null,
+  "start_attempts": 0,
+  "retries": 0,
+  "outcome": "NOT_RUN",
+  "stop_conditions": [
+    "Missing or failed positive control",
+    "Negative unexpected success or incorrect typed error",
+    "Wrong peer/resource/source/profile/image/binary/trust binding",
+    "More than one Pod, any retry or unexpected route/redirect",
+    "20sphase/90sclient/120sJob/150sobserver expiry",
+    "Incomplete stdout/termination/normal exit/evidence",
+    "Any protectedJob mutation, Kafka value, credential header or unexpected request path"
+  ],
+  "stop_action": "Suspend only the new named probe Job by UID-guarded patch; no delete, prune, rerun, bypass or automatic next case. If API lost, rely on existing outer timeout/Job deadline and report current state unknown until refreshed.",
+  "normal_closeout": "Observe terminal Job/Pod, export bounded logs+termination JSON, then suspend new Job; revalidate original ten UID/RV/suspension, sink binding+CA and unchanged configuration.",
+  "evidence": [
+    "published source/bundle hashes",
+    "readiness/policies/publicCA/backend snapshots",
+    "authorized profile bytes+hash and immutableCM metadata",
+    "one-start request and bounded poll journal",
+    "actual Pod imageID/SCC/restarts/exit/timestamps",
+    "safe phase JSON, stdout and termination agreement",
+    "Job terminal and suspended snapshot",
+    "postrun ten protectedJobs/pin/trust checks",
+    "sanitized SHA256 capsule and exact second-copy receipt"
+  ],
+  "custody": {
+    "sandbox_days_min": 7,
+    "second_copy": "shared coordinator workspace docs/reviews/",
+    "automatic_deletion": false
+  },
+  "claim_limits": [
+    "Offline selected phase tests are not sandbox acceptance or full main/Job integration",
+    "No same-leaf claim or negative chain_accepted assertion for k6",
+    "Typed hostname rejection precedes chain construction in Go",
+    "Ownerlabel policy is trusted-owner scope, not hostile same-namespace admission isolation",
+    "No recovery/capacity/no-loss proof"
+  ]
+}

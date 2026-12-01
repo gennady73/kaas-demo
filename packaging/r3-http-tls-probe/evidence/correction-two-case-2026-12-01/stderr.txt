@@ -1,0 +1,7 @@
+test_01_hca_first_real_http_stack (__main__.NewHTTPBehavior.test_01_hca_first_real_http_stack) ... ok
+test_02_hhost_first_real_http_stack (__main__.NewHTTPBehavior.test_02_hhost_first_real_http_stack) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.845s
+
+OK

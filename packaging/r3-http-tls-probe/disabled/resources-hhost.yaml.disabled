@@ -6,7 +6,7 @@ metadata:
   labels:
     kaas.example.com/r3-probe: hhost-v1-r1
   annotations:
-    kaas.example.com/activation: disabled-candidate-not-behaviorally-validated
+    kaas.example.com/activation: disabled-candidate-two-selected-cases-pass-no-live-qualification
 automountServiceAccountToken: false
 ---
 apiVersion: v1
@@ -18,7 +18,7 @@ metadata:
   labels:
     kaas.example.com/r3-probe: hhost-v1-r1
   annotations:
-    kaas.example.com/activation: disabled-candidate-not-behaviorally-validated
+    kaas.example.com/activation: disabled-candidate-two-selected-cases-pass-no-live-qualification
 data:
   http_phase.js: "// Candidate only. One credential-free read-only GET through the\
     \ actual k6/http stack.\nimport http from 'k6/http';\nimport exec from 'k6/execution';\n\
@@ -185,8 +185,8 @@ data:
 
     '
   profile.json: "{\n  \"schema\": \"kaas-r3-http-tls-profile/v1\",\n  \"status\":\
-    \ \"FIRST_BEHAVIOR_FOUND_BUG_CORRECTED_NOT_RETESTED\",\n  \"case\": \"R3-02-HHOST\"\
-    ,\n  \"run_id\": null,\n  \"execution_enabled\": false,\n  \"deployment_enabled\"\
+    \ \"TWO_FAILED_CASES_CORRECTION_PASS_OFFLINE_LIVE_DISABLED\",\n  \"case\": \"\
+    R3-02-HHOST\",\n  \"run_id\": null,\n  \"execution_enabled\": false,\n  \"deployment_enabled\"\
     : false,\n  \"deletion_enabled\": false,\n  \"external_notifications_enabled\"\
     : false,\n  \"protected_jobs_suspended\": true,\n  \"source_resource_commit\"\
     : null,\n  \"authorization_reference\": null,\n  \"window_start_epoch\": null,\n\
@@ -199,11 +199,11 @@ data:
     Kafka_requests\": 0,\n    \"topic_value_bytes\": 0,\n    \"credential_headers\"\
     : 0\n  },\n  \"observed_contract\": {\n    \"client_stack\": \"k6/http v1.7.1\
     \ / Go1.26.4\",\n    \"method\": \"GET\",\n    \"path\": \"/__kaas_r3_tls_probe__\"\
-    ,\n    \"positive_status\": 404,\n    \"positive_TLS\": true,\n    \"positive_name\"\
-    : \"kaas-r2-evidence.kaas-demo.svc\",\n    \"wrong_name\": \"kaas-r3-sink-name-mismatch.invalid\"\
-    ,\n    \"positive_CA\": \"/trust/service-ca.crt\",\n    \"wrong_CA\": \"/probe/wrong-ca.crt\"\
-    ,\n    \"SSL_CERT_DIR\": \"/empty-roots\",\n    \"no_trust_bypass\": true\n  }\n\
-    }\n"
+    ,\n    \"positive_status\": 404,\n    \"positive_error_code\": 1404,\n    \"positive_TLS\"\
+    : true,\n    \"positive_name\": \"kaas-r2-evidence.kaas-demo.svc\",\n    \"wrong_name\"\
+    : \"kaas-r3-sink-name-mismatch.invalid\",\n    \"positive_CA\": \"/trust/service-ca.crt\"\
+    ,\n    \"wrong_CA\": \"/probe/wrong-ca.crt\",\n    \"SSL_CERT_DIR\": \"/empty-roots\"\
+    ,\n    \"no_trust_bypass\": true\n  }\n}\n"
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -213,7 +213,7 @@ metadata:
   labels: &id001
     kaas.example.com/r3-probe: hhost-v1-r1
   annotations:
-    kaas.example.com/activation: disabled-candidate-not-behaviorally-validated
+    kaas.example.com/activation: disabled-candidate-two-selected-cases-pass-no-live-qualification
 spec:
   podSelector:
     matchLabels: *id001
@@ -236,7 +236,7 @@ metadata:
   labels:
     kaas.example.com/r3-probe: hhost-v1-r1
   annotations:
-    kaas.example.com/activation: disabled-candidate-not-behaviorally-validated
+    kaas.example.com/activation: disabled-candidate-two-selected-cases-pass-no-live-qualification
 spec:
   suspend: true
   backoffLimit: 0

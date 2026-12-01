@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "/home/gunger/Projects/kaas-solution/kaas-demo/tests/r3-http-tls-probe/test_first_behavior.py"
+  ],
+  "selection": {
+    "R3_HTTP_SELECT_FAILED_ONLY": "true"
+  },
+  "binary_sha256": "0174513d51947fb65aa17ae70f85fea19f7ed5a605aae0ca6d016d8e1cd94cc0",
+  "source_sha256": {
+    "http_phase.js": "97d0b9f9bf529136d497181715a9e29fbc8426ef98f0aaac59803c70cc6f219d",
+    "supervise.py": "03a2e75a4c1a450091dc52c408220b000bb5d268e6267d7450f08c9ad8dfe8f1"
+  },
+  "harness_sha256": "54af1ba41f68748267949c67ae890b4d51724568971724f635e3099aaa3810d2",
+  "exit_code": 0,
+  "cluster_access": false,
+  "network_scope": "Local synthetic TLS server 127.0.0.1 ephemeral port only; no sandbox/live service",
+  "production_source_modified": false
+}

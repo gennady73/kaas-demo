@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "observations": [
+    {
+      "case": "HCA",
+      "events": [
+        {
+          "schema": "kaas-r3-http-tls-phase/v1",
+          "phase": "positive_before",
+          "case": "HCA",
+          "outcome": "HTTP_TLS_OK",
+          "http_client_invocations": 1,
+          "status": 404,
+          "error_code": 1404,
+          "peer_ip": "127.0.0.1",
+          "tls_version": "tls1.3",
+          "Kafka_requests": 0,
+          "credential_headers": 0
+        },
+        {
+          "schema": "kaas-r3-http-tls-phase/v1",
+          "phase": "negative",
+          "case": "HCA",
+          "outcome": "X509_UNKNOWN_AUTHORITY",
+          "http_client_invocations": 1,
+          "status": 0,
+          "error_code": 1310,
+          "peer_ip": "",
+          "tls_version": "",
+          "Kafka_requests": 0,
+          "credential_headers": 0
+        },
+        {
+          "schema": "kaas-r3-http-tls-phase/v1",
+          "phase": "positive_after",
+          "case": "HCA",
+          "outcome": "HTTP_TLS_OK",
+          "http_client_invocations": 1,
+          "status": 404,
+          "error_code": 1404,
+          "peer_ip": "127.0.0.1",
+          "tls_version": "tls1.3",
+          "Kafka_requests": 0,
+          "credential_headers": 0
+        }
+      ],
+      "loopback": true,
+      "fixture_transport_only_changes": [
+        "allow127.0.0.1 in fixture JS",
+        "ephemeral loopback port",
+        "fixture trust paths",
+        "same pinned cached binary"
+      ],
+      "HTTP_requests_received": 2,
+      "negative_HTTP_requests_received": 0
+    },
+    {
+      "case": "HHOST",
+      "events": [
+        {
+          "schema": "kaas-r3-http-tls-phase/v1",
+          "phase": "positive_before",
+          "case": "HHOST",
+          "outcome": "HTTP_TLS_OK",
+          "http_client_invocations": 1,
+          "status": 404,
+          "error_code": 1404,
+          "peer_ip": "127.0.0.1",
+          "tls_version": "tls1.3",
+          "Kafka_requests": 0,
+          "credential_headers": 0
+        },
+        {
+          "schema": "kaas-r3-http-tls-phase/v1",
+          "phase": "negative",
+          "case": "HHOST",
+          "outcome": "X509_HOSTNAME_MISMATCH",
+          "http_client_invocations": 1,
+          "status": 0,
+          "error_code": 1311,
+          "peer_ip": "",
+          "tls_version": "",
+          "Kafka_requests": 0,
+          "credential_headers": 0
+        },
+        {
+          "schema": "kaas-r3-http-tls-phase/v1",
+          "phase": "positive_after",
+          "case": "HHOST",
+          "outcome": "HTTP_TLS_OK",
+          "http_client_invocations": 1,
+          "status": 404,
+          "error_code": 1404,
+          "peer_ip": "127.0.0.1",
+          "tls_version": "tls1.3",
+          "Kafka_requests": 0,
+          "credential_headers": 0
+        }
+      ],
+      "loopback": true,
+      "fixture_transport_only_changes": [
+        "allow127.0.0.1 in fixture JS",
+        "ephemeral loopback port",
+        "fixture trust paths",
+        "same pinned cached binary"
+      ],
+      "HTTP_requests_received": 2,
+      "negative_HTTP_requests_received": 0
+    }
+  ],
+  "runtime_production_source_sha256": {
+    "http_phase.js": "97d0b9f9bf529136d497181715a9e29fbc8426ef98f0aaac59803c70cc6f219d",
+    "supervise.py": "03a2e75a4c1a450091dc52c408220b000bb5d268e6267d7450f08c9ad8dfe8f1"
+  },
+  "existing_tests_rerun": true,
+  "selected_failed_HTTP_only": true,
+  "completed_HTTP_guard_cases_repeated": false,
+  "sandbox_requests": 0,
+  "Kafka_requests": 0
+}

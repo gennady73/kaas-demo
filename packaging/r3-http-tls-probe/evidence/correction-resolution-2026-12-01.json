@@ -1,0 +1,34 @@
+{
+  "id": "R3-HTTP-OFF-01",
+  "status": "CLOSED_OFFLINE_TWO_PREVIOUSLY_FAILED_SEQUENCES_PASS",
+  "date": "2026-12-01",
+  "evidence": "correction-two-case-2026-12-01/result.json",
+  "tests_executed_this_turn": 2,
+  "failures": 0,
+  "errors": 0,
+  "completed_guard_tests_repeated": 0,
+  "historical_first_run_preserved": "first-behavior.json and first-positive-control-finding.json unchanged; first5pass2errors remain historical",
+  "observed_positive": {
+    "HTTP_status": 404,
+    "k6_error_code": 1404,
+    "TLS_version": "tls1.3",
+    "peer": "127.0.0.1 fixture"
+  },
+  "observed_negative": {
+    "HCA": 1310,
+    "HHOST": 1311
+  },
+  "production_source_changes_this_turn": false,
+  "actual_fixture_transport_seams": [
+    "allow127.0.0.1 in fixture JS",
+    "ephemeral port",
+    "synthetic trust paths",
+    "exact pinned cached binary0174513d"
+  ],
+  "tests_scope": "Actual phase supervisor and k6/http stack; not full main/Job/admission or live sink/network",
+  "live_cases_qualified": 0,
+  "cluster_access": false,
+  "Kafka_requests": 0,
+  "deletion_changes": false,
+  "client_Job_changes": false
+}

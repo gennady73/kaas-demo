@@ -1,0 +1,53 @@
+{
+  "status": "PENDING_FRESH_READ_ONLY_REFRESH_NOT_EXECUTED",
+  "items": [
+    {
+      "id": "source",
+      "required": "Exact future published plan/bundle commit plus unchanged runtime JS/supervisor/lock/wrongCA at5905484; offline2casePASSreceipt; source/profile/image/binary fingerprints"
+    },
+    {
+      "id": "identity",
+      "required": "Verified API CA/admin or authorized identity in memory-only session; no persisted bearer"
+    },
+    {
+      "id": "protected",
+      "required": "All ten named Jobs suspendtrue/active0; capture UID/RV before, immediately prestart and after; abort on mismatch"
+    },
+    {
+      "id": "sink",
+      "required": "Existing kaas-demo/kaas-r2-evidence Deployment has one Ready Pod, correct service and8443 Ready EndpointSlice, actual sink image/source unchanged; unknown GET path returns404 before auth/write branches by source inspection; no probe GET during readiness"
+    },
+    {
+      "id": "backend",
+      "required": "Canonical private IPv4, Ready Pod name/UID, Service name/UID, namespacekaas-demo, fresh observed_epoch <=300s; service selector and EndpointSlice targetRef UID match same Pod; same identity/CA before and after"
+    },
+    {
+      "id": "trust",
+      "required": "Existing public kaas-r2-sink-trust service-ca.crt matches intended sink trust/serving certificate issuer and good DNS identity; unrelated wrongCA differs; no private keys/Secrets read or mounted; read-only empty SSL_CERT_DIR"
+    },
+    {
+      "id": "network",
+      "required": "Save namespace/Pod labels and complete additive ingress/egress NetworkPolicy union; own new egress8443 only; ownerlabel admitted by sink, no broader native-client selector accidentally matched. Do not label/edit existing Pods or policies. No DNS/Service fallback"
+    },
+    {
+      "id": "runtime",
+      "required": "Pinned image41f328c8 exists; binary0174513d hash checked in Pod by supervisor; source ConfigMap immutable; actual Pod imageID/SCC/exit/sourceprofile recorded; no image rebuild"
+    },
+    {
+      "id": "resources",
+      "required": "Fresh namespace SCC UID/groups allocation must contain preparedfsGroup1000770000; inspect quota/limits and allocatable headroom for100m/256Mi request500m/512Mi limit and66Mi maximum memory emptyDirs; no new PVC/storage"
+    },
+    {
+      "id": "permissions",
+      "required": "Existing authority can create only named probe SA/immutableCM/NP/suspendedJob and get Pod/log/Job; no new RBAC or Secret grant. Collision-free chosen case names; no adoption/overwrite"
+    },
+    {
+      "id": "arming",
+      "required": "Future explicit authority for one selected case, <=600s window, >=150s remaining before start, fresh backend+CA; hash exact armed profile; no arming/registration from this disabled package"
+    },
+    {
+      "id": "no_side_effects",
+      "required": "Deletion stays disabled; external notifications disabled; no Kafka mount/API/data, event/stop/seal/export sink endpoint or existingJob/config changes"
+    }
+  ]
+}

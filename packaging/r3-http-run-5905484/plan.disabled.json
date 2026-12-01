@@ -1,0 +1,86 @@
+{
+  "schema": "kaas-r3-http-run-plan/v1",
+  "status": "TWO_SELECTED_OFFLINE_CASES_PASS_BOUNDED_RUN_DISABLED",
+  "runtime_source_commit": "5905484708f8e2bef22cb7754dd129e85eda4d0c",
+  "runtime_source_directory": "packaging/r3-http-tls-probe/source",
+  "runtime_source_sha256": {
+    "http_phase.js": "97d0b9f9bf529136d497181715a9e29fbc8426ef98f0aaac59803c70cc6f219d",
+    "supervise.py": "03a2e75a4c1a450091dc52c408220b000bb5d268e6267d7450f08c9ad8dfe8f1",
+    "source-lock.json": "7939b05c48a9fb90226be4b0df14b894d6dfd6fc709bdc587d7e40636ac9f0bc",
+    "wrong-ca.crt": "a2fd6cc61269886bf61488917de7384a8e4f7f15b0fff39df9bfd4e3e7cf716f"
+  },
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "registration_enabled": false,
+  "next_proposed_case": "R3-02-HCA",
+  "automatic_follow_on": false,
+  "other_prepared_case": "R3-02-HHOST",
+  "source_package_publication_commit": null,
+  "authorization_reference": null,
+  "window_start_epoch": null,
+  "window_end_epoch": null,
+  "backend_pin": null,
+  "service_ca_sha256": null,
+  "each_case": {
+    "attempts_max": 1,
+    "automatic_retries": 0,
+    "Pods_max": 1,
+    "cold_k6_processes_max": 3,
+    "HTTP_GET_invocations_max": 3,
+    "positive_controls": 2,
+    "negative_invocations_max": 1,
+    "phase_seconds": 20,
+    "client_seconds": 90,
+    "Job_seconds": 120,
+    "outer_observer_seconds": 150,
+    "arming_window_seconds_max": 600,
+    "http_path": "/__kaas_r3_tls_probe__",
+    "expected_positive": {
+      "status": 404,
+      "error_code": 1404,
+      "TLS_version_nonempty": true,
+      "peer_equals_pinned_IP": true
+    },
+    "negative_error_codes": {
+      "R3-02-HCA": 1310,
+      "R3-02-HHOST": 1311
+    },
+    "Kafka_requests": 0,
+    "topic_value_bytes": 0,
+    "credential_headers": 0,
+    "Secret_mounts": 0,
+    "automountServiceAccountToken": false,
+    "requests": {
+      "cpu": "100m",
+      "memory": "256Mi"
+    },
+    "limits": {
+      "cpu": "500m",
+      "memory": "512Mi"
+    },
+    "PVCs": 0,
+    "new_images": 0
+  },
+  "publication_requirement": "Before activation, publish exact observer plan/runtime bundles, record full owning commit, verify its blobs and runtime source files against runtime_source_commit. No branch-head source activation.",
+  "protected_Jobs": [
+    "kaas-r2-native-client",
+    "kaas-r2-native-client-02e2e2f-r2",
+    "kaas-r2-native-client-351528d-r2",
+    "kaas-r2-native-client-05a3f2d-r2",
+    "kaas-r3-auth-96b046d-r1",
+    "kaas-r3-kca-v1-r1",
+    "kaas-r3-kca-v2-r1",
+    "kaas-r3-khost-v2-r1",
+    "kaas-r3-meta-v1-r1",
+    "kaas-r3-admin-v1-r1"
+  ],
+  "required_Job_state": {
+    "suspend": true,
+    "active": 0,
+    "UID_resourceVersion": "unchanged before/after for each pre-existing Job"
+  },
+  "live_status": "NOT_RUN_NO_CLUSTER_ACCESS",
+  "runtime_cases_closed_by_offline_result": 0
+}

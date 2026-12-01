@@ -1,0 +1,20 @@
+{
+  "status": "PASS_FINAL_ARTIFACT_VALIDATION",
+  "package_files_verified": {
+    "r3-http-tls-probe": 25,
+    "r3-http-run-5905484": 10
+  },
+  "production_runtime_source_at_5905484_unchanged": true,
+  "historical_first_failure_files_unchanged": true,
+  "sealed_META_ADMIN_capsules_preserved": true,
+  "credentials_pattern_scan": "PASS_NO_BEARER_JWT_PRIVATE_KEY_PATTERNS",
+  "behavioral_test_invocations_this_turn": 1,
+  "behavioral_test_cases_this_turn": 2,
+  "previously_passing_guards_repeated": 0,
+  "cluster_access": false,
+  "live_tests": false,
+  "Kafka_requests": 0,
+  "client_Job_changes": false,
+  "deletion_policy_changes": false,
+  "publication": "PRE_PUBLICATION_VALIDATION_HISTORICAL_RECEIPT_INCLUDED_IN_OWNING_COMMIT"
+}

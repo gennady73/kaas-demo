@@ -1,5 +1,5 @@
 {
-  "revision": "0.33",
+  "revision": "0.34",
   "date": "2026-12-01",
   "plan_commit": "0f9df49fc0dfb3632c9c7f4eb32fb7e6d3aec1e6",
   "execution_enabled": false,
@@ -283,12 +283,24 @@
         "ADMIN_followup": "Observer provisioned by pinned manual GitOps; one ADMIN attempt recorded in ADMIN_live on December 1. Historical blocker/preparation retained."
       },
       "HTTP_preparation": {
-        "status": "FIRST_NEW_7_CASES_5_PASS_2_ERRORS_SOURCE_CORRECTED_NOT_RETESTED",
+        "status": "TWO_PREVIOUSLY_FAILED_CASES_CORRECTION_PASS_BOUNDED_RUN_PREPARED_DISABLED",
         "finding": "R3-HTTP-OFF-01",
         "result": "../../packaging/r3-http-tls-probe/evidence/first-positive-control-finding.json",
         "deployment_enabled": false,
         "execution_enabled": false,
-        "live_attempts": 0
+        "live_attempts": 0,
+        "historical_first_run_status": "FIRST_NEW_7_CASES_5_PASS_2_ERRORS_SOURCE_CORRECTED_NOT_RETESTED",
+        "correction_validation": "../../packaging/r3-http-tls-probe/evidence/correction-two-case-2026-12-01/result.json",
+        "correction_resolution": "../../packaging/r3-http-tls-probe/evidence/correction-resolution-2026-12-01.json",
+        "new_test_executions": 2,
+        "new_failures": 0,
+        "new_errors": 0,
+        "completed_guard_cases_repeated": 0,
+        "bounded_run_package": "../../packaging/r3-http-run-5905484/README.md",
+        "runtime_source_commit": "5905484708f8e2bef22cb7754dd129e85eda4d0c",
+        "next_proposed_case": "R3-02-HCA",
+        "automatic_follow_on": false,
+        "runtime_qualification": "HCA_AND_HHOST_OPEN_NO_LIVE_TEST"
       },
       "network_preparation": {
         "status": "FIRST_NEW_15_STUBBED_SOCKET_CASES_PASS_LIVE_DISABLED",
