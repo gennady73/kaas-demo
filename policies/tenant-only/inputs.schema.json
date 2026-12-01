@@ -102,6 +102,11 @@
     },
     "change_window": {
       "const": null
+    },
+    "consumer_role_policy": {
+      "const": {
+        "consumerByteRate": 262144
+      }
     }
   }
 }

@@ -81,6 +81,10 @@ def resource_documents(config):
                                  'max.message.bytes': policy['max_message_bytes'],
                                  'cleanup.policy': policy['cleanup_policy']}}})
         for role in ('producer', 'consumer'):
+            role_quotas = {k: quotas[k] for k in (
+                'producerByteRate', 'consumerByteRate', 'requestPercentage')}
+            if role == 'consumer' and 'consumer_role_policy' in config:
+                role_quotas.update(config['consumer_role_policy'])
             acls = [{'resource': {'type': 'topic', 'name': name, 'patternType': 'literal'},
                      'operations': ['Write', 'Describe'] if role == 'producer'
                      else ['Read', 'Describe']} for name in topic_names]
@@ -94,8 +98,7 @@ def resource_documents(config):
                          'metadata': metadata(tenant + '-' + role), 'spec': {
                              'authentication': {'type': quotas['authentication']},
                              'authorization': {'type': quotas['authorization'], 'acls': acls},
-                             'quotas': {k: quotas[k] for k in (
-                                 'producerByteRate', 'consumerByteRate', 'requestPercentage')}}})
+                             'quotas': role_quotas}})
         result['environments/sandbox-tenants/' + tenant[-1]] = docs
     return result
 

@@ -46,6 +46,29 @@ class TenantOnlyChecks(unittest.TestCase):
             self.assertIs(summary[flag], False)
         self.assertIsNone(summary['resource_revision'])
 
+    def test_approved_consumer_override_changes_only_two_fields(self):
+        self.config.pop('consumer_role_policy', None)
+        before = tool.resource_documents(self.config)
+        self.config['consumer_role_policy'] = {'consumerByteRate': 262144}
+        after = tool.resource_documents(self.config)
+        changed = 0
+        for component, docs in after.items():
+            for old, new in zip(before[component], docs):
+                expected = copy.deepcopy(old)
+                if new['kind'] == 'KafkaUser' and new['metadata']['name'].endswith('-consumer'):
+                    expected['spec']['quotas']['consumerByteRate'] = 262144
+                    changed += 1
+                self.assertEqual(new, expected)
+        self.assertEqual(changed, 2)
+
+    def test_consumer_override_is_not_arbitrary_quota_authority(self):
+        for value in [True, -1, 65536, 524288, {'producerByteRate': 262144},
+                      {'consumerByteRate': 262144, 'requestPercentage': 10}]:
+            config = copy.deepcopy(self.config)
+            config['consumer_role_policy'] = value
+            with self.subTest(value=value), self.assertRaises(tool.Invalid):
+                tool.resource_documents(config)
+
     def test_no_platform_client_or_credential_resources(self):
         resources, _ = self.documents()
         self.assertEqual({d['kind'] for docs in resources.values() for d in docs}, {'KafkaTopic', 'KafkaUser'})

@@ -1,0 +1,23 @@
+# R3-04 large-record quota diagnosis — December 1, 2026
+
+**A source-supported configuration incompatibility explains the incomplete run. The owner approved the two consumer rate increases and renewed sandbox access; the correction is being prepared for pinned GitOps activation. No additional payload test has run.** The earlier timeout hypothesis is not a verified root cause, and changing timeouts alone would not resolve the quota envelope below.
+
+Inspected target source: [Kafka4.2.0 KafkaApis](https://raw.githubusercontent.com/apache/kafka/4.2.0/core/src/main/scala/kafka/server/KafkaApis.scala), consumer fetch path aroundlines644–687. It sizes consumer responses against a quota window and returns an empty throttled response when the quota calculation requires throttling. [Apache KAFKA-21397](https://issues.apache.org/jira/browse/KAFKA-21397), created2026-10-30 and unresolved at2026-12-01 inspection, describes repeated empty responses when an indivisible batch exceeds that window. It gives the window envelope as `rate × (samples−1) × seconds`.
+
+The [Kafka4.2 broker configuration reference](https://kafka.apache.org/42/configuration/broker-configs/) lists client quota defaults of11samples and1second. The saved KafkaCR selects4.2.0 and has no quota-window overrides. Saved tenant KafkaUser specs set each consumer to65,536B/s. These are earlier observations; fresh effective broker/window/user-quota verification is still required.
+
+Derived under those defaults:
+
+- Existing envelope:65,536 ×10 ×1 =655,360bytes (640KiB), below one2,097,152-byte value before batch/protocol overhead.
+- Proposed envelope:262,144 ×10 ×1 =2,621,440bytes (2.5MiB), above one2MiB value plus a64KiB response-overhead allowance. The test uses one partition per consumer and one-record producer requests; concurrent consumers still share the principal quota and may be throttled normally.
+
+This predicts small controls progressing and boundary batches being repeatedly withheld, matching8ACK/4smallreceipt/4commit. It is a causal source/configuration join, not a captured live broker-throttle trace or a claimed fixed behavior. [librdkafka2.14.0 configuration](https://raw.githubusercontent.com/confluentinc/librdkafka/v2.14.0/CONFIGURATION.md) separately documents the socket timeout contribution to fetch deadlines; the initial2second socket setting remains a follow-up consideration, not a reason to change unrelated client behavior without evidence.
+
+`packaging/r3-payload-runtime/quota_envelope.py` is a pure pre-flight calculator with four passing regression cases covering the incompatible/current and proposed envelopes, boolean/negative/degenerate inputs and strict margin arithmetic. It performs no cluster/credential IO and is not a broker simulator or live quota-enforcement test.
+
+The exact disabled proposal is `packaging/r3-payload-runtime/quota-correction.proposed.disabled.json`, with a two-field diff in `qualification/r3/r3-04/correction-2026-12-01/proposed-field-diff.json`. Only the two tenant **consumer** `spec.quotas.consumerByteRate` values would rise from65536to262144. Producer limits, request percentages, ACLs, topics, brokers and CPU/RAM/PVC budgets stay as currently configured. No extra message/byte budget is added. The initial proposal changed no active manifests; the approved regeneration below changes exactly the two listed fields.
+
+Because the owner explicitly reserved approval for budget increases, the rate-cap increase and its pinned GitOps publication/manual sync have been presented for approval. The previous token returned401 and its memory session closed without mutations; the owner subsequently supplied a renewed token, verified as admin over trusted TLS. Standing test authority permits one bounded consume-only reconciliation of the four original boundary IDs and at most two fresh eight-record retests once prerequisites are actually met, with the four original Jobs held. No broker roll, offset reset, deletion, new notification, increased resource allocation or unrelated phase is authorized.
+
+
+Approval update: owner answered “Approve the two consumer quota changes.” Renewed memory-only access verifies Kafka4.2.0Ready, both consumer KafkaUsersReady with65536B/s and generated broker configurations without explicit quota-window overrides. The default-window calculation is therefore a source/configuration inference; the bounded reconciliation will test its prediction. Active-source manifests are now regenerated with exactly the two approved field changes, while all planning gates remain false. Native SDK/source/image is unchanged, so no rebuild is needed solely for a quota correction.

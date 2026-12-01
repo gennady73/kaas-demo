@@ -40,5 +40,8 @@
     "consumerByteRate": 65536,
     "requestPercentage": 5
   },
-  "change_window": null
+  "change_window": null,
+  "consumer_role_policy": {
+    "consumerByteRate": 262144
+  }
 }

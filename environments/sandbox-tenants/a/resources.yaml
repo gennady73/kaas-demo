@@ -115,5 +115,5 @@ spec:
       - Describe
   quotas:
     producerByteRate: 65536
-    consumerByteRate: 65536
+    consumerByteRate: 262144
     requestPercentage: 5

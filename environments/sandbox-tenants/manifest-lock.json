@@ -5,12 +5,12 @@
   "tests_enabled": false,
   "execution_ready": false,
   "input_path": "environments/candidates/sandbox-tenants/inputs.json",
-  "input_sha256": "5a07e2828dc1bd3c28111aaa4306c8edff839fe0bbfc6c32c21a90e929b3b6e7",
+  "input_sha256": "990e611c355bdef8f1f68d9ef2f223af99e8c47c880b0deaca4fba1d9c1e1141",
   "target": "kaas-kafka/kaas-dev",
   "files": {
-    "environments/sandbox-tenants/a/resources.yaml": "bdc9f7a3b69ec182acb8933aa4f2fddc94fd95c0c7f035c0a9ee75c69ebd9923",
+    "environments/sandbox-tenants/a/resources.yaml": "3c56f873f35a52836aca839130950187be5fd45984a694c09543288491abd48f",
     "environments/sandbox-tenants/a/kustomization.yaml": "4fe0245114630ad93c69d1c9c6d065f1a8d79aeabb30358883916a5f190d4fb5",
-    "environments/sandbox-tenants/b/resources.yaml": "abf4d52179899de35fd71ee11918365e198c5a6c327c961446b2ed7cbfb9b7e5",
+    "environments/sandbox-tenants/b/resources.yaml": "10a52542282ba94e88a6abef7de76ffe0865a7abe61d1296b7cbe8591f7c3cc1",
     "environments/sandbox-tenants/b/kustomization.yaml": "4fe0245114630ad93c69d1c9c6d065f1a8d79aeabb30358883916a5f190d4fb5"
   },
   "topic_count": 4,
