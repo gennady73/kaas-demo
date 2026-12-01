@@ -1,0 +1,9 @@
+# Manual dashboard recording activation
+
+Owner-authorized conditional activation after read-only postmaintenance readiness, December1. The new Kustomization renders exactly the two unchanged PrometheusRules from8dffad4 (9record entries,no alert/receiver). Directory mode skips.yaml.disabled; this explicit wrapper selects only the two resources and no test/config/profile files.
+
+Both rules are selected by existing user-workload ThanosRuler (no leaf-prometheus label); own-namespace broker metrics and own-project core PVC/deployment metrics use namespace-enforced queries. Do not create/modify platform recording rules. Namespace selectors, input metrics and collisions are checked before registration; actual output/evaluation verified after sync.
+
+Bootstrap controller read/list/watch already existed. The added namespace-only Role permits createPrometheusRules plus named update/patch;no delete/Secret/cluster-scope grant. Kubernetes create cannot be restricted byresourceNames;projectkind/destination policy and trusted owner-controlled source constrain intended use. No existing AppProject or Application is widened. Render application.yaml.template with the full new wrapper commit;the rule hashes stay pinned to8dffad4via source-provenance.json. Automatic sync absent,prune=false in the one selected sync, no finalizer/hooks.
+
+New objects:two Roles,two RoleBindings,one AppProject,one Application,two PrometheusRules. No workload/Pod/PVC/resource-budget change. Preserve original disabled workload selections. Failure containment:stop further changes;if a newly created rule must be disabled,patch only its openshift.io/user-monitoring=false label with identity/resourceVersion guards;manual sync prevents automatic re-enable. No delete/prune is authorized. Do not change broker/listener/retention/ACLs,notification routes or existing client Jobs.

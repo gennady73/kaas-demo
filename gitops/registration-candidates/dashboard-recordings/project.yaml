@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: kaas-dashboard-recordings
+  namespace: openshift-gitops
+spec:
+  description: Manual dashboard-only recording rules from8dffad4,no alerts/routes/workloads
+  sourceRepos:
+  - https://github.com/gennady73/kaas-demo.git
+  destinations:
+  - namespace: kaas-kafka
+    server: https://kubernetes.default.svc
+  - namespace: kaas-demo
+    server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+  - group: monitoring.coreos.com
+    kind: PrometheusRule

@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kaas-dashboard-recordings
+  namespace: openshift-gitops
+spec:
+  project: kaas-dashboard-recordings
+  source:
+    repoURL: https://github.com/gennady73/kaas-demo.git
+    targetRevision: ${ACTIVATION_COMMIT}
+    path: packaging/r3-maintenance-offline/monitoring
+  destination:
+    namespace: kaas-kafka
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+    - FailOnSharedResource=true

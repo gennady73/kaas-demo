@@ -1,0 +1,16 @@
+{
+  "broker.yaml.disabled": {
+    "source_commit": "8dffad4b5271c31e25f09d9ceac0dd034452947a",
+    "sha256": "22d9e812d83d02f587208b5042cead58b0d749402c75ad92f97eebc3437abab4",
+    "namespace": "kaas-kafka",
+    "name": "kaas-dashboard-broker",
+    "recordings": 6
+  },
+  "evidence-platform.yaml.disabled": {
+    "source_commit": "8dffad4b5271c31e25f09d9ceac0dd034452947a",
+    "sha256": "948f93d03f5273442b19bf09976e79b6300492551ad865105e2a0abad4cef6d4",
+    "namespace": "kaas-demo",
+    "name": "kaas-dashboard-evidence-platform",
+    "recordings": 3
+  }
+}
