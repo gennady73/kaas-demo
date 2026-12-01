@@ -1,0 +1,24 @@
+{
+  "status": "PASS_READ_ONLY_HTTP_PREREQUISITES",
+  "at_UTC": "2026-12-01T08:40:06.193220+00:00",
+  "package_commit": "d7ba0cb20220e3f9f7f8570e34a2b3725291f77b",
+  "runtime_source_commit": "5905484708f8e2bef22cb7754dd129e85eda4d0c",
+  "eleven_Jobs_suspended_UID_RV_unchanged": true,
+  "sink_one_Ready_Pod": true,
+  "public_certificate_DNS_and_CA_verified_offline": true,
+  "sink_source_hashes_match": true,
+  "no_Secret_API_or_private_key_read": true,
+  "HTTP_requests": 0,
+  "Kafka_requests": 0,
+  "backend": {
+    "address": "10.128.2.31",
+    "namespace": "kaas-demo",
+    "pod_name": "kaas-r2-evidence-68fbdb6467-dkjbh",
+    "pod_uid": "db320382-cda8-4a4b-8ea0-957e75cb9ec6",
+    "service_name": "kaas-r2-evidence",
+    "service_uid": "e4a211d5-0eb3-455f-9142-b503c7655203",
+    "observed_epoch": 1796114391
+  },
+  "deletion_policy_changes": false,
+  "new_probe_starts": 0
+}

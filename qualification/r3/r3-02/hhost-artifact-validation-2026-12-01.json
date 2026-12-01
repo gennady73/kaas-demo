@@ -1,0 +1,30 @@
+{
+  "status": "PASS_ARTIFACT_AND_SCOPE_VALIDATION",
+  "date": "2026-12-01",
+  "checks": {
+    "twelve_suspended_eleven_prior_UID_RV_unchanged": true,
+    "three_result_channels_typed_controls_and_zero_Kafka_credentials": true,
+    "profile_runtime_lock_pins": true,
+    "normal_exit_actual_image_no_credentials": true,
+    "Ready_backend_public_trust_certificate_and_source_before_after": true,
+    "published_package_fingerprints_unchanged": 35,
+    "published_defaults_disabled_no_other_case_run": true,
+    "only_four_new_resources_one_start_suspend_readonly_public_source_execs": true,
+    "sanitized_bearer_JWT_private_key_pattern_scan": true,
+    "sealed_files": 56,
+    "byte_identical_second_copy_files": 57
+  },
+  "capsule": "qualification/r3/r3-02/hhost-run-2026-12-01",
+  "second_copy": "docs/reviews/r3-hhost-v1-r1-2026-12-01",
+  "manifest_sha256": "89a8557d0445dd1fe514b222ed7ff944ee5c91e1c55dcd126095e863ae6e414c",
+  "live_or_behavioral_tests_repeated_during_artifact_validation": false,
+  "scope": "C0 source/artifact validation, not independent review or new execution",
+  "limitations": [
+    "No packet capture or negative peer-leaf claim",
+    "No independent read of ephemeral result file",
+    "Credential pattern scan not a universal secret detector",
+    "Resource request estimate excludes sidecar init semantics/currentusage; actual probe scheduled",
+    "Seven-day future storage survival not tested"
+  ],
+  "publication": "PRE_PUBLICATION_VALIDATION_HISTORICAL_RECEIPT_INCLUDED_IN_OWNING_COMMIT"
+}

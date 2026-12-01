@@ -1,0 +1,22 @@
+{
+  "apiVersion": "v1",
+  "data": {
+    "service-ca.crt": "-----BEGIN CERTIFICATE-----\nMIIDUTCCAjmgAwIBAgIIdQxFCxcsXt8wDQYJKoZIhvcNAQELBQAwNjE0MDIGA1UE\nAwwrb3BlbnNoaWZ0LXNlcnZpY2Utc2VydmluZy1zaWduZXJAMTc5NDkzNTkwMzAe\nFw0yNjExMTcxNzE4MjNaFw0yOTAxMTUxNzE4MjRaMDYxNDAyBgNVBAMMK29wZW5z\naGlmdC1zZXJ2aWNlLXNlcnZpbmctc2lnbmVyQDE3OTQ5MzU5MDMwggEiMA0GCSqG\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDCJjRjZsdFkG+/BCjEs3Clgx1/7mvhzkAo\n+4U+ftlQIJwDbb+7awSwJ8Ebjdt4CUai/ydPjId2AK6ClNTFAPerZa5DgMVt4pFi\nNdfZASUurQPGrVygHXH6mBZthiJWsmwVOh7KL7y3Op1vQboNbYyCTlZ9sX55V0WR\nY0BkKxI4u9sY/o116PGwn15KsBWwLKyU9rk0040naEwwZZwlLzKYuofZACvo3sTW\nSyar/Db+HbSIj2EXlNVSQMZp4gX+E60z9R130V9kLXtheT9mwv0IDCPAX5jlPjWt\nGuLBDOwziQ1KGix0vc9Xw8wpCBFtIBgZfVodxgCpTZa0OXNndk6fAgMBAAGjYzBh\nMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBTsEtVm\n+t9QDJ5+hxZ2B/VQOoYNHjAfBgNVHSMEGDAWgBTsEtVm+t9QDJ5+hxZ2B/VQOoYN\nHjANBgkqhkiG9w0BAQsFAAOCAQEAD8pVxgxD4u4sw549TkiVq4ea+Afn0zynOJ0l\no3ZR+CDijXlSSHyJuCpEzK/Y2FJXKUbzRebTh2ZSrzv0+RPSWFGnjjmT21Vw193i\niZdvN1/j6IExOLWpAG+GWqCgYkMzyBxve++WesrxItwrSFzORENZQrbZ8xLORwf0\n3reRveZuDnLioxUcOKFXOc7GHW9Mj9LACsewiWATIVactONBn0kz/pFR/zTcYuHK\na5Nip4aF+ub1ajaRhY8oPrBPgUi+7JDvjpIr/HM8vA1wFfha/xz+5VkXK8c540y8\nRuuS7zP510d9IwnP1ypC5tvGxocAQpJaw5E8j79N3jk6xIKGkg==\n-----END CERTIFICATE-----\n"
+  },
+  "kind": "ConfigMap",
+  "metadata": {
+    "annotations": {
+      "openshift.io/description": "Configmap is added/updated with a data item containing the CA signing bundle that can be used to verify service-serving certificates",
+      "openshift.io/owning-component": "service-ca",
+      "service.beta.openshift.io/inject-cabundle": "true"
+    },
+    "creationTimestamp": "2026-11-26T11:42:56Z",
+    "labels": {
+      "kaas.example.com/package": "r2-native-disabled"
+    },
+    "name": "kaas-r2-sink-trust",
+    "namespace": "kaas-demo",
+    "resourceVersion": "1051114",
+    "uid": "0e1748e8-7f3f-4407-badb-0cf7f78cac59"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "name": "ip-10-0-26-44.us-east-2.compute.internal",
+      "cpu_request_headroom": "12.591",
+      "memory_request_headroom_bytes": "52731871232",
+      "fits_100m_256Mi": true
+    },
+    {
+      "name": "ip-10-0-29-133.us-east-2.compute.internal",
+      "cpu_request_headroom": "13.003",
+      "memory_request_headroom_bytes": "51388649472",
+      "fits_100m_256Mi": true
+    },
+    {
+      "name": "ip-10-0-38-189.us-east-2.compute.internal",
+      "cpu_request_headroom": "12.185",
+      "memory_request_headroom_bytes": "51521814528",
+      "fits_100m_256Mi": true
+    },
+    {
+      "name": "ip-10-0-50-65.us-east-2.compute.internal",
+      "cpu_request_headroom": "12.487",
+      "memory_request_headroom_bytes": "50870657024",
+      "fits_100m_256Mi": true
+    },
+    {
+      "name": "ip-10-0-89-147.us-east-2.compute.internal",
+      "cpu_request_headroom": "12.639",
+      "memory_request_headroom_bytes": "53248819200",
+      "fits_100m_256Mi": true
+    }
+  ],
+  "scope": "Request-based estimate; excludes affinity/fragmentation and current usage; actual scheduling not proven. Native sidecar init accounting not included."
+}

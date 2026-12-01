@@ -1,0 +1,7 @@
+{
+  "exported_UTC": "2026-12-01T08:42:11.563496+00:00",
+  "retain_until_at_least_UTC": "2026-12-08T08:42:11.563496+00:00",
+  "second_copy": "docs/reviews/r3-hhost-v1-r1-2026-12-01/",
+  "cleanup": "No automatic TTL/delete; preserve exported and completed Job/Pod evidence at least7days",
+  "credentials_exported": false
+}

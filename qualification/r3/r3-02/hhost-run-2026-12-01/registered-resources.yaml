@@ -1,0 +1,351 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kaas-r3-hhost-v1-r1
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: hhost-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-bounded-HHOST-from-d7ba0cb
+    kaas.example.com/package-commit: d7ba0cb20220e3f9f7f8570e34a2b3725291f77b
+    kaas.example.com/runtime-source-commit: 5905484708f8e2bef22cb7754dd129e85eda4d0c
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+immutable: true
+metadata:
+  name: kaas-r3-hhost-v1-r1-armed-20261201
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: hhost-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-bounded-HHOST-from-d7ba0cb
+    kaas.example.com/package-commit: d7ba0cb20220e3f9f7f8570e34a2b3725291f77b
+    kaas.example.com/runtime-source-commit: 5905484708f8e2bef22cb7754dd129e85eda4d0c
+data:
+  http_phase.js: "// Candidate only. One credential-free read-only GET through the\
+    \ actual k6/http stack.\nimport http from 'k6/http';\nimport exec from 'k6/execution';\n\
+    const good='kaas-r2-evidence.kaas-demo.svc',bad='kaas-r3-sink-name-mismatch.invalid';\n\
+    const phase=__ENV.R3_HTTP_PHASE,kind=__ENV.R3_HTTP_CASE,ip=__ENV.R3_HTTP_BACKEND;\n\
+    const octets=(ip||'').split('.');\nconst validIP=octets.length===4&&octets.every(n=>/^(0|[1-9][0-9]{0,2})$/.test(n)&&Number(n)<256)&&\n\
+    \ (octets[0]==='10'||(octets[0]==='172'&&Number(octets[1])>=16&&Number(octets[1])<=31)||(octets[0]==='192'&&octets[1]==='168'));\n\
+    if(!validIP||!['HCA','HHOST'].includes(kind)||!['positive_before','negative','positive_after'].includes(phase))throw\
+    \ new Error('probe_input');\nexport const options={insecureSkipTLSVerify:false,maxRedirects:0,noConnectionReuse:true,noVUConnectionReuse:true,\n\
+    \ discardResponseBodies:true,hosts:{[good]:ip,[bad]:ip},\n scenarios:{one:{executor:'shared-iterations',vus:1,iterations:1,maxDuration:'10s',gracefulStop:'0s'}}};\n\
+    export default function(){\n const host=kind==='HHOST'&&phase==='negative'?bad:good;\n\
+    \ let result={schema:'kaas-r3-http-tls-phase/v1',phase,case:kind,outcome:'INCONCLUSIVE',http_client_invocations:1,\n\
+    \             status:0,error_code:0,peer_ip:'',tls_version:'',Kafka_requests:0,credential_headers:0};\n\
+    \ try{\n  const r=http.get('https://'+host+':8443/__kaas_r3_tls_probe__',{\n \
+    \  redirects:0,timeout:'5s',responseType:'none',headers:{'User-Agent':'kaas-r3-tls-read-only'},tags:{name:'r3-http-tls-probe'}});\n\
+    \  result.status=r.status;result.error_code=r.error_code||0;result.peer_ip=r.remote_ip||'';result.tls_version=r.tls_version||'';\n\
+    \  // k6 v1.7.1 typed x509 mappings. Never match or emit r.error/message/body/headers.\n\
+    \  if(r.status===404&&result.error_code===1404&&result.tls_version&&result.peer_ip===ip)result.outcome='HTTP_TLS_OK';\n\
+    \  else if(r.status===0&&result.error_code===1310)result.outcome='X509_UNKNOWN_AUTHORITY';\n\
+    \  else if(r.status===0&&result.error_code===1311)result.outcome='X509_HOSTNAME_MISMATCH';\n\
+    \ }catch(_){/* An exception with no typed response is inconclusive. */}\n console.log(JSON.stringify(result));\n\
+    \ if(!['HTTP_TLS_OK','X509_UNKNOWN_AUTHORITY','X509_HOSTNAME_MISMATCH'].includes(result.outcome))exec.test.abort('r3_http_phase_inconclusive');\n\
+    }\n"
+  supervise.py: "\"\"\"Candidate: disabled by default. No import-time process/network\
+    \ operations.\nOne finite approved HCA OR HHOST sequence; no Kafka or credential\
+    \ capabilities.\n\"\"\"\nimport hashlib,ipaddress,json,os,re,selectors,signal,subprocess,time\n\
+    from pathlib import Path\nROOT=Path('/probe');OUT=Path('/evidence');ACTIVE=None\n\
+    PHASES=('positive_before','negative','positive_after')\nIMAGE='image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a'\n\
+    BINARY='0174513d51947fb65aa17ae70f85fea19f7ed5a605aae0ca6d016d8e1cd94cc0'\nclass\
+    \ Stop(Exception):pass\n\ndef decode(raw):\n def unique(pairs):\n  d={}\n  for\
+    \ k,v in pairs:\n   if k in d:raise Stop('DUPLICATE_JSON_KEY')\n   d[k]=v\n  return\
+    \ d\n return json.loads(raw,object_pairs_hook=unique,parse_constant=lambda _:(_\
+    \ for _ in ()).throw(Stop('JSON_CONSTANT')))\n\ndef read(path,limit):\n with path.open('rb')\
+    \ as f:data=f.read(limit+1)\n if len(data)>limit:raise Stop('INPUT_SIZE')\n return\
+    \ data\n\ndef sha(data):return hashlib.sha256(data).hexdigest()\n\ndef pin(p):\n\
+    \ if not isinstance(p,dict) or set(p)!={'address','namespace','pod_name','pod_uid','service_name','service_uid','observed_epoch'}:raise\
+    \ Stop('BINDING_SHAPE')\n try:address=ipaddress.IPv4Address(p['address'])\n except\
+    \ (ValueError,TypeError):raise Stop('BINDING_ADDRESS') from None\n if str(address)!=p['address']\
+    \ or not any(address in ipaddress.IPv4Network(n) for n in ['10.0.0.0/8','172.16.0.0/12','192.168.0.0/16']):raise\
+    \ Stop('BINDING_ADDRESS')\n if p['namespace']!='kaas-demo' or p['service_name']!='kaas-r2-evidence':raise\
+    \ Stop('BINDING_SCOPE')\n for k in ['pod_uid','service_uid']:\n  if not isinstance(p[k],str)\
+    \ or not re.fullmatch(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',p[k]):raise\
+    \ Stop('BINDING_UID')\n if not isinstance(p['pod_name'],str) or not re.fullmatch(r'kaas-r2-evidence-[a-z0-9-]{1,80}',p['pod_name']):raise\
+    \ Stop('BINDING_POD')\n if type(p['observed_epoch']) is not int or not -5<=time.time()-p['observed_epoch']<=300:raise\
+    \ Stop('STALE_BINDING')\n return p\n\ndef kill(p):\n try:os.killpg(p.pid,signal.SIGTERM)\n\
+    \ except ProcessLookupError:pass\n try:p.wait(timeout=.3)\n except subprocess.TimeoutExpired:pass\n\
+    \ # The leader can exit while a descendant retains pipes; always kill the group.\n\
+    \ try:os.killpg(p.pid,signal.SIGKILL)\n except ProcessLookupError:pass\n try:p.wait(timeout=1)\n\
+    \ except subprocess.TimeoutExpired:raise Stop('UNREAPED_CHILD') from None\n\n\
+    def phase(kind,name,address,deadline):\n global ACTIVE\n env={'PATH':'/usr/local/bin:/usr/bin:/bin','HOME':'/tmp','LANG':'C.UTF-8','K6_NO_USAGE_REPORT':'true','K6_WEB_DASHBOARD':'false',\n\
+    \      'SSL_CERT_FILE':'/probe/wrong-ca.crt' if kind=='HCA' and name=='negative'\
+    \ else '/trust/service-ca.crt',\n      'SSL_CERT_DIR':'/empty-roots','R3_HTTP_CASE':kind,'R3_HTTP_PHASE':name,'R3_HTTP_BACKEND':address}\n\
+    \ end=min(time.monotonic()+20,deadline-2)\n if end-time.monotonic()<3:raise Stop('DEADLINE')\n\
+    \ command=['/usr/local/bin/k6','run','--quiet','--no-summary','--no-thresholds','--log-format=raw','--no-color','/probe/http_phase.js']\n\
+    \ mask=signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGINT,signal.SIGTERM})\n\
+    \ try:\n  p=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,start_new_session=True);ACTIVE=p\n\
+    \ finally:signal.pthread_sigmask(signal.SIG_SETMASK,mask)\n streams=selectors.DefaultSelector();buffers={'out':bytearray(),'err':bytearray()}\n\
+    \ try:\n  for stream,tag in [(p.stdout,'out'),(p.stderr,'err')]:\n   os.set_blocking(stream.fileno(),False);streams.register(stream,selectors.EVENT_READ,tag)\n\
+    \  while streams.get_map():\n   if time.monotonic()>=end:raise Stop('PHASE_DEADLINE')\n\
+    \   for key,_ in streams.select(timeout=.05):\n    data=os.read(key.fileobj.fileno(),4096)\n\
+    \    if not data:streams.unregister(key.fileobj);continue\n    buffers[key.data].extend(data)\n\
+    \    if len(buffers[key.data])>65536:raise Stop('CHILD_OUTPUT_LIMIT')\n  code=p.wait(timeout=max(.01,end-time.monotonic()));events=[]\n\
+    \  for value in buffers.values():\n   for line in value.splitlines():\n    try:event=decode(line)\n\
+    \    except (ValueError,UnicodeError,Stop):continue\n    if isinstance(event,dict)\
+    \ and event.get('schema')=='kaas-r3-http-tls-phase/v1':events.append(event)\n\
+    \  if len(events)!=1:raise Stop('PHASE_RESULT_CARDINALITY')\n  e=events[0]\n \
+    \ if set(e)!={'schema','phase','case','outcome','http_client_invocations','status','error_code','peer_ip','tls_version','Kafka_requests','credential_headers'}:raise\
+    \ Stop('PHASE_SCHEMA')\n  if e['phase']!=name or e['case']!=kind:raise Stop('PHASE_IDENTITY')\n\
+    \  for k,v in [('http_client_invocations',1),('Kafka_requests',0),('credential_headers',0)]:\n\
+    \   if type(e[k]) is not int or e[k]!=v:raise Stop('PHASE_ACCOUNTING')\n  if type(e['status'])\
+    \ is not int or type(e['error_code']) is not int:raise Stop('PHASE_CODES')\n \
+    \ if e['peer_ip'] not in ['',address] or e['tls_version'] not in ['', 'tls1.2','tls1.3']:raise\
+    \ Stop('PHASE_PEER_OR_VERSION')\n  allowed={'HTTP_TLS_OK':(404,1404),'X509_UNKNOWN_AUTHORITY':(0,1310),'X509_HOSTNAME_MISMATCH':(0,1311)}\n\
+    \  if code!=0 or e['outcome'] not in allowed or allowed[e['outcome']]!=(e['status'],e['error_code'])\
+    \ or time.monotonic()>=end:raise Stop('PHASE_RESULT_OR_EXIT')\n  if e['outcome']=='HTTP_TLS_OK'\
+    \ and (e['peer_ip']!=address or not e['tls_version']):raise Stop('POSITIVE_PEER_MISSING')\n\
+    \  return e\n except BaseException:\n  kill(p);raise\n finally:\n  ACTIVE=None;streams.close()\n\
+    \  for stream in [p.stdout,p.stderr]:stream.close()\n  for value in buffers.values():value[:]=b''\n\
+    \ndef emit(record,code,deadline):\n data=(json.dumps(record,sort_keys=True,separators=(',',':'))+'\\\
+    n').encode()\n if len(data)>3072:raise Stop('RESULT_SIZE')\n temp=OUT/'.result.partial';fd=os.open(temp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n\
+    \ with os.fdopen(fd,'wb') as f:f.write(data);f.flush();os.fsync(f.fileno())\n\
+    \ os.replace(temp,OUT/'result.json');fd=os.open(OUT,os.O_RDONLY|os.O_DIRECTORY)\n\
+    \ try:os.fsync(fd)\n finally:os.close(fd)\n fd=os.open(OUT/'termination.json',os.O_WRONLY|os.O_TRUNC|os.O_NOFOLLOW)\n\
+    \ with os.fdopen(fd,'wb') as f:f.write(data);f.flush();os.fsync(f.fileno())\n\
+    \ if code==0 and time.monotonic()>=deadline:raise Stop('FINAL_DEADLINE')\n print(data.decode(),end='',flush=True);return\
+    \ code\n\ndef main():\n start=time.monotonic();deadline=start+90;r={'schema':'kaas-r3-http-tls-result/v1','status':'INCONCLUSIVE','reason':'DISABLED','events':[],\
+    \ 'Kafka_requests':0,'topic_value_bytes':0,'credential_headers':0,'phase_start_attempted':False};code=100\n\
+    \ try:\n  raw=read(ROOT/'profile.json',16384);p=decode(raw)\n  if p.get('execution_enabled')\
+    \ is not True or p.get('deployment_enabled') is not True:raise Stop('DISABLED')\n\
+    \  approval=os.environ.get('R3_HTTP_APPROVED_PROFILE_SHA256','')\n  if not re.fullmatch(r'[0-9a-f]{64}',approval)\
+    \ or sha(raw)!=approval:raise Stop('APPROVAL')\n  if p.get('case') not in ['R3-02-HCA','R3-02-HHOST']\
+    \ or p.get('deletion_enabled') is not False or p.get('external_notifications_enabled')\
+    \ is not False or p.get('protected_jobs_suspended') is not True:raise Stop('SCOPE')\n\
+    \  if p.get('runtime_image_reference')!=IMAGE or p.get('binary_sha256')!=BINARY:raise\
+    \ Stop('RUNTIME_PIN')\n  if not isinstance(p.get('source_resource_commit'),str)\
+    \ or not re.fullmatch(r'[0-9a-f]{40}',p['source_resource_commit']) or not isinstance(p.get('authorization_reference'),str)\
+    \ or not p['authorization_reference']:raise Stop('AUTHORITY')\n  if not isinstance(p.get('run_id'),str)\
+    \ or not re.fullmatch(r'r3-h(?:ca|host)-[a-z0-9-]{1,40}',p['run_id']):raise Stop('RUN_ID')\n\
+    \  a,b=p.get('window_start_epoch'),p.get('window_end_epoch')\n  if type(a)is not\
+    \ int or type(b)is not int or not a<=time.time()<b or not 0<b-a<=600:raise Stop('WINDOW')\n\
+    \  deadline=min(deadline,start+b-time.time());binding=pin(p.get('backend_pin'))\n\
+    \  lock_raw=read(ROOT/'source-lock.json',16384);lock=decode(lock_raw)\n  if set(lock.get('files',{}))!={'http_phase.js','supervise.py','wrong-ca.crt'}:raise\
+    \ Stop('SOURCE_LOCK_SHAPE')\n  for name,expected in lock['files'].items():\n \
+    \  if sha(read(ROOT/name,131072))!=expected:raise Stop('SOURCE_DRIFT')\n  if sha(read(Path('/usr/local/bin/k6'),100000000))!=BINARY:raise\
+    \ Stop('BINARY_DRIFT')\n  ca=read(Path('/trust/service-ca.crt'),131072);wrong=read(ROOT/'wrong-ca.crt',131072)\n\
+    \  if not isinstance(p.get('service_ca_sha256'),str) or sha(ca)!=p['service_ca_sha256']\
+    \ or ca==wrong or b'-----BEGIN CERTIFICATE-----' not in ca or any(Path('/empty-roots').iterdir()):raise\
+    \ Stop('TRUST_DRIFT')\n  r.update(case=p['case'],run_id=p['run_id'],source_resource_commit=p['source_resource_commit'],profile_sha256=approval,source_lock_sha256=sha(lock_raw),backend_pin=binding)\n\
+    \  kind=p['case'][6:]\n  for name in PHASES:\n   pin(binding)\n   if read(Path('/trust/service-ca.crt'),131072)!=ca:raise\
+    \ Stop('TRUST_CHANGED')\n   r['phase_start_attempted']=True;e=phase(kind,name,binding['address'],deadline);r['events'].append(e)\n\
+    \   want=('X509_UNKNOWN_AUTHORITY' if kind=='HCA' else 'X509_HOSTNAME_MISMATCH')\
+    \ if name=='negative' else 'HTTP_TLS_OK'\n   if e['outcome']!=want:\n    if name=='negative'\
+    \ and e['outcome']=='HTTP_TLS_OK':r['status']='FAIL'\n    raise Stop('UNEXPECTED_SUCCESS_OR_WRONG_LAYER')\n\
+    \  if time.monotonic()>=deadline:raise Stop('DEADLINE')\n  r.update(status='HTTP_TLS_BOUNDARY_OBSERVED',reason='PAIRED_CONTROLS_AND_TYPED_REJECTION');code=0\n\
+    \ except Stop as e:r['reason']=e.args[0]\n except Exception:r['reason']='LOCAL_OR_UNCLASSIFIED_ERROR'\n\
+    \ r['elapsed_ms']=round((time.monotonic()-start)*1000)\n if code==0 and time.monotonic()>=deadline:r.update(status='INCONCLUSIVE',reason='FINAL_DEADLINE');code=101\n\
+    \ return emit(r,code,deadline)\n\ndef stop(signum,frame):\n if ACTIVE is not None:kill(ACTIVE)\n\
+    \ raise Stop('EXTERNAL_STOP')\nif __name__=='__main__':\n signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)\n\
+    \ try:code=main()\n except BaseException:\n  print('{\"schema\":\"kaas-r3-http-tls-result/v1\"\
+    ,\"status\":\"INCONCLUSIVE\",\"reason\":\"FINALIZATION_OR_STOP\"}',flush=True);code=101\n\
+    \ raise SystemExit(code)\n"
+  source-lock.json: "{\n  \"schema\": \"kaas-r3-http-tls-source-lock/v1\",\n  \"files\"\
+    : {\n    \"http_phase.js\": \"97d0b9f9bf529136d497181715a9e29fbc8426ef98f0aaac59803c70cc6f219d\"\
+    ,\n    \"supervise.py\": \"03a2e75a4c1a450091dc52c408220b000bb5d268e6267d7450f08c9ad8dfe8f1\"\
+    ,\n    \"wrong-ca.crt\": \"a2fd6cc61269886bf61488917de7384a8e4f7f15b0fff39df9bfd4e3e7cf716f\"\
+    \n  }\n}\n"
+  wrong-ca.crt: '-----BEGIN CERTIFICATE-----
+
+    MIIDFDCCAfygAwIBAgIUIgBR8QOs1LqlXQMmp8hU0qlMlKswDQYJKoZIhvcNAQEL
+
+    BQAwMDEuMCwGA1UEAwwlS2FhUyBkaXNwb3NhYmxlIHVucmVsYXRlZCBUTFMgdGVz
+
+    dCBDQTAeFw0yNTAxMDEwMDAwMDBaFw0zNjAxMDEwMDAwMDBaMDAxLjAsBgNVBAMM
+
+    JUthYVMgZGlzcG9zYWJsZSB1bnJlbGF0ZWQgVExTIHRlc3QgQ0EwggEiMA0GCSqG
+
+    SIb3DQEBAQUAA4IBDwAwggEKAoIBAQC8yWll7Y9/vJECxD/s9zgjLyWh4eVeaLHP
+
+    Y0HptnfGcGr1sLU6FA3YVOvPCz/OpEnY0N6u87UIoLUWpiDyLjL2BWWbp5n6NCtR
+
+    HploMPsT0fTHBssP67Zg9wpSybYSgPkANfNa/8z40/eOYZXxn04mqXQ5ZBzGxM+P
+
+    yQYZXYKMwtktOrw0M0uNxqod280SPk6g+6w0KiLwKS+ny4sw/5CIqkH+cQ/QYHL+
+
+    VBpUT05ptTpRuwXdlzVWcluDig/ZL9CuZbaIyEqBaw7MRmGj3kn4NpDlOntLS2ya
+
+    RhJ++gwEWvzfB32avbRlj18rwVJzGIi1cBZEj6/ycjWhXVsPbrvDAgMBAAGjJjAk
+
+    MBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgGGMA0GCSqGSIb3DQEB
+
+    CwUAA4IBAQA6bT30fbR5y9gQ+Llg2MsxXR+ZPAXXKBkR4jfw5gPuZ40d9WGDm6WS
+
+    ji3E1/E8zCUU+9E4R+JaGI9k+a29on3Xa3NHUngf8xF5xVQTua40zRZZ436g93mC
+
+    WQOQ3PGuZz4sLZ+ncweUho70i17BSE5qaNbpjw8cTQ06u12toEGZIO5ww24RDQoj
+
+    +ll8RO9EbC6hNWYje+JkI0o4cYEJGPkxUK+lFaqqHPsN+L4XgwJZKlcSbcjyI3gD
+
+    evJXzFhF/Sq/bGXC9B2Cb1/rEFjz/YkxHm4RA3EqbsRwWByPLvj40Do4fs/hIPIF
+
+    XULi7gm+PM4D93fCc3NCf+VRJJLx3bxp
+
+    -----END CERTIFICATE-----
+
+    '
+  profile.json: "{\n  \"schema\": \"kaas-r3-http-tls-profile/v1\",\n  \"status\":\
+    \ \"AUTHORIZED_ONE_BOUNDED_HHOST_ATTEMPT\",\n  \"case\": \"R3-02-HHOST\",\n  \"\
+    run_id\": \"r3-hhost-v1-r1\",\n  \"execution_enabled\": true,\n  \"deployment_enabled\"\
+    : true,\n  \"deletion_enabled\": false,\n  \"external_notifications_enabled\"\
+    : false,\n  \"protected_jobs_suspended\": true,\n  \"source_resource_commit\"\
+    : \"5905484708f8e2bef22cb7754dd129e85eda4d0c\",\n  \"authorization_reference\"\
+    : \"user-2026-12-01-one-HTTP-hostname-mismatch-from-d7ba0cb\",\n  \"window_start_epoch\"\
+    : 1796114454,\n  \"window_end_epoch\": 1796115054,\n  \"backend_pin\": {\n   \
+    \ \"address\": \"10.128.2.31\",\n    \"namespace\": \"kaas-demo\",\n    \"pod_name\"\
+    : \"kaas-r2-evidence-68fbdb6467-dkjbh\",\n    \"pod_uid\": \"db320382-cda8-4a4b-8ea0-957e75cb9ec6\"\
+    ,\n    \"service_name\": \"kaas-r2-evidence\",\n    \"service_uid\": \"e4a211d5-0eb3-455f-9142-b503c7655203\"\
+    ,\n    \"observed_epoch\": 1796114455\n  },\n  \"service_ca_sha256\": \"face8bd9faa46890ecee20d8548b148437c39b556a96054850966871ba154b25\"\
+    ,\n  \"runtime_image_reference\": \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a\"\
+    ,\n  \"binary_sha256\": \"0174513d51947fb65aa17ae70f85fea19f7ed5a605aae0ca6d016d8e1cd94cc0\"\
+    ,\n  \"bounds\": {\n    \"client_seconds\": 90,\n    \"phase_seconds\": 20,\n\
+    \    \"Job_seconds\": 120,\n    \"cold_phase_processes\": 3,\n    \"HTTP_GET_invocations_max\"\
+    : 3,\n    \"application_retries\": 0,\n    \"negative_invocations\": 1,\n    \"\
+    Kafka_requests\": 0,\n    \"topic_value_bytes\": 0,\n    \"credential_headers\"\
+    : 0\n  },\n  \"observed_contract\": {\n    \"client_stack\": \"k6/http v1.7.1\
+    \ / Go1.26.4\",\n    \"method\": \"GET\",\n    \"path\": \"/__kaas_r3_tls_probe__\"\
+    ,\n    \"positive_status\": 404,\n    \"positive_error_code\": 1404,\n    \"positive_TLS\"\
+    : true,\n    \"positive_name\": \"kaas-r2-evidence.kaas-demo.svc\",\n    \"wrong_name\"\
+    : \"kaas-r3-sink-name-mismatch.invalid\",\n    \"positive_CA\": \"/trust/service-ca.crt\"\
+    ,\n    \"wrong_CA\": \"/probe/wrong-ca.crt\",\n    \"SSL_CERT_DIR\": \"/empty-roots\"\
+    ,\n    \"no_trust_bypass\": true\n  }\n}\n"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kaas-r3-hhost-v1-r1
+  namespace: kaas-demo
+  labels: &id001
+    kaas.example.com/r3-probe: hhost-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-bounded-HHOST-from-d7ba0cb
+    kaas.example.com/package-commit: d7ba0cb20220e3f9f7f8570e34a2b3725291f77b
+    kaas.example.com/runtime-source-commit: 5905484708f8e2bef22cb7754dd129e85eda4d0c
+spec:
+  podSelector:
+    matchLabels: *id001
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          kaas.example.com/r2-component: evidence
+    ports:
+    - protocol: TCP
+      port: 8443
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r3-hhost-v1-r1
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-probe: hhost-v1-r1
+  annotations:
+    kaas.example.com/activation: authorized-one-bounded-HHOST-from-d7ba0cb
+    kaas.example.com/package-commit: d7ba0cb20220e3f9f7f8570e34a2b3725291f77b
+    kaas.example.com/runtime-source-commit: 5905484708f8e2bef22cb7754dd129e85eda4d0c
+spec:
+  suspend: true
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r3-probe: hhost-v1-r1
+        kaas.example.com/r2-evidence-owner: 'true'
+    spec:
+      serviceAccountName: kaas-r3-hhost-v1-r1
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 3
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 1000770000
+      containers:
+      - name: http-tls-probe
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a
+        imagePullPolicy: IfNotPresent
+        command:
+        - timeout
+        - --signal=TERM
+        - --kill-after=2s
+        - 90s
+        - python3
+        - -I
+        - /probe/supervise.py
+        env:
+        - name: R3_HTTP_APPROVED_PROFILE_SHA256
+          value: 102a1c6b9b166d3fdb6e3be8f5aabf16d49aee343e1426c73bbba301175fa249
+        - name: PYTHONDONTWRITEBYTECODE
+          value: '1'
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: HOME
+          value: /tmp
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: source
+          mountPath: /probe
+          readOnly: true
+        - name: service-ca
+          mountPath: /trust
+          readOnly: true
+        - name: empty-roots
+          mountPath: /empty-roots
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: evidence
+          mountPath: /evidence
+        terminationMessagePath: /evidence/termination.json
+        terminationMessagePolicy: File
+      volumes:
+      - name: source
+        configMap:
+          name: kaas-r3-hhost-v1-r1-armed-20261201
+          defaultMode: 292
+      - name: service-ca
+        configMap:
+          name: kaas-r2-sink-trust
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          defaultMode: 292
+      - name: empty-roots
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
+      - name: tmp
+        emptyDir:
+          medium: Memory
+          sizeLimit: 64Mi
+      - name: evidence
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi

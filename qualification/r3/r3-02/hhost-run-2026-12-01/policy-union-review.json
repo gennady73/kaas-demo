@@ -1,0 +1,41 @@
+{
+  "source_labels": {
+    "kaas.example.com/r3-probe": "hhost-v1-r1",
+    "kaas.example.com/r2-evidence-owner": "true"
+  },
+  "existing_source_egress_policies": [],
+  "sink_ingress_policies": [
+    "kaas-r2-evidence"
+  ],
+  "8443_ingress_admitted_by_owner_label": true,
+  "new_policy_only_egress": {
+    "podSelector": {
+      "matchLabels": {
+        "kaas.example.com/r3-probe": "hhost-v1-r1"
+      }
+    },
+    "policyTypes": [
+      "Egress"
+    ],
+    "egress": [
+      {
+        "to": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "kaas.example.com/r2-component": "evidence"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "protocol": "TCP",
+            "port": 8443
+          }
+        ]
+      }
+    ]
+  },
+  "hostile_same_namespace_claim": false
+}

@@ -1,0 +1,214 @@
+[
+  {
+    "at_UTC": "2026-12-01T08:41:20.203615+00:00",
+    "Job_status": {
+      "active": 1,
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-01T08:41:18Z",
+          "lastTransitionTime": "2026-12-01T08:41:18Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-12-01T08:41:18Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "Pods": [
+      {
+        "name": "kaas-r3-hhost-v1-r1-6ctrj",
+        "phase": "Running",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://5f17be55db5ebc005c6e69b300c1d938c7396e3c1d2157a2b75dc4b48d4e0ce4",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "http-tls-probe",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T08:41:19Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/trust",
+                "name": "service-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/empty-roots",
+                "name": "empty-roots",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at_UTC": "2026-12-01T08:41:24.589538+00:00",
+    "Job_status": {
+      "completionTime": "2026-12-01T08:41:22Z",
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-01T08:41:18Z",
+          "lastTransitionTime": "2026-12-01T08:41:18Z",
+          "message": "Job resumed",
+          "reason": "JobResumed",
+          "status": "False",
+          "type": "Suspended"
+        },
+        {
+          "lastProbeTime": "2026-12-01T08:41:22Z",
+          "lastTransitionTime": "2026-12-01T08:41:22Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-12-01T08:41:22Z",
+          "lastTransitionTime": "2026-12-01T08:41:22Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-12-01T08:41:18Z",
+      "succeeded": 1,
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    },
+    "Pods": [
+      {
+        "name": "kaas-r3-hhost-v1-r1-6ctrj",
+        "phase": "Succeeded",
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            },
+            "containerID": "cri-o://5f17be55db5ebc005c6e69b300c1d938c7396e3c1d2157a2b75dc4b48d4e0ce4",
+            "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a",
+            "lastState": {},
+            "name": "http-tls-probe",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://5f17be55db5ebc005c6e69b300c1d938c7396e3c1d2157a2b75dc4b48d4e0ce4",
+                "exitCode": 0,
+                "finishedAt": "2026-12-01T08:41:20Z",
+                "message": "{\"Kafka_requests\":0,\"backend_pin\":{\"address\":\"10.128.2.31\",\"namespace\":\"kaas-demo\",\"observed_epoch\":1796114455,\"pod_name\":\"kaas-r2-evidence-68fbdb6467-dkjbh\",\"pod_uid\":\"db320382-cda8-4a4b-8ea0-957e75cb9ec6\",\"service_name\":\"kaas-r2-evidence\",\"service_uid\":\"e4a211d5-0eb3-455f-9142-b503c7655203\"},\"case\":\"R3-02-HHOST\",\"credential_headers\":0,\"elapsed_ms\":411,\"events\":[{\"Kafka_requests\":0,\"case\":\"HHOST\",\"credential_headers\":0,\"error_code\":1404,\"http_client_invocations\":1,\"outcome\":\"HTTP_TLS_OK\",\"peer_ip\":\"10.128.2.31\",\"phase\":\"positive_before\",\"schema\":\"kaas-r3-http-tls-phase/v1\",\"status\":404,\"tls_version\":\"tls1.3\"},{\"Kafka_requests\":0,\"case\":\"HHOST\",\"credential_headers\":0,\"error_code\":1311,\"http_client_invocations\":1,\"outcome\":\"X509_HOSTNAME_MISMATCH\",\"peer_ip\":\"\",\"phase\":\"negative\",\"schema\":\"kaas-r3-http-tls-phase/v1\",\"status\":0,\"tls_version\":\"\"},{\"Kafka_requests\":0,\"case\":\"HHOST\",\"credential_headers\":0,\"error_code\":1404,\"http_client_invocations\":1,\"outcome\":\"HTTP_TLS_OK\",\"peer_ip\":\"10.128.2.31\",\"phase\":\"positive_after\",\"schema\":\"kaas-r3-http-tls-phase/v1\",\"status\":404,\"tls_version\":\"tls1.3\"}],\"phase_start_attempted\":true,\"profile_sha256\":\"102a1c6b9b166d3fdb6e3be8f5aabf16d49aee343e1426c73bbba301175fa249\",\"reason\":\"PAIRED_CONTROLS_AND_TYPED_REJECTION\",\"run_id\":\"r3-hhost-v1-r1\",\"schema\":\"kaas-r3-http-tls-result/v1\",\"source_lock_sha256\":\"7939b05c48a9fb90226be4b0df14b894d6dfd6fc709bdc587d7e40636ac9f0bc\",\"source_resource_commit\":\"5905484708f8e2bef22cb7754dd129e85eda4d0c\",\"status\":\"HTTP_TLS_BOUNDARY_OBSERVED\",\"topic_value_bytes\":0}\n",
+                "reason": "Completed",
+                "startedAt": "2026-12-01T08:41:19Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1000770000
+                ],
+                "uid": 1000770000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/probe",
+                "name": "source",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/trust",
+                "name": "service-ca",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/empty-roots",
+                "name": "empty-roots",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/evidence",
+                "name": "evidence"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
