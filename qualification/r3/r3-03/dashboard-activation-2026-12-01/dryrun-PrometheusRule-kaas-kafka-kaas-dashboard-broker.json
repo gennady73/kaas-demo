@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "name": "kaas-dashboard-broker",
+    "namespace": "kaas-kafka",
+    "uid": "a7bfed62-7826-4ba2-b028-fef3f05df62d",
+    "generation": 1
+  },
+  "kind": "PrometheusRule",
+  "admitted": true,
+  "persisted": false
+}

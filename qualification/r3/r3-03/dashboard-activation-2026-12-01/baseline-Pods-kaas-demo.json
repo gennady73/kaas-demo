@@ -1,0 +1,126 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-continuity-collector-6f59f9897f-x2nm7",
+      "namespace": "kaas-demo",
+      "uid": "d2ed0ade-dfcc-4c94-a9a2-7d44663854e6",
+      "resourceVersion": "1751785",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-12-01T14:16:57Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "kaas-continuity-collector-6f59f9897f",
+        "uid": "ce078048-fa2e-411c-86d6-2c987d647f77"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "collector",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+      }
+    ],
+    "restarts": {
+      "collector": 0
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+      "namespace": "kaas-demo",
+      "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+      "resourceVersion": "1751576",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-12-01T14:16:57Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "kaas-r2-evidence-68fbdb6467",
+        "uid": "d9940284-2e1a-4695-b27b-9fbc32849943"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "evidence",
+        "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25"
+      }
+    ],
+    "restarts": {
+      "evidence": 0
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-net-k-positive-after-v1-w9jd6",
+      "namespace": "kaas-demo",
+      "uid": "fffe70c2-94d8-480c-86b1-7eade8fb7868",
+      "resourceVersion": "1733956",
+      "generation": 1
+    },
+    "phase": "Succeeded",
+    "startTime": "2026-12-01T09:13:40Z",
+    "owners": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "kaas-r3-net-k-positive-after-v1",
+        "uid": "474f9120-3aa4-4ca1-a482-776b73b5545e"
+      }
+    ],
+    "Ready": false,
+    "containers": [
+      {
+        "name": "tcp-observation",
+        "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a"
+      }
+    ],
+    "restarts": {
+      "tcp-observation": 0
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-r3-net-k-positive-before-v1-tms5t",
+      "namespace": "kaas-demo",
+      "uid": "094a30cd-b2cd-430f-8f20-0d2ad7782591",
+      "resourceVersion": "1733906",
+      "generation": 1
+    },
+    "phase": "Succeeded",
+    "startTime": "2026-12-01T09:10:33Z",
+    "owners": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "kaas-r3-net-k-positive-before-v1",
+        "uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f"
+      }
+    ],
+    "Ready": false,
+    "containers": [
+      {
+        "name": "tcp-observation",
+        "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-runner-05a3f2d@sha256:41f328c85ee3d3e9d8834ce12e516b5ef52506067117b1c4f1145511b493998a"
+      }
+    ],
+    "restarts": {
+      "tcp-observation": 0
+    }
+  }
+]

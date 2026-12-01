@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "name": "user-workload",
+    "namespace": "openshift-user-workload-monitoring",
+    "uid": "e3198fc6-ca80-48ea-9e77-db93e1f710d4",
+    "resourceVersion": "1751636",
+    "generation": 1
+  },
+  "spec_unchanged": true,
+  "status": {
+    "availableReplicas": 2,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T14:39:26Z",
+        "message": "",
+        "observedGeneration": 1,
+        "reason": "",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T14:11:05Z",
+        "message": "",
+        "observedGeneration": 1,
+        "reason": "",
+        "status": "True",
+        "type": "Reconciled"
+      }
+    ],
+    "paused": false,
+    "replicas": 2,
+    "unavailableReplicas": 0,
+    "updatedReplicas": 2
+  }
+}

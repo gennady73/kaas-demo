@@ -1,0 +1,303 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "creationTimestamp": "2026-11-22T10:13:52Z",
+        "labels": {
+          "olm.copiedFrom": "kafka-operator",
+          "olm.managed": "true",
+          "olm.owner": "amqstreams.v3.2.1-10",
+          "olm.owner.kind": "ClusterServiceVersion",
+          "olm.owner.namespace": "kaas-kafka",
+          "olm.permissions.hash": "aqFifh6BIP4J3vBoCaSJUgWsOPDdERj71xkWIh"
+        },
+        "name": "amqstreams.v3.2.1-10-str-8ayC58VkXRU9FdLsdNqY0kg7VDuRXkmkVP7ywF",
+        "namespace": "kaas-kafka",
+        "ownerReferences": [
+          {
+            "apiVersion": "operators.coreos.com/v1alpha1",
+            "blockOwnerDeletion": false,
+            "controller": false,
+            "kind": "ClusterServiceVersion",
+            "name": "amqstreams.v3.2.1-10",
+            "uid": "48c56f3e-c172-4204-8503-4568ac9e8035"
+          }
+        ],
+        "resourceVersion": "290648",
+        "uid": "3d99a521-f566-4daa-823f-59515389bd59"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "amqstreams.v3.2.1-10-str-8ayC58VkXRU9FdLsdNqY0kg7VDuRXkmkVP7ywF"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "strimzi-cluster-operator",
+          "namespace": "kafka-operator"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:33:32Z",
+        "labels": {
+          "app.kubernetes.io/instance": "kaas-dev",
+          "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+          "app.kubernetes.io/name": "entity-topic-operator",
+          "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+          "strimzi.io/cluster": "kaas-dev",
+          "strimzi.io/component-type": "entity-topic-operator",
+          "strimzi.io/kind": "Kafka",
+          "strimzi.io/name": "kaas-dev-entity-topic-operator"
+        },
+        "name": "kaas-dev-entity-topic-operator-role",
+        "namespace": "kaas-kafka",
+        "ownerReferences": [
+          {
+            "apiVersion": "kafka.strimzi.io/v1beta2",
+            "blockOwnerDeletion": true,
+            "controller": false,
+            "kind": "Kafka",
+            "name": "kaas-dev",
+            "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d"
+          }
+        ],
+        "resourceVersion": "422554",
+        "uid": "c1fbb360-24b3-4c41-a630-d4b4835b5f5b"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "kaas-dev-entity-operator"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "kaas-dev-entity-operator",
+          "namespace": "kaas-kafka"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:33:32Z",
+        "labels": {
+          "app.kubernetes.io/instance": "kaas-dev",
+          "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+          "app.kubernetes.io/name": "entity-user-operator",
+          "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+          "strimzi.io/cluster": "kaas-dev",
+          "strimzi.io/component-type": "entity-user-operator",
+          "strimzi.io/kind": "Kafka",
+          "strimzi.io/name": "kaas-dev-entity-user-operator"
+        },
+        "name": "kaas-dev-entity-user-operator-role",
+        "namespace": "kaas-kafka",
+        "ownerReferences": [
+          {
+            "apiVersion": "kafka.strimzi.io/v1beta2",
+            "blockOwnerDeletion": true,
+            "controller": false,
+            "kind": "Kafka",
+            "name": "kaas-dev",
+            "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d"
+          }
+        ],
+        "resourceVersion": "422556",
+        "uid": "ed10141d-6bc7-4cec-a218-07b9e43981e5"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "kaas-dev-entity-operator"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "kaas-dev-entity-operator",
+          "namespace": "kaas-kafka"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:32:41Z",
+        "labels": {
+          "app.kubernetes.io/instance": "kaas-dev",
+          "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+          "app.kubernetes.io/name": "kafka",
+          "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+          "strimzi.io/cluster": "kaas-dev",
+          "strimzi.io/component-type": "kafka",
+          "strimzi.io/kind": "Kafka",
+          "strimzi.io/name": "kaas-dev-kafka"
+        },
+        "name": "kaas-dev-kafka-role",
+        "namespace": "kaas-kafka",
+        "ownerReferences": [
+          {
+            "apiVersion": "kafka.strimzi.io/v1beta2",
+            "blockOwnerDeletion": true,
+            "controller": false,
+            "kind": "Kafka",
+            "name": "kaas-dev",
+            "uid": "7cc0bbf7-2503-4a47-9e07-a694992a9b7d"
+          }
+        ],
+        "resourceVersion": "422057",
+        "uid": "1e692cf3-744b-4d1b-93e5-f3984d3cdbdc"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "kaas-dev-kafka"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "kaas-dev-kafka",
+          "namespace": "kaas-kafka"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:32:08Z",
+        "name": "kaas-kafka-gitops",
+        "namespace": "kaas-kafka",
+        "resourceVersion": "421491",
+        "uid": "1df58874-71c1-4fb8-a287-1eeb84c9b057"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "kaas-kafka-gitops"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "openshift-gitops-argocd-application-controller",
+          "namespace": "openshift-gitops"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "creationTimestamp": "2026-11-27T06:45:09Z",
+        "name": "kaas-r3-broker-monitor-writer",
+        "namespace": "kaas-kafka",
+        "resourceVersion": "1239670",
+        "uid": "d6657318-de13-4e54-8450-27fd01e0b7ab"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "kaas-r3-broker-monitor-writer"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "openshift-gitops-argocd-application-controller",
+          "namespace": "openshift-gitops"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "annotations": {
+          "openshift.io/description": "Allows deploymentconfigs in this namespace to rollout pods in this namespace.  It is auto-managed by a controller; remove subjects to disable."
+        },
+        "creationTimestamp": "2026-11-22T10:01:49Z",
+        "name": "system:deployers",
+        "namespace": "kaas-kafka",
+        "resourceVersion": "285194",
+        "uid": "ffa53f25-4369-4b52-8d74-a81592c69e1a"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:deployer"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "deployer",
+          "namespace": "kaas-kafka"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "annotations": {
+          "openshift.io/description": "Allows builds in this namespace to push images to this namespace.  It is auto-managed by a controller; remove subjects to disable."
+        },
+        "creationTimestamp": "2026-11-22T10:01:49Z",
+        "name": "system:image-builders",
+        "namespace": "kaas-kafka",
+        "resourceVersion": "285193",
+        "uid": "9c19f747-8bb6-4dac-830e-a98c74b1c779"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:image-builder"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "builder",
+          "namespace": "kaas-kafka"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "annotations": {
+          "openshift.io/description": "Allows all pods in this namespace to pull images from this namespace.  It is auto-managed by a controller; remove subjects to disable."
+        },
+        "creationTimestamp": "2026-11-22T10:01:49Z",
+        "name": "system:image-pullers",
+        "namespace": "kaas-kafka",
+        "resourceVersion": "285192",
+        "uid": "84c2b872-7f8a-41bc-b436-9adfa9ba908a"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:image-puller"
+      },
+      "subjects": [
+        {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "Group",
+          "name": "system:serviceaccounts:kaas-kafka"
+        }
+      ]
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

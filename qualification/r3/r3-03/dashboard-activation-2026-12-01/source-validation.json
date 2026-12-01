@@ -1,0 +1,26 @@
+{
+  "original_rule_commit": "8dffad4b5271c31e25f09d9ceac0dd034452947a",
+  "wrapper_commit": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+  "wrapper_files_published_and_fetch_verified": [
+    "gitops/registration-candidates/dashboard-recordings/README.md",
+    "gitops/registration-candidates/dashboard-recordings/application.yaml.template",
+    "gitops/registration-candidates/dashboard-recordings/controller-rbac.yaml",
+    "gitops/registration-candidates/dashboard-recordings/project.yaml",
+    "gitops/registration-candidates/dashboard-recordings/source-provenance.json",
+    "packaging/r3-maintenance-offline/monitoring/kustomization.yaml"
+  ],
+  "monitoring_operator_versions": [
+    {
+      "name": "operator",
+      "version": "4.21.42"
+    }
+  ],
+  "primary_sources_checked_2026_12_01": [
+    "https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/reposerver/repository/repository.go",
+    "https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/4.21/html-single/monitoring_key_concepts/index"
+  ],
+  "rule_files_identical_before_after_original_pin": true,
+  "record_values_and_evaluation_health_are_live_normal_readbacks": true,
+  "unit_or_behavioral_tests_rerun": false,
+  "independent_reviewer": false
+}

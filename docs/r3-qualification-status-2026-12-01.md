@@ -1,5 +1,8 @@
 # Qualification status — December 1, 2026
 
+**Dashboard-only activation complete:** [postmaintenance result](r3-dashboard-activation-2026-12-01.md) verifies9recording expressions through one scoped manual sync,11manualAppsSyncedHealthy and original4clientJobsunchanged/suspended. No alert/receiver,test,data,delete or broker rollout. Collection/dashboard capability is active;broader operational-response/production coverage is not inferred. Source8dffad4rules unchanged;wrappera7470afpublished;result/statusupdateslocal.
+
+
 **Maintenance-window offline completion:** [six-area package](r3-maintenance-offline-2026-12-01.md) now includes recording-only monitoring, size-capable native/payload candidate, finite quota diagnostics, recovery drafts, continuity re-entry and current release matrix. Local checks/compile passed; no sandbox request, image build, live test or Kafka data. All deployment/execution flags remain false. Live qualification remains open; quota concurrent runtime/criterion and inherited recovery inputs are not invented. The environment is owner-reported unavailable, so previous Ready observations are historical. See the later [publication/authentication addendum](r3-maintenance-publication-2026-12-01.md): API authentication and four suspended Jobs refreshed without changing resources or running tests.
 
 

@@ -1,0 +1,27 @@
+{
+  "broker.yaml.disabled": {
+    "source_commit": "8dffad4b5271c31e25f09d9ceac0dd034452947a",
+    "sha256": "22d9e812d83d02f587208b5042cead58b0d749402c75ad92f97eebc3437abab4",
+    "namespace": "kaas-kafka",
+    "name": "kaas-dashboard-broker",
+    "recordings": 6
+  },
+  "evidence-platform.yaml.disabled": {
+    "source_commit": "8dffad4b5271c31e25f09d9ceac0dd034452947a",
+    "sha256": "948f93d03f5273442b19bf09976e79b6300492551ad865105e2a0abad4cef6d4",
+    "namespace": "kaas-demo",
+    "name": "kaas-dashboard-evidence-platform",
+    "recordings": 3
+  },
+  "activation_intent": {
+    "nine_recordings_only": true,
+    "user_workload_ThanosRuler": "selected by currentCR/no leaf label;namespaceenforcement ownnamespace",
+    "primary_source": "https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/4.21/html-single/monitoring_key_concepts/index",
+    "version": "4.21",
+    "checked_date": "2026-12-01",
+    "Argo_directory_suffix_source": "https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.6/reposerver/repository/repository.go",
+    "no_direct_PrometheusRule_apply": true,
+    "no_delete_or_notification_permissions": true,
+    "original9recording_expressions_unchanged": true
+  }
+}

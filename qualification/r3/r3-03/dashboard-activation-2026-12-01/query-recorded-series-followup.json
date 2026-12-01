@@ -1,0 +1,110 @@
+{
+  "query": "{__name__=~\"kaas:broker_scrape_problem|kaas:broker_family_missing|kaas:broker_under_min_isr|kaas:broker_under_replicated|kaas:broker_offline_partitions|kaas:broker_active_controllers|kaas:evidence_replicas_available|kaas:evidence_available_bytes|kaas:evidence_series_missing\",kaas_service=\"kaas-dev\",kaas_use=\"dashboard-only\"}",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "kaas:broker_active_controllers",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "value": [
+            1796139311.279,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kaas:broker_family_missing",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "value": [
+            1796139311.279,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kaas:broker_offline_partitions",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "value": [
+            1796139311.279,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kaas:broker_scrape_problem",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "value": [
+            1796139311.279,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kaas:broker_under_min_isr",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "value": [
+            1796139311.279,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kaas:broker_under_replicated",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "value": [
+            1796139311.279,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kaas:evidence_available_bytes",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-demo"
+          },
+          "value": [
+            1796139311.279,
+            "999993344"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kaas:evidence_replicas_available",
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-demo"
+          },
+          "value": [
+            1796139311.279,
+            "1"
+          ]
+        }
+      ],
+      "analysis": {}
+    }
+  },
+  "CA_verified": true,
+  "read_only": true
+}

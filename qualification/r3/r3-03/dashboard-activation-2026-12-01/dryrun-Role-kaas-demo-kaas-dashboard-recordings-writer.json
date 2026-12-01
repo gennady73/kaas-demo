@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "name": "kaas-dashboard-recordings-writer",
+    "namespace": "kaas-demo",
+    "uid": "b000bb35-7265-44bf-af65-c698f140ce09"
+  },
+  "kind": "Role",
+  "admitted": true,
+  "persisted": false
+}

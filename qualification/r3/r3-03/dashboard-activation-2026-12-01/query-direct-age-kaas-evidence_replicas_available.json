@@ -1,0 +1,25 @@
+{
+  "query": "time() - timestamp(kaas:evidence_replicas_available{kaas_service=\"kaas-dev\",kaas_use=\"dashboard-only\"})",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-demo"
+          },
+          "value": [
+            1796139450.598,
+            "26.44600009918213"
+          ]
+        }
+      ],
+      "analysis": {}
+    }
+  },
+  "CA_verified": true,
+  "read_only": true
+}

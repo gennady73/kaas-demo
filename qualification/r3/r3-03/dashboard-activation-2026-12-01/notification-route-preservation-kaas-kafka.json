@@ -1,0 +1,7 @@
+{
+  "AlertmanagerConfigs": 0,
+  "unchanged_empty": true,
+  "KaaS_alert_rules": 0,
+  "receivers_created": 0,
+  "external_notifications_sent_by_this_change": 0
+}

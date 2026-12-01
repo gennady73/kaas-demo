@@ -1,0 +1,126 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-c5-poc-import-rp7sx",
+      "namespace": "keycloak",
+      "uid": "b615cce4-b32b-4393-a3a4-e926ed6b5cf2",
+      "resourceVersion": "1472881",
+      "generation": 1
+    },
+    "phase": "Succeeded",
+    "startTime": "2026-11-29T13:35:16Z",
+    "owners": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "kaas-c5-poc-import",
+        "uid": "cd222e16-56d8-4773-9e9f-338dc297088e"
+      }
+    ],
+    "Ready": false,
+    "containers": [
+      {
+        "name": "keycloak",
+        "image": "registry.redhat.io/rhbk/keycloak-rhel9@sha256:7134edb28e27bbdaea860ea4a026e9745394ad474d1261c61ce1a85b978c02a5"
+      }
+    ],
+    "restarts": {
+      "keycloak": 0
+    }
+  },
+  {
+    "metadata": {
+      "name": "keycloak-0",
+      "namespace": "keycloak",
+      "uid": "55038784-b619-4c7a-b810-8bb1bf2995fe",
+      "resourceVersion": "1751669",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-12-01T14:39:05Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StatefulSet",
+        "name": "keycloak",
+        "uid": "7d31d511-1f72-4951-aadb-6f8ec6c7b028"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "keycloak",
+        "image": "registry.redhat.io/rhbk/keycloak-rhel9@sha256:7134edb28e27bbdaea860ea4a026e9745394ad474d1261c61ce1a85b978c02a5"
+      }
+    ],
+    "restarts": {
+      "keycloak": 0
+    }
+  },
+  {
+    "metadata": {
+      "name": "keycloak-pgsql-7546c6dd9d-mkn5j",
+      "namespace": "keycloak",
+      "uid": "b5c28cc9-6700-4aaa-a63c-fe44a12b6f70",
+      "resourceVersion": "1739299",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-26T17:13:47Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "keycloak-pgsql-7546c6dd9d",
+        "uid": "652b545d-368e-4872-bf61-83e1bd7bf3ec"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "pgsql",
+        "image": "registry.redhat.io/rhel9/postgresql-16:1-1754433677"
+      }
+    ],
+    "restarts": {
+      "pgsql": 5
+    }
+  },
+  {
+    "metadata": {
+      "name": "rhbk-operator-6cccd54f6-lrkmb",
+      "namespace": "keycloak",
+      "uid": "dee03413-9e70-4b79-b2bc-c8f83c448bda",
+      "resourceVersion": "1743722",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-12-01T14:16:57Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "rhbk-operator-6cccd54f6",
+        "uid": "ea7b0112-5471-4701-a0eb-aa56a803cbc6"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "rhbk-operator",
+        "image": "registry.redhat.io/rhbk/keycloak-rhel9-operator@sha256:53fbc2af0f7b25d5c27e8ca2aed1a27d7904f16b0549bbf5bf6cfabb106c3dc9"
+      }
+    ],
+    "restarts": {
+      "rhbk-operator": 0
+    }
+  }
+]

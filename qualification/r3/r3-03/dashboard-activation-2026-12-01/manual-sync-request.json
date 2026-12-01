@@ -1,0 +1,61 @@
+{
+  "resource": "openshift-gitops/kaas-dashboard-recordings",
+  "patch": [
+    {
+      "op": "test",
+      "path": "/metadata/uid",
+      "value": "542c6dac-4e5f-4a6c-9549-909a36e787eb"
+    },
+    {
+      "op": "test",
+      "path": "/metadata/resourceVersion",
+      "value": "1770274"
+    },
+    {
+      "op": "test",
+      "path": "/spec/source/targetRevision",
+      "value": "a7470afbeeb781f108efa3cb4fafc5979a4187f5"
+    },
+    {
+      "op": "add",
+      "path": "/operation",
+      "value": {
+        "initiatedBy": {
+          "username": "admin"
+        },
+        "retry": {
+          "limit": 0
+        },
+        "sync": {
+          "revision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+          "prune": false,
+          "syncStrategy": {
+            "apply": {
+              "force": false
+            }
+          },
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ],
+          "resources": [
+            {
+              "group": "monitoring.coreos.com",
+              "kind": "PrometheusRule",
+              "name": "kaas-dashboard-broker"
+            },
+            {
+              "group": "monitoring.coreos.com",
+              "kind": "PrometheusRule",
+              "name": "kaas-dashboard-evidence-platform"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "automatic_sync": false,
+  "prune": false,
+  "force": false,
+  "retry_limit": 0,
+  "scope": "Exactly two recording-only PrometheusRules;no workloads/routes/alerts"
+}

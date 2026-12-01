@@ -1,0 +1,116 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-dashboard-broker",
+      "namespace": "kaas-kafka",
+      "uid": "dd3346e6-65f8-4d63-81da-0fc676aa6cae",
+      "resourceVersion": "1770357",
+      "generation": 1
+    },
+    "spec": {
+      "groups": [
+        {
+          "interval": "30s",
+          "name": "kaas-dashboard-broker",
+          "rules": [
+            {
+              "expr": "(sum(up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}) < bool 3) or vector(1)",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:broker_scrape_problem"
+            },
+            {
+              "expr": "max(label_replace((((count(kafka_server_replicamanager_underminisrpartitioncount{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}) or vector(0)) < bool 3)), \"family\", \"0\", \"\", \"\") or label_replace((((count(kafka_server_replicamanager_underreplicatedpartitions{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}) or vector(0)) < bool 3)), \"family\", \"1\", \"\", \"\") or label_replace((((count(kafka_controller_kafkacontroller_offlinepartitionscount{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}) or vector(0)) < bool 3)), \"family\", \"2\", \"\", \"\") or label_replace((((count(kafka_controller_kafkacontroller_activecontrollercount{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}) or vector(0)) < bool 3)), \"family\", \"3\", \"\", \"\"))",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:broker_family_missing"
+            },
+            {
+              "expr": "max(kafka_server_replicamanager_underminisrpartitioncount{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"})",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:broker_under_min_isr"
+            },
+            {
+              "expr": "max(kafka_server_replicamanager_underreplicatedpartitions{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"})",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:broker_under_replicated"
+            },
+            {
+              "expr": "max(kafka_controller_kafkacontroller_offlinepartitionscount{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"})",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:broker_offline_partitions"
+            },
+            {
+              "expr": "sum(kafka_controller_kafkacontroller_activecontrollercount{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"})",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:broker_active_controllers"
+            }
+          ]
+        }
+      ]
+    },
+    "tracking_annotation": "kaas-dashboard-recordings:monitoring.coreos.com/PrometheusRule:kaas-kafka/kaas-dashboard-broker",
+    "status": null
+  },
+  {
+    "metadata": {
+      "name": "kaas-dashboard-evidence-platform",
+      "namespace": "kaas-demo",
+      "uid": "19d8a6a9-4123-4049-a739-5a5b7d002594",
+      "resourceVersion": "1770358",
+      "generation": 1
+    },
+    "spec": {
+      "groups": [
+        {
+          "interval": "30s",
+          "name": "kaas-dashboard-evidence-platform",
+          "rules": [
+            {
+              "expr": "min(kubelet_volume_stats_available_bytes{namespace=\"kaas-demo\",persistentvolumeclaim=\"kaas-r2-native-evidence\"})",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:evidence_available_bytes"
+            },
+            {
+              "expr": "max(kube_deployment_status_replicas_available{namespace=\"kaas-demo\",deployment=\"kaas-r2-evidence\"})",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:evidence_replicas_available"
+            },
+            {
+              "expr": "absent(kubelet_volume_stats_available_bytes{namespace=\"kaas-demo\",persistentvolumeclaim=\"kaas-r2-native-evidence\"}) or absent(kube_deployment_status_replicas_available{namespace=\"kaas-demo\",deployment=\"kaas-r2-evidence\"})",
+              "labels": {
+                "kaas_service": "kaas-dev",
+                "kaas_use": "dashboard-only"
+              },
+              "record": "kaas:evidence_series_missing"
+            }
+          ]
+        }
+      ]
+    },
+    "tracking_annotation": "kaas-dashboard-recordings:monitoring.coreos.com/PrometheusRule:kaas-demo/kaas-dashboard-evidence-platform",
+    "status": null
+  }
+]

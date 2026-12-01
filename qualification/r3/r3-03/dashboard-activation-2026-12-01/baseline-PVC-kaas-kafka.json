@@ -1,0 +1,92 @@
+[
+  {
+    "metadata": {
+      "name": "data-kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "resourceVersion": "422174"
+    },
+    "spec": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "resources": {
+        "requests": {
+          "storage": "20Gi"
+        }
+      },
+      "storageClassName": "gp3-csi",
+      "volumeMode": "Filesystem",
+      "volumeName": "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa"
+    },
+    "status": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "capacity": {
+        "storage": "20Gi"
+      },
+      "phase": "Bound"
+    }
+  },
+  {
+    "metadata": {
+      "name": "data-kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "resourceVersion": "422178"
+    },
+    "spec": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "resources": {
+        "requests": {
+          "storage": "20Gi"
+        }
+      },
+      "storageClassName": "gp3-csi",
+      "volumeMode": "Filesystem",
+      "volumeName": "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69"
+    },
+    "status": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "capacity": {
+        "storage": "20Gi"
+      },
+      "phase": "Bound"
+    }
+  },
+  {
+    "metadata": {
+      "name": "data-kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "resourceVersion": "422171"
+    },
+    "spec": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "resources": {
+        "requests": {
+          "storage": "20Gi"
+        }
+      },
+      "storageClassName": "gp3-csi",
+      "volumeMode": "Filesystem",
+      "volumeName": "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352"
+    },
+    "status": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "capacity": {
+        "storage": "20Gi"
+      },
+      "phase": "Bound"
+    }
+  }
+]

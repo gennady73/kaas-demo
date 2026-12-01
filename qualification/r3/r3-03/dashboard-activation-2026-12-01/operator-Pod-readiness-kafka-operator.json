@@ -1,0 +1,13 @@
+[
+  {
+    "metadata": {
+      "name": "amq-streams-cluster-operator-v3.2.1-10-69d65f4f59-tj52g",
+      "namespace": "kafka-operator",
+      "uid": "ae50578e-6aff-40f1-add9-8fd672eb4f51",
+      "resourceVersion": "1739036",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  }
+]

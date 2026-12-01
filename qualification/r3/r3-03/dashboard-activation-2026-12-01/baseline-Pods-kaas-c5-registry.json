@@ -1,0 +1,126 @@
+[
+  {
+    "metadata": {
+      "name": "apicurio-registry-operator-v3.3.4-r1-785d7bfbc9-pv47l",
+      "namespace": "kaas-c5-registry",
+      "uid": "868b9d88-b1df-42d9-b6f4-5f1ee780e878",
+      "resourceVersion": "1742233",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:34:29Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "apicurio-registry-operator-v3.3.4-r1-785d7bfbc9",
+        "uid": "eeeecd6e-e1ac-491c-9b84-395cef422171"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "apicurio-registry-operator",
+        "image": "registry.redhat.io/apicurio/apicurio-registry-rhel9-operator@sha256:eac1d0ef4d709e6c27849a42e13d3bf5bae97c0a21d7cbd62dc94ed922d11008"
+      }
+    ],
+    "restarts": {
+      "apicurio-registry-operator": 3
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-c5-registry-app-deployment-79cb6cd67b-9tdzx",
+      "namespace": "kaas-c5-registry",
+      "uid": "fe0e6e0a-94d8-4195-9798-8f881dc038f5",
+      "resourceVersion": "1742188",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:38:20Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "kaas-c5-registry-app-deployment-79cb6cd67b",
+        "uid": "07bc3ce8-0513-4a28-b081-2bcd2285c6c7"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "apicurio-registry-app",
+        "image": "registry.redhat.io/apicurio/apicurio-registry-rhel9@sha256:73a58499f0c827ecb958de02753962ab951ddc39bfa3c17f692fed8cded3f4b5"
+      }
+    ],
+    "restarts": {
+      "apicurio-registry-app": 6
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-c5-registry-ui-deployment-666bd547d4-lhbsz",
+      "namespace": "kaas-c5-registry",
+      "uid": "d09d7837-d278-49f6-8983-a174682f84de",
+      "resourceVersion": "1740792",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:38:20Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "kaas-c5-registry-ui-deployment-666bd547d4",
+        "uid": "17b13ccc-9f9d-4a55-904e-934500df5e8d"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "apicurio-registry-ui",
+        "image": "registry.redhat.io/apicurio/apicurio-registry-ui-rhel9@sha256:6ff4b3a98498d8acd4249b8cf5e11926a86e7fe5969d13531255ec11d34e10fa"
+      }
+    ],
+    "restarts": {
+      "apicurio-registry-ui": 3
+    }
+  },
+  {
+    "metadata": {
+      "name": "registry-postgres-8694cb55bb-mm4fh",
+      "namespace": "kaas-c5-registry",
+      "uid": "67444d17-0781-4b8c-b34c-8ee71574d5c5",
+      "resourceVersion": "1742165",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:33:00Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "registry-postgres-8694cb55bb",
+        "uid": "984865d6-50c7-4b16-ac73-615620847c07"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "postgres",
+        "image": "registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e"
+      }
+    ],
+    "restarts": {
+      "postgres": 3
+    }
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "metadata": {
+      "name": "ip-10-0-26-44.us-east-2.compute.internal",
+      "uid": "904333f7-142c-4412-9fff-e652da682835",
+      "resourceVersion": "1767769"
+    },
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-12-01T15:25:04Z",
+        "lastTransitionTime": "2026-11-17T17:16:34Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:25:04Z",
+        "lastTransitionTime": "2026-11-17T17:16:34Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:25:04Z",
+        "lastTransitionTime": "2026-11-17T17:16:34Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:25:04Z",
+        "lastTransitionTime": "2026-12-01T14:09:59Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "ip-10-0-29-133.us-east-2.compute.internal",
+      "uid": "5b0b0f0d-9579-4760-a505-9c6af06b6bbb",
+      "resourceVersion": "1768650"
+    },
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-12-01T15:28:11Z",
+        "lastTransitionTime": "2026-11-17T18:00:05Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:28:11Z",
+        "lastTransitionTime": "2026-11-17T18:00:05Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:28:11Z",
+        "lastTransitionTime": "2026-11-17T18:00:05Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:28:11Z",
+        "lastTransitionTime": "2026-12-01T14:11:51Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "ip-10-0-38-189.us-east-2.compute.internal",
+      "uid": "f260505f-a868-4813-9d49-81c63b33a283",
+      "resourceVersion": "1768573"
+    },
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:56Z",
+        "lastTransitionTime": "2026-11-17T17:16:13Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:56Z",
+        "lastTransitionTime": "2026-11-17T17:16:13Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:56Z",
+        "lastTransitionTime": "2026-11-17T17:16:13Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:56Z",
+        "lastTransitionTime": "2026-12-01T14:10:25Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "ip-10-0-50-65.us-east-2.compute.internal",
+      "uid": "8e6e424e-dde3-48b2-8f7b-572d2b6c7a3a",
+      "resourceVersion": "1768167"
+    },
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-12-01T15:26:42Z",
+        "lastTransitionTime": "2026-12-01T14:39:02Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:26:42Z",
+        "lastTransitionTime": "2026-12-01T14:39:02Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:26:42Z",
+        "lastTransitionTime": "2026-12-01T14:39:02Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:26:42Z",
+        "lastTransitionTime": "2026-12-01T14:39:17Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "ip-10-0-89-147.us-east-2.compute.internal",
+      "uid": "0ea77238-eb3b-4ea9-b16a-ea08653bbfa6",
+      "resourceVersion": "1768528"
+    },
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:48Z",
+        "lastTransitionTime": "2026-11-17T17:16:36Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:48Z",
+        "lastTransitionTime": "2026-11-17T17:16:36Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:48Z",
+        "lastTransitionTime": "2026-11-17T17:16:36Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-01T15:27:48Z",
+        "lastTransitionTime": "2026-12-01T14:09:58Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ]
+  }
+]

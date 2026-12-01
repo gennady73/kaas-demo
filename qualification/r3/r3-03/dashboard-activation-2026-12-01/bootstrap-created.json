@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "Role",
+    "metadata": {
+      "name": "kaas-dashboard-recordings-writer",
+      "namespace": "kaas-kafka",
+      "uid": "807e5097-5b79-4626-bf42-933b0446f09e",
+      "resourceVersion": "1769525"
+    }
+  },
+  {
+    "kind": "RoleBinding",
+    "metadata": {
+      "name": "kaas-dashboard-recordings-writer",
+      "namespace": "kaas-kafka",
+      "uid": "1e9da370-830c-4551-9055-b6c6f662022a",
+      "resourceVersion": "1769532"
+    }
+  },
+  {
+    "kind": "Role",
+    "metadata": {
+      "name": "kaas-dashboard-recordings-writer",
+      "namespace": "kaas-demo",
+      "uid": "d2658ab7-d035-45b9-9e94-022bab45a432",
+      "resourceVersion": "1769537"
+    }
+  },
+  {
+    "kind": "RoleBinding",
+    "metadata": {
+      "name": "kaas-dashboard-recordings-writer",
+      "namespace": "kaas-demo",
+      "uid": "c6f87ecc-db65-4dab-b98a-22d31af497da",
+      "resourceVersion": "1769545"
+    }
+  },
+  {
+    "kind": "AppProject",
+    "metadata": {
+      "name": "kaas-dashboard-recordings",
+      "namespace": "openshift-gitops",
+      "uid": "3e9f4d10-d3b1-419b-b5f5-4a2c296e55c8",
+      "resourceVersion": "1769561",
+      "generation": 1
+    }
+  },
+  {
+    "kind": "Application",
+    "metadata": {
+      "name": "kaas-dashboard-recordings",
+      "namespace": "openshift-gitops",
+      "uid": "542c6dac-4e5f-4a6c-9549-909a36e787eb",
+      "resourceVersion": "1769574",
+      "generation": 1
+    }
+  }
+]

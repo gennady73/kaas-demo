@@ -1,0 +1,162 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-dev-cruise-control-5448bfc77b-ntjh4",
+      "namespace": "kaas-kafka",
+      "uid": "c37d7dce-3736-45ec-8625-f81b81714484",
+      "resourceVersion": "1742336",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:36:58Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "kaas-dev-cruise-control-5448bfc77b",
+        "uid": "79652261-edca-424b-9ff1-6976186c065b"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "cruise-control",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+      }
+    ],
+    "restarts": {
+      "cruise-control": 8
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+      "resourceVersion": "1742322",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:35:53Z",
+    "owners": [
+      {
+        "apiVersion": "core.strimzi.io/v1beta2",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StrimziPodSet",
+        "name": "kaas-dev-dual-role",
+        "uid": "a7ddec1d-6207-43b4-8e03-dc63272798cc"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "kafka",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+      }
+    ],
+    "restarts": {
+      "kafka": 3
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "a37dd96a-ff4d-48a0-892c-809bdd145120",
+      "resourceVersion": "1740352",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:34:45Z",
+    "owners": [
+      {
+        "apiVersion": "core.strimzi.io/v1beta2",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StrimziPodSet",
+        "name": "kaas-dev-dual-role",
+        "uid": "a7ddec1d-6207-43b4-8e03-dc63272798cc"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "kafka",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+      }
+    ],
+    "restarts": {
+      "kafka": 3
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "eb01d080-79d4-405c-b956-a2733de42f28",
+      "resourceVersion": "1740397",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:35:18Z",
+    "owners": [
+      {
+        "apiVersion": "core.strimzi.io/v1beta2",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StrimziPodSet",
+        "name": "kaas-dev-dual-role",
+        "uid": "a7ddec1d-6207-43b4-8e03-dc63272798cc"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "kafka",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d"
+      }
+    ],
+    "restarts": {
+      "kafka": 3
+    }
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-entity-operator-59d9d9785b-87f5q",
+      "namespace": "kaas-kafka",
+      "uid": "fd7f401d-9f22-43ac-9733-cf2b51129407",
+      "resourceVersion": "1742239",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-29T13:36:36Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "kaas-dev-entity-operator-59d9d9785b",
+        "uid": "c4c384c8-1978-467f-a300-e003ff3df31c"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "topic-operator",
+        "image": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:72da52b47b90fab432581ca8d1661e31d92fd090e883845ca5ce68fd23155589"
+      },
+      {
+        "name": "user-operator",
+        "image": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:72da52b47b90fab432581ca8d1661e31d92fd090e883845ca5ce68fd23155589"
+      }
+    ],
+    "restarts": {
+      "topic-operator": 6,
+      "user-operator": 6
+    }
+  }
+]

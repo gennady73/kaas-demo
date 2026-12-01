@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "name": "k8s",
+    "namespace": "openshift-monitoring",
+    "uid": "d4bdc106-ae33-4584-ac63-ba58149fb355",
+    "resourceVersion": "1767649",
+    "generation": 1
+  },
+  "spec_unchanged": true,
+  "status": {
+    "availableReplicas": 2,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-01T15:25:17Z",
+        "message": "",
+        "observedGeneration": 1,
+        "reason": "",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-12-01T15:25:17Z",
+        "message": "",
+        "observedGeneration": 1,
+        "reason": "",
+        "status": "True",
+        "type": "Reconciled"
+      }
+    ],
+    "paused": false,
+    "replicas": 2,
+    "selector": "app.kubernetes.io/instance=k8s,app.kubernetes.io/managed-by=prometheus-operator,app.kubernetes.io/name=prometheus,operator.prometheus.io/name=k8s,prometheus=k8s",
+    "shardStatuses": [
+      {
+        "availableReplicas": 2,
+        "replicas": 2,
+        "shardID": "0",
+        "unavailableReplicas": 0,
+        "updatedReplicas": 2
+      }
+    ],
+    "shards": 1,
+    "unavailableReplicas": 0,
+    "updatedReplicas": 2
+  }
+}

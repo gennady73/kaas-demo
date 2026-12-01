@@ -1,0 +1,32 @@
+[
+  {
+    "UTC": "2026-12-01T15:36:14.394846+00:00",
+    "values": {
+      "kaas:broker_scrape_problem": [
+        0.0
+      ],
+      "kaas:broker_family_missing": [
+        0.0
+      ],
+      "kaas:broker_under_min_isr": [
+        0.0
+      ],
+      "kaas:broker_under_replicated": [
+        0.0
+      ],
+      "kaas:broker_offline_partitions": [
+        0.0
+      ],
+      "kaas:broker_active_controllers": [
+        1.0
+      ],
+      "kaas:evidence_replicas_available": [
+        1.0
+      ],
+      "kaas:evidence_available_bytes": [
+        999993344.0
+      ],
+      "kaas:evidence_series_missing": []
+    }
+  }
+]

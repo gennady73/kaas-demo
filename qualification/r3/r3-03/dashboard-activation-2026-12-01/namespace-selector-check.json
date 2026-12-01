@@ -1,0 +1,32 @@
+{
+  "kaas-kafka": {
+    "metadata": {
+      "name": "kaas-kafka",
+      "uid": "7a7adead-430f-4e16-a4ac-8c4ca33692fc",
+      "resourceVersion": "288321"
+    },
+    "labels": {
+      "app.kubernetes.io/part-of": "kaas-demo",
+      "kubernetes.io/metadata.name": "kaas-kafka",
+      "olm.operatorgroup.uid/1c1c0f31-559f-4793-b07c-06c8b81ae99d": "",
+      "pod-security.kubernetes.io/audit": "restricted",
+      "pod-security.kubernetes.io/audit-version": "latest",
+      "pod-security.kubernetes.io/warn": "restricted",
+      "pod-security.kubernetes.io/warn-version": "latest"
+    }
+  },
+  "kaas-demo": {
+    "metadata": {
+      "name": "kaas-demo",
+      "uid": "81f97217-b70d-48e3-8ada-94a0a51a52b4",
+      "resourceVersion": "103687"
+    },
+    "labels": {
+      "kubernetes.io/metadata.name": "kaas-demo",
+      "pod-security.kubernetes.io/audit": "restricted",
+      "pod-security.kubernetes.io/audit-version": "latest",
+      "pod-security.kubernetes.io/warn": "restricted",
+      "pod-security.kubernetes.io/warn-version": "latest"
+    }
+  }
+}

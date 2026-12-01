@@ -1,0 +1,23 @@
+{
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "kaas-dashboard-recordings-writer",
+    "namespace": "kaas-kafka",
+    "uid": "1e9da370-830c-4551-9055-b6c6f662022a",
+    "resourceVersion": "1769532"
+  },
+  "spec": null,
+  "rules": null,
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "Role",
+    "name": "kaas-dashboard-recordings-writer"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "openshift-gitops-argocd-application-controller",
+      "namespace": "openshift-gitops"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "status": "BOTH_RULE_GROUPS_REPORTED_HEALTH_OK",
+  "query_endpoint": "existingThanosQuerier/api/v1/rules",
+  "groups": [
+    {
+      "name": "kaas-dashboard-evidence-platform",
+      "file": "/etc/thanos/rules/thanos-ruler-user-workload-rulefiles-0/kaas-demo-kaas-dashboard-evidence-platform-19d8a6a9-4123-4049-a739-5a5b7d002594.yaml",
+      "interval": 30,
+      "evaluationTime": 0.013234067,
+      "lastEvaluation": "2026-12-01T15:36:04.156154078Z",
+      "rules": [
+        {
+          "name": "kaas:evidence_available_bytes",
+          "query": "min(kubelet_volume_stats_available_bytes{namespace=\"kaas-demo\",persistentvolumeclaim=\"kaas-r2-native-evidence\"})",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-demo"
+          },
+          "health": "ok",
+          "evaluationTime": 0.005561952,
+          "lastEvaluation": "2026-12-01T15:36:04.156167988Z",
+          "type": "recording"
+        },
+        {
+          "name": "kaas:evidence_replicas_available",
+          "query": "max(kube_deployment_status_replicas_available{deployment=\"kaas-r2-evidence\",namespace=\"kaas-demo\"})",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-demo"
+          },
+          "health": "ok",
+          "evaluationTime": 0.004109166,
+          "lastEvaluation": "2026-12-01T15:36:04.1617401Z",
+          "type": "recording"
+        },
+        {
+          "name": "kaas:evidence_series_missing",
+          "query": "absent(kubelet_volume_stats_available_bytes{namespace=\"kaas-demo\",persistentvolumeclaim=\"kaas-r2-native-evidence\"}) or absent(kube_deployment_status_replicas_available{deployment=\"kaas-r2-evidence\",namespace=\"kaas-demo\"})",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-demo"
+          },
+          "health": "ok",
+          "evaluationTime": 0.003526379,
+          "lastEvaluation": "2026-12-01T15:36:04.165858156Z",
+          "type": "recording"
+        }
+      ]
+    },
+    {
+      "name": "kaas-dashboard-broker",
+      "file": "/etc/thanos/rules/thanos-ruler-user-workload-rulefiles-0/kaas-kafka-kaas-dashboard-broker-dd3346e6-65f8-4d63-81da-0fc676aa6cae.yaml",
+      "interval": 30,
+      "evaluationTime": 0.024540923,
+      "lastEvaluation": "2026-12-01T15:35:52.835278397Z",
+      "rules": [
+        {
+          "name": "kaas:broker_active_controllers",
+          "query": "sum(kafka_controller_kafkacontroller_activecontrollercount{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"})",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "health": "ok",
+          "evaluationTime": 0.003185797,
+          "lastEvaluation": "2026-12-01T15:35:52.856776151Z",
+          "type": "recording"
+        },
+        {
+          "name": "kaas:broker_family_missing",
+          "query": "max(label_replace((((count(kafka_server_replicamanager_underminisrpartitioncount{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"}) or vector(0)) < bool 3)), \"family\", \"0\", \"\", \"\") or label_replace((((count(kafka_server_replicamanager_underreplicatedpartitions{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"}) or vector(0)) < bool 3)), \"family\", \"1\", \"\", \"\") or label_replace((((count(kafka_controller_kafkacontroller_offlinepartitionscount{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"}) or vector(0)) < bool 3)), \"family\", \"2\", \"\", \"\") or label_replace((((count(kafka_controller_kafkacontroller_activecontrollercount{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"}) or vector(0)) < bool 3)), \"family\", \"3\", \"\", \"\"))",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "health": "ok",
+          "evaluationTime": 0.00477184,
+          "lastEvaluation": "2026-12-01T15:35:52.841490424Z",
+          "type": "recording"
+        },
+        {
+          "name": "kaas:broker_offline_partitions",
+          "query": "max(kafka_controller_kafkacontroller_offlinepartitionscount{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"})",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "health": "ok",
+          "evaluationTime": 0.003460883,
+          "lastEvaluation": "2026-12-01T15:35:52.853310397Z",
+          "type": "recording"
+        },
+        {
+          "name": "kaas:broker_scrape_problem",
+          "query": "(sum(up{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"}) < bool 3) or vector(1)",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "health": "ok",
+          "evaluationTime": 0.005043206,
+          "lastEvaluation": "2026-12-01T15:35:52.836441667Z",
+          "type": "recording"
+        },
+        {
+          "name": "kaas:broker_under_min_isr",
+          "query": "max(kafka_server_replicamanager_underminisrpartitioncount{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"})",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "health": "ok",
+          "evaluationTime": 0.003534679,
+          "lastEvaluation": "2026-12-01T15:35:52.84630154Z",
+          "type": "recording"
+        },
+        {
+          "name": "kaas:broker_under_replicated",
+          "query": "max(kafka_server_replicamanager_underreplicatedpartitions{kaas_cluster=\"kaas-dev\",kaas_component=\"broker\",namespace=\"kaas-kafka\"})",
+          "labels": {
+            "kaas_service": "kaas-dev",
+            "kaas_use": "dashboard-only",
+            "namespace": "kaas-kafka"
+          },
+          "health": "ok",
+          "evaluationTime": 0.003424481,
+          "lastEvaluation": "2026-12-01T15:35:52.849882186Z",
+          "type": "recording"
+        }
+      ]
+    }
+  ],
+  "alerts_created": 0
+}

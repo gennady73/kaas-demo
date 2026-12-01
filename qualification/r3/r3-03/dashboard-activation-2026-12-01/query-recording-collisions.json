@@ -1,0 +1,13 @@
+{
+  "query": "{__name__=~\"kaas:(broker_scrape_problem|broker_family_missing|broker_under_min_isr|broker_under_replicated|broker_offline_partitions|broker_active_controllers|evidence_available_bytes|evidence_replicas_available|evidence_series_missing)\"}",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [],
+      "analysis": {}
+    }
+  },
+  "CA_verified": true,
+  "read_only": true
+}

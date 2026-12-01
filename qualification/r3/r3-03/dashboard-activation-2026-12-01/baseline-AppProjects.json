@@ -1,0 +1,391 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-19T11:57:31Z",
+        "generation": 1,
+        "name": "default",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "185327",
+        "uid": "ff046ce0-98eb-4981-a413-3d7939948763"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [
+          {
+            "group": "*",
+            "kind": "*"
+          }
+        ],
+        "destinations": [
+          {
+            "namespace": "*",
+            "server": "*"
+          }
+        ],
+        "sourceRepos": [
+          "*"
+        ]
+      },
+      "status": {}
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T13:31:40Z",
+        "generation": 1,
+        "name": "kaas-c5-realm",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1352526",
+        "uid": "48e5ca00-210b-444d-a450-75e15736ea94"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "description": "C5 candidate only; manual sync, no automatic pruning",
+        "destinations": [
+          {
+            "namespace": "keycloak",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "k8s.keycloak.org",
+            "kind": "KeycloakRealmImport"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T13:31:40Z",
+        "generation": 1,
+        "name": "kaas-c5-registry",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1352520",
+        "uid": "e10b6da2-000b-4a89-848b-1c318172e77a"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "description": "C5 candidate only; manual sync, no automatic pruning",
+        "destinations": [
+          {
+            "namespace": "kaas-c5-registry",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "operators.coreos.com",
+            "kind": "OperatorGroup"
+          },
+          {
+            "group": "operators.coreos.com",
+            "kind": "Subscription"
+          },
+          {
+            "group": "",
+            "kind": "ConfigMap"
+          },
+          {
+            "group": "",
+            "kind": "PersistentVolumeClaim"
+          },
+          {
+            "group": "",
+            "kind": "ServiceAccount"
+          },
+          {
+            "group": "",
+            "kind": "Service"
+          },
+          {
+            "group": "apps",
+            "kind": "Deployment"
+          },
+          {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy"
+          },
+          {
+            "group": "registry.apicur.io",
+            "kind": "ApicurioRegistry3"
+          },
+          {
+            "group": "route.openshift.io",
+            "kind": "Route"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-22T10:01:50Z",
+        "generation": 1,
+        "name": "kaas-demo",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "285201",
+        "uid": "a1161952-1698-4fce-8672-8ff80b6e3344"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "description": "KaaS sandbox operator installation; manually synchronized",
+        "destinations": [
+          {
+            "namespace": "kafka-operator",
+            "server": "https://kubernetes.default.svc"
+          },
+          {
+            "namespace": "kaas-kafka",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "operators.coreos.com",
+            "kind": "OperatorGroup"
+          },
+          {
+            "group": "operators.coreos.com",
+            "kind": "Subscription"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:20:54Z",
+        "generation": 1,
+        "name": "kaas-demo-kafka",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "418195",
+        "uid": "120dcdd7-5140-403f-bd5a-50973571b4e5"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "description": "Small sandbox Kafka cluster, users and four topics; manual sync",
+        "destinations": [
+          {
+            "namespace": "kaas-kafka",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "Kafka"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaNodePool"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaUser"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaTopic"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-27T06:45:11Z",
+        "generation": 1,
+        "name": "kaas-demo-monitoring-platform",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1239671",
+        "uid": "9b2758ba-34d5-4855-9ee1-95e5cb9c3fe5"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "description": "Manual platform-owner UWM configuration only; no tenant or Kafka resources",
+        "destinations": [
+          {
+            "namespace": "openshift-monitoring",
+            "server": "https://kubernetes.default.svc"
+          },
+          {
+            "namespace": "openshift-user-workload-monitoring",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "",
+            "kind": "ConfigMap"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-27T06:45:11Z",
+        "generation": 1,
+        "name": "kaas-demo-observability",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1239676",
+        "uid": "61f9c847-7184-4829-85df-acce9aff7f1b"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "description": "R3-03 manual broker metrics ConfigMap and PodMonitor only",
+        "destinations": [
+          {
+            "namespace": "kaas-kafka",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "",
+            "kind": "ConfigMap"
+          },
+          {
+            "group": "monitoring.coreos.com",
+            "kind": "PodMonitor"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/activation": "disabled-unregistered-candidate"
+        },
+        "creationTimestamp": "2026-12-01T08:05:41Z",
+        "generation": 1,
+        "name": "kaas-r3-security-observer",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1620519",
+        "uid": "c5b0045e-8735-4ba7-a2c5-8dee0b2ecc10"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "description": "One read-only KafkaUser for an owner-controlled R3 ADMIN positive control; manual only",
+        "destinations": [
+          {
+            "namespace": "kaas-kafka",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaUser"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T14:46:21Z",
+        "generation": 1,
+        "name": "kaas-sbx-tenants-a",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "967097",
+        "uid": "b92715e2-6640-45ed-bc41-248d879cb542"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "destinations": [
+          {
+            "namespace": "kaas-kafka",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaTopic"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaUser"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AppProject",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T14:46:22Z",
+        "generation": 1,
+        "name": "kaas-sbx-tenants-b",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "967100",
+        "uid": "9fa52825-1671-4dfc-b3b5-d678d8d8ace6"
+      },
+      "spec": {
+        "clusterResourceWhitelist": [],
+        "destinations": [
+          {
+            "namespace": "kaas-kafka",
+            "server": "https://kubernetes.default.svc"
+          }
+        ],
+        "namespaceResourceWhitelist": [
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaTopic"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaUser"
+          }
+        ],
+        "sourceRepos": [
+          "https://github.com/gennady73/kaas-demo.git"
+        ]
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

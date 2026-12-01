@@ -1,0 +1,1836 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T13:31:41Z",
+        "generation": 416,
+        "name": "kaas-c5-operator",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1765508",
+        "uid": "a8b2c0e9-855b-45a5-a02c-a5341857bef2"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-c5-registry",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-c5-registry",
+        "source": {
+          "path": "governance/c5-registry/rendered/operator",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-12-01T07:38:26Z",
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployStartedAt": "2026-11-29T13:31:47Z",
+            "deployedAt": "2026-11-29T13:31:48Z",
+            "id": 0,
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+            "source": {
+              "path": "governance/c5-registry/rendered/operator",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+            }
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-11-29T13:31:48Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+              "syncStrategy": {
+                "hook": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-29T13:31:47Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "operators.coreos.com",
+                "hookPhase": "Running",
+                "kind": "Subscription",
+                "message": "subscription.operators.coreos.com/apicurio-registry-3 created",
+                "name": "apicurio-registry-3",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1alpha1"
+              },
+              {
+                "group": "operators.coreos.com",
+                "hookPhase": "Running",
+                "kind": "OperatorGroup",
+                "message": "operatorgroup.operators.coreos.com/kaas-c5-registry created",
+                "name": "kaas-c5-registry",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+            "source": {
+              "path": "governance/c5-registry/rendered/operator",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:19:57Z",
+        "resources": [
+          {
+            "group": "operators.coreos.com",
+            "kind": "OperatorGroup",
+            "name": "kaas-c5-registry",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "operators.coreos.com",
+            "health": {
+              "message": "1: CatalogSourcesUnhealthy | False\n.status.state is 'AtLatestKnown'\n",
+              "status": "Healthy"
+            },
+            "kind": "Subscription",
+            "name": "apicurio-registry-3",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1alpha1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-c5-registry",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "governance/c5-registry/rendered/operator",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+            }
+          },
+          "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T13:31:42Z",
+        "generation": 375,
+        "name": "kaas-c5-postgres",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1765964",
+        "uid": "714863d4-5fbb-4e50-af8c-409963524764"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-c5-registry",
+          "server": "https://kubernetes.default.svc"
+        },
+        "ignoreDifferences": [
+          {
+            "group": "",
+            "jsonPointers": [
+              "/data"
+            ],
+            "kind": "ConfigMap",
+            "name": "registry-db-ca",
+            "namespace": "kaas-c5-registry"
+          }
+        ],
+        "project": "kaas-c5-registry",
+        "source": {
+          "path": "governance/c5-registry/rendered/postgres",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true",
+            "RespectIgnoreDifferences=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-30T08:24:22Z",
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployStartedAt": "2026-11-29T13:32:55Z",
+            "deployedAt": "2026-11-29T13:32:57Z",
+            "id": 0,
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+            "source": {
+              "path": "governance/c5-registry/rendered/postgres",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+            }
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-11-29T13:32:57Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+              "syncStrategy": {
+                "hook": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-29T13:32:55Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "networking.k8s.io",
+                "hookPhase": "Running",
+                "kind": "NetworkPolicy",
+                "message": "networkpolicy.networking.k8s.io/c5-default-deny-ingress created",
+                "name": "c5-default-deny-ingress",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "networking.k8s.io",
+                "hookPhase": "Running",
+                "kind": "NetworkPolicy",
+                "message": "networkpolicy.networking.k8s.io/registry-postgres-from-api created",
+                "name": "registry-postgres-from-api",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "",
+                "hookPhase": "Running",
+                "kind": "ServiceAccount",
+                "message": "serviceaccount/registry-postgres created",
+                "name": "registry-postgres",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "",
+                "hookPhase": "Running",
+                "kind": "ConfigMap",
+                "message": "configmap/registry-db-ca created",
+                "name": "registry-db-ca",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "",
+                "hookPhase": "Running",
+                "kind": "ConfigMap",
+                "message": "configmap/registry-postgres-config created",
+                "name": "registry-postgres-config",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "",
+                "hookPhase": "Running",
+                "kind": "PersistentVolumeClaim",
+                "message": "persistentvolumeclaim/registry-postgres-data created",
+                "name": "registry-postgres-data",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "",
+                "hookPhase": "Running",
+                "kind": "Service",
+                "message": "service/registry-postgres created",
+                "name": "registry-postgres",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "apps",
+                "hookPhase": "Running",
+                "images": [
+                  "registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e"
+                ],
+                "kind": "Deployment",
+                "message": "deployment.apps/registry-postgres created",
+                "name": "registry-postgres",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+            "source": {
+              "path": "governance/c5-registry/rendered/postgres",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:21:22Z",
+        "resources": [
+          {
+            "kind": "ConfigMap",
+            "name": "registry-db-ca",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "kind": "ConfigMap",
+            "name": "registry-postgres-config",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "PersistentVolumeClaim",
+            "name": "registry-postgres-data",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "Service",
+            "name": "registry-postgres",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "kind": "ServiceAccount",
+            "name": "registry-postgres",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "apps",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "Deployment",
+            "name": "registry-postgres",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "name": "c5-default-deny-ingress",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "name": "registry-postgres-from-api",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-c5-registry",
+              "server": "https://kubernetes.default.svc"
+            },
+            "ignoreDifferences": [
+              {
+                "jsonPointers": [
+                  "/data"
+                ],
+                "kind": "ConfigMap",
+                "name": "registry-db-ca",
+                "namespace": "kaas-c5-registry"
+              }
+            ],
+            "source": {
+              "path": "governance/c5-registry/rendered/postgres",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+            }
+          },
+          "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-29T13:31:42Z",
+        "generation": 379,
+        "name": "kaas-c5-registry",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1765995",
+        "uid": "5fb6c6e7-9479-455a-9e9c-9dd43560b334"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-c5-registry",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-c5-registry",
+        "source": {
+          "path": "deployment/first-healthy-2026-11-27/registry",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-29T13:35:18Z",
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployStartedAt": "2026-11-29T13:35:18Z",
+            "deployedAt": "2026-11-29T13:35:18Z",
+            "id": 0,
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "revision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248",
+            "source": {
+              "path": "governance/c5-registry/rendered/registry",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "d8dac192d30a98c1ad7c3a1e9c077b8dea85c248"
+            }
+          },
+          {
+            "deployStartedAt": "2026-11-29T13:38:17Z",
+            "deployedAt": "2026-11-29T13:38:20Z",
+            "id": 1,
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "revision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7",
+            "source": {
+              "path": "deployment/first-healthy-2026-11-27/registry",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7"
+            }
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-11-29T13:38:20Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "revision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7",
+              "syncStrategy": {
+                "hook": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-29T13:38:17Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "networking.k8s.io",
+                "hookPhase": "Running",
+                "kind": "NetworkPolicy",
+                "message": "networkpolicy.networking.k8s.io/registry-ui-ingress unchanged",
+                "name": "registry-ui-ingress",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "networking.k8s.io",
+                "hookPhase": "Running",
+                "kind": "NetworkPolicy",
+                "message": "networkpolicy.networking.k8s.io/registry-app-ingress unchanged",
+                "name": "registry-app-ingress",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "registry.apicur.io",
+                "hookPhase": "Running",
+                "kind": "ApicurioRegistry3",
+                "message": "apicurioregistry3.registry.apicur.io/kaas-c5-registry configured",
+                "name": "kaas-c5-registry",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "route.openshift.io",
+                "hookPhase": "Running",
+                "kind": "Route",
+                "message": "route.route.openshift.io/kaas-c5-registry-app unchanged",
+                "name": "kaas-c5-registry-app",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "route.openshift.io",
+                "hookPhase": "Running",
+                "kind": "Route",
+                "message": "route.route.openshift.io/kaas-c5-registry-ui unchanged",
+                "name": "kaas-c5-registry-ui",
+                "namespace": "kaas-c5-registry",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7",
+            "source": {
+              "path": "deployment/first-healthy-2026-11-27/registry",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:21:25Z",
+        "resources": [
+          {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "name": "registry-app-ingress",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "networking.k8s.io",
+            "kind": "NetworkPolicy",
+            "name": "registry-ui-ingress",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "registry.apicur.io",
+            "kind": "ApicurioRegistry3",
+            "name": "kaas-c5-registry",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "route.openshift.io",
+            "health": {
+              "message": "Route is healthy",
+              "status": "Healthy"
+            },
+            "kind": "Route",
+            "name": "kaas-c5-registry-app",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "route.openshift.io",
+            "health": {
+              "message": "Route is healthy",
+              "status": "Healthy"
+            },
+            "kind": "Route",
+            "name": "kaas-c5-registry-ui",
+            "namespace": "kaas-c5-registry",
+            "status": "Synced",
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-c5-registry",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "deployment/first-healthy-2026-11-27/registry",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7"
+            }
+          },
+          "revision": "2c61b31f717f64a37ff284c091607c6e6f11b2e7",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-23T11:20:56Z",
+        "generation": 1316,
+        "name": "kaas-demo-kafka",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1766610",
+        "uid": "39a56327-62fd-4830-8e79-b4d8a1abc0fa"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-demo-kafka",
+        "source": {
+          "path": "environments/dev/kafka",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "a6abc438f42d4b23476b9e7fd16f253217b19406"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-27T06:13:25Z",
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployStartedAt": "2026-11-23T11:32:35Z",
+            "deployedAt": "2026-11-23T11:33:56Z",
+            "id": 0,
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "revision": "ea80ef82c6586ca1d6deaa56e37a19e888553dc0",
+            "source": {
+              "path": "environments/dev/kafka",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "ea80ef82c6586ca1d6deaa56e37a19e888553dc0"
+            }
+          },
+          {
+            "deployStartedAt": "2026-11-29T13:34:33Z",
+            "deployedAt": "2026-11-29T13:34:44Z",
+            "id": 1,
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "revision": "a6abc438f42d4b23476b9e7fd16f253217b19406",
+            "source": {
+              "path": "environments/dev/kafka",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "a6abc438f42d4b23476b9e7fd16f253217b19406"
+            }
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-11-29T13:34:44Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "revision": "a6abc438f42d4b23476b9e7fd16f253217b19406",
+              "syncStrategy": {
+                "hook": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-29T13:34:33Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Succeeded",
+                "kind": "KafkaNodePool",
+                "message": "kafkanodepool.kafka.strimzi.io/dual-role unchanged",
+                "name": "dual-role",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Succeeded",
+                "kind": "Kafka",
+                "message": "kafka.kafka.strimzi.io/kaas-dev configured",
+                "name": "kaas-dev",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-dev-smoke-04 unchanged",
+                "name": "kaas-dev-smoke-04",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-dev-smoke-01 unchanged",
+                "name": "kaas-dev-smoke-01",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-dev-smoke-02 unchanged",
+                "name": "kaas-dev-smoke-02",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-dev-smoke-03 unchanged",
+                "name": "kaas-dev-smoke-03",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaUser",
+                "message": "kafkauser.kafka.strimzi.io/kaas-smoke-client unchanged",
+                "name": "kaas-smoke-client",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "a6abc438f42d4b23476b9e7fd16f253217b19406",
+            "source": {
+              "path": "environments/dev/kafka",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "a6abc438f42d4b23476b9e7fd16f253217b19406"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:23:20Z",
+        "resources": [
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "Kafka",
+            "name": "kaas-dev",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncWave": 1,
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "kind": "KafkaNodePool",
+            "name": "dual-role",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-dev-smoke-01",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncWave": 2,
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-dev-smoke-02",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncWave": 2,
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-dev-smoke-03",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncWave": 2,
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-dev-smoke-04",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncWave": 2,
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaUser",
+            "name": "kaas-smoke-client",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncWave": 2,
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-kafka",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "environments/dev/kafka",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "a6abc438f42d4b23476b9e7fd16f253217b19406"
+            }
+          },
+          "revision": "a6abc438f42d4b23476b9e7fd16f253217b19406",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-27T06:45:12Z",
+        "generation": 476,
+        "name": "kaas-demo-monitoring-platform",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1766206",
+        "uid": "e18685c2-3c4e-44f4-bce1-5b7791564d7d"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "openshift-monitoring",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-demo-monitoring-platform",
+        "source": {
+          "path": "qualification/r3/r3-03/activation-execution/candidate/platform",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-27T06:45:48Z",
+          "status": "Healthy"
+        },
+        "operationState": {
+          "finishedAt": "2026-11-27T06:46:37Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "resources": [
+                {
+                  "kind": "ConfigMap",
+                  "name": "cluster-monitoring-config",
+                  "namespace": "openshift-monitoring"
+                }
+              ],
+              "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+              "syncStrategy": {
+                "apply": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-27T06:46:36Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "",
+                "hookPhase": "Running",
+                "kind": "ConfigMap",
+                "message": "configmap/cluster-monitoring-config created",
+                "name": "cluster-monitoring-config",
+                "namespace": "openshift-monitoring",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+            "source": {
+              "path": "qualification/r3/r3-03/activation-execution/candidate/platform",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:22:04Z",
+        "resources": [
+          {
+            "kind": "ConfigMap",
+            "name": "cluster-monitoring-config",
+            "namespace": "openshift-monitoring",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "kind": "ConfigMap",
+            "name": "user-workload-monitoring-config",
+            "namespace": "openshift-user-workload-monitoring",
+            "status": "Synced",
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "openshift-monitoring",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "qualification/r3/r3-03/activation-execution/candidate/platform",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+            }
+          },
+          "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-27T06:45:12Z",
+        "generation": 473,
+        "name": "kaas-demo-observability",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1766686",
+        "uid": "c5f21950-e9db-493b-bf2a-4aede6fb53da"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-demo-observability",
+        "source": {
+          "path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-27T06:49:03Z",
+          "status": "Healthy"
+        },
+        "operationState": {
+          "finishedAt": "2026-11-27T06:52:52Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "resources": [
+                {
+                  "group": "monitoring.coreos.com",
+                  "kind": "PodMonitor",
+                  "name": "kaas-dev-broker-metrics",
+                  "namespace": "kaas-kafka"
+                }
+              ],
+              "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+              "syncStrategy": {
+                "apply": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-27T06:52:51Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "monitoring.coreos.com",
+                "hookPhase": "Running",
+                "kind": "PodMonitor",
+                "message": "podmonitor.monitoring.coreos.com/kaas-dev-broker-metrics created",
+                "name": "kaas-dev-broker-metrics",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+            "source": {
+              "path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:23:34Z",
+        "resources": [
+          {
+            "kind": "ConfigMap",
+            "name": "kaas-dev-r3-jmx-metrics",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "monitoring.coreos.com",
+            "kind": "PodMonitor",
+            "name": "kaas-dev-broker-metrics",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-kafka",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+            }
+          },
+          "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-22T10:01:51Z",
+        "generation": 1411,
+        "labels": {
+          "app.kubernetes.io/part-of": "kaas-demo"
+        },
+        "name": "kaas-demo-operator",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1766659",
+        "uid": "067ec853-6bff-4c33-a854-2884b19f8045"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kafka-operator",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-demo",
+        "source": {
+          "path": "environments/dev/operator",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "7542a93c5aee9aad281c62ba074e1de7db7b7624"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-22T10:14:00Z",
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployStartedAt": "2026-11-22T10:05:44Z",
+            "deployedAt": "2026-11-22T10:05:54Z",
+            "id": 0,
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "revision": "7542a93c5aee9aad281c62ba074e1de7db7b7624",
+            "source": {
+              "path": "environments/dev/operator",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "7542a93c5aee9aad281c62ba074e1de7db7b7624"
+            }
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-11-22T10:05:54Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "revision": "7542a93c5aee9aad281c62ba074e1de7db7b7624",
+              "syncOptions": [
+                "FailOnSharedResource=true"
+              ]
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-22T10:05:44Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "operators.coreos.com",
+                "hookPhase": "Running",
+                "kind": "Subscription",
+                "message": "subscription.operators.coreos.com/amq-streams created",
+                "name": "amq-streams",
+                "namespace": "kafka-operator",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1alpha1"
+              },
+              {
+                "group": "operators.coreos.com",
+                "hookPhase": "Running",
+                "kind": "OperatorGroup",
+                "message": "operatorgroup.operators.coreos.com/kaas-kafka created",
+                "name": "kaas-kafka",
+                "namespace": "kafka-operator",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "7542a93c5aee9aad281c62ba074e1de7db7b7624",
+            "source": {
+              "path": "environments/dev/operator",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "7542a93c5aee9aad281c62ba074e1de7db7b7624"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:23:29Z",
+        "resources": [
+          {
+            "group": "operators.coreos.com",
+            "kind": "OperatorGroup",
+            "name": "kaas-kafka",
+            "namespace": "kafka-operator",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "operators.coreos.com",
+            "health": {
+              "message": "1: BundleUnpacking | True\n2: CatalogSourcesUnhealthy | False\n.status.state is 'UpgradePending' (manual InstallPlan approval pending; treated as healthy)\n",
+              "status": "Healthy"
+            },
+            "kind": "Subscription",
+            "name": "amq-streams",
+            "namespace": "kafka-operator",
+            "status": "Synced",
+            "version": "v1alpha1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kafka-operator",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "environments/dev/operator",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "7542a93c5aee9aad281c62ba074e1de7db7b7624"
+            }
+          },
+          "revision": "7542a93c5aee9aad281c62ba074e1de7db7b7624",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/activation": "disabled-unregistered-candidate"
+        },
+        "creationTimestamp": "2026-12-01T08:05:42Z",
+        "generation": 130,
+        "name": "kaas-r3-config-observer",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1765477",
+        "uid": "e64408a5-bafa-4a9d-81bf-1415e293c231"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-r3-security-observer",
+        "source": {
+          "directory": {
+            "include": "user.yaml",
+            "recurse": false
+          },
+          "path": "candidates/r3-admin-observer",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3"
+        },
+        "syncPolicy": {
+          "retry": {
+            "limit": 0
+          },
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-12-01T08:05:49Z",
+          "status": "Healthy"
+        },
+        "operationState": {
+          "finishedAt": "2026-12-01T08:05:49Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "resources": [
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaUser",
+                  "name": "kaas-r3-config-observer",
+                  "namespace": "kaas-kafka"
+                }
+              ],
+              "revision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+              "syncOptions": [
+                "FailOnSharedResource=true"
+              ],
+              "syncStrategy": {
+                "apply": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-12-01T08:05:48Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaUser",
+                "message": "kafkauser.kafka.strimzi.io/kaas-r3-config-observer created",
+                "name": "kaas-r3-config-observer",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+            "source": {
+              "directory": {
+                "include": "user.yaml"
+              },
+              "path": "candidates/r3-admin-observer",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:19:52Z",
+        "resources": [
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaUser",
+            "name": "kaas-r3-config-observer",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Directory",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-kafka",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "directory": {
+                "include": "user.yaml"
+              },
+              "path": "candidates/r3-admin-observer",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3"
+            }
+          },
+          "revision": "a113d28508e967dfdf7d5cb15125f2fde370aeb3",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T14:46:22Z",
+        "generation": 735,
+        "name": "kaas-sbx-tenants-a",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1766063",
+        "uid": "f5a20367-b587-4071-90f0-b2b8d8f5fb20"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-sbx-tenants-a",
+        "source": {
+          "path": "environments/sandbox-tenants/a",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-25T15:41:30Z",
+          "status": "Healthy"
+        },
+        "operationState": {
+          "finishedAt": "2026-11-25T15:41:29Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "info": [
+              {
+                "name": "change",
+                "value": "user-authorized-controlled-R1-20261125-a"
+              }
+            ],
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "resources": [
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaTopic",
+                  "name": "kaas-sbx-a-events",
+                  "namespace": "kaas-kafka"
+                },
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaTopic",
+                  "name": "kaas-sbx-a-audit",
+                  "namespace": "kaas-kafka"
+                },
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaUser",
+                  "name": "kaas-sbx-a-producer",
+                  "namespace": "kaas-kafka"
+                },
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaUser",
+                  "name": "kaas-sbx-a-consumer",
+                  "namespace": "kaas-kafka"
+                }
+              ],
+              "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+              "syncOptions": [
+                "FailOnSharedResource=true"
+              ],
+              "syncStrategy": {
+                "apply": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-25T15:41:28Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-sbx-a-audit created",
+                "name": "kaas-sbx-a-audit",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaUser",
+                "message": "kafkauser.kafka.strimzi.io/kaas-sbx-a-consumer created",
+                "name": "kaas-sbx-a-consumer",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-sbx-a-events created",
+                "name": "kaas-sbx-a-events",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaUser",
+                "message": "kafkauser.kafka.strimzi.io/kaas-sbx-a-producer created",
+                "name": "kaas-sbx-a-producer",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+            "source": {
+              "path": "environments/sandbox-tenants/a",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:21:38Z",
+        "resources": [
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-sbx-a-audit",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-sbx-a-events",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaUser",
+            "name": "kaas-sbx-a-consumer",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaUser",
+            "name": "kaas-sbx-a-producer",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-kafka",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "environments/sandbox-tenants/a",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+            }
+          },
+          "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T14:46:23Z",
+        "generation": 717,
+        "name": "kaas-sbx-tenants-b",
+        "namespace": "openshift-gitops",
+        "resourceVersion": "1766667",
+        "uid": "42bff491-c1a9-4076-a748-be7246bdf7b2"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "project": "kaas-sbx-tenants-b",
+        "source": {
+          "path": "environments/sandbox-tenants/b",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+        },
+        "syncPolicy": {
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ]
+        }
+      },
+      "status": {
+        "controllerNamespace": "openshift-gitops",
+        "health": {
+          "lastTransitionTime": "2026-11-25T15:42:21Z",
+          "status": "Healthy"
+        },
+        "operationState": {
+          "finishedAt": "2026-11-25T15:42:21Z",
+          "message": "successfully synced (all tasks run)",
+          "operation": {
+            "info": [
+              {
+                "name": "change",
+                "value": "user-authorized-controlled-R1-20261125-b"
+              }
+            ],
+            "initiatedBy": {
+              "username": "admin"
+            },
+            "retry": {},
+            "sync": {
+              "resources": [
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaTopic",
+                  "name": "kaas-sbx-b-events",
+                  "namespace": "kaas-kafka"
+                },
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaTopic",
+                  "name": "kaas-sbx-b-audit",
+                  "namespace": "kaas-kafka"
+                },
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaUser",
+                  "name": "kaas-sbx-b-producer",
+                  "namespace": "kaas-kafka"
+                },
+                {
+                  "group": "kafka.strimzi.io",
+                  "kind": "KafkaUser",
+                  "name": "kaas-sbx-b-consumer",
+                  "namespace": "kaas-kafka"
+                }
+              ],
+              "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+              "syncOptions": [
+                "FailOnSharedResource=true"
+              ],
+              "syncStrategy": {
+                "apply": {}
+              }
+            }
+          },
+          "phase": "Succeeded",
+          "startedAt": "2026-11-25T15:42:19Z",
+          "syncResult": {
+            "resources": [
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-sbx-b-audit created",
+                "name": "kaas-sbx-b-audit",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaUser",
+                "message": "kafkauser.kafka.strimzi.io/kaas-sbx-b-consumer created",
+                "name": "kaas-sbx-b-consumer",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaTopic",
+                "message": "kafkatopic.kafka.strimzi.io/kaas-sbx-b-events created",
+                "name": "kaas-sbx-b-events",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              },
+              {
+                "group": "kafka.strimzi.io",
+                "hookPhase": "Running",
+                "kind": "KafkaUser",
+                "message": "kafkauser.kafka.strimzi.io/kaas-sbx-b-producer created",
+                "name": "kaas-sbx-b-producer",
+                "namespace": "kaas-kafka",
+                "status": "Synced",
+                "syncPhase": "Sync",
+                "version": "v1"
+              }
+            ],
+            "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+            "source": {
+              "path": "environments/sandbox-tenants/b",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+            }
+          }
+        },
+        "reconciledAt": "2026-12-01T15:23:30Z",
+        "resources": [
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-sbx-b-audit",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaTopic",
+            "name": "kaas-sbx-b-events",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaUser",
+            "name": "kaas-sbx-b-consumer",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          },
+          {
+            "group": "kafka.strimzi.io",
+            "health": {
+              "status": "Healthy"
+            },
+            "kind": "KafkaUser",
+            "name": "kaas-sbx-b-producer",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "version": "v1"
+          }
+        ],
+        "sourceType": "Kustomize",
+        "sync": {
+          "comparedTo": {
+            "destination": {
+              "namespace": "kaas-kafka",
+              "server": "https://kubernetes.default.svc"
+            },
+            "source": {
+              "path": "environments/sandbox-tenants/b",
+              "repoURL": "https://github.com/gennady73/kaas-demo.git",
+              "targetRevision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7"
+            }
+          },
+          "revision": "3211df93ae40d7d6f47c6334966ae6d1f658fee7",
+          "status": "Synced"
+        }
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

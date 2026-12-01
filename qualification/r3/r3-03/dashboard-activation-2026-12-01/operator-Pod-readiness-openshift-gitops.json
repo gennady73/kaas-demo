@@ -1,0 +1,90 @@
+[
+  {
+    "metadata": {
+      "name": "cluster-6bcdb9ff8-98vcs",
+      "namespace": "openshift-gitops",
+      "uid": "908f3806-9547-4a50-9098-5555be172571",
+      "resourceVersion": "1738544",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  },
+  {
+    "metadata": {
+      "name": "gitops-plugin-64df4bfd76-xlzsx",
+      "namespace": "openshift-gitops",
+      "uid": "f470ac10-687f-4e70-80e3-1c10eeefacae",
+      "resourceVersion": "1743632",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-application-controller-0",
+      "namespace": "openshift-gitops",
+      "uid": "d9a9a2e6-0c3d-4661-a13a-ae59a77df872",
+      "resourceVersion": "1751438",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-applicationset-controller-557f867956-jrcdf",
+      "namespace": "openshift-gitops",
+      "uid": "0f1385a3-3b0b-446f-98b0-63cfe19294d3",
+      "resourceVersion": "1743619",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-dex-server-86f485cb7d-ttktr",
+      "namespace": "openshift-gitops",
+      "uid": "32dcd793-a2c1-4433-9949-db3a19f24ec0",
+      "resourceVersion": "1743730",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-redis-76bd9986d9-4dzck",
+      "namespace": "openshift-gitops",
+      "uid": "975b167b-6f76-43a0-b579-7723a066f78f",
+      "resourceVersion": "1743624",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-repo-server-6f694ccc5d-qqxdr",
+      "namespace": "openshift-gitops",
+      "uid": "9ff41c3f-f0da-4839-8f68-03c553f5584b",
+      "resourceVersion": "1743775",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  },
+  {
+    "metadata": {
+      "name": "openshift-gitops-server-67dffcd99c-j4hz2",
+      "namespace": "openshift-gitops",
+      "uid": "3d779004-ddbd-459e-847c-b971d390def1",
+      "resourceVersion": "1743867",
+      "generation": 1
+    },
+    "phase": "Running",
+    "Ready": true
+  }
+]

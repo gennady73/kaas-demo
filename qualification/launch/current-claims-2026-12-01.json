@@ -60,14 +60,15 @@
       "workloads_enabled": false
     },
     "R3-03": {
-      "current_disposition": "COLLECTION_RUNNING_OPERATIONAL_SIGNAL_ACCEPTANCE_OPEN",
-      "qualified_scope": "Broker collection and persistent UWM active; current controllers/PVCs/24h retention configured; owner/custody selections recorded",
+      "current_disposition": "COLLECTION_AND_DASHBOARD_RECORDINGS_ACTIVE_VERIFIED_BROADER_OPERATIONS_OPEN",
+      "qualified_scope": "Persistent collection and nine recording expressions evaluated healthy in existing UWM Thanos Ruler; one manual sync, no alerts/routes/data/fault tests",
       "evidence": [
         "qualification/r3/r3-03/collection-activation-2026-11-27/result.json",
         "qualification/launch/2026-12-01/Monitoring-retention.json",
-        "qualification/launch/2026-12-01/Monitoring-podmonitors.json"
+        "qualification/launch/2026-12-01/Monitoring-podmonitors.json",
+        "qualification/r3/r3-03/dashboard-activation-2026-12-01/result.json"
       ],
-      "remaining": "Live rule/actionable-signal and broader service coverage not qualified. Email deferred; no receiver test or new backup choice is imposed for sandbox launch.",
+      "remaining": "Selected dashboard-only activation is complete. Broader service coverage, operational response and production/release acceptance remain separate; email is deferred and no SMTP test is required for the selected scope.",
       "execution_enabled": false,
       "workloads_enabled": false
     },
@@ -162,5 +163,14 @@
     "tests_run": 0,
     "all_four_clients_suspended": true,
     "publication": "INCLUDED_IN_OWNING_DOCUMENTATION_COMMIT"
+  },
+  "dashboard_recordings_activation": {
+    "result": "qualification/r3/r3-03/dashboard-activation-2026-12-01/result.json",
+    "original_rule_commit": "8dffad4b5271c31e25f09d9ceac0dd034452947a",
+    "activation_wrapper_commit": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+    "recording_expressions": 9,
+    "alerts_or_routes": 0,
+    "automatic_sync": false,
+    "client_workloads_enabled": false
   }
 }

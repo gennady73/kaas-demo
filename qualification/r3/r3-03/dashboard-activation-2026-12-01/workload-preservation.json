@@ -1,0 +1,12 @@
+[
+  {
+    "namespace": "kaas-kafka",
+    "same_Pod_UID_start_restart_counts": true,
+    "Pods": 5
+  },
+  {
+    "namespace": "kaas-demo",
+    "same_Pod_UID_start_restart_counts": true,
+    "Pods": 4
+  }
+]

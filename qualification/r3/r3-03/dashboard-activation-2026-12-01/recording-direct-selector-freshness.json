@@ -1,0 +1,56 @@
+{
+  "status": "EIGHT_HEALTHY_MATERIALIZED_NAMES_DIRECT_SELECTOR_FRESH",
+  "observations": [
+    {
+      "recording": "kaas:broker_scrape_problem",
+      "ages_seconds": [
+        4.656999826431274
+      ]
+    },
+    {
+      "recording": "kaas:broker_family_missing",
+      "ages_seconds": [
+        5.168999910354614
+      ]
+    },
+    {
+      "recording": "kaas:broker_under_min_isr",
+      "ages_seconds": [
+        5.698999881744385
+      ]
+    },
+    {
+      "recording": "kaas:broker_under_replicated",
+      "ages_seconds": [
+        6.241999864578247
+      ]
+    },
+    {
+      "recording": "kaas:broker_offline_partitions",
+      "ages_seconds": [
+        6.757999897003174
+      ]
+    },
+    {
+      "recording": "kaas:broker_active_controllers",
+      "ages_seconds": [
+        7.260999917984009
+      ]
+    },
+    {
+      "recording": "kaas:evidence_replicas_available",
+      "ages_seconds": [
+        26.44600009918213
+      ]
+    },
+    {
+      "recording": "kaas:evidence_available_bytes",
+      "ages_seconds": [
+        26.956000089645386
+      ]
+    }
+  ],
+  "max_age_seconds": 26.956000089645386,
+  "guard_empty_healthy": true,
+  "direct_selector_avoids_transformed_timestamp_ambiguity": true
+}

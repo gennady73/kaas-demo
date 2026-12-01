@@ -1,0 +1,136 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "creationTimestamp": "2026-11-18T13:26:00Z",
+        "name": "admin",
+        "namespace": "kaas-demo",
+        "resourceVersion": "103664",
+        "uid": "0674b5f0-82e4-4350-8c99-8f70cfe1b807"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "admin"
+      },
+      "subjects": [
+        {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "User",
+          "name": "admin"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "annotations": {
+          "kaas.example.com/activation": "user-2026-12-01-two-hour-independent-NET-K"
+        },
+        "creationTimestamp": "2026-12-01T09:07:13Z",
+        "name": "kaas-r3-negative-peer-image-pull",
+        "namespace": "kaas-demo",
+        "resourceVersion": "1641736",
+        "uid": "632df749-ca7d-4070-ba2c-08e4d3830d22"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "kaas-r3-negative-peer-image-pull"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "kaas-r3-net-k-negative-v1",
+          "namespace": "kaas-r3-negative-peer"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "annotations": {
+          "openshift.io/description": "Allows deploymentconfigs in this namespace to rollout pods in this namespace.  It is auto-managed by a controller; remove subjects to disable."
+        },
+        "creationTimestamp": "2026-11-18T13:26:00Z",
+        "name": "system:deployers",
+        "namespace": "kaas-demo",
+        "resourceVersion": "103690",
+        "uid": "0ad374be-7795-4ad8-886c-837c3f1f6af6"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:deployer"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "deployer",
+          "namespace": "kaas-demo"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "annotations": {
+          "openshift.io/description": "Allows builds in this namespace to push images to this namespace.  It is auto-managed by a controller; remove subjects to disable."
+        },
+        "creationTimestamp": "2026-11-18T13:26:00Z",
+        "name": "system:image-builders",
+        "namespace": "kaas-demo",
+        "resourceVersion": "103688",
+        "uid": "e6a96bb2-2638-4d52-8484-9f21f9599564"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:image-builder"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "builder",
+          "namespace": "kaas-demo"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "annotations": {
+          "openshift.io/description": "Allows all pods in this namespace to pull images from this namespace.  It is auto-managed by a controller; remove subjects to disable."
+        },
+        "creationTimestamp": "2026-11-18T13:26:00Z",
+        "name": "system:image-pullers",
+        "namespace": "kaas-demo",
+        "resourceVersion": "103689",
+        "uid": "5c6eba2e-747e-407e-bd8c-e2ff8cd6f99c"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "system:image-puller"
+      },
+      "subjects": [
+        {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "Group",
+          "name": "system:serviceaccounts:kaas-demo"
+        }
+      ]
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "ALL_NINE_RECORDING_EXPRESSIONS_HAVE_EXPECTED_HEALTHY_BEHAVIOR",
+  "recording_entries": 9,
+  "healthy_materialized_names": 8,
+  "values": {
+    "kaas:broker_scrape_problem": [
+      0.0
+    ],
+    "kaas:broker_family_missing": [
+      0.0
+    ],
+    "kaas:broker_under_min_isr": [
+      0.0
+    ],
+    "kaas:broker_under_replicated": [
+      0.0
+    ],
+    "kaas:broker_offline_partitions": [
+      0.0
+    ],
+    "kaas:broker_active_controllers": [
+      1.0
+    ],
+    "kaas:evidence_replicas_available": [
+      1.0
+    ],
+    "kaas:evidence_available_bytes": [
+      999993344.0
+    ],
+    "kaas:evidence_series_missing": []
+  },
+  "max_sample_age_seconds": 26.956000089645386,
+  "expected_healthy_empty": "kaas:evidence_series_missing emits no sample while both source metric families exist;not an assumed zero",
+  "scope": "Normalpost-syncmetricreadback;no injected fault/test/producer/consumer or alert",
+  "authoritative_freshness_receipt": "recording-direct-selector-freshness.json"
+}

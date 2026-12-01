@@ -1,0 +1,56 @@
+[
+  {
+    "UTC": "2026-12-01T15:32:00.200731+00:00",
+    "metadata": {
+      "name": "kaas-dashboard-recordings",
+      "namespace": "openshift-gitops",
+      "uid": "542c6dac-4e5f-4a6c-9549-909a36e787eb",
+      "resourceVersion": "1769582",
+      "generation": 2
+    },
+    "sync": {
+      "comparedTo": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "source": {
+          "path": "packaging/r3-maintenance-offline/monitoring",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5"
+        }
+      },
+      "revision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+      "status": "OutOfSync"
+    },
+    "health": {
+      "lastTransitionTime": "2026-12-01T15:30:58Z",
+      "status": "Missing"
+    },
+    "conditions": [],
+    "resources": [
+      {
+        "group": "monitoring.coreos.com",
+        "health": {
+          "status": "Missing"
+        },
+        "kind": "PrometheusRule",
+        "name": "kaas-dashboard-evidence-platform",
+        "namespace": "kaas-demo",
+        "status": "OutOfSync",
+        "version": "v1"
+      },
+      {
+        "group": "monitoring.coreos.com",
+        "health": {
+          "status": "Missing"
+        },
+        "kind": "PrometheusRule",
+        "name": "kaas-dashboard-broker",
+        "namespace": "kaas-kafka",
+        "status": "OutOfSync",
+        "version": "v1"
+      }
+    ]
+  }
+]

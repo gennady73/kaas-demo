@@ -1,0 +1,21 @@
+{
+  "status": "PASS_FOR_NINE_RECORDING_RULES_ONLY",
+  "observed_UTC": "2026-12-01T15:28:33.758114+00:00",
+  "existing10Applications_manual_SyncedHealthy": true,
+  "Nodes_and_relevant_operators_Ready": true,
+  "Kafka_tenants_Pods_PVC_Ready": true,
+  "current_three_broker_targets_and_five_gauge_families_healthy": true,
+  "core_evidence_series_available_for_own_kaas_demo_namespace": true,
+  "evaluation_plane": "ExistingUWMThanosRuler,no leaf-prometheus label;live namespace/rule selectors match. OpenShift4.21 own-project/core metric query support documented;post-sync values must prove actual evaluation. No new platform rule.",
+  "source_rules_original_commit": "8dffad4b5271c31e25f09d9ceac0dd034452947a",
+  "original_nine_expressions_and_metadata_unchanged": true,
+  "new_objects_server_dryruns_passed": 8,
+  "narrow_namespace_create_and_named_update_patch_grant_required": true,
+  "delete_grant": false,
+  "rule_alert_entries": 0,
+  "receiver_route_mutations": 0,
+  "new_Pods_PVCs": 0,
+  "four_client_Jobs_unchanged_suspended": true,
+  "live_tests_Kafka_data": 0,
+  "persistent_cluster_writes_so_far": 0
+}

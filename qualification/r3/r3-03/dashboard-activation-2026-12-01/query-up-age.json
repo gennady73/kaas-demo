@@ -1,0 +1,65 @@
+{
+  "query": "time() - timestamp(up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"})",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.128.0.45:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-2",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796138727.026,
+            "16.22099995613098"
+          ]
+        },
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.130.0.16:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-1",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796138727.026,
+            "5.2769999504089355"
+          ]
+        },
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.131.0.19:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-0",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796138727.026,
+            "4.5899999141693115"
+          ]
+        }
+      ],
+      "analysis": {}
+    }
+  },
+  "CA_verified": true,
+  "read_only": true
+}

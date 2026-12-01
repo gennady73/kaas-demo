@@ -1,0 +1,10 @@
+{
+  "exported_UTC": "2026-12-01T15:42:17.669463+00:00",
+  "retain_until_at_least_UTC": "2026-12-08T15:42:17.669463+00:00",
+  "shared_second_copy": "docs/reviews/kaas-r3-dashboard-activation-2026-12-01/",
+  "independent_failure_domain_backup": false,
+  "automatic_deletion": false,
+  "execution_evidence_publication": "LOCAL_UNCOMMITTED",
+  "activation_wrapper_publication": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+  "credential_values_or_hashes_exported": false
+}

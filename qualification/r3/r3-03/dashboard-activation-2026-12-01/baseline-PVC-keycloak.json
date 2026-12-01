@@ -1,0 +1,32 @@
+[
+  {
+    "metadata": {
+      "name": "keycloak-pgsql-data",
+      "namespace": "keycloak",
+      "uid": "a2d94af5-eb0b-4c3e-8639-498061ec7e77",
+      "resourceVersion": "45704"
+    },
+    "spec": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "resources": {
+        "requests": {
+          "storage": "50Gi"
+        }
+      },
+      "storageClassName": "gp3-csi",
+      "volumeMode": "Filesystem",
+      "volumeName": "pvc-a2d94af5-eb0b-4c3e-8639-498061ec7e77"
+    },
+    "status": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "capacity": {
+        "storage": "50Gi"
+      },
+      "phase": "Bound"
+    }
+  }
+]

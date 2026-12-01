@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "name": "kaas-dashboard-recordings",
+    "namespace": "openshift-gitops",
+    "uid": "542c6dac-4e5f-4a6c-9549-909a36e787eb",
+    "resourceVersion": "1770366",
+    "generation": 7
+  },
+  "spec": {
+    "destination": {
+      "namespace": "kaas-kafka",
+      "server": "https://kubernetes.default.svc"
+    },
+    "project": "kaas-dashboard-recordings",
+    "source": {
+      "path": "packaging/r3-maintenance-offline/monitoring",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5"
+    },
+    "syncPolicy": {
+      "syncOptions": [
+        "FailOnSharedResource=true"
+      ]
+    }
+  },
+  "status": {
+    "controllerNamespace": "openshift-gitops",
+    "health": {
+      "lastTransitionTime": "2026-12-01T15:33:22Z",
+      "status": "Healthy"
+    },
+    "operationState": {
+      "finishedAt": "2026-12-01T15:33:22Z",
+      "message": "successfully synced (all tasks run)",
+      "operation": {
+        "initiatedBy": {
+          "username": "admin"
+        },
+        "retry": {},
+        "sync": {
+          "resources": [
+            {
+              "group": "monitoring.coreos.com",
+              "kind": "PrometheusRule",
+              "name": "kaas-dashboard-broker"
+            },
+            {
+              "group": "monitoring.coreos.com",
+              "kind": "PrometheusRule",
+              "name": "kaas-dashboard-evidence-platform"
+            }
+          ],
+          "revision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+          "syncOptions": [
+            "FailOnSharedResource=true"
+          ],
+          "syncStrategy": {
+            "apply": {}
+          }
+        }
+      },
+      "phase": "Succeeded",
+      "startedAt": "2026-12-01T15:33:21Z",
+      "syncResult": {
+        "resources": [
+          {
+            "group": "monitoring.coreos.com",
+            "hookPhase": "Running",
+            "kind": "PrometheusRule",
+            "message": "prometheusrule.monitoring.coreos.com/kaas-dashboard-broker created",
+            "name": "kaas-dashboard-broker",
+            "namespace": "kaas-kafka",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          },
+          {
+            "group": "monitoring.coreos.com",
+            "hookPhase": "Running",
+            "kind": "PrometheusRule",
+            "message": "prometheusrule.monitoring.coreos.com/kaas-dashboard-evidence-platform created",
+            "name": "kaas-dashboard-evidence-platform",
+            "namespace": "kaas-demo",
+            "status": "Synced",
+            "syncPhase": "Sync",
+            "version": "v1"
+          }
+        ],
+        "revision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+        "source": {
+          "path": "packaging/r3-maintenance-offline/monitoring",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5"
+        }
+      }
+    },
+    "reconciledAt": "2026-12-01T15:33:22Z",
+    "resources": [
+      {
+        "group": "monitoring.coreos.com",
+        "kind": "PrometheusRule",
+        "name": "kaas-dashboard-evidence-platform",
+        "namespace": "kaas-demo",
+        "status": "Synced",
+        "version": "v1"
+      },
+      {
+        "group": "monitoring.coreos.com",
+        "kind": "PrometheusRule",
+        "name": "kaas-dashboard-broker",
+        "namespace": "kaas-kafka",
+        "status": "Synced",
+        "version": "v1"
+      }
+    ],
+    "sourceType": "Kustomize",
+    "sync": {
+      "comparedTo": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "source": {
+          "path": "packaging/r3-maintenance-offline/monitoring",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5"
+        }
+      },
+      "revision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+      "status": "Synced"
+    }
+  }
+}

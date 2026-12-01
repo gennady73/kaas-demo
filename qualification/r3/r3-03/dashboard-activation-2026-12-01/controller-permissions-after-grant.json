@@ -1,0 +1,72 @@
+[
+  {
+    "namespace": "kaas-kafka",
+    "verb": "create",
+    "target": "prometheusrules.monitoring.coreos.com",
+    "allowed": true,
+    "expected": true
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "update",
+    "target": "prometheusrules.monitoring.coreos.com/kaas-dashboard-broker",
+    "allowed": true,
+    "expected": true
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "patch",
+    "target": "prometheusrules.monitoring.coreos.com/kaas-dashboard-broker",
+    "allowed": true,
+    "expected": true
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "patch",
+    "target": "prometheusrules.monitoring.coreos.com/unrelated-rule",
+    "allowed": false,
+    "expected": false
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "delete",
+    "target": "prometheusrules.monitoring.coreos.com/kaas-dashboard-broker",
+    "allowed": false,
+    "expected": false
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "create",
+    "target": "prometheusrules.monitoring.coreos.com",
+    "allowed": true,
+    "expected": true
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "update",
+    "target": "prometheusrules.monitoring.coreos.com/kaas-dashboard-evidence-platform",
+    "allowed": true,
+    "expected": true
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "patch",
+    "target": "prometheusrules.monitoring.coreos.com/kaas-dashboard-evidence-platform",
+    "allowed": true,
+    "expected": true
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "patch",
+    "target": "prometheusrules.monitoring.coreos.com/unrelated-rule",
+    "allowed": false,
+    "expected": false
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "delete",
+    "target": "prometheusrules.monitoring.coreos.com/kaas-dashboard-evidence-platform",
+    "allowed": false,
+    "expected": false
+  }
+]

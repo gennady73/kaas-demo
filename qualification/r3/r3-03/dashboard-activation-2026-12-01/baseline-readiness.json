@@ -1,0 +1,13 @@
+{
+  "status": "RESOURCE_BASELINE_PASS_QUERY_AND_EVALUATOR_CHECKS_PENDING",
+  "observed_UTC": "2026-12-01T15:24:30.029150+00:00",
+  "KaaS_Applications_manual_Synced_Healthy": 10,
+  "Kafka_and_tenant_CR_Ready": true,
+  "inspected_nonterminal_Pods_Ready_and_PVCs_Bound": true,
+  "UWM_retention": "24h",
+  "four_client_Jobs_suspended": true,
+  "KaaS_alert_rules_or_routes": 0,
+  "cluster_writes": 0,
+  "live_tests": 0,
+  "Kafka_topic_data": 0
+}

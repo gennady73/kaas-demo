@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "name": "kaas-dashboard-recordings-writer",
+    "namespace": "kaas-kafka",
+    "uid": "eb2a1687-44bd-4e87-b111-9aab5eeeee14"
+  },
+  "kind": "RoleBinding",
+  "admitted": true,
+  "persisted": false
+}

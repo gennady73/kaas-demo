@@ -1,0 +1,36 @@
+{
+  "kind": "AppProject",
+  "metadata": {
+    "name": "kaas-dashboard-recordings",
+    "namespace": "openshift-gitops",
+    "uid": "3e9f4d10-d3b1-419b-b5f5-4a2c296e55c8",
+    "resourceVersion": "1769561",
+    "generation": 1
+  },
+  "spec": {
+    "clusterResourceWhitelist": [],
+    "description": "Manual dashboard-only recording rules from8dffad4,no alerts/routes/workloads",
+    "destinations": [
+      {
+        "namespace": "kaas-kafka",
+        "server": "https://kubernetes.default.svc"
+      },
+      {
+        "namespace": "kaas-demo",
+        "server": "https://kubernetes.default.svc"
+      }
+    ],
+    "namespaceResourceWhitelist": [
+      {
+        "group": "monitoring.coreos.com",
+        "kind": "PrometheusRule"
+      }
+    ],
+    "sourceRepos": [
+      "https://github.com/gennady73/kaas-demo.git"
+    ]
+  },
+  "rules": null,
+  "roleRef": null,
+  "subjects": null
+}

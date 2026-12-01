@@ -1,0 +1,40 @@
+{
+  "kind": "Role",
+  "metadata": {
+    "name": "kaas-dashboard-recordings-writer",
+    "namespace": "kaas-demo",
+    "uid": "d2658ab7-d035-45b9-9e94-022bab45a432",
+    "resourceVersion": "1769537"
+  },
+  "spec": null,
+  "rules": [
+    {
+      "apiGroups": [
+        "monitoring.coreos.com"
+      ],
+      "resources": [
+        "prometheusrules"
+      ],
+      "verbs": [
+        "create"
+      ]
+    },
+    {
+      "apiGroups": [
+        "monitoring.coreos.com"
+      ],
+      "resourceNames": [
+        "kaas-dashboard-evidence-platform"
+      ],
+      "resources": [
+        "prometheusrules"
+      ],
+      "verbs": [
+        "update",
+        "patch"
+      ]
+    }
+  ],
+  "roleRef": null,
+  "subjects": null
+}

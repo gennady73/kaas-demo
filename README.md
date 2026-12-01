@@ -2,7 +2,7 @@
 
 ## Current sandbox launch — December 1, 2026
 
-**The selected shared sandbox is deployed and running.** Kafka and tenants, Cruise Control, Registry API/UI with PostgreSQL, Keycloak Registry SSO, Argo CD and monitoring collection are present. Current read-only snapshot: ten manual Applications Synced/Healthy, 22 controllers Ready, 27 nonterminal Pods Ready and 11 PVCs Bound.
+**The selected shared sandbox is deployed and running.** Kafka and tenants, Cruise Control, Registry API/UI with PostgreSQL, Keycloak Registry SSO, Argo CD and monitoring collection are present. Latest postmaintenance checks confirm Kafka/tenants, inspected service Pods and storage Ready, with eleven manual Applications Synced/Healthy including the [dashboard recordings](docs/r3-dashboard-activation-2026-12-01.md). Earlier detailed inventory snapshots remain historical.
 
 The historical Keycloak RealmImport API-timeout warning is [resolved](docs/keycloak-import-status-resolution-2026-12-01.md): the operator reports Done=True/HasErrors=False after a metadata-only refresh of its retained completed Job. The realm/users/credentials were not edited. The [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) retains the historical exception and its resolution and supplies service URLs, ownership, source pins and the finite work after launch.
 

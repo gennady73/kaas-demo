@@ -1,0 +1,18 @@
+[
+  {
+    "namespace": "openshift-user-workload-monitoring",
+    "Pod_UID_set_unchanged": true,
+    "Pod_count_before": 5,
+    "Pod_count_after": 5,
+    "all_current_nonterminal_Ready": true,
+    "restarts_unchanged": true
+  },
+  {
+    "namespace": "openshift-monitoring",
+    "Pod_UID_set_unchanged": true,
+    "Pod_count_before": 22,
+    "Pod_count_after": 22,
+    "all_current_nonterminal_Ready": true,
+    "restarts_unchanged": true
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "name": "kaas-dashboard-recordings",
+    "namespace": "openshift-gitops",
+    "uid": "542c6dac-4e5f-4a6c-9549-909a36e787eb",
+    "resourceVersion": "1770351",
+    "generation": 4
+  },
+  "operation": {
+    "initiatedBy": {
+      "username": "admin"
+    },
+    "retry": {
+      "limit": 0
+    },
+    "sync": {
+      "prune": false,
+      "resources": [
+        {
+          "group": "monitoring.coreos.com",
+          "kind": "PrometheusRule",
+          "name": "kaas-dashboard-broker"
+        },
+        {
+          "group": "monitoring.coreos.com",
+          "kind": "PrometheusRule",
+          "name": "kaas-dashboard-evidence-platform"
+        }
+      ],
+      "revision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+      "syncOptions": [
+        "FailOnSharedResource=true"
+      ],
+      "syncStrategy": {
+        "apply": {
+          "force": false
+        }
+      }
+    }
+  },
+  "source": {
+    "path": "packaging/r3-maintenance-offline/monitoring",
+    "repoURL": "https://github.com/gennady73/kaas-demo.git",
+    "targetRevision": "a7470afbeeb781f108efa3cb4fafc5979a4187f5"
+  }
+}

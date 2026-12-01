@@ -1,0 +1,7 @@
+{
+  "HTTP_status": 422,
+  "error_type": "execution",
+  "message": "vector cannot contain metrics with the same labelset",
+  "expression": "time() - timestamp({__name__=~\"kaas:broker_scrape_problem|kaas:broker_family_missing|kaas:broker_under_min_isr|kaas:broker_under_replicated|kaas:broker_offline_partitions|kaas:broker_active_controllers|kaas:evidence_replicas_available|kaas:evidence_available_bytes|kaas:evidence_series_missing\",kaas_service=\"kaas-dev\",kaas_use=\"dashboard-only\"})",
+  "read_only": true
+}

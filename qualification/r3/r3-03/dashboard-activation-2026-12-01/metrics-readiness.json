@@ -1,0 +1,17 @@
+{
+  "status": "RAW_QUERY_INPUTS_HEALTHY_AND_COLLISION_FREE",
+  "three_broker_targets_fresh_up": true,
+  "five_families_15gauges_healthy": true,
+  "recording_collisions": 0,
+  "evidence_source_series_present_in_cluster_Thanos": true,
+  "evidence_available_bytes": [
+    999993344.0
+  ],
+  "evidence_replicas": [
+    1.0
+  ],
+  "actual_evaluation_plane": "UWM ThanosRuler selects both namespaces;enforcednamespace=source namespace;query-config endpoint provenance still to confirm",
+  "queries_are_readiness_not_synthetic_tests": true,
+  "Kafka_data": 0,
+  "writes": 0
+}

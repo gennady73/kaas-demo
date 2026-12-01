@@ -1,0 +1,30 @@
+{
+  "query": "kube_deployment_status_replicas_available{namespace=\"kaas-demo\",deployment=\"kaas-r2-evidence\"}",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "kube_deployment_status_replicas_available",
+            "container": "kube-rbac-proxy-main",
+            "deployment": "kaas-r2-evidence",
+            "endpoint": "https-main",
+            "job": "kube-state-metrics",
+            "namespace": "kaas-demo",
+            "prometheus": "openshift-monitoring/k8s",
+            "service": "kube-state-metrics"
+          },
+          "value": [
+            1796138729.078,
+            "1"
+          ]
+        }
+      ],
+      "analysis": {}
+    }
+  },
+  "CA_verified": true,
+  "read_only": true
+}

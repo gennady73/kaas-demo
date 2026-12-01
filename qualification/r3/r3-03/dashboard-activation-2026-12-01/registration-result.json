@@ -1,0 +1,11 @@
+{
+  "status": "REGISTERED_MANUAL_PINNED_NOT_YET_SYNCED",
+  "activation_commit": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+  "new_bootstrap_objects": 6,
+  "automatic_sync": false,
+  "prune": false,
+  "live_tests_or_Kafka_data": 0,
+  "four_client_Jobs_unchanged_suspended": true,
+  "delete_authority_granted": false,
+  "direct_rule_apply": false
+}

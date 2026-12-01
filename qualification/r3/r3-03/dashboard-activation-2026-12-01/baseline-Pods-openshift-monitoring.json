@@ -1,0 +1,894 @@
+[
+  {
+    "metadata": {
+      "name": "alertmanager-main-0",
+      "namespace": "openshift-monitoring",
+      "uid": "193ec0a6-e342-438b-833c-f4848a1f70b7",
+      "resourceVersion": "1739422",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:36:33Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StatefulSet",
+        "name": "alertmanager-main",
+        "uid": "0b57eda9-f382-4e63-83f7-a8f412aaee72"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "alertmanager",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:17a34c0756588d878a0c1de6ab548f3a90f6bd80f7bffafd130bed5f47880252"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metric",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      }
+    ],
+    "restarts": {
+      "alertmanager": 12,
+      "config-reloader": 12,
+      "kube-rbac-proxy": 12,
+      "kube-rbac-proxy-metric": 12,
+      "kube-rbac-proxy-web": 12,
+      "prom-label-proxy": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "alertmanager-main-1",
+      "namespace": "openshift-monitoring",
+      "uid": "58b2b4b9-a50a-431c-932d-d7dcfcb18223",
+      "resourceVersion": "1739235",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:36:33Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StatefulSet",
+        "name": "alertmanager-main",
+        "uid": "0b57eda9-f382-4e63-83f7-a8f412aaee72"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "alertmanager",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:17a34c0756588d878a0c1de6ab548f3a90f6bd80f7bffafd130bed5f47880252"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metric",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      }
+    ],
+    "restarts": {
+      "alertmanager": 12,
+      "config-reloader": 12,
+      "kube-rbac-proxy": 12,
+      "kube-rbac-proxy-metric": 12,
+      "kube-rbac-proxy-web": 12,
+      "prom-label-proxy": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "cluster-monitoring-operator-68f54fd848-wz47d",
+      "namespace": "openshift-monitoring",
+      "uid": "77f42427-81e3-4495-83e7-4297db9f3aa0",
+      "resourceVersion": "1738125",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:18:12Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "cluster-monitoring-operator-68f54fd848",
+        "uid": "cf1622e0-100e-4b2d-8bb1-5421f2bbffe3"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "cluster-monitoring-operator",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4aae77bd4739acfa0dfa1689a24cd86b44a36787772c3495df82a6c44b30ad4f"
+      }
+    ],
+    "restarts": {
+      "cluster-monitoring-operator": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "kube-state-metrics-55bb8b68fc-bh7c5",
+      "namespace": "openshift-monitoring",
+      "uid": "c17617f3-9de6-4cba-8b13-8e196aa1587f",
+      "resourceVersion": "1738144",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:29Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "kube-state-metrics-55bb8b68fc",
+        "uid": "8a9ea8d3-5517-4e67-bea7-68ea5bfb826e"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "kube-state-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6c51524ae1741787a1005052323edb18a27dd5b504322baef9ad746c6329dabf"
+      },
+      {
+        "name": "kube-rbac-proxy-main",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-self",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy-main": 12,
+      "kube-rbac-proxy-self": 12,
+      "kube-state-metrics": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "metrics-server-5ddc9f48dc-gkh26",
+      "namespace": "openshift-monitoring",
+      "uid": "53190bf8-f392-46e9-b4a3-ca41adae9733",
+      "resourceVersion": "1743930",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-12-01T14:16:56Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "metrics-server-5ddc9f48dc",
+        "uid": "5ae81630-4ced-47f0-a1b7-f79281a28b54"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "metrics-server",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4690c296d5ed381266951876cd258eafef77c337a0ad9d53e035caa2c6267efc"
+      }
+    ],
+    "restarts": {
+      "metrics-server": 0
+    }
+  },
+  {
+    "metadata": {
+      "name": "metrics-server-5ddc9f48dc-xx268",
+      "namespace": "openshift-monitoring",
+      "uid": "7095933e-ba83-471a-9f73-7abe7f16199d",
+      "resourceVersion": "1739280",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-19T09:50:26Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "metrics-server-5ddc9f48dc",
+        "uid": "5ae81630-4ced-47f0-a1b7-f79281a28b54"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "metrics-server",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4690c296d5ed381266951876cd258eafef77c337a0ad9d53e035caa2c6267efc"
+      }
+    ],
+    "restarts": {
+      "metrics-server": 10
+    }
+  },
+  {
+    "metadata": {
+      "name": "monitoring-plugin-5b69bbd4b5-n2v9z",
+      "namespace": "openshift-monitoring",
+      "uid": "b8663835-d5bd-4005-b4fc-e118853e0bb5",
+      "resourceVersion": "1738394",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:33Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "monitoring-plugin-5b69bbd4b5",
+        "uid": "19259972-460b-4e56-ac68-4b824158022f"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "monitoring-plugin",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9594009e4030254765fd14c35d7ce23fd3260d52bfaed6fc66b05298ed5832c6"
+      }
+    ],
+    "restarts": {
+      "monitoring-plugin": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "monitoring-plugin-5b69bbd4b5-wbfqd",
+      "namespace": "openshift-monitoring",
+      "uid": "44bc5886-0c4f-472b-9dc5-d4dc7ee2a0c5",
+      "resourceVersion": "1738099",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:34Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "monitoring-plugin-5b69bbd4b5",
+        "uid": "19259972-460b-4e56-ac68-4b824158022f"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "monitoring-plugin",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9594009e4030254765fd14c35d7ce23fd3260d52bfaed6fc66b05298ed5832c6"
+      }
+    ],
+    "restarts": {
+      "monitoring-plugin": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "node-exporter-8dbl5",
+      "namespace": "openshift-monitoring",
+      "uid": "762e127b-9d51-4b31-964e-e50fc068c7a6",
+      "resourceVersion": "1739566",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T18:00:06Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "DaemonSet",
+        "name": "node-exporter",
+        "uid": "3fc156bb-b0b0-43ec-b487-c978a1c0a3d8"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 12,
+      "node-exporter": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "node-exporter-dwrdp",
+      "namespace": "openshift-monitoring",
+      "uid": "bfc3daa1-f6a9-495b-9ff7-f866c609c76d",
+      "resourceVersion": "1751146",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T18:03:42Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "DaemonSet",
+        "name": "node-exporter",
+        "uid": "3fc156bb-b0b0-43ec-b487-c978a1c0a3d8"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 12,
+      "node-exporter": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "node-exporter-hrtfm",
+      "namespace": "openshift-monitoring",
+      "uid": "554714f9-9eff-4ac3-9277-b2e4f9ab1373",
+      "resourceVersion": "1735247",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:29Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "DaemonSet",
+        "name": "node-exporter",
+        "uid": "3fc156bb-b0b0-43ec-b487-c978a1c0a3d8"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 12,
+      "node-exporter": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "node-exporter-p8zct",
+      "namespace": "openshift-monitoring",
+      "uid": "ca0a8b10-4713-4cb2-adda-cdf1d50149ca",
+      "resourceVersion": "1733949",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:29Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "DaemonSet",
+        "name": "node-exporter",
+        "uid": "3fc156bb-b0b0-43ec-b487-c978a1c0a3d8"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 12,
+      "node-exporter": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "node-exporter-qtscw",
+      "namespace": "openshift-monitoring",
+      "uid": "32dad16f-1418-4949-965f-a7f0c562bd16",
+      "resourceVersion": "1734651",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:29Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "DaemonSet",
+        "name": "node-exporter",
+        "uid": "3fc156bb-b0b0-43ec-b487-c978a1c0a3d8"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "node-exporter",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24267fdb1e3b0ef48af5d461afd0566c89d22116b7bb7cf13e84d6f22aa54495"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 12,
+      "node-exporter": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "openshift-state-metrics-7ff9d687d9-nhmz5",
+      "namespace": "openshift-monitoring",
+      "uid": "c030674f-ccb3-4e01-aed6-b5e10e4e9ab3",
+      "resourceVersion": "1738370",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:29Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "openshift-state-metrics-7ff9d687d9",
+        "uid": "ec55da95-6bd8-49fd-a507-2850d3aad472"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "kube-rbac-proxy-main",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-self",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "openshift-state-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a1b57bb826bcbd2a0c9cbb781f78070552ba1de961e6748bc45134aa271a4549"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy-main": 12,
+      "kube-rbac-proxy-self": 12,
+      "openshift-state-metrics": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "prometheus-k8s-0",
+      "namespace": "openshift-monitoring",
+      "uid": "d0f7ab32-4c0b-4144-bcc4-99abf71ae798",
+      "resourceVersion": "1740333",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:36:33Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StatefulSet",
+        "name": "prometheus-k8s",
+        "uid": "240930dc-7557-4014-b7aa-721e3d1ba759"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "prometheus",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "thanos-sidecar",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "config-reloader": 12,
+      "kube-rbac-proxy": 12,
+      "kube-rbac-proxy-thanos": 12,
+      "kube-rbac-proxy-web": 12,
+      "prometheus": 12,
+      "thanos-sidecar": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "prometheus-k8s-1",
+      "namespace": "openshift-monitoring",
+      "uid": "fdf03875-182f-4d3f-96c0-48dd882b2e5d",
+      "resourceVersion": "1739464",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:36:33Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "StatefulSet",
+        "name": "prometheus-k8s",
+        "uid": "240930dc-7557-4014-b7aa-721e3d1ba759"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "prometheus",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb9e2117e3ae6731487ac096a581fa36c59b25ef85b8cb3de6ac696ec90dab67"
+      },
+      {
+        "name": "config-reloader",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "thanos-sidecar",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-thanos",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "config-reloader": 12,
+      "kube-rbac-proxy": 12,
+      "kube-rbac-proxy-thanos": 12,
+      "kube-rbac-proxy-web": 12,
+      "prometheus": 12,
+      "thanos-sidecar": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "prometheus-operator-79f655b55b-4sg7r",
+      "namespace": "openshift-monitoring",
+      "uid": "9ba2f253-7ef1-41bf-8e35-d7249d8dc383",
+      "resourceVersion": "1738188",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:19:07Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "prometheus-operator-79f655b55b",
+        "uid": "20513891-1961-4f5c-99e0-169f17c7892b"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "prometheus-operator",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:02aa9fd5ad7cdd1094039833d238e2e376ba2d04c366942139ca6450f06f83ed"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 12,
+      "prometheus-operator": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "prometheus-operator-admission-webhook-64c8f56485-9cvll",
+      "namespace": "openshift-monitoring",
+      "uid": "5ee1d471-efa4-4a63-a3b5-75ae2a36f8d5",
+      "resourceVersion": "1737986",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:18:58Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "prometheus-operator-admission-webhook-64c8f56485",
+        "uid": "388ead5f-bfe2-4823-a6d6-973ccb17df28"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "prometheus-operator-admission-webhook",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6093ddd62894cf5f07af20002338f36c97e0bc1d86ee75274a7ae83a8fa3b4dd"
+      }
+    ],
+    "restarts": {
+      "prometheus-operator-admission-webhook": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "prometheus-operator-admission-webhook-64c8f56485-rl6jk",
+      "namespace": "openshift-monitoring",
+      "uid": "9fddd3ef-a556-46b1-a0fc-8604317c3308",
+      "resourceVersion": "1739184",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:18:58Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "prometheus-operator-admission-webhook-64c8f56485",
+        "uid": "388ead5f-bfe2-4823-a6d6-973ccb17df28"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "prometheus-operator-admission-webhook",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6093ddd62894cf5f07af20002338f36c97e0bc1d86ee75274a7ae83a8fa3b4dd"
+      }
+    ],
+    "restarts": {
+      "prometheus-operator-admission-webhook": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "telemeter-client-8487fcdcdb-c7cjr",
+      "namespace": "openshift-monitoring",
+      "uid": "ff4e584a-bae2-48b6-9528-9743d3dc523d",
+      "resourceVersion": "1738930",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-17T17:36:33Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "telemeter-client-8487fcdcdb",
+        "uid": "8724e4f4-eb53-47a1-b876-cd1e2dbadc95"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "telemeter-client",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5a14581f838850399c4fed3d1b730ee909d3513d99368f29c7cb311a11adc5c8"
+      },
+      {
+        "name": "reload",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:efe496413e1d47b4fd7fb60992f62b2e45407209b52cdf30b7be47f4ccb80cad"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 12,
+      "reload": 12,
+      "telemeter-client": 12
+    }
+  },
+  {
+    "metadata": {
+      "name": "thanos-querier-68db7cc4c5-bwggg",
+      "namespace": "openshift-monitoring",
+      "uid": "872484d7-f540-468a-a83c-0507bd04a87d",
+      "resourceVersion": "1742090",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-11-27T06:46:42Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "thanos-querier-68db7cc4c5",
+        "uid": "c9d15b1d-9ce9-4f9e-946a-2e75030c9814"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "thanos-query",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      },
+      {
+        "name": "kube-rbac-proxy-rules",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 4,
+      "kube-rbac-proxy-metrics": 4,
+      "kube-rbac-proxy-rules": 4,
+      "kube-rbac-proxy-web": 4,
+      "prom-label-proxy": 4,
+      "thanos-query": 4
+    }
+  },
+  {
+    "metadata": {
+      "name": "thanos-querier-68db7cc4c5-vnh55",
+      "namespace": "openshift-monitoring",
+      "uid": "5bd2c14b-a8e8-4df2-a542-cf5fe7d9bc6f",
+      "resourceVersion": "1743750",
+      "generation": 1
+    },
+    "phase": "Running",
+    "startTime": "2026-12-01T14:16:56Z",
+    "owners": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "thanos-querier-68db7cc4c5",
+        "uid": "c9d15b1d-9ce9-4f9e-946a-2e75030c9814"
+      }
+    ],
+    "Ready": true,
+    "containers": [
+      {
+        "name": "thanos-query",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f1ae57b261f4207628f0b29d9c48e0605ae9114e807ed52845f98297a92172f5"
+      },
+      {
+        "name": "kube-rbac-proxy-web",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "prom-label-proxy",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7a83f0ab3465ef1068170866d671f6de4e6818f118c7aa9012e7befad8fb60d"
+      },
+      {
+        "name": "kube-rbac-proxy-rules",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      },
+      {
+        "name": "kube-rbac-proxy-metrics",
+        "image": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9081bd341e8efa55d05b292caf1785a4f0d5931099ed4cc489a57840331fb869"
+      }
+    ],
+    "restarts": {
+      "kube-rbac-proxy": 0,
+      "kube-rbac-proxy-metrics": 0,
+      "kube-rbac-proxy-rules": 0,
+      "kube-rbac-proxy-web": 0,
+      "prom-label-proxy": 0,
+      "thanos-query": 0
+    }
+  }
+]

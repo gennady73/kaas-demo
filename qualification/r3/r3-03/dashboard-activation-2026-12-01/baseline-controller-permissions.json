@@ -1,0 +1,86 @@
+[
+  {
+    "namespace": "kaas-kafka",
+    "verb": "get",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": true
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "list",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": true
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "watch",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": true
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "create",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "update",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "patch",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  },
+  {
+    "namespace": "kaas-kafka",
+    "verb": "delete",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "get",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": true
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "list",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": true
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "watch",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": true
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "create",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "update",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "patch",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  },
+  {
+    "namespace": "kaas-demo",
+    "verb": "delete",
+    "principal": "system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller",
+    "allowed": false
+  }
+]

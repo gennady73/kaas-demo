@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "name": "kaas-dashboard-recordings",
+    "namespace": "openshift-gitops",
+    "uid": "b41d23c1-2e92-484e-b53c-b80c5753c001",
+    "generation": 1
+  },
+  "kind": "AppProject",
+  "admitted": true,
+  "persisted": false
+}

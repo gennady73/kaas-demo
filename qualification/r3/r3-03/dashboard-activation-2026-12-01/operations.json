@@ -1,0 +1,1411 @@
+[
+  {
+    "UTC": "2026-12-01T15:23:21.809859+00:00",
+    "args": [
+      "whoami"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:23.513869+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:31.225101+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:32.002035+00:00",
+    "args": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:32.775976+00:00",
+    "args": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:34.593897+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:36.266465+00:00",
+    "args": [
+      "get",
+      "appprojects.argoproj.io",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:37.897093+00:00",
+    "args": [
+      "get",
+      "argocds.argoproj.io",
+      "openshift-gitops",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:39.560809+00:00",
+    "args": [
+      "get",
+      "prometheuses.monitoring.coreos.com",
+      "user-workload",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:41.356782+00:00",
+    "args": [
+      "get",
+      "thanosrulers.monitoring.coreos.com",
+      "user-workload",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:42.961589+00:00",
+    "args": [
+      "get",
+      "prometheuses.monitoring.coreos.com",
+      "k8s",
+      "-n",
+      "openshift-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:43.561563+00:00",
+    "args": [
+      "get",
+      "clusteroperator",
+      "monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:44.160895+00:00",
+    "args": [
+      "get",
+      "route",
+      "thanos-querier",
+      "-n",
+      "openshift-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:44.756784+00:00",
+    "args": [
+      "get",
+      "configmap",
+      "default-ingress-cert",
+      "-n",
+      "openshift-config-managed",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:45.517939+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:46.192628+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:46.966399+00:00",
+    "args": [
+      "get",
+      "roles",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:47.573190+00:00",
+    "args": [
+      "get",
+      "roles",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:48.509823+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:49.267155+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:50.237897+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:50.831490+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:51.607045+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:52.368445+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:53.422497+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:54.012137+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "openshift-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:54.959972+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:55.546104+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "kaas-c5-registry",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:56.541534+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:57.146705+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "keycloak",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:23:59.091867+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:00.871912+00:00",
+    "args": [
+      "get",
+      "alertmanagerconfigs.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:02.533517+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:04.169768+00:00",
+    "args": [
+      "get",
+      "alertmanagerconfigs.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:05.926359+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:07.679892+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:09.475336+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:11.420913+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:24:13.210189+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:24:15.173362+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:24:16.959913+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "delete",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:24:18.747433+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:20.690093+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "list",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:22.646738+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "watch",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:24:24.520513+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:24:26.314231+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:24:28.255198+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:24:30.028632+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "delete",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:25:29.865120+00:00",
+    "args": [
+      "get",
+      "namespace",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:25:30.448312+00:00",
+    "args": [
+      "get",
+      "namespace",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:14.999367+00:00",
+    "args": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:15.802387+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kafka-operator",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:16.748418+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:17.558855+00:00",
+    "args": [
+      "get",
+      "roles",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:18.243102+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "Role",
+    "namespace": "kaas-kafka",
+    "name": "kaas-dashboard-recordings-writer",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:18.994651+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:19.638134+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "RoleBinding",
+    "namespace": "kaas-kafka",
+    "name": "kaas-dashboard-recordings-writer",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:20.395462+00:00",
+    "args": [
+      "get",
+      "roles",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:21.003457+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "Role",
+    "namespace": "kaas-demo",
+    "name": "kaas-dashboard-recordings-writer",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:21.785129+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:22.417963+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "RoleBinding",
+    "namespace": "kaas-demo",
+    "name": "kaas-dashboard-recordings-writer",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:24.351851+00:00",
+    "args": [
+      "get",
+      "appprojects.argoproj.io",
+      "kaas-dashboard-recordings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:24.940640+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "AppProject",
+    "namespace": "openshift-gitops",
+    "name": "kaas-dashboard-recordings",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:26.774830+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "kaas-dashboard-recordings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:27.350836+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "Application",
+    "namespace": "openshift-gitops",
+    "name": "kaas-dashboard-recordings",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:29.295209+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "kaas-dashboard-evidence-platform",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:29.922302+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "PrometheusRule",
+    "namespace": "kaas-demo",
+    "name": "kaas-dashboard-evidence-platform",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:32.342359+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "kaas-dashboard-broker",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:28:32.940019+00:00",
+    "action": "SERVER_DRY_RUN_CREATE_ONLY",
+    "kind": "PrometheusRule",
+    "namespace": "kaas-kafka",
+    "name": "kaas-dashboard-broker",
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:28:33.755707+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:30:46.101355+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:30:46.862592+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:30:48.242961+00:00",
+    "args": [
+      "get",
+      "roles",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:30:48.243426+00:00",
+    "action": "CREATE_BOOTSTRAP_INTENT",
+    "kind": "Role",
+    "namespace": "kaas-kafka",
+    "name": "kaas-dashboard-recordings-writer"
+  },
+  {
+    "UTC": "2026-12-01T15:30:49.625150+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:30:49.625615+00:00",
+    "action": "CREATE_BOOTSTRAP_INTENT",
+    "kind": "RoleBinding",
+    "namespace": "kaas-kafka",
+    "name": "kaas-dashboard-recordings-writer"
+  },
+  {
+    "UTC": "2026-12-01T15:30:51.029906+00:00",
+    "args": [
+      "get",
+      "roles",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:30:51.030401+00:00",
+    "action": "CREATE_BOOTSTRAP_INTENT",
+    "kind": "Role",
+    "namespace": "kaas-demo",
+    "name": "kaas-dashboard-recordings-writer"
+  },
+  {
+    "UTC": "2026-12-01T15:30:52.426393+00:00",
+    "args": [
+      "get",
+      "rolebindings",
+      "kaas-dashboard-recordings-writer",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:30:52.427000+00:00",
+    "action": "CREATE_BOOTSTRAP_INTENT",
+    "kind": "RoleBinding",
+    "namespace": "kaas-demo",
+    "name": "kaas-dashboard-recordings-writer"
+  },
+  {
+    "UTC": "2026-12-01T15:30:54.818099+00:00",
+    "args": [
+      "get",
+      "appprojects.argoproj.io",
+      "kaas-dashboard-recordings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:30:54.818549+00:00",
+    "action": "CREATE_BOOTSTRAP_INTENT",
+    "kind": "AppProject",
+    "namespace": "openshift-gitops",
+    "name": "kaas-dashboard-recordings"
+  },
+  {
+    "UTC": "2026-12-01T15:30:57.249591+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "kaas-dashboard-recordings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:30:57.250003+00:00",
+    "action": "CREATE_BOOTSTRAP_INTENT",
+    "kind": "Application",
+    "namespace": "openshift-gitops",
+    "name": "kaas-dashboard-recordings"
+  },
+  {
+    "UTC": "2026-12-01T15:30:59.598419+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:31:01.356350+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "prometheusrules.monitoring.coreos.com/kaas-dashboard-broker",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:31:03.179844+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "prometheusrules.monitoring.coreos.com/kaas-dashboard-broker",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:31:05.131418+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "prometheusrules.monitoring.coreos.com/unrelated-rule",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:31:06.895761+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "delete",
+      "prometheusrules.monitoring.coreos.com/kaas-dashboard-broker",
+      "-n",
+      "kaas-kafka",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:31:08.824882+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "create",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:31:10.627645+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "update",
+      "prometheusrules.monitoring.coreos.com/kaas-dashboard-evidence-platform",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:31:12.572321+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "prometheusrules.monitoring.coreos.com/kaas-dashboard-evidence-platform",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:31:14.390708+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "patch",
+      "prometheusrules.monitoring.coreos.com/unrelated-rule",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:31:16.153966+00:00",
+    "args": [
+      "auth",
+      "can-i",
+      "delete",
+      "prometheusrules.monitoring.coreos.com/kaas-dashboard-evidence-platform",
+      "-n",
+      "kaas-demo",
+      "--as=system:serviceaccount:openshift-gitops:openshift-gitops-argocd-application-controller"
+    ],
+    "exit_code": 1
+  },
+  {
+    "UTC": "2026-12-01T15:31:16.971621+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:32:00.199713+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "kaas-dashboard-recordings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:33:18.188770+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:33:19.808615+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "kaas-dashboard-recordings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:33:21.760461+00:00",
+    "action": "REQUEST_ONE_MANUAL_ARGO_SYNC",
+    "name": "kaas-dashboard-recordings",
+    "source_commit": "a7470afbeeb781f108efa3cb4fafc5979a4187f5",
+    "prune": false,
+    "force": false,
+    "retry_limit": 0,
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:33:23.519537+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "kaas-dashboard-recordings",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:33.095497+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "kaas-dashboard-broker",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:34.702787+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "kaas-dashboard-evidence-platform",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:36.309606+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:37.933546+00:00",
+    "args": [
+      "get",
+      "alertmanagerconfigs.monitoring.coreos.com",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:39.694366+00:00",
+    "args": [
+      "get",
+      "prometheusrules.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:41.836631+00:00",
+    "args": [
+      "get",
+      "alertmanagerconfigs.monitoring.coreos.com",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:42.684726+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:43.430422+00:00",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:44.346169+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:45.273255+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:46.918922+00:00",
+    "args": [
+      "get",
+      "prometheuses.monitoring.coreos.com",
+      "user-workload",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:48.504890+00:00",
+    "args": [
+      "get",
+      "thanosrulers.monitoring.coreos.com",
+      "user-workload",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:50.137831+00:00",
+    "args": [
+      "get",
+      "prometheuses.monitoring.coreos.com",
+      "k8s",
+      "-n",
+      "openshift-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:37:51.765999+00:00",
+    "args": [
+      "get",
+      "applications.argoproj.io",
+      "-n",
+      "openshift-gitops",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:38:22.597794+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:38:23.367297+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "openshift-user-workload-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:38:24.373276+00:00",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "openshift-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:38:24.980611+00:00",
+    "args": [
+      "get",
+      "pvc",
+      "-n",
+      "openshift-monitoring",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "UTC": "2026-12-01T15:39:13.253716+00:00",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  }
+]

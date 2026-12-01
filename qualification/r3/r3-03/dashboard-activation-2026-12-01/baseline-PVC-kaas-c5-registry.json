@@ -1,0 +1,32 @@
+[
+  {
+    "metadata": {
+      "name": "registry-postgres-data",
+      "namespace": "kaas-c5-registry",
+      "uid": "4e137ae9-fb41-4574-b74b-b43467c35202",
+      "resourceVersion": "1353053"
+    },
+    "spec": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "resources": {
+        "requests": {
+          "storage": "10Gi"
+        }
+      },
+      "storageClassName": "gp3-csi",
+      "volumeMode": "Filesystem",
+      "volumeName": "pvc-4e137ae9-fb41-4574-b74b-b43467c35202"
+    },
+    "status": {
+      "accessModes": [
+        "ReadWriteOnce"
+      ],
+      "capacity": {
+        "storage": "10Gi"
+      },
+      "phase": "Bound"
+    }
+  }
+]
