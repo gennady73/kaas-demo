@@ -1,0 +1,3 @@
+2026-12-02 15:29:54.402 | main | SEVERE | e1723a08afd7bca35570fd31a7656f59.io.prometheus.jmx.JmxCollector | Configuration reload failed: java.util.regex.PatternSyntaxException: Unclosed character class near index 10
+^.*(?:[).*$
+          ^: 

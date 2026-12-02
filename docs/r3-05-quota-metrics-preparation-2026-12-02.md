@@ -1,6 +1,6 @@
 # R3-05 quota-metric configuration prepared
 
-**Prepared only, disabled, not deployed and not tested.** The [package](../packaging/r3-quota-metrics/README.md) adds narrowly scoped Produce/Fetch bandwidth and Request utilization/throttle metrics to the existing manual observability ConfigMap. Its two health rules are preserved. No client Job, quota, broker specification, resource allocation, listener or PodMonitor changes.
+**Disabled and not deployed. Later offline validation passed after a local boundary correction; no live tests.** The [package](../packaging/r3-quota-metrics/README.md) adds narrowly scoped Produce/Fetch bandwidth and Request utilization/throttle metrics to the existing manual observability ConfigMap. Its two health rules are preserved. No client Job, quota, broker specification, resource allocation, listener or PodMonitor changes.
 
 Four user-only principals, three metric families, six readings per user per broker; at most72 additional quota series across three brokers. No client-ID label expansion or wildcard catch-all. Gauge units remain bytes/second, percentage and average milliseconds. Missing sensors remain unavailable, not zero.
 
@@ -18,3 +18,10 @@ All held client Jobs remain untouched/suspended; eight read-only metadata reques
 ## Source publication boundary
 
 This checkpoint publishes the disabled proposal, exact rollback, rollout procedures, source references and saved preparation evidence. It does not apply the candidate to the existing owning GitOps path, set a future deployment commit, repin/sync Argo CD or run any checks against Kafka. The preparation-time static-review record and its `commit_or_push:false` field describe that earlier preparation phase; publication is verified separately by the coordinator. All deployment/execution/test gates remain false. Java regex matching and vendor hot reload remain unexercised. R3-05 stays PARTIAL.
+
+
+## Offline exporter validation and correction
+
+The f64f088 rule set failed four exclusion cases under the official upstream1.5.0 collector: a prefixed domain and byte-rate/throttle-time/request-time suffixes. R3-05-METRICS-OFF-01 is corrected locally by anchoring all12 quota mappings to the full input. The corrected configuration passes67 exporter checks and4 offline config-guard tests, including both property orders, four principals, health/cardinality, forbidden entities, numeric preservation and temporary-file forward/failure/rollback. Exact original health rules and rollback bytes are unchanged.
+
+See [validation report](../packaging/r3-quota-metrics/validation/README.md) and [result](../packaging/r3-quota-metrics/evidence/offline-validation/result.json). The upstream artifact's SHA-512 matches pinned Strimzi0.51 source. Installed1.5.0.redhat-00001 binary equivalence and actual broker reload/Prometheus integration remain unverified. The original static-review fingerprints describe f64f088, not the corrected working tree. No cluster calls, Job changes, deployment or live data occurred; deployment/test execution flags stay disabled. R3-05 remains PARTIAL. The correction has not been committed or pushed.

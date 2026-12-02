@@ -1,0 +1,9 @@
+test_customizers_or_server_settings_rejected (test_offline_safety.OfflineConfigGuard.test_customizers_or_server_settings_rejected) ... ok
+test_known_local_config_accepted (test_offline_safety.OfflineConfigGuard.test_known_local_config_accepted) ... ok
+test_remote_transport_settings_rejected (test_offline_safety.OfflineConfigGuard.test_remote_transport_settings_rejected) ... ok
+test_unexpected_shapes_rejected (test_offline_safety.OfflineConfigGuard.test_unexpected_shapes_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK

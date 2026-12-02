@@ -1,0 +1,1272 @@
+scope: Synthetic local DynamicMBeans only
+cases:
+- id: Produce-kaas-sbx-a-producer-type-first
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Produce-kaas-sbx-a-producer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-producer,type=Produce
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-a-producer-type-first
+  beans:
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-a-producer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-producer,type=Fetch
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-a-producer-type-first
+  beans:
+  - object_name: kafka.server:type=Request,user=kaas-sbx-a-producer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-a-producer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-producer,type=Request
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: Produce-kaas-sbx-a-consumer-type-first
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-consumer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Produce-kaas-sbx-a-consumer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-consumer,type=Produce
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-a-consumer-type-first
+  beans:
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-a-consumer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-a-consumer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-consumer,type=Fetch
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-a-consumer-type-first
+  beans:
+  - object_name: kafka.server:type=Request,user=kaas-sbx-a-consumer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-a-consumer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-consumer,type=Request
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: Produce-kaas-sbx-b-producer-type-first
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-b-producer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Produce-kaas-sbx-b-producer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-b-producer,type=Produce
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-b-producer-type-first
+  beans:
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-b-producer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-b-producer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-b-producer,type=Fetch
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-b-producer-type-first
+  beans:
+  - object_name: kafka.server:type=Request,user=kaas-sbx-b-producer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-b-producer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-b-producer,type=Request
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: Produce-kaas-sbx-b-consumer-type-first
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-b-consumer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Produce-kaas-sbx-b-consumer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-b-consumer,type=Produce
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-b-consumer-type-first
+  beans:
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-b-consumer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Fetch-kaas-sbx-b-consumer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-b-consumer,type=Fetch
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-b-consumer-type-first
+  beans:
+  - object_name: kafka.server:type=Request,user=kaas-sbx-b-consumer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: Request-kaas-sbx-b-consumer-user-first
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-b-consumer,type=Request
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  expected:
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+- id: all-user-only-entities-cardinality-and-health
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  - object_name: kafka.server:type=Request,user=kaas-sbx-a-producer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-consumer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-a-consumer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  - object_name: kafka.server:type=Request,user=kaas-sbx-a-consumer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-b-producer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-b-producer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  - object_name: kafka.server:type=Request,user=kaas-sbx-b-producer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-b-consumer
+    attributes:
+      byte-rate: 65536.5
+      throttle-time: 12.25
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-b-consumer
+    attributes:
+      byte-rate: 262144.75
+      throttle-time: 0.0
+  - object_name: kafka.server:type=Request,user=kaas-sbx-b-consumer
+    attributes:
+      request-time: 5.0
+      throttle-time: 1.5
+  - object_name: kafka.server:type=ReplicaManager,name=UnderReplicatedPartitions
+    attributes:
+      Value: 0
+  - object_name: kafka.server:type=ReplicaManager,name=UnderMinIsrPartitionCount
+    attributes:
+      Value: 0
+  - object_name: kafka.server:type=ReplicaManager,name=OfflineReplicaCount
+    attributes:
+      Value: 0
+  - object_name: kafka.controller:type=KafkaController,name=ActiveControllerCount
+    attributes:
+      Value: 1
+  - object_name: kafka.controller:type=KafkaController,name=OfflinePartitionsCount
+    attributes:
+      Value: 0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-a-consumer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-producer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 65536.5
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 12.25
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 262144.75
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Fetch
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_request_time_percent
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 5.0
+    type: GaugeSnapshot
+  - name: kaas_kafka_quota_throttle_time_milliseconds
+    labels:
+      quota_type: Request
+      quota_user: kaas-sbx-b-consumer
+      quota_scope: user
+    value: 1.5
+    type: GaugeSnapshot
+  - name: kafka_server_replicamanager_underreplicatedpartitions
+    labels: {}
+    value: 0
+    type: GaugeSnapshot
+  - name: kafka_server_replicamanager_underminisrpartitioncount
+    labels: {}
+    value: 0
+    type: GaugeSnapshot
+  - name: kafka_server_replicamanager_offlinereplicacount
+    labels: {}
+    value: 0
+    type: GaugeSnapshot
+  - name: kafka_controller_kafkacontroller_activecontrollercount
+    labels: {}
+    value: 1
+    type: GaugeSnapshot
+  - name: kafka_controller_kafkacontroller_offlinepartitionscount
+    labels: {}
+    value: 0
+    type: GaugeSnapshot
+- id: deny-other-tenant
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-c-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-prefix
+  beans:
+  - object_name: kafka.server:type=Produce,user=xkaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-suffix
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer-extra
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-global-produce
+  beans:
+  - object_name: kafka.server:type=Produce
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-client-only
+  beans:
+  - object_name: kafka.server:type=Produce,client-id=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-default-user
+  beans:
+  - object_name: kafka.server:type=Produce,user=default
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-anonymous-empty-user
+  beans:
+  - object_name: kafka.server:type=Produce,user=
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-quoted-user
+  beans:
+  - object_name: kafka.server:type=Produce,user="kaas-sbx-a-producer"
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-wrong-type-case
+  beans:
+  - object_name: kafka.server:type=produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-non-quota-type
+  beans:
+  - object_name: kafka.server:type=Other,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-wrong-domain
+  beans:
+  - object_name: other.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-domain-prefix
+  beans:
+  - object_name: evil.kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-domain-suffix
+  beans:
+  - object_name: kafka.server.evil:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-byte-attribute-suffix
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate-total: 9
+  expected: []
+- id: deny-throttle-attribute-suffix
+  beans:
+  - object_name: kafka.server:type=Fetch,user=kaas-sbx-a-producer
+    attributes:
+      throttle-time-max: 9
+  expected: []
+- id: deny-request-attribute-suffix
+  beans:
+  - object_name: kafka.server:type=Request,user=kaas-sbx-a-producer
+    attributes:
+      request-time-extra: 9
+  expected: []
+- id: deny-attribute-prefix
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      other-byte-rate: 9
+  expected: []
+- id: deny-wrong-attribute-for-type
+  beans:
+  - object_name: kafka.server:type=Request,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-extra-property
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer,scope=other
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-client-pair-order-0
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer,client-id=other
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-client-pair-order-1
+  beans:
+  - object_name: kafka.server:type=Produce,client-id=other,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-client-pair-order-2
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-producer,type=Produce,client-id=other
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-client-pair-order-3
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-producer,client-id=other,type=Produce
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-client-pair-order-4
+  beans:
+  - object_name: kafka.server:client-id=other,type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-user-client-pair-order-5
+  beans:
+  - object_name: kafka.server:client-id=other,user=kaas-sbx-a-producer,type=Produce
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-explicit-empty-client-order-0
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer,client-id=
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-explicit-empty-client-order-1
+  beans:
+  - object_name: kafka.server:type=Produce,client-id=,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-explicit-empty-client-order-2
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-producer,type=Produce,client-id=
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-explicit-empty-client-order-3
+  beans:
+  - object_name: kafka.server:user=kaas-sbx-a-producer,client-id=,type=Produce
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-explicit-empty-client-order-4
+  beans:
+  - object_name: kafka.server:client-id=,type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: deny-explicit-empty-client-order-5
+  beans:
+  - object_name: kafka.server:client-id=,user=kaas-sbx-a-producer,type=Produce
+    attributes:
+      byte-rate: 9
+  expected: []
+- id: numeric-preservation-0.0
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: 0.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: 0.0
+    type: GaugeSnapshot
+- id: numeric-preservation-NaN
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: NaN
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: NaN
+    type: GaugeSnapshot
+- id: numeric-preservation-Infinity
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: Infinity
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: Infinity
+    type: GaugeSnapshot
+- id: numeric-preservation--1.0
+  beans:
+  - object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+    attributes:
+      byte-rate: -1.0
+  expected:
+  - name: kaas_kafka_quota_byte_rate
+    labels:
+      quota_type: Produce
+      quota_user: kaas-sbx-a-producer
+      quota_scope: user
+    value: -1.0
+    type: GaugeSnapshot
+reload_beans:
+- object_name: kafka.server:type=Produce,user=kaas-sbx-a-producer
+  attributes:
+    byte-rate: 65536.5
+    throttle-time: 12.25
+- object_name: kafka.server:type=Fetch,user=kaas-sbx-a-producer
+  attributes:
+    byte-rate: 262144.75
+    throttle-time: 0.0
+- object_name: kafka.server:type=Request,user=kaas-sbx-a-producer
+  attributes:
+    request-time: 5.0
+    throttle-time: 1.5
+- object_name: kafka.server:type=Produce,user=kaas-sbx-a-consumer
+  attributes:
+    byte-rate: 65536.5
+    throttle-time: 12.25
+- object_name: kafka.server:type=Fetch,user=kaas-sbx-a-consumer
+  attributes:
+    byte-rate: 262144.75
+    throttle-time: 0.0
+- object_name: kafka.server:type=Request,user=kaas-sbx-a-consumer
+  attributes:
+    request-time: 5.0
+    throttle-time: 1.5
+- object_name: kafka.server:type=Produce,user=kaas-sbx-b-producer
+  attributes:
+    byte-rate: 65536.5
+    throttle-time: 12.25
+- object_name: kafka.server:type=Fetch,user=kaas-sbx-b-producer
+  attributes:
+    byte-rate: 262144.75
+    throttle-time: 0.0
+- object_name: kafka.server:type=Request,user=kaas-sbx-b-producer
+  attributes:
+    request-time: 5.0
+    throttle-time: 1.5
+- object_name: kafka.server:type=Produce,user=kaas-sbx-b-consumer
+  attributes:
+    byte-rate: 65536.5
+    throttle-time: 12.25
+- object_name: kafka.server:type=Fetch,user=kaas-sbx-b-consumer
+  attributes:
+    byte-rate: 262144.75
+    throttle-time: 0.0
+- object_name: kafka.server:type=Request,user=kaas-sbx-b-consumer
+  attributes:
+    request-time: 5.0
+    throttle-time: 1.5
+- object_name: kafka.server:type=ReplicaManager,name=UnderReplicatedPartitions
+  attributes:
+    Value: 0
+- object_name: kafka.server:type=ReplicaManager,name=UnderMinIsrPartitionCount
+  attributes:
+    Value: 0
+- object_name: kafka.server:type=ReplicaManager,name=OfflineReplicaCount
+  attributes:
+    Value: 0
+- object_name: kafka.controller:type=KafkaController,name=ActiveControllerCount
+  attributes:
+    Value: 1
+- object_name: kafka.controller:type=KafkaController,name=OfflinePartitionsCount
+  attributes:
+    Value: 0
+reload_expected_candidate:
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-a-producer
+    quota_scope: user
+  value: 65536.5
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-a-producer
+    quota_scope: user
+  value: 12.25
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-a-producer
+    quota_scope: user
+  value: 262144.75
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-a-producer
+    quota_scope: user
+  value: 0.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_request_time_percent
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-a-producer
+    quota_scope: user
+  value: 5.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-a-producer
+    quota_scope: user
+  value: 1.5
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-a-consumer
+    quota_scope: user
+  value: 65536.5
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-a-consumer
+    quota_scope: user
+  value: 12.25
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-a-consumer
+    quota_scope: user
+  value: 262144.75
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-a-consumer
+    quota_scope: user
+  value: 0.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_request_time_percent
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-a-consumer
+    quota_scope: user
+  value: 5.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-a-consumer
+    quota_scope: user
+  value: 1.5
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-b-producer
+    quota_scope: user
+  value: 65536.5
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-b-producer
+    quota_scope: user
+  value: 12.25
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-b-producer
+    quota_scope: user
+  value: 262144.75
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-b-producer
+    quota_scope: user
+  value: 0.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_request_time_percent
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-b-producer
+    quota_scope: user
+  value: 5.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-b-producer
+    quota_scope: user
+  value: 1.5
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-b-consumer
+    quota_scope: user
+  value: 65536.5
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Produce
+    quota_user: kaas-sbx-b-consumer
+    quota_scope: user
+  value: 12.25
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_byte_rate
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-b-consumer
+    quota_scope: user
+  value: 262144.75
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Fetch
+    quota_user: kaas-sbx-b-consumer
+    quota_scope: user
+  value: 0.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_request_time_percent
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-b-consumer
+    quota_scope: user
+  value: 5.0
+  type: GaugeSnapshot
+- name: kaas_kafka_quota_throttle_time_milliseconds
+  labels:
+    quota_type: Request
+    quota_user: kaas-sbx-b-consumer
+    quota_scope: user
+  value: 1.5
+  type: GaugeSnapshot
+- name: kafka_server_replicamanager_underreplicatedpartitions
+  labels: {}
+  value: 0
+  type: GaugeSnapshot
+- name: kafka_server_replicamanager_underminisrpartitioncount
+  labels: {}
+  value: 0
+  type: GaugeSnapshot
+- name: kafka_server_replicamanager_offlinereplicacount
+  labels: {}
+  value: 0
+  type: GaugeSnapshot
+- name: kafka_controller_kafkacontroller_activecontrollercount
+  labels: {}
+  value: 1
+  type: GaugeSnapshot
+- name: kafka_controller_kafkacontroller_offlinepartitionscount
+  labels: {}
+  value: 0
+  type: GaugeSnapshot
+reload_expected_baseline:
+- name: kafka_server_replicamanager_underreplicatedpartitions
+  labels: {}
+  value: 0
+  type: GaugeSnapshot
+- name: kafka_server_replicamanager_underminisrpartitioncount
+  labels: {}
+  value: 0
+  type: GaugeSnapshot
+- name: kafka_server_replicamanager_offlinereplicacount
+  labels: {}
+  value: 0
+  type: GaugeSnapshot
+- name: kafka_controller_kafkacontroller_activecontrollercount
+  labels: {}
+  value: 1
+  type: GaugeSnapshot
+- name: kafka_controller_kafkacontroller_offlinepartitionscount
+  labels: {}
+  value: 0
+  type: GaugeSnapshot

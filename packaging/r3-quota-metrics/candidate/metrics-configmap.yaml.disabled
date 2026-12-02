@@ -1,4 +1,4 @@
-# PREPARED ONLY. Not linked to an active GitOps root. Do not apply.
+# DISABLED. Offline-corrected candidate; not linked to active GitOps roots.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -14,9 +14,9 @@ data:
     - pattern: kafka.controller<type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount)><>Value
       name: kafka_controller_kafkacontroller_$1
       type: GAUGE
-    # R3-05: only the four explicit user-only tenant quota entities.
-    # Two property orders are supported; entities with client-id are excluded.
-    - pattern: kafka\.server<type=Produce, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>byte-rate
+    # R3-05: four explicit user-only entities; no client-id or global entity.
+    # Match the full exporter input, including the attribute/value boundary.
+    - pattern: '^kafka\.server<type=Produce, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>byte-rate: .*$'
       name: kaas_kafka_quota_byte_rate
       type: GAUGE
       help: User-only broker bandwidth quota sensor in bytes per second.
@@ -24,7 +24,7 @@ data:
         quota_type: Produce
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Produce><>byte-rate
+    - pattern: '^kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Produce><>byte-rate: .*$'
       name: kaas_kafka_quota_byte_rate
       type: GAUGE
       help: User-only broker bandwidth quota sensor in bytes per second.
@@ -32,7 +32,7 @@ data:
         quota_type: Produce
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<type=Produce, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time
+    - pattern: '^kafka\.server<type=Produce, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time: .*$'
       name: kaas_kafka_quota_throttle_time_milliseconds
       type: GAUGE
       help: Average user-only broker quota throttle duration in milliseconds.
@@ -40,7 +40,7 @@ data:
         quota_type: Produce
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Produce><>throttle-time
+    - pattern: '^kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Produce><>throttle-time: .*$'
       name: kaas_kafka_quota_throttle_time_milliseconds
       type: GAUGE
       help: Average user-only broker quota throttle duration in milliseconds.
@@ -48,7 +48,7 @@ data:
         quota_type: Produce
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<type=Fetch, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>byte-rate
+    - pattern: '^kafka\.server<type=Fetch, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>byte-rate: .*$'
       name: kaas_kafka_quota_byte_rate
       type: GAUGE
       help: User-only broker bandwidth quota sensor in bytes per second.
@@ -56,7 +56,7 @@ data:
         quota_type: Fetch
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Fetch><>byte-rate
+    - pattern: '^kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Fetch><>byte-rate: .*$'
       name: kaas_kafka_quota_byte_rate
       type: GAUGE
       help: User-only broker bandwidth quota sensor in bytes per second.
@@ -64,7 +64,7 @@ data:
         quota_type: Fetch
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<type=Fetch, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time
+    - pattern: '^kafka\.server<type=Fetch, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time: .*$'
       name: kaas_kafka_quota_throttle_time_milliseconds
       type: GAUGE
       help: Average user-only broker quota throttle duration in milliseconds.
@@ -72,7 +72,7 @@ data:
         quota_type: Fetch
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Fetch><>throttle-time
+    - pattern: '^kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Fetch><>throttle-time: .*$'
       name: kaas_kafka_quota_throttle_time_milliseconds
       type: GAUGE
       help: Average user-only broker quota throttle duration in milliseconds.
@@ -80,7 +80,7 @@ data:
         quota_type: Fetch
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<type=Request, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>request-time
+    - pattern: '^kafka\.server<type=Request, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>request-time: .*$'
       name: kaas_kafka_quota_request_time_percent
       type: GAUGE
       help: User-only broker request processing utilization percentage.
@@ -88,7 +88,7 @@ data:
         quota_type: Request
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Request><>request-time
+    - pattern: '^kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Request><>request-time: .*$'
       name: kaas_kafka_quota_request_time_percent
       type: GAUGE
       help: User-only broker request processing utilization percentage.
@@ -96,7 +96,7 @@ data:
         quota_type: Request
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<type=Request, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time
+    - pattern: '^kafka\.server<type=Request, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time: .*$'
       name: kaas_kafka_quota_throttle_time_milliseconds
       type: GAUGE
       help: Average user-only broker quota throttle duration in milliseconds.
@@ -104,7 +104,7 @@ data:
         quota_type: Request
         quota_user: $1
         quota_scope: user
-    - pattern: kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Request><>throttle-time
+    - pattern: '^kafka\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Request><>throttle-time: .*$'
       name: kaas_kafka_quota_throttle_time_milliseconds
       type: GAUGE
       help: Average user-only broker quota throttle duration in milliseconds.

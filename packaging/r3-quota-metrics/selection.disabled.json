@@ -1,6 +1,6 @@
 {
   "schema": "r305-quota-metrics-preparation/v1",
-  "status": "PREPARED_NOT_DEPLOYED_NOT_TESTED",
+  "status": "OFFLINE_VALIDATED_UPSTREAM_1_5_0_NOT_DEPLOYED",
   "execution_enabled": false,
   "deployment_enabled": false,
   "tests_enabled": false,
@@ -17,7 +17,7 @@
     "captured_uid": "a7abfe2d-ece7-42ac-9e0b-66393912813e",
     "captured_resourceVersion": "1241862",
     "original_data_sha256": "fcf1aa0f25fbd2b5f761cf631f3ab6c2f5976eac451335e0faaef51038143314",
-    "proposed_data_sha256": "70fca815a5dea904f5111da0545b4e1d4bdde8c6d55761c86e90d14d8772b2b7"
+    "proposed_data_sha256": "aaa220b84f530474d3664b2181b39d60277c7b67da35c051c97b0d76874e8cc7"
   },
   "allowed_change": [
     "data.metrics.yml: append 12 mappings, retain 2 health mappings"
@@ -73,9 +73,19 @@
   "new_jobs": 0,
   "rollback_file": "rollback/metrics-configmap.yaml.disabled",
   "remaining_runtime_claims": [
-    "vendor-patched hot reload not exercised",
-    "actual MBean/rule matching not exercised",
-    "Prometheus target labels and series not verified for new rules",
+    "installed vendor-patched collector matching and reload not exercised",
+    "Prometheus target labels and live quota series not verified",
     "idle sensors may be absent; no missing-to-zero substitution"
-  ]
+  ],
+  "revision": "offline-boundary-correction-after-f64f088",
+  "offline_validation": {
+    "result_reference": "evidence/offline-validation/result.json",
+    "exporter": "1.5.0 upstream official release",
+    "vendor_binary_validated": false,
+    "finding": "R3-05-METRICS-OFF-01",
+    "fix": "Anchor all12 quota mappings to the full domain/entity/attribute/value input",
+    "checks_passed": 67,
+    "offline_guard_tests_passed": 4,
+    "status": "PASS_UPSTREAM_OFFLINE_SCOPE"
+  }
 }

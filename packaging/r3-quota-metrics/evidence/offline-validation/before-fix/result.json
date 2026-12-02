@@ -1,0 +1,478 @@
+{
+  "status": "FAIL",
+  "scope": "Local DynamicMBean and temporary-file collector tests; no live broker/client tests",
+  "artifact": {
+    "url": "https://github.com/prometheus/jmx_exporter/releases/download/1.5.0/jmx_prometheus_javaagent-1.5.0.jar",
+    "file": "jmx_prometheus_javaagent-1.5.0.jar",
+    "version": "1.5.0",
+    "sha256": "0315f3f657876302c6205a98d4036ec775dca529c5d0419ca60ee669c688239f",
+    "sha512": "76e09532d01ea38c5718d77bee0da7ab628b9f813d85cc59928c9a1dde0f0f864b1e52c0494298e738ab709a31e8d0fa5318bfa1825a82157c7d3c7b9fa33c0a",
+    "sha512_matches_strimzi_0_51_0": true,
+    "bytes": 9242745,
+    "vendor_binary": false,
+    "limitation": "Exact Red Hat build not available at checked public Maven coordinates; upstream1.5.0 used."
+  },
+  "candidate_sha256": "70fca815a5dea904f5111da0545b4e1d4bdde8c6d55761c86e90d14d8772b2b7",
+  "baseline_sha256": "fcf1aa0f25fbd2b5f761cf631f3ab6c2f5976eac451335e0faaef51038143314",
+  "fixtures_sha256": "9d068002390f3e07e473e990aeda4fc2518016398e9463833e1ce74170b746b9",
+  "harness_sha256": "1f1b1e95d46361d1188ee9bb80da092fc5d05111c3e87f0f4be87bcb99204fb1",
+  "checks": [
+    {
+      "id": "Produce-kaas-sbx-a-producer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Produce-kaas-sbx-a-producer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-a-producer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-a-producer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-a-producer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-a-producer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Produce-kaas-sbx-a-consumer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Produce-kaas-sbx-a-consumer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-a-consumer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-a-consumer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-a-consumer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-a-consumer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Produce-kaas-sbx-b-producer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Produce-kaas-sbx-b-producer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-b-producer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-b-producer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-b-producer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-b-producer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Produce-kaas-sbx-b-consumer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Produce-kaas-sbx-b-consumer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-b-consumer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Fetch-kaas-sbx-b-consumer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-b-consumer-type-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "Request-kaas-sbx-b-consumer-user-first",
+      "passed": true,
+      "sample_count": 2,
+      "expected_sample_count": 2
+    },
+    {
+      "id": "all-user-only-entities-cardinality-and-health",
+      "passed": true,
+      "sample_count": 29,
+      "expected_sample_count": 29
+    },
+    {
+      "id": "deny-other-tenant",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-prefix",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-suffix",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-global-produce",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-client-only",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-default-user",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-anonymous-empty-user",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-quoted-user",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-wrong-type-case",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-non-quota-type",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-wrong-domain",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-domain-prefix",
+      "passed": false,
+      "sample_count": 1,
+      "expected_sample_count": 0,
+      "actual": [
+        {
+          "name": "kaas_kafka_quota_byte_rate",
+          "labels": {
+            "quota_scope": "user",
+            "quota_type": "Produce",
+            "quota_user": "kaas-sbx-a-producer"
+          },
+          "value": 9.0,
+          "type": "GaugeSnapshot"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "deny-domain-suffix",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-byte-attribute-suffix",
+      "passed": false,
+      "sample_count": 1,
+      "expected_sample_count": 0,
+      "actual": [
+        {
+          "name": "kaas_kafka_quota_byte_rate",
+          "labels": {
+            "quota_scope": "user",
+            "quota_type": "Produce",
+            "quota_user": "kaas-sbx-a-producer"
+          },
+          "value": 9.0,
+          "type": "GaugeSnapshot"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "deny-throttle-attribute-suffix",
+      "passed": false,
+      "sample_count": 1,
+      "expected_sample_count": 0,
+      "actual": [
+        {
+          "name": "kaas_kafka_quota_throttle_time_milliseconds",
+          "labels": {
+            "quota_scope": "user",
+            "quota_type": "Fetch",
+            "quota_user": "kaas-sbx-a-producer"
+          },
+          "value": 9.0,
+          "type": "GaugeSnapshot"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "deny-request-attribute-suffix",
+      "passed": false,
+      "sample_count": 1,
+      "expected_sample_count": 0,
+      "actual": [
+        {
+          "name": "kaas_kafka_quota_request_time_percent",
+          "labels": {
+            "quota_scope": "user",
+            "quota_type": "Request",
+            "quota_user": "kaas-sbx-a-producer"
+          },
+          "value": 9.0,
+          "type": "GaugeSnapshot"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "deny-attribute-prefix",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-wrong-attribute-for-type",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-extra-property",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-client-pair-order-0",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-client-pair-order-1",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-client-pair-order-2",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-client-pair-order-3",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-client-pair-order-4",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-user-client-pair-order-5",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-explicit-empty-client-order-0",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-explicit-empty-client-order-1",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-explicit-empty-client-order-2",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-explicit-empty-client-order-3",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-explicit-empty-client-order-4",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "deny-explicit-empty-client-order-5",
+      "passed": true,
+      "sample_count": 0,
+      "expected_sample_count": 0
+    },
+    {
+      "id": "numeric-preservation-0.0",
+      "passed": true,
+      "sample_count": 1,
+      "expected_sample_count": 1
+    },
+    {
+      "id": "numeric-preservation-NaN",
+      "passed": true,
+      "sample_count": 1,
+      "expected_sample_count": 1
+    },
+    {
+      "id": "numeric-preservation-Infinity",
+      "passed": true,
+      "sample_count": 1,
+      "expected_sample_count": 1
+    },
+    {
+      "id": "numeric-preservation--1.0",
+      "passed": true,
+      "sample_count": 1,
+      "expected_sample_count": 1
+    },
+    {
+      "id": "file-reload-baseline",
+      "passed": true,
+      "sample_count": 5,
+      "expected_sample_count": 5
+    },
+    {
+      "id": "file-reload-candidate",
+      "passed": true,
+      "sample_count": 29,
+      "expected_sample_count": 29
+    },
+    {
+      "id": "file-reload-invalid_reload",
+      "passed": true,
+      "sample_count": 29,
+      "expected_sample_count": 29
+    },
+    {
+      "id": "file-reload-rollback",
+      "passed": true,
+      "sample_count": 5,
+      "expected_sample_count": 5
+    },
+    {
+      "id": "invalid-reload-reported-and-last-good-retained",
+      "passed": true
+    },
+    {
+      "id": "forward-and-rollback-reload-successes",
+      "passed": true
+    },
+    {
+      "id": "offline-containment",
+      "passed": true
+    }
+  ],
+  "check_count": 67,
+  "failed_count": 4,
+  "elapsed_seconds": 2.988,
+  "cluster_access": false,
+  "deployment": false,
+  "job_mutation": false,
+  "live_tests": false,
+  "vendor_binary_validated": false,
+  "limitation": "Upstream1.5.0 release verified against Strimzi0.51.0 SHA-512; installed1.5.0.redhat-00001 not executed."
+}

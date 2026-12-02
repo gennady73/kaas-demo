@@ -1,0 +1,63 @@
+{
+  "status": "PASS_UPSTREAM_OFFLINE_SCOPE",
+  "reviewed_source_commit": "f64f088b9f58c3f2ec80e7410568668853561d3c",
+  "finding_id": "R3-05-METRICS-OFF-01",
+  "original_candidate_failed_checks": [
+    "deny-domain-prefix",
+    "deny-byte-attribute-suffix",
+    "deny-throttle-attribute-suffix",
+    "deny-request-attribute-suffix"
+  ],
+  "root_cause": "Exporter1.5 wraps each pattern in an unanchored substring match; the proposal omitted full-input boundaries.",
+  "fix": "Anchor each of12 quota mappings to exact domain/entity/attribute followed by the collector value separator. Existing2health rules preserved.",
+  "before_fix": {
+    "checks": 67,
+    "failed": 4,
+    "candidate_sha256": "70fca815a5dea904f5111da0545b4e1d4bdde8c6d55761c86e90d14d8772b2b7"
+  },
+  "after_fix": {
+    "checks": 67,
+    "failed": 0,
+    "candidate_sha256": "aaa220b84f530474d3664b2181b39d60277c7b67da35c051c97b0d76874e8cc7"
+  },
+  "offline_guard_tests": {
+    "tests": 4,
+    "result": "PASS"
+  },
+  "artifact": {
+    "url": "https://github.com/prometheus/jmx_exporter/releases/download/1.5.0/jmx_prometheus_javaagent-1.5.0.jar",
+    "file": "jmx_prometheus_javaagent-1.5.0.jar",
+    "version": "1.5.0",
+    "sha256": "0315f3f657876302c6205a98d4036ec775dca529c5d0419ca60ee669c688239f",
+    "sha512": "76e09532d01ea38c5718d77bee0da7ab628b9f813d85cc59928c9a1dde0f0f864b1e52c0494298e738ab709a31e8d0fa5318bfa1825a82157c7d3c7b9fa33c0a",
+    "sha512_matches_strimzi_0_51_0": true,
+    "bytes": 9242745,
+    "vendor_binary": false,
+    "limitation": "Exact Red Hat build not available at checked public Maven coordinates; upstream1.5.0 used."
+  },
+  "runtime": "Red Hat OpenJDK21.0.12+8; exact captured version in after-fix/java-version.txt",
+  "local_reload_cases": [
+    "baseline",
+    "candidate",
+    "invalid_reload retains last good config",
+    "rollback"
+  ],
+  "preserved_health_metric_count": 5,
+  "maximum_quota_samples_in_one_broker_fixture": 24,
+  "property_orders_validated": 2,
+  "negative_scope_cases": 31,
+  "numeric_preservation_cases": 4,
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "tests_enabled_flag": false,
+  "cluster_access": false,
+  "kafka_topic_data": false,
+  "live_tests": false,
+  "job_mutations": false,
+  "network_server_or_remote_jmx_started": false,
+  "vendor_binary_validated": false,
+  "vendor_limitation": "Installed1.5.0.redhat-00001 not executed. Official upstream1.5.0 artifact hash matches Strimzi0.51.0 Dockerfile; this is not byte identity with the installed image.",
+  "commit_or_push": false,
+  "r305_qualification": "PARTIAL; live quota attribution remains unqualified",
+  "harness_setup_notes": "Initial fixture YAML alias-limit and registry counter snapshot-order assumptions were corrected before the comparable before/after runs; preliminary logs retained in the coordinating workspace."
+}
