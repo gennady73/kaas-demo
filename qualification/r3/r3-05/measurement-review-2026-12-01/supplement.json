@@ -1,0 +1,34 @@
+{
+  "schema": "r305-measurement-supplement/v1",
+  "status": "ACCOUNTING_MISMATCH_EXPLAINED_TYPED_ATTRIBUTION_REMAINS_OPEN",
+  "input_audit_status": "INCONCLUSIVE_SCOPED_QUOTA_DIAGNOSTIC",
+  "original_capsule_modified": false,
+  "original_audit_promoted": false,
+  "source_backed_batch_header_bytes": 61,
+  "assumptions": [
+    "Pinned native producer compression=none, queue capacity1, sequential actual delivery ACK per handle, zero application retries",
+    "Each record therefore occupies its own batch; one61-byte header charged per record",
+    "Broker Produce handling/charging lies within application invoke and actual delivery ACK; use fully contained intervals only"
+  ],
+  "window": {
+    "start_ms": 65009,
+    "end_ms": 75009,
+    "records": 619,
+    "original_value_bytes": 619000,
+    "UTF8_key_bytes": 33825,
+    "batch_header_lower_bound_bytes": 37759,
+    "protocol_lower_bound_bytes": 690584
+  },
+  "nominal_quota_times_10s_bytes": 655360,
+  "protocol_lower_bound_exceeds_nominal_10s_amount": true,
+  "lower_bound_is_wire_capture": false,
+  "lower_bound_is_broker_quota_sensor_reading": false,
+  "quota_window_boundary_and_smoothing_reconstructed": false,
+  "positive_throttle_is_byte_quota_proof": false,
+  "typed_byte_vs_request_attribution": "OPEN_REQUIRES_SEPARATE_BROKER_QUOTA_METRICS",
+  "combined_fairness_result_reused": true,
+  "missing_duplicate_checksum_mismatches": 0,
+  "live_tests_run": 0,
+  "next_workload_armed": false,
+  "release_qualified": false
+}

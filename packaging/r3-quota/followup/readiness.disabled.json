@@ -1,0 +1,32 @@
+{
+  "schema": "r305-followup-selection/v1",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "client_job_suspended": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "stage": "READ_ONLY_TYPED_METRIC_AVAILABILITY_FIRST",
+  "maximum_wall_seconds": 120,
+  "maximum_read_requests": 20,
+  "new_jobs": 0,
+  "new_PVCs": 0,
+  "new_original_value_bytes": 0,
+  "read_scope": ["original four Job suspension", "Kafka health and current quotas", "existing scrape/exporter configuration", "existing typed Produce/Fetch/Request metrics on three brokers"],
+  "required_metric_dimensions": ["broker", "quota_type", "user", "client_id_or_explicit_user_only_entity", "timestamp"],
+  "required_attributes": {"Produce": ["byte-rate", "throttle-time"], "Fetch": ["byte-rate", "throttle-time"], "Request": ["request-time", "throttle-time"]},
+  "missing_metrics": "STOP_NO_DATA_TEST_NO_AUTOMATIC_EXPORTER_CHANGE",
+  "stale_or_wrong_entity_metrics": "INCONCLUSIVE_NOT_ZERO_OR_PASS",
+  "broker_rollout_or_JMX_exposure": "REQUIRES_EXPLICIT_APPROVAL_IF_NEEDED",
+  "later_data_run": {
+    "prepared_not_armed": true,
+    "source": "existing r3-quota five-role finite workload, no schedule or traffic increase",
+    "maximum_seconds": 300,
+    "maximum_original_value_bytes": 4000000,
+    "maximum_plan_value_bytes": 3993000,
+    "maximum_attempts": 1,
+    "new_metrics_required_before_arming": true,
+    "no_live_followup_authorized_by_this_file": true,
+    "need_current_offsets_and_matching_leader": true,
+    "no_offset_reset": true
+  }
+}

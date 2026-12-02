@@ -1,5 +1,7 @@
 # Qualification status — December 1, 2026
 
+**R3-05 offline measurement supplement:** the original partial checkpoint remains published743ca8d. [Source-backed accounting review](r3-05-measurement-review-2026-12-01.md) explains the value/protocol units mismatch; a conservative fully-contained10s lower bound is690584bytes. This does not isolate byte/request quotas or promote the original result. The disabled next step is120sread-only metric availability,zero data. Recovery/continuity wait for the restored sandbox. [Presentation and remaining work](r3-remaining-and-presentation-2026-12-01.md).
+
 **R3-05 partial checkpoint:** [bounded result](r3-05-bounded-result-2026-12-01.md): 3,983 originals fully reconciled, zero final lag; tenant B p95 12 ms throughout A throttling. Full quota-pressure qualification remains inconclusive. Canonical profiles remain disabled and all client Jobs were suspended at closeout. This publication performs no tests or sandbox operations.
 
 **Latest R3-04 result:** [PASS for selected2MiBtenantpath](r3-04-qualified-2026-12-01.md):8ACK/8verifiedreceipts/8commits,zero final lag,33.309s whole-client bound. Prior four pending values reconciled separately; earlier incomplete run preserved. Quota fix publishedf0d4bb7; all clients suspended.
@@ -21,7 +23,7 @@ The shared sandbox is deployed. R1 tenant configuration, bounded R2 producer/con
 |---|---|---|
 | SECRET — Kubernetes credential/workload authority | Read-only review now complete for actual harness/sink SAs: 194 sensitive denials and 4 nonsecret controls; trusted mounts/controller access documented. Broader hostile tenant boundary remains OPEN/NOT_CLAIMED for accepted owner scope. | Preserve the accepted trusted-owner sandbox claim. To claim hostile Kubernetes tenant isolation, select the actual tenant principal and admission/ownership boundary, then assess its access paths. Probe-SA evidence cannot substitute for it. |
 | R3-04 — payload limits | **PASS selected sandbox scope:**4×2MiB+4controls,8ACK/receipt/commit,zero lag,33.309s. | No remaining2MiBtenant-path case. See [qualified result](r3-04-qualified-2026-12-01.md);10M/productioncapacity remain separate. |
-| R3-05 — quotas/fairness | Consumer quotas corrected to 256 KiB/s for the two consumer principals; payload flow passes. Fairness remains unqualified. | Prepare the bounded same-broker/leader diagnostic and measurable fairness criterion using the current limits. A payload PASS does not prove fairness. |
+| R3-05 — quotas/fairness | **Partial:** 3,983 admitted originals reconciled, zero lag, B p95 12 ms across all phases while A throttled. Offline review explains the original value/protocol accounting mismatch. | Read-only availability of typed Produce/Fetch/Request quota metrics first. Exact byte/request attribution remains open; no new data run is armed. |
 
 [NET-H v2 passed once](r3-net-h-v2-result-2026-12-01.md) from published fb95764, with actual paired controls and intended sink-ingress deny corroboration. The original inconclusive attempt is preserved. The source [v2 packet](../packaging/r3-net-h-v2/README.md) stays disabled; its separately authorized runtime copies completed and are suspended. No next case is armed.
 

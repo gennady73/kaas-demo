@@ -1,0 +1,11 @@
+test_boolean_negative_and_bad_intervals_rejected (test_measurement_review.MeasurementReview.test_boolean_negative_and_bad_intervals_rejected) ... ok
+test_excludes_straddling_ack_and_half_open_end (test_measurement_review.MeasurementReview.test_excludes_straddling_ack_and_half_open_end) ... ok
+test_header_arithmetic (test_measurement_review.MeasurementReview.test_header_arithmetic) ... ok
+test_no_skip_or_declared_rate_input (test_measurement_review.MeasurementReview.test_no_skip_or_declared_rate_input) ... ok
+test_real_capsule_remains_partial (test_measurement_review.MeasurementReview.test_real_capsule_remains_partial) ... ok
+test_value_key_and_header_distinct (test_measurement_review.MeasurementReview.test_value_key_and_header_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.247s
+
+OK

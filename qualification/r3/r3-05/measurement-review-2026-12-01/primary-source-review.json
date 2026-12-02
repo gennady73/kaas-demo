@@ -1,0 +1,28 @@
+{
+  "review_date": "2026-12-01",
+  "Kafka_version": "4.2.0",
+  "librdkafka_version": "2.14.0",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/apache/kafka/4.2.0/core/src/main/scala/kafka/server/KafkaApis.scala",
+      "sections": "Produce lines448\u2013457; Fetch lines646\u2013660",
+      "verified": "Produce charges request.sizeInBytes; response throttle uses maximum of request and bandwidth throttle. Fetch separately records responseSize and request quota, returning max throttle."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/apache/kafka/4.2.0/clients/src/main/java/org/apache/kafka/common/record/DefaultRecordBatch.java",
+      "sections": "Header fields lines99\u2013126",
+      "verified": "Header widths total61bytes. Record/key/value variable fields and request framing are additional."
+    },
+    {
+      "url": "https://kafka.apache.org/42/operations/monitoring/",
+      "sections": "Bandwidth and request quota metrics",
+      "verified": "Separate Produce/Fetch byte-rate/throttle-time and Request request-time/throttle-time by quota entity. Availability is not established in sandbox."
+    }
+  ],
+  "local_pins": {
+    "tests/r3-data/native/module.go": "5528abdf074748f296c86af14ef5b6a2f59d418e29f28b1b7fdb23fded1c7e22",
+    "packaging/r3-quota/audit.py": "d38f9a7dc5636822f3b750de367047b879b1a9ce3e107d614ba8d5e3fab04167",
+    "qualification/r3/r3-05/run-2026-12-01/client.log": "9318068b054d9ce981f023a853bfd98d09be59b1809906cdda2af203a4cb6dd5",
+    "qualification/r3/r3-05/run-2026-12-01/plan.json": "06ec4a332b863d84dd5e01270a54048fc065f502e65b9b373d8c06702e4d1d26"
+  }
+}

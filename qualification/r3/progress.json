@@ -675,9 +675,11 @@
       "evidence": [
         "qualification/r3/r3-05/result.json",
         "qualification/r3/r3-05/run-2026-12-01/audit.json",
-        "docs/r3-05-bounded-result-2026-12-01.md"
+        "docs/r3-05-bounded-result-2026-12-01.md",
+        "docs/r3-05-measurement-review-2026-12-01.md",
+        "qualification/r3/r3-05/measurement-review-2026-12-01/supplement.json"
       ],
-      "remaining": "Producer dispatch pressure guard not met; byte-vs-request attribution and arbitraryclientID aggregation remain unqualified",
+      "remaining": "Value/protocol accounting mismatch explained offline. Separate broker byte-vs-request quota attribution and arbitraryclientID aggregation remain unqualified; disabled120sread-only metric availability check first.",
       "execution_enabled": false,
       "workloads_enabled": false
     },
@@ -896,5 +898,34 @@
     "deletion_enabled": false,
     "external_notifications_enabled": false,
     "historical_execution_source_state_preserved": true
+  },
+  "r3_05_offline_measurement_review_2026_12_01": {
+    "status": "ACCOUNTING_MISMATCH_EXPLAINED_TYPED_ATTRIBUTION_REMAINS_OPEN",
+    "result": "qualification/r3/r3-05/measurement-review-2026-12-01/supplement.json",
+    "report": "docs/r3-05-measurement-review-2026-12-01.md",
+    "disabled_followup": "packaging/r3-quota/followup/readiness.disabled.json",
+    "original_partial_verdict_preserved": true,
+    "live_tests": 0,
+    "execution_enabled": false,
+    "deployment_enabled": false,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false
+  },
+  "r3_05_offline_publication_2026_12_02": {
+    "status": "INCLUDED_IN_OWNING_PUBLICATION_COMMIT",
+    "date": "2026-12-02",
+    "qualification": "ORIGINAL_PARTIAL_RESULT_PRESERVED_TYPED_ATTRIBUTION_OPEN",
+    "original_sealed_files_unchanged": 65,
+    "supplement_sealed_files_verified": 4,
+    "exact_shared_supplement_copy": true,
+    "source_pins_verified": 4,
+    "previous_six_offline_test_results_reused": true,
+    "tests_rerun": false,
+    "sandbox_commands_executed": false,
+    "canonical_followup_disabled": true,
+    "client_Jobs_changed": false,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "presentation_files": "REMAIN_IN_SHARED_WORKSPACE_NOT_PART_OF_THIS_COMMIT"
   }
 }
