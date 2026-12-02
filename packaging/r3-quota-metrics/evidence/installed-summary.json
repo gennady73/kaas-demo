@@ -1,0 +1,42 @@
+{
+  "recorded_date": "2026-12-02",
+  "kafka_version": "4.2.0",
+  "operator_csv": "amqstreams.v3.2.1-10",
+  "operator_image_index": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:72da52b47b90fab432581ca8d1661e31d92fd090e883845ca5ce68fd23155589",
+  "operator_image_running": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:464727b8c5a57d58f86d3f5e5c704ed283b890951a7fa0f0f45fe039afee3f6b",
+  "operator_image_label_version": "3.2.1",
+  "operator_image_label_release": "12",
+  "jmx_exporter_reported_version": "1.5.0.redhat-00001",
+  "metrics_mounts": {
+    "kaas-dev-dual-role-0": {
+      "source_configmap": "kaas-dev-dual-role-0",
+      "mountPath": "/opt/kafka/custom-config/",
+      "subPath": null
+    },
+    "kaas-dev-dual-role-1": {
+      "source_configmap": "kaas-dev-dual-role-1",
+      "mountPath": "/opt/kafka/custom-config/",
+      "subPath": null
+    },
+    "kaas-dev-dual-role-2": {
+      "source_configmap": "kaas-dev-dual-role-2",
+      "mountPath": "/opt/kafka/custom-config/",
+      "subPath": null
+    }
+  },
+  "pod_config_hashes": {
+    "kaas-dev-dual-role-0": "3703df93",
+    "kaas-dev-dual-role-1": "7d07c0a4",
+    "kaas-dev-dual-role-2": "4f85001f"
+  },
+  "all_job_uid_resourceVersion_suspend_active_preserved": true,
+  "active_jobs": 0,
+  "read_requests_for_metadata": 8,
+  "metadata_elapsed_seconds": 6.155,
+  "extra_exporter_self_metric_GETs": 1,
+  "existing_scrape_interval_seconds": 30,
+  "source_review_scope": "upstream Strimzi0.51.0/JMX exporter1.5.0/Kafka4.2.0 plus live image labels/mounts/self-version; not downstream bytecode or runtime reload proof",
+  "runtime_tests_run": false,
+  "offline_tests_run": false,
+  "deployed": false
+}

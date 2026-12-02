@@ -1,0 +1,85 @@
+{
+  "reviewed_date": "2026-12-02",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/strimzi/strimzi-kafka-operator/0.51.0/pom.xml",
+      "file": "pom.xml",
+      "sha256": "dc540fc660d27494210a9e52cc825ae4fcc84f89545b37a5ce5d32f164f28a0e",
+      "bytes": 57648
+    },
+    {
+      "url": "https://raw.githubusercontent.com/strimzi/strimzi-kafka-operator/0.51.0/cluster-operator/src/main/java/io/strimzi/operator/cluster/operator/assembly/KafkaReconciler.java",
+      "file": "cluster-operator__src__main__java__io__strimzi__operator__cluster__operator__assembly__KafkaReconciler.java",
+      "sha256": "c3c562a8fca1dcb2acc090dc96dddef90e9823b4e7ae5e9539a51205dfde7662",
+      "bytes": 67161
+    },
+    {
+      "url": "https://raw.githubusercontent.com/strimzi/strimzi-kafka-operator/0.51.0/cluster-operator/src/main/java/io/strimzi/operator/cluster/model/KafkaCluster.java",
+      "file": "cluster-operator__src__main__java__io__strimzi__operator__cluster__model__KafkaCluster.java",
+      "sha256": "7689afd8e86e7e1b623ac3a52452ba2de9174dcce1d313ec24261fe19a40ed1b",
+      "bytes": 95824
+    },
+    {
+      "url": "https://raw.githubusercontent.com/strimzi/strimzi-kafka-operator/0.51.0/docker-images/kafka-based/kafka/scripts/kafka_run.sh",
+      "file": "docker-images__kafka-based__kafka__scripts__kafka_run.sh",
+      "sha256": "9608dff9e7b5bb4b801f7c484c970a167c922ed3fa1373b1d1958e4cdaef34bc",
+      "bytes": 4388
+    },
+    {
+      "url": "https://raw.githubusercontent.com/strimzi/strimzi-kafka-operator/0.51.0/cluster-operator/src/main/java/io/strimzi/operator/cluster/model/metrics/JmxPrometheusExporterModel.java",
+      "file": "cluster-operator__src__main__java__io__strimzi__operator__cluster__model__metrics__JmxPrometheusExporterModel.java",
+      "sha256": "08deff97482ad40500e6d02ad6e6f1213ef2e7b6c9c69606adb1aafcb92d3f90",
+      "bytes": 5605
+    },
+    {
+      "url": "https://raw.githubusercontent.com/strimzi/strimzi-kafka-operator/0.51.0/cluster-operator/src/main/java/io/strimzi/operator/cluster/model/metrics/MetricsModel.java",
+      "file": "cluster-operator__src__main__java__io__strimzi__operator__cluster__model__metrics__MetricsModel.java",
+      "sha256": "60c34040de8d7e49ce5d2c69f93564eaaab650548f245396cd505c1104fc9fbe",
+      "bytes": 437
+    },
+    {
+      "url": "https://raw.githubusercontent.com/strimzi/strimzi-kafka-operator/0.51.0/docker-images/kafka-based/kafka/Dockerfile",
+      "file": "docker-images__kafka-based__kafka__Dockerfile",
+      "sha256": "2b83b1c70b531555268ffef8850acf3e46c015cb5de5a1d92fc469aa9b5e4911",
+      "bytes": 6227
+    },
+    {
+      "url": "https://raw.githubusercontent.com/prometheus/jmx_exporter/1.5.0/collector/src/main/java/io/prometheus/jmx/JmxCollector.java",
+      "file": "JmxCollector-1.5.0.java",
+      "sha256": "e7bb399e220e84b0bd33cc4fe9fa8e529311abf700c1dccba0364a49df118a86",
+      "bytes": 39213
+    },
+    {
+      "url": "https://raw.githubusercontent.com/prometheus/jmx_exporter/1.5.0/collector/src/main/java/io/prometheus/jmx/JmxScraper.java",
+      "file": "JmxScraper-1.5.0.java",
+      "sha256": "eb6bd6674aa340baa741a52ce6e868f83e5df2550ba012fd15fe4671887412f6",
+      "bytes": 26101
+    },
+    {
+      "url": "https://raw.githubusercontent.com/apache/kafka/4.2.0/clients/src/main/java/org/apache/kafka/common/metrics/JmxReporter.java",
+      "file": "JmxReporter-4.2.0.java",
+      "sha256": "2a615733aee61f3ac85ae13858e9ea1931f1d69e50cebd07c30093c3f146e711",
+      "bytes": 12032
+    },
+    {
+      "url": "https://raw.githubusercontent.com/apache/kafka/4.2.0/core/src/main/java/kafka/server/ClientRequestQuotaManager.java",
+      "sha256": "61cfa861699b9bbab5ad4aa1ffaee4b3d86824dbf9a6d27e06790bd1ee8803e1",
+      "file": "core__src__main__java__kafka__server__ClientRequestQuotaManager.java"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/apache/kafka/4.2.0/server/src/main/java/org/apache/kafka/server/quota/ClientQuotaManager.java",
+      "sha256": "2360f4317a25f1dded841eafb87ab559c0f54fe1e30f427af9d786b97926f2ae",
+      "file": "server__src__main__java__org__apache__kafka__server__quota__ClientQuotaManager.java"
+    }
+  ],
+  "documentation": [
+    {
+      "url": "https://kafka.apache.org/42/operations/monitoring/",
+      "scope": "quota class, attributes and units"
+    },
+    {
+      "url": "https://docs.redhat.com/en/documentation/red_hat_streams_for_apache_kafka/3.2/pdf/release_notes_for_streams_for_apache_kafka_3.2_on_openshift/legal-notice",
+      "scope": "Streams3.2 based on Kafka4.2 and Strimzi0.51.x"
+    }
+  ]
+}

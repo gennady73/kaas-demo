@@ -1,0 +1,43 @@
+{
+  "status": "STATIC_DOCUMENT_REVIEW_COMPLETE_NO_TESTS",
+  "candidate_rule_count": 14,
+  "original_health_rules_preserved": true,
+  "baseline_metrics_bytes_restorable_exactly": true,
+  "four_principals_only": true,
+  "user_only_entity_mapping": true,
+  "new_metric_families": [
+    "kaas_kafka_quota_byte_rate",
+    "kaas_kafka_quota_request_time_percent",
+    "kaas_kafka_quota_throttle_time_milliseconds"
+  ],
+  "resource_scope": "one existing ConfigMap data.metrics.yml only",
+  "active_root_references": [],
+  "all_execution_deployment_test_gates_false": true,
+  "expected_new_series_upper_bound": 72,
+  "logical_daily_samples_30s": 207360,
+  "expected_broker_restarts_source_derived": 0,
+  "runtime_reload_exercised": false,
+  "java_regexes_compiled_or_exercised": false,
+  "unit_or_regression_tests_run": false,
+  "server_dry_run": false,
+  "source_review_independent_reviewer": false,
+  "live_metadata_jobs_preserved": true,
+  "new_cluster_writes": 0,
+  "commit_or_push": false,
+  "tracked_prior_work_preserved": [
+    "qualification/r3/progress.json"
+  ],
+  "fingerprints_before_review_receipt": {
+    "README.md": "39f103341eb7dbef5de94a0158246e5becb7daffaf851c47a4ec78a467e3adbf",
+    "candidate/metrics-configmap.yaml.disabled": "a9966cfa82053348dbfbef84ccaaf4074a9cd148a3d4695d3acc0db55b8061ca",
+    "candidate/metrics.diff": "626e01338bfe059d51c90f1f11ba8f95122402f1350c52e67a6bbdf4aa4ef39a",
+    "candidate/metrics.yml.proposed": "70fca815a5dea904f5111da0545b4e1d4bdde8c6d55761c86e90d14d8772b2b7",
+    "evidence/exporter-self-metrics.txt": "005118c227b8416973d574a69142c4c285ebb6c839548074f1a9d8c82f23ecba",
+    "evidence/installed-summary.json": "4c69295b47a3362ac2cf6924bf41b135842922c123a12706595a8cf440e67f6b",
+    "evidence/primary-sources.json": "b9cde3abc041b43db2fdd2709185dc8fcedd8966cf3e557c221f6cd792fac189",
+    "metric-queries.promql": "1e6a05f4697bdc243bb939b332df079dd6ba03ceaf6d98d2030fd110a654b5ec",
+    "rollback/metrics-configmap.yaml.disabled": "c124ef542fd919684e669798179e9a47ec7e706b75a4f20fea4731128ae65051",
+    "rollback/metrics.yml.original": "fcf1aa0f25fbd2b5f761cf631f3ab6c2f5976eac451335e0faaef51038143314",
+    "selection.disabled.json": "de377a93c1fefeb116018ce0b6b688bfe1b655434cbdc8383e8d01cad65eda86"
+  }
+}

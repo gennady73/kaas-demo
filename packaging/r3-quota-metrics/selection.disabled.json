@@ -1,0 +1,81 @@
+{
+  "schema": "r305-quota-metrics-preparation/v1",
+  "status": "PREPARED_NOT_DEPLOYED_NOT_TESTED",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "tests_enabled": false,
+  "client_jobs_must_remain_suspended": true,
+  "automatic_sync_enabled": false,
+  "prune_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "target": {
+    "namespace": "kaas-kafka",
+    "kind": "ConfigMap",
+    "name": "kaas-dev-r3-jmx-metrics",
+    "key": "metrics.yml",
+    "captured_uid": "a7abfe2d-ece7-42ac-9e0b-66393912813e",
+    "captured_resourceVersion": "1241862",
+    "original_data_sha256": "fcf1aa0f25fbd2b5f761cf631f3ab6c2f5976eac451335e0faaef51038143314",
+    "proposed_data_sha256": "70fca815a5dea904f5111da0545b4e1d4bdde8c6d55761c86e90d14d8772b2b7"
+  },
+  "allowed_change": [
+    "data.metrics.yml: append 12 mappings, retain 2 health mappings"
+  ],
+  "owning_application": {
+    "namespace": "openshift-gitops",
+    "name": "kaas-demo-observability",
+    "current_source": {
+      "path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+    },
+    "future_commit": null,
+    "manual_sync_only": true,
+    "sync_scope": "the existing ConfigMap only; PodMonitor content unchanged"
+  },
+  "target_entities": {
+    "kind": "user_only",
+    "principals": [
+      "kaas-sbx-a-producer",
+      "kaas-sbx-a-consumer",
+      "kaas-sbx-b-producer",
+      "kaas-sbx-b-consumer"
+    ],
+    "client_id_entities_excluded": true,
+    "empty_client_id_property_not_matched": true
+  },
+  "metric_families": [
+    "kaas_kafka_quota_byte_rate",
+    "kaas_kafka_quota_request_time_percent",
+    "kaas_kafka_quota_throttle_time_milliseconds"
+  ],
+  "source_mapping_rule_count": 12,
+  "existing_rule_count": 2,
+  "series_bound": {
+    "per_principal_per_broker": 6,
+    "principals": 4,
+    "brokers": 3,
+    "maximum_new_series_per_scrape_target_set": 72,
+    "scrape_interval_seconds": 30,
+    "logical_samples_per_24h_upper_bound": 207360,
+    "two_prometheus_replicas_samples_per_24h_upper_bound": 414720,
+    "physical_disk_or_memory_estimate": null
+  },
+  "expected_new_objects": 0,
+  "expected_new_pods": 0,
+  "expected_broker_restarts": 0,
+  "expected_rollout_mode": "operator ConfigMap reconciliation + kubelet volume projection + exporter reload; source-derived, not runtime verified",
+  "fallback_restart_authorized": false,
+  "resource_or_quota_increase_authorized": false,
+  "new_network_listeners": 0,
+  "new_original_value_bytes": 0,
+  "new_jobs": 0,
+  "rollback_file": "rollback/metrics-configmap.yaml.disabled",
+  "remaining_runtime_claims": [
+    "vendor-patched hot reload not exercised",
+    "actual MBean/rule matching not exercised",
+    "Prometheus target labels and series not verified for new rules",
+    "idle sensors may be absent; no missing-to-zero substitution"
+  ]
+}

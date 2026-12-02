@@ -1,0 +1,16 @@
+# EXACT metrics.yml baseline; restore through the existing owning GitOps Application only.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-dev-r3-jmx-metrics
+  namespace: kaas-kafka
+data:
+  metrics.yml: |
+    lowercaseOutputName: true
+    rules:
+    - pattern: kafka.server<type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|OfflineReplicaCount)><>Value
+      name: kafka_server_replicamanager_$1
+      type: GAUGE
+    - pattern: kafka.controller<type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount)><>Value
+      name: kafka_controller_kafkacontroller_$1
+      type: GAUGE

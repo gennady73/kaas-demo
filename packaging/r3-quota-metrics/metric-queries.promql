@@ -1,0 +1,12 @@
+# PREPARED ONLY; not executed. Retain pod/instance broker identity and sample timestamps.
+# Any missing/non-finite sensor is unavailable, never an inferred zero.
+count by (__name__, quota_type, quota_scope, quota_user, pod, instance) ({namespace="kaas-kafka",quota_scope="user",quota_user=~"kaas-sbx-(a|b)-(producer|consumer)",__name__=~"kaas_kafka_quota_(byte_rate|request_time_percent|throttle_time_milliseconds)"})
+
+# Capture timestamp and freshness independently of value; no recording or alert rules are added.
+timestamp({namespace="kaas-kafka",quota_scope="user",__name__=~"kaas_kafka_quota_.*"})
+
+# Separate typed readings, not combined SDK throttle. Keep each broker and entity separate.
+kaas_kafka_quota_byte_rate{namespace="kaas-kafka",quota_type="Produce",quota_scope="user"}
+kaas_kafka_quota_byte_rate{namespace="kaas-kafka",quota_type="Fetch",quota_scope="user"}
+kaas_kafka_quota_request_time_percent{namespace="kaas-kafka",quota_type="Request",quota_scope="user"}
+kaas_kafka_quota_throttle_time_milliseconds{namespace="kaas-kafka",quota_scope="user"}
