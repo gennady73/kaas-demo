@@ -1,0 +1,20 @@
+{
+  "README.md": "3656c45900790a845cb186e0fed11b023b74240251001da53bb4f73767d5fb61",
+  "evidence/baseline.rendered.yaml.disabled": "883fe99edd88ecf22333e009237731063b57972ebb9cc8f73efcfce53e01e568",
+  "evidence/forward.rendered.yaml.disabled": "91cad3605ee31b777a0db0ada2af653b17038afaffd3ff438c0d3c658fffa6b8",
+  "evidence/rollback.rendered.yaml.disabled": "883fe99edd88ecf22333e009237731063b57972ebb9cc8f73efcfce53e01e568",
+  "evidence/validation.json": "2f74c29551b00c59d5be1de20517813e6af1869c67499100d4e976b168fb3705",
+  "forward/application-source.patch.json.disabled": "44b94de3b66bc4d1ae2cb7439b5379fa6cb37e0c01b7acfc200095ade644cddf",
+  "forward/application.yaml.disabled": "7cef0cc282213d0d7496df67f6b9645a64915bd12ba1a7e06e56e3e3be69d4dc",
+  "rollback/application-source.patch.json.disabled": "1453cdb61feefeb285ce95d8c4a0207cbb0322dc867db9ac5b9db8138b3279b2",
+  "rollback/application.yaml.disabled": "d7a7b9420dd8fc062e5a68b90a20fd4b2cfba5c8c399f8a464e7abc9365f1683",
+  "selection.disabled.json": "e08582bc4b2cef0a7ffe5afe8a4e48dfe784bec64183e3c713c544fa31a8bdd3",
+  "source-snapshots/baseline/kustomization.yaml": "15efc33795974602fdc1daa9e56c20986fad606ebb7ba3e603b9dd50ace34edb",
+  "source-snapshots/baseline/metrics-configmap.yaml.disabled": "edb129050d409c481e6f7e73fd01cfdcd36d08ffdc655ee32518a203ab26a830",
+  "source-snapshots/baseline/podmonitor.yaml.disabled": "a10e6040ff925b01a65285e760f57b3842b8ab54c5f6e88f26b10b5873f5f576",
+  "source-snapshots/owning-application.observed.json": "8e9710a5def6804d66ed9dca9435ec701a08187ea042970a119f459fa1dc063d",
+  "source-snapshots/rollback/kustomization.yaml": "15efc33795974602fdc1daa9e56c20986fad606ebb7ba3e603b9dd50ace34edb",
+  "source-snapshots/rollback/metrics-configmap.yaml.disabled": "edb129050d409c481e6f7e73fd01cfdcd36d08ffdc655ee32518a203ab26a830",
+  "source-snapshots/rollback/podmonitor.yaml.disabled": "a10e6040ff925b01a65285e760f57b3842b8ab54c5f6e88f26b10b5873f5f576",
+  "validate_offline.py": "3d366ec90b608540c54e1237c40943135cdcddea05faeb97d6faf8c3c25e9f9f"
+}

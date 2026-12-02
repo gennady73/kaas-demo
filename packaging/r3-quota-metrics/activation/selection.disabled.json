@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_NOT_DEPLOYED",
+  "source_commit": "575a90f8da7be22b696b335d186c4d60ce8fd6a1",
+  "rollback_commit": "5610bfa484b13599e3218b1bcdb366769deba13d",
+  "deployment_enabled": false,
+  "execution_enabled": false,
+  "tests_enabled": false,
+  "automatic_sync_enabled": false,
+  "prune_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "client_jobs_must_remain_suspended": true,
+  "fallback_restart_authorized": false,
+  "application": {
+    "namespace": "openshift-gitops",
+    "name": "kaas-demo-observability",
+    "uid_guard": "c5f21950-e9db-493b-bf2a-4aede6fb53da",
+    "source_path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape"
+  },
+  "change_scope": "Only existing ConfigMap data.metrics.yml; existing PodMonitor preserved",
+  "rule_sha256": "aaa220b84f530474d3664b2181b39d60277c7b67da35c051c97b0d76874e8cc7",
+  "rollback_rule_sha256": "fcf1aa0f25fbd2b5f761cf631f3ab6c2f5976eac451335e0faaef51038143314",
+  "observation_stop_minutes": 10,
+  "live_readiness_refreshed": false,
+  "source_strategy": "Existing published source plus ConfigMap-only Application inline Kustomize patch; no new owner or source-path change",
+  "references": [
+    {
+      "url": "https://argo-cd.readthedocs.io/en/release-3.5/user-guide/kustomize/#patches",
+      "checked": "2026-12-02",
+      "claim": "Application supports inline Kustomize patches; installed repo-server rendering not executed"
+    }
+  ]
+}

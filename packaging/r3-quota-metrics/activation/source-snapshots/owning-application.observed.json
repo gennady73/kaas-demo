@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "name": "kaas-demo-observability",
+    "uid": "c5f21950-e9db-493b-bf2a-4aede6fb53da",
+    "resourceVersion": "2017343"
+  },
+  "spec": {
+    "destination": {
+      "namespace": "kaas-kafka",
+      "server": "https://kubernetes.default.svc"
+    },
+    "project": "kaas-demo-observability",
+    "source": {
+      "path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape",
+      "repoURL": "https://github.com/gennady73/kaas-demo.git",
+      "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+    },
+    "syncPolicy": {
+      "syncOptions": [
+        "FailOnSharedResource=true"
+      ]
+    }
+  },
+  "status": {
+    "sync": {
+      "comparedTo": {
+        "destination": {
+          "namespace": "kaas-kafka",
+          "server": "https://kubernetes.default.svc"
+        },
+        "source": {
+          "path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape",
+          "repoURL": "https://github.com/gennady73/kaas-demo.git",
+          "targetRevision": "5610bfa484b13599e3218b1bcdb366769deba13d"
+        }
+      },
+      "revision": "5610bfa484b13599e3218b1bcdb366769deba13d",
+      "status": "Synced"
+    },
+    "health": {
+      "lastTransitionTime": "2026-11-27T06:49:03Z",
+      "status": "Healthy"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS_OFFLINE_ONLY",
+  "source_commit": "575a90f8da7be22b696b335d186c4d60ce8fd6a1",
+  "rollback_commit": "5610bfa484b13599e3218b1bcdb366769deba13d",
+  "resource_count": 2,
+  "changed_resource_count": 1,
+  "changed_field": "ConfigMap/kaas-kafka/kaas-dev-r3-jmx-metrics data.metrics.yml",
+  "podmonitor_unchanged": true,
+  "rollback_exact": true,
+  "guard_drift_rejected": [
+    "uid",
+    "spec",
+    "rollback-spec",
+    "source-configmap-render"
+  ],
+  "rule_sha256": "aaa220b84f530474d3664b2181b39d60277c7b67da35c051c97b0d76874e8cc7",
+  "all_gates_disabled": true,
+  "cluster_requests": 0,
+  "live_tests": 0,
+  "installed_argocd_renderer_validated": false,
+  "installed_vendor_reload_validated": false,
+  "command": "python3 packaging/r3-quota-metrics/activation/validate_offline.py",
+  "client_version": "{\n  \"clientVersion\": {\n    \"major\": \"\",\n    \"minor\": \"\",\n    \"gitVersion\": \"4.16.0-202408081442.p0.ge8fb3c0.assembly.stream.el9-e8fb3c0\",\n    \"gitCommit\": \"e8fb3c0574da9189b61a87a53956aa820cbfcd2c\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2024-08-08T23:29:37Z\",\n    \"goVersion\": \"go1.21.11 (Red Hat 1.21.11-1.el9_4) X:strictfipsruntime\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/amd64\"\n  },\n  \"kustomizeVersion\": \"v5.0.4-0.20230601165947-6ce0bf390ce3\",\n  \"releaseClientVersion\": \"4.16.8\"\n}\n"
+}
