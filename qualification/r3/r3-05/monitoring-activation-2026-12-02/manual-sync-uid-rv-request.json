@@ -1,0 +1,43 @@
+[
+  {
+    "op": "test",
+    "path": "/metadata/uid",
+    "value": "c5f21950-e9db-493b-bf2a-4aede6fb53da"
+  },
+  {
+    "op": "test",
+    "path": "/metadata/resourceVersion",
+    "value": "2034346"
+  },
+  {
+    "op": "add",
+    "path": "/operation",
+    "value": {
+      "initiatedBy": {
+        "username": "admin"
+      },
+      "retry": {
+        "limit": 0
+      },
+      "sync": {
+        "revision": "575a90f8da7be22b696b335d186c4d60ce8fd6a1",
+        "prune": false,
+        "syncStrategy": {
+          "apply": {
+            "force": false
+          }
+        },
+        "syncOptions": [
+          "FailOnSharedResource=true"
+        ],
+        "resources": [
+          {
+            "group": "",
+            "kind": "ConfigMap",
+            "name": "kaas-dev-r3-jmx-metrics"
+          }
+        ]
+      }
+    }
+  }
+]

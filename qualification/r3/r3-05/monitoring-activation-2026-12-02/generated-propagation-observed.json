@@ -1,0 +1,75 @@
+{
+  "kind": "ConfigMap",
+  "apiVersion": "v1",
+  "metadata": {
+    "name": "kaas-dev-dual-role-0",
+    "namespace": "kaas-kafka",
+    "uid": "8a604ce2-e7b1-48fe-8478-c742eab8fe05",
+    "resourceVersion": "1353751",
+    "creationTimestamp": "2026-11-23T11:32:42Z",
+    "labels": {
+      "app.kubernetes.io/instance": "kaas-dev",
+      "app.kubernetes.io/managed-by": "strimzi-cluster-operator",
+      "app.kubernetes.io/name": "kafka",
+      "app.kubernetes.io/part-of": "strimzi-kaas-dev",
+      "strimzi.io/cluster": "kaas-dev",
+      "strimzi.io/component-type": "kafka",
+      "strimzi.io/kind": "Kafka",
+      "strimzi.io/name": "kaas-dev-kafka",
+      "strimzi.io/pod-name": "kaas-dev-dual-role-0",
+      "strimzi.io/pool-name": "dual-role"
+    },
+    "ownerReferences": [
+      {
+        "apiVersion": "kafka.strimzi.io/v1beta2",
+        "kind": "KafkaNodePool",
+        "name": "dual-role",
+        "uid": "d3f0c961-89d3-4af2-8ca3-a2c3f0e26dc8",
+        "controller": false,
+        "blockOwnerDeletion": true
+      }
+    ],
+    "managedFields": [
+      {
+        "manager": "strimzi-kafka-operator",
+        "operation": "Apply",
+        "apiVersion": "v1",
+        "time": "2026-11-29T13:34:40Z",
+        "fieldsType": "FieldsV1",
+        "fieldsV1": {
+          "f:data": {
+            "f:cluster.id": {},
+            "f:log4j2.properties": {},
+            "f:metadata.version": {},
+            "f:metrics-config.json": {},
+            "f:server.config": {}
+          },
+          "f:metadata": {
+            "f:labels": {
+              "f:app.kubernetes.io/instance": {},
+              "f:app.kubernetes.io/managed-by": {},
+              "f:app.kubernetes.io/name": {},
+              "f:app.kubernetes.io/part-of": {},
+              "f:strimzi.io/cluster": {},
+              "f:strimzi.io/component-type": {},
+              "f:strimzi.io/kind": {},
+              "f:strimzi.io/name": {},
+              "f:strimzi.io/pod-name": {},
+              "f:strimzi.io/pool-name": {}
+            },
+            "f:ownerReferences": {
+              "k:{\"uid\":\"d3f0c961-89d3-4af2-8ca3-a2c3f0e26dc8\"}": {}
+            }
+          }
+        }
+      }
+    ]
+  },
+  "data": {
+    "cluster.id": "khWy7SrBR_-8_TyXY6jinQ",
+    "log4j2.properties": "# Do not change this generated file. Logging can be configured in the corresponding Kubernetes resource.\nname=KafkaConfig\nappender.console.type=Console\nappender.console.name=STDOUT\nappender.console.layout.type=PatternLayout\nappender.console.layout.pattern=%d{yyyy-MM-dd HH:mm:ss} %-5p [%t] %c{1}:%L - %m%n\nrootLogger.level=INFO\nrootLogger.appenderRefs=console\nrootLogger.appenderRef.console.ref=STDOUT\nrootLogger.additivity=false\nlogger.kafka.name=kafka\nlogger.kafka.level=INFO\nlogger.kafka.appenderRefs=console\nlogger.kafka.appenderRef.console.ref=STDOUT\nlogger.kafka.additivity=false\nlogger.orgapachekafka.name=org.apache.kafka\nlogger.orgapachekafka.level=INFO\nlogger.orgapachekafka.appenderRefs=console\nlogger.orgapachekafka.appenderRef.console.ref=STDOUT\nlogger.orgapachekafka.additivity=false\nlogger.requestlogger.name=kafka.request.logger\nlogger.requestlogger.level=WARN\nlogger.requestlogger.appenderRefs=console\nlogger.requestlogger.appenderRef.console.ref=STDOUT\nlogger.requestlogger.additivity=false\nlogger.requestchannel.name=kafka.network.RequestChannel$\nlogger.requestchannel.level=WARN\nlogger.requestchannel.appenderRefs=console\nlogger.requestchannel.appenderRef.console.ref=STDOUT\nlogger.requestchannel.additivity=false\nlogger.controller.name=org.apache.kafka.controller\nlogger.controller.level=INFO\nlogger.controller.appenderRefs=console\nlogger.controller.appenderRef.console.ref=STDOUT\nlogger.controller.additivity=false\nlogger.logcleaner.name=kafka.log.LogCleaner\nlogger.logcleaner.level=INFO\nlogger.logcleaner.appenderRefs=console\nlogger.logcleaner.appenderRef.console.ref=STDOUT\nlogger.logcleaner.additivity=false\nlogger.statechange.name=state.change.logger\nlogger.statechange.level=INFO\nlogger.statechange.appenderRefs=console\nlogger.statechange.appenderRef.console.ref=STDOUT\nlogger.statechange.additivity=false\nlogger.authorizer.name=kafka.authorizer.logger\nlogger.authorizer.level=INFO\nlogger.authorizer.appenderRefs=console\nlogger.authorizer.appenderRef.console.ref=STDOUT\nlogger.authorizer.additivity=false\n\nmonitorInterval=30\n",
+    "metadata.version": "4.2",
+    "metrics-config.json": "{\"lowercaseOutputName\":true,\"rules\":[{\"pattern\":\"kafka.server<type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|OfflineReplicaCount)><>Value\",\"name\":\"kafka_server_replicamanager_$1\",\"type\":\"GAUGE\"},{\"pattern\":\"kafka.controller<type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount)><>Value\",\"name\":\"kafka_controller_kafkacontroller_$1\",\"type\":\"GAUGE\"}]}",
+    "server.config": "##############################\n##############################\n# This file is automatically generated by the Strimzi Cluster Operator\n# Any changes to this file will be ignored and overwritten!\n##############################\n##############################\n\n##########\n# Node ID\n##########\nnode.id=0\n\n##########\n# KRaft configuration\n##########\nprocess.roles=broker,controller\ncontroller.listener.names=CONTROLPLANE-9090\ncontroller.quorum.voters=0@kaas-dev-dual-role-0.kaas-dev-kafka-brokers.kaas-kafka.svc:9090,1@kaas-dev-dual-role-1.kaas-dev-kafka-brokers.kaas-kafka.svc:9090,2@kaas-dev-dual-role-2.kaas-dev-kafka-brokers.kaas-kafka.svc:9090\n\n##########\n# KRaft metadata log dir configuration\n##########\nmetadata.log.dir=/var/lib/kafka/data/kafka-log0\n\n##########\n# Kafka message logs configuration\n##########\nlog.dirs=/var/lib/kafka/data/kafka-log0\n\n##########\n# Control Plane listener\n##########\nlistener.name.controlplane-9090.ssl.keystore.certificate.chain=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.crt}\nlistener.name.controlplane-9090.ssl.keystore.key=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.key}\nlistener.name.controlplane-9090.ssl.keystore.type=PEM\nlistener.name.controlplane-9090.ssl.truststore.certificates=${strimzisecrets:kaas-kafka/kaas-dev-trustbundle:cluster-ca.crt}\nlistener.name.controlplane-9090.ssl.truststore.type=PEM\nlistener.name.controlplane-9090.ssl.client.auth=required\n\n##########\n# Replication listener\n##########\nlistener.name.replication-9091.ssl.keystore.certificate.chain=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.crt}\nlistener.name.replication-9091.ssl.keystore.key=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.key}\nlistener.name.replication-9091.ssl.keystore.type=PEM\nlistener.name.replication-9091.ssl.truststore.certificates=${strimzisecrets:kaas-kafka/kaas-dev-trustbundle:cluster-ca.crt}\nlistener.name.replication-9091.ssl.truststore.type=PEM\nlistener.name.replication-9091.ssl.client.auth=required\n\n##########\n# Listener configuration: TLS-9093\n##########\nlistener.name.tls-9093.scram-sha-512.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required ;\nlistener.name.tls-9093.sasl.enabled.mechanisms=SCRAM-SHA-512\n\nlistener.name.tls-9093.ssl.keystore.certificate.chain=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.crt}\nlistener.name.tls-9093.ssl.keystore.key=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.key}\nlistener.name.tls-9093.ssl.keystore.type=PEM\n\n\n##########\n# Common listener configuration\n##########\nlistener.security.protocol.map=CONTROLPLANE-9090:SSL,REPLICATION-9091:SSL,TLS-9093:SASL_SSL\nlisteners=CONTROLPLANE-9090://0.0.0.0:9090,REPLICATION-9091://0.0.0.0:9091,TLS-9093://0.0.0.0:9093\ninter.broker.listener.name=REPLICATION-9091\nadvertised.listeners=CONTROLPLANE-9090://kaas-dev-dual-role-0.kaas-dev-kafka-brokers.kaas-kafka.svc:9090,REPLICATION-9091://kaas-dev-dual-role-0.kaas-dev-kafka-brokers.kaas-kafka.svc:9091,TLS-9093://kaas-dev-dual-role-0.kaas-dev-kafka-brokers.kaas-kafka.svc:9093\nsasl.enabled.mechanisms=\nssl.endpoint.identification.algorithm=HTTPS\n\n##########\n# Authorization\n##########\nauthorizer.class.name=org.apache.kafka.metadata.authorizer.StandardAuthorizer\nsuper.users=User:CN=kaas-dev-kafka,O=io.strimzi;User:CN=kaas-dev-entity-topic-operator,O=io.strimzi;User:CN=kaas-dev-entity-user-operator,O=io.strimzi;User:CN=kaas-dev-kafka-exporter,O=io.strimzi;User:CN=kaas-dev-cruise-control,O=io.strimzi;User:CN=cluster-operator,O=io.strimzi\n\n##########\n# Cruise Control configuration\n##########\ncruise.control.metrics.topic=strimzi.cruisecontrol.metrics\ncruise.control.metrics.reporter.ssl.endpoint.identification.algorithm=HTTPS\ncruise.control.metrics.reporter.bootstrap.servers=kaas-dev-kafka-brokers:9091\ncruise.control.metrics.reporter.security.protocol=SSL\ncruise.control.metrics.reporter.ssl.keystore.type=PEM\ncruise.control.metrics.reporter.ssl.keystore.certificate.chain=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.crt}\ncruise.control.metrics.reporter.ssl.keystore.key=${strimzisecrets:kaas-kafka/kaas-dev-dual-role-0:kaas-dev-dual-role-0.key}\ncruise.control.metrics.reporter.ssl.truststore.type=PEM\ncruise.control.metrics.reporter.ssl.truststore.certificates=${strimzisecrets:kaas-kafka/kaas-dev-trustbundle:cluster-ca.crt}\ncruise.control.metrics.topic.auto.create=true\ncruise.control.metrics.topic.num.partitions=1\ncruise.control.metrics.topic.replication.factor=2\ncruise.control.metrics.topic.min.insync.replicas=1\n\n##########\n# Config providers\n##########\n# Configuration providers configured by the user and by Strimzi\nconfig.providers=strimzienv,strimzisecrets,strimzifile,strimzidir\nconfig.providers.strimzienv.class=org.apache.kafka.common.config.provider.EnvVarConfigProvider\nconfig.providers.strimzienv.param.allowlist.pattern=.*\nconfig.providers.strimzisecrets.class=io.strimzi.kafka.KubernetesSecretConfigProvider\nconfig.providers.strimzifile.class=org.apache.kafka.common.config.provider.FileConfigProvider\nconfig.providers.strimzifile.param.allowed.paths=/opt/kafka\nconfig.providers.strimzidir.class=org.apache.kafka.common.config.provider.DirectoryConfigProvider\nconfig.providers.strimzidir.param.allowed.paths=/opt/kafka\n\n##########\n# metric.reporters configuration\n##########\n# metric.reporters configured by Strimzi\nmetric.reporters=com.linkedin.kafka.cruisecontrol.metricsreporter.CruiseControlMetricsReporter,org.apache.kafka.common.metrics.JmxReporter\n\n##########\n# User provided configuration\n##########\nmin.insync.replicas=2\nauto.create.topics.enable=false\ndefault.replication.factor=2\nlog.retention.ms=21600000\nmessage.max.bytes=3145728\noffsets.topic.replication.factor=2\nreplica.fetch.max.bytes=4194304\ntransaction.state.log.min.isr=2\ntransaction.state.log.replication.factor=2\nunclean.leader.election.enable=false"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "query": "{__name__=~\"kaas_kafka_quota_.*\",namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"}",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [],
+      "analysis": {}
+    }
+  },
+  "tls_verified": true
+}

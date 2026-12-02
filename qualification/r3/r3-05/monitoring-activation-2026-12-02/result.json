@@ -1,0 +1,39 @@
+{
+  "status": "MONITORING_ONLY_ACTIVATION_PASS_NOT_QUOTA_QUALIFICATION",
+  "completed_at_utc": "2026-12-02T14:00:08.580083+00:00",
+  "package_commit": "0318e3e54f70b72c3958d80c9ed5e6fe7dd71d10",
+  "runtime_source_commit": "575a90f8da7be22b696b335d186c4d60ce8fd6a1",
+  "inline_patch_required": true,
+  "rollback_commit": "5610bfa484b13599e3218b1bcdb366769deba13d",
+  "application_synced_healthy": true,
+  "synced_resources": [
+    "ConfigMap/kaas-kafka/kaas-dev-r3-jmx-metrics"
+  ],
+  "podmonitor_unchanged": true,
+  "broker_count": 3,
+  "broker_uid_restart_image_annotations_preserved": true,
+  "generated_rules_match_source_on_all_brokers": true,
+  "exporter_reload_success_delta_per_broker": 1,
+  "exporter_reload_failures_per_broker": 0,
+  "exporter_scrape_errors_per_broker": 0,
+  "installed_exporter": "1.5.0.redhat-00001",
+  "all_jobs_exactly_preserved": true,
+  "job_count": 48,
+  "held_job_count": 32,
+  "active_jobs": 0,
+  "original_four_clients_suspended": true,
+  "automatic_sync_enabled": false,
+  "prune_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "live_tests_run": false,
+  "kafka_topic_data_sent": 0,
+  "elapsed_seconds_since_sync_request": 188.07,
+  "quota_sensor_series_observed": 0,
+  "quota_runtime_acceptance": "NOT_RUN; idle absent sensors are not zeros",
+  "notes": [
+    "Two actual sync-operation submissions returned HTTP422 before any operation accepted. Dry-run isolated rejection to /spec object test; exact cause unknown. Accepted request uses exact local spec equality plus atomic UID/resourceVersion tests. No forced operation, automatic retry or broader sync.",
+    "PodMonitor action=replace defaults verified against installed CRD.",
+    "Initial generated-file mismatch was eventual operator propagation; observed within window, no restart."
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "kaas-r3-config-observer",
+    "quotas": null
+  },
+  {
+    "name": "kaas-sbx-a-consumer",
+    "quotas": {
+      "consumerByteRate": 262144,
+      "producerByteRate": 65536,
+      "requestPercentage": 5
+    }
+  },
+  {
+    "name": "kaas-sbx-a-producer",
+    "quotas": {
+      "consumerByteRate": 65536,
+      "producerByteRate": 65536,
+      "requestPercentage": 5
+    }
+  },
+  {
+    "name": "kaas-sbx-b-consumer",
+    "quotas": {
+      "consumerByteRate": 262144,
+      "producerByteRate": 65536,
+      "requestPercentage": 5
+    }
+  },
+  {
+    "name": "kaas-sbx-b-producer",
+    "quotas": {
+      "consumerByteRate": 65536,
+      "producerByteRate": 65536,
+      "requestPercentage": 5
+    }
+  },
+  {
+    "name": "kaas-smoke-client",
+    "quotas": null
+  }
+]

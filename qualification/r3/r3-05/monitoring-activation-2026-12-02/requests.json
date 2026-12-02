@@ -1,0 +1,464 @@
+[
+  {
+    "at_utc": "2026-12-02T13:53:14.244982+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-demo/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:53:15.514150+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-kafka/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:53:37.543809+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:53:38.061152+00:00",
+    "path": "/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkas/kaas-dev",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:53:38.591057+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-r3-jmx-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:53:39.112500+00:00",
+    "path": "/apis/monitoring.coreos.com/v1/namespaces/kaas-kafka/podmonitors/kaas-dev-broker-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:06.870457+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:07.373503+00:00",
+    "path": "/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkas/kaas-dev",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:07.892413+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-r3-jmx-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:08.405731+00:00",
+    "path": "/apis/monitoring.coreos.com/v1/namespaces/kaas-kafka/podmonitors/kaas-dev-broker-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:08.919709+00:00",
+    "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/podmonitors.monitoring.coreos.com",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:09.785238+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods?labelSelector=strimzi.io%2Fname%3Dkaas-dev-kafka",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:10.455382+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-0",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:10.966900+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:11.676024+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:12.191855+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:12.774065+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-2",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:13.276584+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:13.849557+00:00",
+    "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/applications.argoproj.io",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:32.667172+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-demo/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:33.937377+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-kafka/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:34.444544+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:34.968878+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "PATCH",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:40.271404+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:59.275600+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:54:59.949002+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-demo/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:55:01.103558+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-kafka/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:55:01.602381+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "PATCH",
+    "status": 422
+  },
+  {
+    "at_utc": "2026-12-02T13:55:36.752956+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:55:37.519959+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "PATCH",
+    "status": 422
+  },
+  {
+    "at_utc": "2026-12-02T13:56:01.392344+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:56:32.750925+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:56:57.169769+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-demo/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:56:58.592384+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-kafka/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:56:59.121243+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:56:59.821767+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "PATCH",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:03.264962+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:03.934008+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-r3-jmx-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:04.439340+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods?labelSelector=strimzi.io%2Fname%3Dkaas-dev-kafka",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:05.122610+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-0",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:29.161604+00:00",
+    "path": "/apis/route.openshift.io/v1/namespaces/openshift-monitoring/routes/thanos-querier",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:29.681411+00:00",
+    "path": "/api/v1/namespaces/openshift-config-managed/configmaps/default-ingress-cert",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:32.346113+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:33.023875+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-r3-jmx-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:33.524684+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods?labelSelector=strimzi.io%2Fname%3Dkaas-dev-kafka",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:34.197894+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-0",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:57:46.900734+00:00",
+    "path": "/api/v1/namespaces/kafka-operator/pods",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:29.345414+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:30.111746+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-r3-jmx-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:30.628758+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods?labelSelector=strimzi.io%2Fname%3Dkaas-dev-kafka",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:31.302388+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-0",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:31.971744+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:33.041567+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:33.740268+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:34.444676+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-2",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:58:35.117703+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:27.702175+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:28.391229+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-r3-jmx-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:28.910263+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods?labelSelector=strimzi.io%2Fname%3Dkaas-dev-kafka",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:29.598232+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-0",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:30.372738+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:31.506980+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-1",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:32.209898+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:32.992998+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/configmaps/kaas-dev-dual-role-2",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:33.661412+00:00",
+    "path": "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T13:59:59.613552+00:00",
+    "path": "/apis/route.openshift.io/v1/namespaces/openshift-monitoring/routes/thanos-querier",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:00.126776+00:00",
+    "path": "/api/v1/namespaces/openshift-config-managed/configmaps/default-ingress-cert",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:02.831370+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-demo/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:03.987833+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-kafka/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:04.494700+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-demo/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:05.698212+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-kafka/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:06.203691+00:00",
+    "path": "/apis/argoproj.io/v1alpha1/namespaces/openshift-gitops/applications/kaas-demo-observability",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:06.903193+00:00",
+    "path": "/apis/monitoring.coreos.com/v1/namespaces/kaas-kafka/podmonitors/kaas-dev-broker-metrics",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:07.410206+00:00",
+    "path": "/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkas/kaas-dev",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:07.910265+00:00",
+    "path": "/apis/kafka.strimzi.io/v1/namespaces/kaas-kafka/kafkausers",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:18.782514+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-demo/jobs",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "at_utc": "2026-12-02T14:00:20.145296+00:00",
+    "path": "/apis/batch/v1/namespaces/kaas-kafka/jobs",
+    "method": "GET",
+    "status": 200
+  }
+]

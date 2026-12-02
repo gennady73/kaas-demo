@@ -1,0 +1,118 @@
+[
+  {
+    "name": "amq-streams-cluster-operator-v3.2.1-10-69d65f4f59-tj52g",
+    "uid": "ae50578e-6aff-40f1-add9-8fd672eb4f51",
+    "status": {
+      "observedGeneration": 1,
+      "phase": "Running",
+      "conditions": [
+        {
+          "type": "PodReadyToStartContainers",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-02T07:43:31Z"
+        },
+        {
+          "type": "Initialized",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-24T12:45:37Z"
+        },
+        {
+          "type": "Ready",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-02T07:43:51Z"
+        },
+        {
+          "type": "ContainersReady",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-02T07:43:51Z"
+        },
+        {
+          "type": "PodScheduled",
+          "observedGeneration": 1,
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-24T12:45:36Z"
+        }
+      ],
+      "hostIP": "10.0.26.44",
+      "hostIPs": [
+        {
+          "ip": "10.0.26.44"
+        }
+      ],
+      "podIP": "10.129.0.25",
+      "podIPs": [
+        {
+          "ip": "10.129.0.25"
+        }
+      ],
+      "startTime": "2026-11-24T12:45:37Z",
+      "containerStatuses": [
+        {
+          "name": "strimzi-cluster-operator",
+          "state": {
+            "running": {
+              "startedAt": "2026-12-02T07:43:31Z"
+            }
+          },
+          "lastState": {},
+          "ready": true,
+          "restartCount": 9,
+          "image": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:72da52b47b90fab432581ca8d1661e31d92fd090e883845ca5ce68fd23155589",
+          "imageID": "registry.redhat.io/amq-streams/strimzi-rhel9-operator@sha256:464727b8c5a57d58f86d3f5e5c704ed283b890951a7fa0f0f45fe039afee3f6b",
+          "containerID": "cri-o://f53959f319e823e3446b1be09c35d3939dc3854d82d29cd9ef76eed09d7186f5",
+          "started": true,
+          "allocatedResources": {
+            "cpu": "200m",
+            "memory": "384Mi"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "384Mi"
+            },
+            "requests": {
+              "cpu": "200m",
+              "memory": "384Mi"
+            }
+          },
+          "volumeMounts": [
+            {
+              "name": "strimzi-tmp",
+              "mountPath": "/tmp"
+            },
+            {
+              "name": "co-config-volume",
+              "mountPath": "/opt/strimzi/custom-config/"
+            },
+            {
+              "name": "kube-api-access-hk82w",
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ],
+          "user": {
+            "linux": {
+              "uid": 1000790000,
+              "gid": 0,
+              "supplementalGroups": [
+                0,
+                1000790000
+              ]
+            }
+          }
+        }
+      ],
+      "qosClass": "Burstable"
+    }
+  }
+]

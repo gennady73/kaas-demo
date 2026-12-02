@@ -1,0 +1,47 @@
+{
+  "description": "Patches is a list of Kustomize patches",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "options": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "boolean"
+        }
+      },
+      "patch": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "target": {
+        "type": "object",
+        "properties": {
+          "annotationSelector": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "labelSelector": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

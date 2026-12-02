@@ -1,0 +1,24 @@
+[
+  {
+    "check": "uid",
+    "status": 200
+  },
+  {
+    "check": "spec",
+    "status": 422,
+    "error": {
+      "kind": "Status",
+      "apiVersion": "v1",
+      "metadata": {},
+      "status": "Failure",
+      "message": "the server rejected our request due to an error in our request",
+      "reason": "Invalid",
+      "details": {},
+      "code": 422
+    }
+  },
+  {
+    "check": "operation",
+    "status": 200
+  }
+]

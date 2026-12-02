@@ -1,0 +1,64 @@
+{
+  "query": "time()-timestamp(up{namespace=\"kaas-kafka\",kaas_cluster=\"kaas-dev\",kaas_component=\"broker\"})",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.128.0.45:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-2",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796220001.674,
+            "20.86899995803833"
+          ]
+        },
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.130.0.16:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-1",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796220001.674,
+            "9.92199993133545"
+          ]
+        },
+        {
+          "metric": {
+            "container": "kafka",
+            "endpoint": "tcp-prometheus",
+            "instance": "10.131.0.19:9404",
+            "job": "kaas-kafka/kaas-dev-broker-metrics",
+            "kaas_cluster": "kaas-dev",
+            "kaas_component": "broker",
+            "namespace": "kaas-kafka",
+            "pod": "kaas-dev-dual-role-0",
+            "prometheus": "openshift-user-workload-monitoring/user-workload"
+          },
+          "value": [
+            1796220001.674,
+            "9.23799991607666"
+          ]
+        }
+      ],
+      "analysis": {}
+    }
+  },
+  "tls_verified": true
+}
