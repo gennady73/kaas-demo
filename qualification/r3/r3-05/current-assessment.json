@@ -1,0 +1,52 @@
+{
+  "schema": "r305-current-assessment-index/v1",
+  "status": "SCOPED_COMBINED_REVIEW_PASS_RAW_AUDIT_INCONCLUSIVE",
+  "raw_auditor_verdict": "INCONCLUSIVE_SCOPED_QUOTA_DIAGNOSTIC",
+  "combined_assessment_verdict": "PASS_SCOPED_SANDBOX_QUOTA_FAIRNESS",
+  "assessor": "C0 coordinator combined assessment; no independent reviewer sign-off implied",
+  "raw_auditor_pass": false,
+  "historical_run_promoted": false,
+  "full_release_accepted": false,
+  "test_rerun_for_index": false,
+  "execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "original_client_jobs_must_remain_suspended": true,
+  "references": {
+    "prior_run_raw_audit": {
+      "path": "run-2026-12-01/audit.json",
+      "source_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+      "sha256": "eb650953be76e476b0d5b4b4677779357baef74b79864800f46f634974084e54"
+    },
+    "followup_raw_audit": {
+      "path": "followup-2026-12-02/original-audit.json",
+      "source_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+      "sha256": "bb94853ac469807019c3dcb7b4540d10eaf1d8c8ccb7e4361b4fd60a1e8b51db"
+    },
+    "followup_combined_assessment": {
+      "path": "followup-2026-12-02/result.json",
+      "source_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+      "sha256": "f5a3a7ebdeaad1b06e30e8280fae61d178047b792fee7f81d36ec32378cf0ce3"
+    },
+    "typed_evidence_review": {
+      "path": "followup-2026-12-02/typed-review.json",
+      "source_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+      "sha256": "3f937a135751128386e2e9276fc85a81501acad6cc8d1f2de291ba78c65fb994"
+    },
+    "protocol_pressure_review": {
+      "path": "followup-2026-12-02/protocol-pressure-supplement.json",
+      "source_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+      "sha256": "d3b4d65911f2ad50e90fda274256ab869b58379cc55ba1f968402b8d17d371aa"
+    },
+    "combined_assessment_source": {
+      "path": "followup-2026-12-02/observer-scripts/r305-followup-audit.py",
+      "source_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+      "sha256": "c46baf918234054aaa03f050d16a0932d3708f3077a5127b24d75f0537d8b0b3"
+    }
+  },
+  "limitations": [
+    "Raw auditor does not consume typed metrics and retains its old pressure test; its INCONCLUSIVE is preserved for both runs.",
+    "Combined review is the explicit source of the scoped PASS; read scope/limits before consuming this case disposition.",
+    "This index does not validate the combined-review implementation by executing it."
+  ]
+}

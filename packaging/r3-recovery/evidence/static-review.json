@@ -1,0 +1,31 @@
+{
+  "status": "STATIC_PREPARATION_CHECKS_PASS_NOT_TESTED",
+  "checked_at_utc": "2026-12-02T14:30:09.145442+00:00",
+  "source_revision": "ca202fbbd43b3acde47606dd05d39046f7638608",
+  "sources_hashed": 16,
+  "disabled_gates_verified": true,
+  "empty_fault_command_list": true,
+  "no_runnable_jobs_or_restart_scripts": true,
+  "byte_budget_arithmetic": {
+    "records": 34,
+    "value_bytes_each": 1024,
+    "total_original_value_bytes": 34816
+  },
+  "retention_time_only_margin_seconds": {
+    "900s_stop": 19800,
+    "3h_target": 9900
+  },
+  "result_template_open_no_invented_times_or_zero_loss_counts": true,
+  "tests_run": false,
+  "cluster_requests": 0,
+  "jobs_changed": false,
+  "builds_run": false,
+  "deployed": false,
+  "runtime_readiness": "NOT_CHECKED",
+  "execution_ready": false,
+  "limitations": [
+    "Phase driver/barriers and exact process action are not implemented/validated by this preparation.",
+    "Inherited persistence supplier evidence remains OPEN.",
+    "Static assertions and source documentation are not recovery-test evidence."
+  ]
+}

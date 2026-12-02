@@ -1,0 +1,122 @@
+{
+  "schema": "r307-bounded-recovery-plan/v1",
+  "status": "PREPARED_DISABLED_NOT_EXECUTION_READY",
+  "source_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+  "execution_enabled": false,
+  "deployment_enabled": false,
+  "workloads_enabled": false,
+  "fault_enabled": false,
+  "tests_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "automatic_sync_enabled": false,
+  "automatic_retry_enabled": false,
+  "original_client_jobs_must_remain_suspended": true,
+  "proposed_case": "RST-01",
+  "variant": "One controlled SIGTERM-driven Kafka container/process restart, same Pod and PVC; quiescent sends during fault",
+  "environment": "sandbox3088 shared kaas-dev in kaas-kafka; fresh readiness required",
+  "owner_and_approver": "gunger (existing accepted sandbox role)",
+  "candidate_target": {
+    "pod": "kaas-dev-dual-role-1",
+    "container": "kafka",
+    "PVC": "data-kaas-dev-dual-role-1",
+    "why": "Last saved topology has this broker as follower replica for both event topics and non-active controller; guards must re-establish these facts",
+    "pod_uid": null,
+    "container_id": null,
+    "restart_count_before": null,
+    "node": null,
+    "PVC_uid": null,
+    "PV_uid": null,
+    "volume_handle_sha256": null,
+    "PID_and_signal_forwarding_verified": false
+  },
+  "fault": {
+    "maximum_injections": 1,
+    "signal": "SIGTERM",
+    "method": "After explicit later authorization and installed-process inspection, signal the reviewed Kafka supervisor/process once; kubelet restarts its container under verified Always policy",
+    "selected_fault_commands": [],
+    "command_binding_status": "Not armed; exact guarded PID/supervisor invocation must be prepared after read-only inspection",
+    "no_delete_or_rollout_annotation": true,
+    "no_SIGKILL_fallback": true,
+    "no_manual_rolling_update": true,
+    "no_node_or_storage_fault": true
+  },
+  "budget": {
+    "maximum_original_value_bytes": 34816,
+    "value_bytes_each": 1024,
+    "tenants": 2,
+    "seed_records_per_tenant": 16,
+    "post_recovery_probe_records_per_tenant": 1,
+    "maximum_records": 34,
+    "preparation_and_execution_wall_seconds": 1200,
+    "fault_to_reconciled_and_stable_observation_stop_seconds": 900,
+    "SRS_recovery_target_seconds": 10800,
+    "stable_window_seconds": 60,
+    "maximum_worker_seconds_each": 120,
+    "maximum_data_worker_jobs": 2,
+    "maximum_concurrent_data_worker_jobs": 1,
+    "worker_requests": {
+      "cpu": "100m",
+      "memory": "256Mi"
+    },
+    "worker_limits": {
+      "cpu": "1",
+      "memory": "1Gi"
+    },
+    "new_PVCs": 0,
+    "quota_or_resource_limit_increase": false,
+    "application_retries": 0
+  },
+  "topics": [
+    "kaas-sbx-a-events",
+    "kaas-sbx-b-events"
+  ],
+  "groups": [
+    "kaas-sbx-a-events-group",
+    "kaas-sbx-b-events-group"
+  ],
+  "immutable_runtime_candidate": {
+    "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+    "binding": "k6/x/kaasr3data; candidate for reuse, recovery-specific phase driver not yet implemented or tested",
+    "binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858"
+  },
+  "retention": {
+    "selected_ms": 21600000,
+    "oldest_seed_age_max_seconds_at_fault": 300,
+    "safety_seconds": 600,
+    "derived_margin_seconds_at_900s_stop": 19800,
+    "derived_margin_seconds_at_3h_target": 9900,
+    "guard": "Require effective retention/cleanup/size policies and actual oldest unread age/free space. Time arithmetic alone is not no-loss proof."
+  },
+  "stage_authority": {
+    "prepare": "Authorized offline by current request",
+    "readiness": "Not executed in this request",
+    "seed_and_recover_workers": "Disabled; later approved bounded execution only",
+    "fault": "Disabled; explicit exact-operation/window approval required"
+  },
+  "coverage_exclusions": [
+    "Abrupt kill/crash",
+    "leader failover/reconnection across leader loss",
+    "rolling/full Kafka restart",
+    "node/power/storage restart or volume detach",
+    "VSAN/ODF or EBS backend durability qualification",
+    "producer in-flight ambiguity during injected outage",
+    "business exactly-once side effects",
+    "production capacity or SLA"
+  ],
+  "custody": {
+    "minimum_sandbox_days": 7,
+    "second_copy": "Shared kaas-solution workspace; hash-check seed ACK journal export before fault",
+    "external_notifications_enabled": false,
+    "backup_contact": "None, accepted sandbox model"
+  },
+  "internal_work_before_execution": [
+    "Implement/review two finite native worker phases and orchestration barriers with original Jobs held; add recovery-specific offline checks only under later instruction",
+    "Prepare exact live UID/container/PVC/PV and process signal binding after read-only refresh",
+    "Seal/publish reviewed source/plan/action package before fault execution"
+  ],
+  "user_inputs": [
+    "Optional now / required for inherited infrastructure claim: existing DEP-PERSIST-01 supplying project/requirement/version, owner, evidence reference and scope/applicability to selected volumes/target VSAN",
+    "Before live execution: approve this exact one-container controlled variant and its bounded window after the concrete action binding is ready; no general deletion permission is requested"
+  ]
+}

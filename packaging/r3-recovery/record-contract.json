@@ -1,0 +1,69 @@
+{
+  "schema": "r307-record-contract/v1",
+  "status": "PROPOSED_NOT_RUN",
+  "execution_enabled": false,
+  "identity": "Unique run/tenant/sequence; fixed1024-byte deterministic value plus recorded raw checksum; no real tenant data",
+  "per_tenant": {
+    "initial_offsets": "Capture separate B_A and B_B; require committed=end and members=0; never require offsets equal",
+    "seed_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "seed_ACK_offsets": "Exactly baseline..baseline+15, with actual ACK offsets and durable intent-before-send + ACK journals",
+    "before_fault": "All16 seeds ACKed with acks=all and full RF2/ISR2, group remains at baseline; no consumer reads seed data yet",
+    "after_restart_before_new_data": "Same group committed baseline, end baseline+16, start<=baseline, members0, same topic ID/partition and cluster identity",
+    "probe_index": 16,
+    "probe_ACK_offset": "baseline+16 after required health/ISR restored",
+    "consume_after": "Exactly17 expected records in offset order, checksum and ID verified, durable processing receipt before each commit",
+    "final": "committed=end=baseline+17; members0 after close; all17 ACK IDs in received/durable/commit sets"
+  },
+  "global": {
+    "planned_max": 34,
+    "original_value_bytes_max": 34816,
+    "acknowledged_equals_received_equals_durable_equals_committed": true,
+    "missing_or_corrupt_required": 0,
+    "unexpected_duplicates_for_this_quiescent_variant": 0,
+    "source_retry_policy": "No application resend; ambiguous outcomes must be resolved against unique IDs and offsets, never guessed absent or retried automatically",
+    "during_fault": "No producer send/consumer operation; existing clients stay held; pending pre-fault operations must be zero",
+    "durability_scope": "Existing PVC-backed harness journal is processing evidence, not an exactly-once external business transaction"
+  },
+  "clock": {
+    "t0": "earlier of injection request start or observed impact; bound API/execution timing uncertainty",
+    "t1": "after broker/quorum/ISR/client operation/offset reconciliation and final60s stable window",
+    "target_seconds": 10800,
+    "planned_observation_stop_seconds": 900,
+    "budget_exhaustion": "Stop more faults/sends and mark INCOMPLETE; a local900s observation stop is not evidence of exceeding the3h target"
+  },
+  "fault_admission_barrier": [
+    "all original/new prior clients held, no unrelated active Job/change",
+    "original32 seed ACKs and metadata confirmed with no ambiguity",
+    "all seeds still unconsumed; positive unread count16 per tenant",
+    "seed journals sealed and exported/hash-verified to workspace before fault",
+    "exact target process/Pod/PVC/PV identities pinned; target non-active-controller follower and all ISR/quorum healthy",
+    "retention, storage headroom, credentials, permissions, observer and support readiness valid",
+    "specific fault authorization and window recorded"
+  ],
+  "acceptance_evidence": [
+    "source/image/ABI/plan hashes",
+    "before/after cluster/topic/group/partition and PVC/PV identity",
+    "one injection receipt, target restart delta+1 and all other Kafka deltas0; same Pod UID/node/PVC/PV",
+    "seed and post journals with raw-checksum/ACK/offset joins",
+    "before/after full RF/ISR and healthy quorum/metrics; stable-window samples",
+    "recovery clock with uncertainty and all endpoints; no-loss scope explicitly limited",
+    "all old/new client Jobs held and no active work at close; exported evidence checksum manifest"
+  ]
+}

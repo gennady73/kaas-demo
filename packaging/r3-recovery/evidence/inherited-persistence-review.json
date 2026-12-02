@@ -1,0 +1,57 @@
+{
+  "status": "REVIEWED_AVAILABLE_RECORDS_INHERITED_GUARANTEE_OPEN",
+  "reviewed_on": "2026-12-02",
+  "repository_base_commit": "ca202fbbd43b3acde47606dd05d39046f7638608",
+  "source_sha256": {
+    "docs/handoffs/C1-environment.md": "bbc200c4c76111ecbe78df894fcd9d3f784d93e03380f1de25731495ef9b5810",
+    "docs/handoffs/C3-validation.md": "17d4cc8fcf43ed44f6bcc380806310f11677359e3ba77243b890bce7cbbf8848",
+    "docs/handoffs/C4-kafka-platform-gitops.md": "70d17a9cc68703486987fff43dbdbf3c68569499270a0f8338fdc63fe817de01",
+    "docs/handoffs/C7-operations-release.md": "e10713829cf2af7382ac2f27df3c827859cfb23d2ed49b099a09e72ebaa7bb8e",
+    "docs/kaas-system-requirements-specification.md": "e2cd5d545ca54b9ff5ed5600fdf1f721e8f7264002ae73edc3bcf02218dcdd89",
+    "kaas-demo/docs/operations/recovery-qualification.md": "a34fbc9bdef5ffd4c42dabeabbdd6d6ea2e3b11b7a3f9420a3d31c5b2985948f",
+    "kaas-demo/docs/operations/templates/recovery-result.json": "48fd64f3a27debe85856fb39fa534a14bd547ba1725dc1bec215e382021421b7",
+    "kaas-demo/packaging/r3-maintenance-offline/recovery.disabled.json": "3cf0120336a9a310cc7b16032933e2375dcd7daf3175b08a4911a5d0b77457a4",
+    "docs/coordination/r3-03-activation-2026-11-27/closeout/kaas-kafka-persistentvolumeclaims.json": "47232b95ffdf6f8bc60a4b139101c29b0131684f4be72896fa21313ea08f83c3",
+    "docs/platform/tenant-readiness-live-2026-11-25/storageclasses.json": "bdccc220e7941fa66365498844f0111a02f08136dbfdae519c00be8a604f91fd",
+    "docs/reviews/r3-05-quota-metrics-preparation-2026-12-02/installed-metadata.json": "11e08b6efaf5be573df8e64e1d97ae53c36d65c978b2376dbc79eb36d9e723bd",
+    "docs/reviews/r3-05-quota-metrics-preparation-2026-12-02/sources/docker-images__kafka-based__kafka__scripts__kafka_run.sh": "9608dff9e7b5bb4b801f7c484c970a167c922ed3fa1373b1d1958e4cdaef34bc",
+    "kaas-demo/qualification/r3/r3-05/followup-2026-12-02/result.json": "f5a3a7ebdeaad1b06e30e8280fae61d178047b792fee7f81d36ec32378cf0ce3",
+    "kaas-demo/qualification/r3/r3-05/followup-2026-12-02/preservation.json": "b8a72175df320c5d1e2e3c205de153d1f9996eaa36c6170ae0d1edc52c1522ff",
+    "kaas-demo/qualification/r3/r3-05/followup-2026-12-02/topology-after.json": "2086d778bfda417a666fbb8fe67aed67b095f7f631d5df1df131b1e1fff2f302",
+    "kaas-demo/qualification/r3/r3-05/followup-2026-12-02/final-offsets.json": "c7fb23bd9818e73836b3e4d5f70c10a0f523c61c6e64e8de5d104909ecc1e1d6"
+  },
+  "inherited_dependency": {
+    "id": "DEP-PERSIST-01",
+    "status": "USER_REPORTED_REQUIREMENT_NO_APPLICABLE_SUPPLIER_EVIDENCE_LOCATED",
+    "supplying_project": null,
+    "requirement_version": null,
+    "accountable_owner": null,
+    "evidence_reference": null,
+    "failure_scope": null,
+    "PV_applicability": null,
+    "not_a_duplicate_storage_test_request": true
+  },
+  "verified_saved_observations": {
+    "sandbox_storage": "gp3-csi/AWS EBS CSI, not target VSAN",
+    "claims": [
+      "data-kaas-dev-dual-role-0",
+      "data-kaas-dev-dual-role-1",
+      "data-kaas-dev-dual-role-2"
+    ],
+    "saved_claim_capacity_Gi_each": 20,
+    "saved_claim_phase": "Bound",
+    "storageclass_provisioner": "ebs.csi.aws.com",
+    "saved_storageclass_reclaimPolicy": "Delete",
+    "saved_storageclass_volumeBindingMode": "WaitForFirstConsumer",
+    "dates": "StorageClass2026-11-25; PVCs2026-11-27; broker mounts2026-12-02",
+    "what_this_proves": "Recorded placement/interface/allocation and retained object observations, not outage/power/storage survival"
+  },
+  "prior_R3_05_scope": "Acknowledged delivery/commit/offset reconciliation and metrics reload passed with no broker faults; not recovery qualification",
+  "coverage": {
+    "RST-01": "NOT_RUN; proposed one controlled Kafka-container process restart, same Pod/node/PVC",
+    "RST-02": "NOT_RUN; not covered by one restart",
+    "RST-03": "NOT_RUN; not covered",
+    "RST-04": "Inherited source/owner/applicability OPEN; not covered"
+  },
+  "fresh_cluster_checks_performed": false
+}
