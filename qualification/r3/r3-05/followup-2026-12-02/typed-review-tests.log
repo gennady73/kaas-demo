@@ -1,0 +1,8 @@
+test_negative_gauge_rejected (test_typed_review.TypedReviewTests.test_negative_gauge_rejected) ... ok
+test_typed_produce_is_distinct_from_request_and_undefined (test_typed_review.TypedReviewTests.test_typed_produce_is_distinct_from_request_and_undefined) ... ok
+test_wrong_user_fails_closed (test_typed_review.TypedReviewTests.test_wrong_user_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

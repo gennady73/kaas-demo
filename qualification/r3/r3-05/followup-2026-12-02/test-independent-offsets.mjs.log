@@ -1,0 +1,1 @@
+PASS independent nonnegative safe-integer offsets; 8 invalid cases rejected; no equality/reset assumption

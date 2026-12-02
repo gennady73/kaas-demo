@@ -1,0 +1,58 @@
+[
+  {
+    "topic": "kaas-sbx-a-events",
+    "partition": 0,
+    "leader": 0,
+    "replicas": [
+      0,
+      1
+    ],
+    "ISR": [
+      0,
+      1
+    ],
+    "UTC": "2026-12-02T14:15:31.487328942Z"
+  },
+  {
+    "topic": "kaas-sbx-a-audit",
+    "partition": 0,
+    "leader": 1,
+    "replicas": [
+      1,
+      2
+    ],
+    "ISR": [
+      1,
+      2
+    ],
+    "UTC": "2026-12-02T14:15:31.573067521Z"
+  },
+  {
+    "topic": "kaas-sbx-b-audit",
+    "partition": 0,
+    "leader": 2,
+    "replicas": [
+      2,
+      0
+    ],
+    "ISR": [
+      0,
+      2
+    ],
+    "UTC": "2026-12-02T14:15:31.871666179Z"
+  },
+  {
+    "topic": "kaas-sbx-b-events",
+    "partition": 0,
+    "leader": 0,
+    "replicas": [
+      0,
+      1
+    ],
+    "ISR": [
+      0,
+      1
+    ],
+    "UTC": "2026-12-02T14:15:31.871820677Z"
+  }
+]

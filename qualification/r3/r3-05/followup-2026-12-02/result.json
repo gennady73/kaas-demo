@@ -1,0 +1,61 @@
+{
+  "status": "PASS_SCOPED_SANDBOX_QUOTA_FAIRNESS",
+  "live_data_run_attempts": 1,
+  "original_value_bytes": 3986000,
+  "admitted_records_by_producer": {
+    "A1": 1500,
+    "A2": 1500,
+    "Bp": 986
+  },
+  "received_and_committed_records": 3986,
+  "missing_duplicate_checksum_mismatches": 0,
+  "final_group_lag": 0,
+  "whole_client_seconds": 246.135,
+  "B_phases": {
+    "baseline": {
+      "samples": 163,
+      "p95_ms": 12
+    },
+    "producer": {
+      "samples": 245,
+      "p95_ms": 12
+    },
+    "recovery": {
+      "samples": 163,
+      "p95_ms": 12
+    },
+    "consumer": {
+      "samples": 239,
+      "p95_ms": 14
+    },
+    "post": {
+      "samples": 95,
+      "p95_ms": 15
+    },
+    "tail": {
+      "samples": 81,
+      "p95_ms": 13
+    }
+  },
+  "B_E2E_p95_limit_ms": 1000,
+  "B_fairness_criterion_matched": true,
+  "protocol_pressure_lower_bound_bytes_in_10s": 690086,
+  "consumer_backlog_value_bytes": 3000000,
+  "typed_produce_byte_throttle_observed": true,
+  "typed_fetch_byte_throttle_observed": true,
+  "positive_Request_throttle_observed": false,
+  "undefined_Request_averages_imputed_zero": false,
+  "instrumentation_stop": null,
+  "old_audit_disposition_preserved": "INCONCLUSIVE_SCOPED_QUOTA_DIAGNOSTIC",
+  "acceptance_boundary": "Existing coordinator-selected bounded sandbox criterion, not production SLO/capacity; typed gauges resolve aggregate quota-class attribution, not per-request exclusive causality. SDK default client.id; arbitrary distinct IDs not newly tested.",
+  "release_qualified": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "next_workload_armed": false,
+  "all_existing_48_jobs_preserved": true,
+  "original_four_clients_suspended": true,
+  "all_three_new_jobs_suspended": true,
+  "broker_health_after": "3 healthy; no underreplication/under-minISR/offline; one active controller",
+  "broker_restarts_during_run": 0,
+  "seven_B_slots_skipped_before_admission_not_missing_messages": true
+}

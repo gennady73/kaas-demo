@@ -1,5 +1,7 @@
 # Read the current R3 position
 
+**December 2 quota update:** [One bounded R3-05 follow-up passed](../../docs/r3-05-quota-followup-result-2026-12-02.md) for the selected sandbox scope:3986 records reconciled, typed Produce/Fetch throttling observed, tenant-B p95 12–15ms, all Jobs held. Earlier partial/INCONCLUSIVE receipts remain historical. Recovery (R3-07), final continuity (R3-08) and release acceptance (R3-09) remain. No workload is armed.
+
 The **shared sandbox is launched**. Start with the [launch handoff](../../docs/sandbox-launch-handoff-2026-12-01.md) and [qualification summary](../../docs/r3-qualification-status-2026-12-01.md).
 
 `plan.json` is the frozen November 26 plan. Its PLANNED_NOT_EXECUTED labels and creation-time blockers are historical, not a current queue. `progress.json` preserves those phases and later exact receipts. Use **current_case_dispositions** for a current interpretation of all twelve original plan IDs; this mapping adds no cases or tests and arms no execution.

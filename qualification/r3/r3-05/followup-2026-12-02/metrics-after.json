@@ -1,0 +1,79 @@
+[
+  {
+    "broker": "kaas-dev-dual-role-0",
+    "request_start_unix_ms": 1796220970016,
+    "response_unix_ms": 1796220971198,
+    "lines": [
+      "jmx_config_reload_failure_total 0.0",
+      "jmx_config_reload_success_total 1.0",
+      "jmx_scrape_error 0.0",
+      "kaas_kafka_quota_byte_rate{quota_scope=\"user\",quota_type=\"Fetch\",quota_user=\"kaas-sbx-a-consumer\"} 0.0",
+      "kaas_kafka_quota_byte_rate{quota_scope=\"user\",quota_type=\"Fetch\",quota_user=\"kaas-sbx-b-consumer\"} 0.0",
+      "kaas_kafka_quota_byte_rate{quota_scope=\"user\",quota_type=\"Produce\",quota_user=\"kaas-sbx-a-producer\"} 0.0",
+      "kaas_kafka_quota_byte_rate{quota_scope=\"user\",quota_type=\"Produce\",quota_user=\"kaas-sbx-b-producer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-consumer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-producer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-consumer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-producer\"} 0.0",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Fetch\",quota_user=\"kaas-sbx-a-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Fetch\",quota_user=\"kaas-sbx-b-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Produce\",quota_user=\"kaas-sbx-a-producer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Produce\",quota_user=\"kaas-sbx-b-producer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-producer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-producer\"} NaN",
+      "kafka_controller_kafkacontroller_activecontrollercount 1.0",
+      "kafka_controller_kafkacontroller_offlinepartitionscount 0.0",
+      "kafka_server_replicamanager_offlinereplicacount 0.0",
+      "kafka_server_replicamanager_underminisrpartitioncount 0.0",
+      "kafka_server_replicamanager_underreplicatedpartitions 0.0"
+    ]
+  },
+  {
+    "broker": "kaas-dev-dual-role-1",
+    "request_start_unix_ms": 1796220971199,
+    "response_unix_ms": 1796220972037,
+    "lines": [
+      "jmx_config_reload_failure_total 0.0",
+      "jmx_config_reload_success_total 1.0",
+      "jmx_scrape_error 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-consumer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-producer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-consumer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-producer\"} 0.0",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-producer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-producer\"} NaN",
+      "kafka_controller_kafkacontroller_activecontrollercount 0.0",
+      "kafka_controller_kafkacontroller_offlinepartitionscount 0.0",
+      "kafka_server_replicamanager_offlinereplicacount 0.0",
+      "kafka_server_replicamanager_underminisrpartitioncount 0.0",
+      "kafka_server_replicamanager_underreplicatedpartitions 0.0"
+    ]
+  },
+  {
+    "broker": "kaas-dev-dual-role-2",
+    "request_start_unix_ms": 1796220972037,
+    "response_unix_ms": 1796220972948,
+    "lines": [
+      "jmx_config_reload_failure_total 0.0",
+      "jmx_config_reload_success_total 1.0",
+      "jmx_scrape_error 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-consumer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-producer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-consumer\"} 0.0",
+      "kaas_kafka_quota_request_time_percent{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-producer\"} 0.0",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-a-producer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-consumer\"} NaN",
+      "kaas_kafka_quota_throttle_time_milliseconds{quota_scope=\"user\",quota_type=\"Request\",quota_user=\"kaas-sbx-b-producer\"} NaN",
+      "kafka_controller_kafkacontroller_activecontrollercount 0.0",
+      "kafka_controller_kafkacontroller_offlinepartitionscount 0.0",
+      "kafka_server_replicamanager_offlinereplicacount 0.0",
+      "kafka_server_replicamanager_underminisrpartitioncount 0.0",
+      "kafka_server_replicamanager_underreplicatedpartitions 0.0"
+    ]
+  }
+]

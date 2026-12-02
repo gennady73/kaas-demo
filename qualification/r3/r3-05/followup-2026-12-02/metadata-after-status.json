@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "name": "kaas-r305-meta-after-20261202q1",
+    "namespace": "kaas-demo",
+    "uid": "a5447449-7b42-48eb-a366-a97066cc3592",
+    "resourceVersion": "2041266",
+    "generation": 1
+  },
+  "status": {
+    "completionTime": "2026-12-02T14:15:35Z",
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-02T14:15:35Z",
+        "lastTransitionTime": "2026-12-02T14:15:35Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-02T14:15:35Z",
+        "lastTransitionTime": "2026-12-02T14:15:35Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-12-02T14:15:22Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  }
+}

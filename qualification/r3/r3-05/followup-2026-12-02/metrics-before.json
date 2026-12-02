@@ -1,0 +1,47 @@
+[
+  {
+    "broker": "kaas-dev-dual-role-0",
+    "request_start_unix_ms": 1796220465924,
+    "response_unix_ms": 1796220467081,
+    "lines": [
+      "jmx_config_reload_failure_total 0.0",
+      "jmx_config_reload_success_total 1.0",
+      "jmx_scrape_error 0.0",
+      "kafka_controller_kafkacontroller_activecontrollercount 1.0",
+      "kafka_controller_kafkacontroller_offlinepartitionscount 0.0",
+      "kafka_server_replicamanager_offlinereplicacount 0.0",
+      "kafka_server_replicamanager_underminisrpartitioncount 0.0",
+      "kafka_server_replicamanager_underreplicatedpartitions 0.0"
+    ]
+  },
+  {
+    "broker": "kaas-dev-dual-role-1",
+    "request_start_unix_ms": 1796220467082,
+    "response_unix_ms": 1796220467801,
+    "lines": [
+      "jmx_config_reload_failure_total 0.0",
+      "jmx_config_reload_success_total 1.0",
+      "jmx_scrape_error 0.0",
+      "kafka_controller_kafkacontroller_activecontrollercount 0.0",
+      "kafka_controller_kafkacontroller_offlinepartitionscount 0.0",
+      "kafka_server_replicamanager_offlinereplicacount 0.0",
+      "kafka_server_replicamanager_underminisrpartitioncount 0.0",
+      "kafka_server_replicamanager_underreplicatedpartitions 0.0"
+    ]
+  },
+  {
+    "broker": "kaas-dev-dual-role-2",
+    "request_start_unix_ms": 1796220467801,
+    "response_unix_ms": 1796220468634,
+    "lines": [
+      "jmx_config_reload_failure_total 0.0",
+      "jmx_config_reload_success_total 1.0",
+      "jmx_scrape_error 0.0",
+      "kafka_controller_kafkacontroller_activecontrollercount 0.0",
+      "kafka_controller_kafkacontroller_offlinepartitionscount 0.0",
+      "kafka_server_replicamanager_offlinereplicacount 0.0",
+      "kafka_server_replicamanager_underminisrpartitioncount 0.0",
+      "kafka_server_replicamanager_underreplicatedpartitions 0.0"
+    ]
+  }
+]

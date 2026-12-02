@@ -1,0 +1,338 @@
+[
+  {
+    "name": "kaas-continuity-15m-20261125074735-d966",
+    "uid": "ad9228d5-95fe-45f2-8073-9a6a3162279f",
+    "rv": "843828",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-continuity-15m-20261125074735-d966-watch",
+    "uid": "0b9a7c36-5755-4edd-b2d7-c44310e01bab",
+    "rv": "843858",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-continuity-15m-20261125081237-5917",
+    "uid": "495fbe57-0671-4861-a631-fc4cb4bb1108",
+    "rv": "852229",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-continuity-15m-20261125081237-5917-watch",
+    "uid": "e4d1eebe-a958-4cc4-8227-d6e488793a26",
+    "rv": "852335",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-continuity-24h-20261124170112-1a83",
+    "uid": "9f877733-2a34-4005-bb52-bc6c9faa1128",
+    "rv": "783235",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-continuity-24h-20261124170112-1a83-watch",
+    "uid": "acb39c10-4d8d-434c-bb92-d1997aa0bee0",
+    "rv": "783226",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-continuity-24h-20261125083551-5d08",
+    "uid": "5b2d4498-75b6-43cf-8db2-81322dc2f1af",
+    "rv": "923764",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-continuity-24h-20261125083551-5d08-watch",
+    "uid": "e0c9e354-e604-443a-a709-a9b78c93451a",
+    "rv": "923750",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-r2-native-client",
+    "uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+    "rv": "1077808",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r2-native-client-02e2e2f-r2",
+    "uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+    "rv": "1090643",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r2-native-client-05a3f2d-r2",
+    "uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+    "rv": "1116406",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r2-native-client-351528d-r2",
+    "uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+    "rv": "1104106",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-admin-v1-r1",
+    "uid": "573ad171-66e9-4ecb-963c-f7a735a0d819",
+    "rv": "1621420",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-auth-96b046d-r1",
+    "uid": "a8f345a7-3f41-485a-9636-0294f6b3f922",
+    "rv": "1516470",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-hca-v1-r1",
+    "uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+    "rv": "1629069",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-hhost-v1-r1",
+    "uid": "d8a08210-befa-4dba-8156-0ad07de52b92",
+    "rv": "1632881",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-kca-v1-r1",
+    "uid": "b962eab9-c310-442a-aaaa-3059ce12730f",
+    "rv": "1586194",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-kca-v2-r1",
+    "uid": "86943e8e-9098-497d-b1a9-d2ae3b17643f",
+    "rv": "1597062",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-khost-v2-r1",
+    "uid": "b5bfebd2-de5c-4c5e-8464-8a425975d4fe",
+    "rv": "1597894",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-meta-v1-r1",
+    "uid": "36276077-f96a-4feb-8e5d-a3665705edc3",
+    "rv": "1616304",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-h-negative-v1",
+    "uid": "092f23b9-0a3a-4e5d-be6c-22933cacc44b",
+    "rv": "1638480",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-h-negative-v2",
+    "uid": "19edf525-8772-4122-a55d-370fe326ff59",
+    "rv": "1667664",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-h-positive-after-v1",
+    "uid": "34a69aad-9f4b-404d-aefa-09a89c3d8468",
+    "rv": "1638520",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-h-positive-after-v2",
+    "uid": "bbf9adfd-3936-4822-8f15-47e424503ce8",
+    "rv": "1667849",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-h-positive-before-v1",
+    "uid": "3217b929-46bb-4138-b840-adf40b1127a2",
+    "rv": "1638801",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-h-positive-before-v2",
+    "uid": "f46a8601-8e75-461f-959e-fb0354147160",
+    "rv": "1667451",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-k-positive-after-v1",
+    "uid": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+    "rv": "1644011",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r3-net-k-positive-before-v1",
+    "uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+    "rv": "1642969",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r304-drain-20261201-1924",
+    "uid": "554d65a6-1ebf-4c31-88da-8c659b1b089a",
+    "rv": "1849614",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r304-drain-offset-after-20261201",
+    "uid": "c1036fc4-8f26-4624-a27f-0101230c843a",
+    "rv": "1850185",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r304-fresh-offset-after-20261201",
+    "uid": "92d0d9bd-0014-4992-9e9a-da6c2c6c00b4",
+    "rv": "1854190",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r304-offset-after-20261201",
+    "uid": "7bf5debf-c0d2-4d6e-967e-cbe7eb3db8d9",
+    "rv": "1797198",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r304-offset-before-20261201",
+    "uid": "1b33a101-7cf6-458d-8ee9-6ec7d677d3ca",
+    "rv": "1797178",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r304-payload-20261201-1646",
+    "uid": "8d87e084-df26-4a96-be12-4e5aca6f30c8",
+    "rv": "1797188",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r304-payload-20261201-1928",
+    "uid": "56a79c58-e61a-48ed-a7a7-08a73bebfbc6",
+    "rv": "1851108",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r305-metadata-after-20261201",
+    "uid": "9c1254e3-06b8-4732-a245-1fa77cb654d1",
+    "rv": "1894385",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r305-metadata-after-v2-20261201",
+    "uid": "b62c42f8-5d6f-45b1-8ae9-040b95bd9565",
+    "rv": "1894396",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r305-offset-before-20261201",
+    "uid": "7ec3eb98-0c30-46d0-a55d-4ceac24c582e",
+    "rv": "1894359",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r305-quota-20261201a",
+    "uid": "5ef2ec9c-434a-42b5-9721-d1352e238214",
+    "rv": "1894376",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-r305-topology-before-20261201",
+    "uid": "c1569d40-d267-4581-8b49-9400b64a3b26",
+    "rv": "1894353",
+    "suspend": true,
+    "active": 0
+  },
+  {
+    "name": "kaas-smoke-20261123-a",
+    "uid": "1c873953-7a37-48ae-bad0-f3b77df1237d",
+    "rv": "466015",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-smoke-20261123-b",
+    "uid": "5e2edc1a-2407-4f13-ae06-5dfe4b9c9db1",
+    "rv": "471157",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-smoke-20261124-c",
+    "uid": "09402267-32d0-4883-b994-a77860598c8c",
+    "rv": "514104",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-smoke-image-20261123",
+    "uid": "5dc31eae-52aa-46a9-8719-119d171a2f32",
+    "rv": "465208",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-smoke-image-20261123-b",
+    "uid": "ebf04ba5-baca-4a27-adad-d68a705a4f0c",
+    "rv": "465465",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-smoke-java-tools-20261123",
+    "uid": "301a43ce-9435-4bfb-8c89-de6043e5911b",
+    "rv": "469154",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-smoke-kafka-tools-20261123",
+    "uid": "a17e38ea-ae69-45e7-a1b8-becdfd2a2ee1",
+    "rv": "467097",
+    "suspend": false,
+    "active": 0
+  },
+  {
+    "name": "kaas-xk6-config-probe-20261124",
+    "uid": "6005ee6b-5ab5-4ec5-aa7f-32c9afd87491",
+    "rv": "512420",
+    "suspend": false,
+    "active": 0
+  }
+]

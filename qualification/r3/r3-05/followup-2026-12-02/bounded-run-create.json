@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "configmap/kaas-r305-run-20261202q1\nconfigmap/kaas-r305-arm-20261202q1\njob.batch/kaas-r305-quota-20261202q1\n",
+  "stderr": ""
+}

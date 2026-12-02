@@ -1,0 +1,266 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+      "resourceVersion": "1907844",
+      "generation": 1
+    },
+    "annotations": {
+      "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.131.0.19/23\"],\"mac_address\":\"0a:58:0a:83:00:13\",\"gateway_ips\":[\"10.131.0.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.131.0.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.131.0.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.131.0.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.131.0.1\"}],\"ip_address\":\"10.131.0.19/23\",\"gateway_ip\":\"10.131.0.1\",\"role\":\"primary\"}}",
+      "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.131.0.19\"\n    ],\n    \"mac\": \"0a:58:0a:83:00:13\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+      "openshift.io/scc": "restricted-v2",
+      "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+      "security.openshift.io/validated-scc-subject-type": "user",
+      "strimzi.io/clients-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-key-generation": "0",
+      "strimzi.io/configuration-hash": "3703df93",
+      "strimzi.io/kafka-version": "4.2.0",
+      "strimzi.io/revision": "dd08d8d1",
+      "strimzi.io/server-cert-hash": "1c9168a655b407055566129de7a839d84eb0dae0"
+    },
+    "containers": [
+      {
+        "allocatedResources": {
+          "cpu": "500m",
+          "memory": "2Gi"
+        },
+        "containerID": "cri-o://e40bb65f23156949c614c2bd52239076a0939d51556d187660404710070245d0",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "lastState": {},
+        "name": "kafka",
+        "ready": true,
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "requests": {
+            "cpu": "500m",
+            "memory": "2Gi"
+          }
+        },
+        "restartCount": 4,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-02T07:42:45Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0,
+              1000800000
+            ],
+            "uid": 1000800000
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/var/lib/kafka/data",
+            "name": "data"
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "strimzi-tmp"
+          },
+          {
+            "mountPath": "/opt/kafka/custom-config/",
+            "name": "kafka-metrics-and-logging"
+          },
+          {
+            "mountPath": "/var/opt/kafka",
+            "name": "ready-files"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-jxv68",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "a37dd96a-ff4d-48a0-892c-809bdd145120",
+      "resourceVersion": "1907863",
+      "generation": 1
+    },
+    "annotations": {
+      "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.130.0.16/23\"],\"mac_address\":\"0a:58:0a:82:00:10\",\"gateway_ips\":[\"10.130.0.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.130.0.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.130.0.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.130.0.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.130.0.1\"}],\"ip_address\":\"10.130.0.16/23\",\"gateway_ip\":\"10.130.0.1\",\"role\":\"primary\"}}",
+      "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.130.0.16\"\n    ],\n    \"mac\": \"0a:58:0a:82:00:10\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+      "openshift.io/scc": "restricted-v2",
+      "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+      "security.openshift.io/validated-scc-subject-type": "user",
+      "strimzi.io/clients-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-key-generation": "0",
+      "strimzi.io/configuration-hash": "7d07c0a4",
+      "strimzi.io/kafka-version": "4.2.0",
+      "strimzi.io/revision": "97cade03",
+      "strimzi.io/server-cert-hash": "f1978c45f2b6af41936f4ff3e9b5353bc08bd8f6"
+    },
+    "containers": [
+      {
+        "allocatedResources": {
+          "cpu": "500m",
+          "memory": "2Gi"
+        },
+        "containerID": "cri-o://d20d7c8c4b15009f1bfe9e737d32d83d54f58ee4cb2d648940a7588b58112d5b",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "lastState": {},
+        "name": "kafka",
+        "ready": true,
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "requests": {
+            "cpu": "500m",
+            "memory": "2Gi"
+          }
+        },
+        "restartCount": 4,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-02T07:43:32Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0,
+              1000800000
+            ],
+            "uid": 1000800000
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/var/lib/kafka/data",
+            "name": "data"
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "strimzi-tmp"
+          },
+          {
+            "mountPath": "/opt/kafka/custom-config/",
+            "name": "kafka-metrics-and-logging"
+          },
+          {
+            "mountPath": "/var/opt/kafka",
+            "name": "ready-files"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-944n7",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "name": "kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "eb01d080-79d4-405c-b956-a2733de42f28",
+      "resourceVersion": "1907591",
+      "generation": 1
+    },
+    "annotations": {
+      "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.128.0.45/23\"],\"mac_address\":\"0a:58:0a:80:00:2d\",\"gateway_ips\":[\"10.128.0.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.128.0.1\"}],\"ip_address\":\"10.128.0.45/23\",\"gateway_ip\":\"10.128.0.1\",\"role\":\"primary\"}}",
+      "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.128.0.45\"\n    ],\n    \"mac\": \"0a:58:0a:80:00:2d\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+      "openshift.io/scc": "restricted-v2",
+      "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+      "security.openshift.io/validated-scc-subject-type": "user",
+      "strimzi.io/clients-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-cert-generation": "0",
+      "strimzi.io/cluster-ca-key-generation": "0",
+      "strimzi.io/configuration-hash": "4f85001f",
+      "strimzi.io/kafka-version": "4.2.0",
+      "strimzi.io/revision": "0341d96d",
+      "strimzi.io/server-cert-hash": "0ac82799d1b803eb42b1f40ff744d6635090d153"
+    },
+    "containers": [
+      {
+        "allocatedResources": {
+          "cpu": "500m",
+          "memory": "2Gi"
+        },
+        "containerID": "cri-o://fb620fc56c9451d9026794d1b6bdf1a9f2b6363b85cb9e0f870917f58f3d4b2a",
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+        "imageID": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+        "lastState": {},
+        "name": "kafka",
+        "ready": true,
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "requests": {
+            "cpu": "500m",
+            "memory": "2Gi"
+          }
+        },
+        "restartCount": 4,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-02T07:43:10Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0,
+              1000800000
+            ],
+            "uid": 1000800000
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/var/lib/kafka/data",
+            "name": "data"
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "strimzi-tmp"
+          },
+          {
+            "mountPath": "/opt/kafka/custom-config/",
+            "name": "kafka-metrics-and-logging"
+          },
+          {
+            "mountPath": "/var/opt/kafka",
+            "name": "ready-files"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-qnldh",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ]
+  }
+]

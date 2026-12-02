@@ -1,0 +1,14 @@
+{
+  "source_backed_calculation_not_wire_capture": true,
+  "window": {
+    "start_ms": 65009,
+    "end_ms": 75009,
+    "records": 618,
+    "original_value_bytes": 618000,
+    "UTF8_key_bytes": 34388,
+    "batch_header_lower_bound_bytes": 37698,
+    "protocol_lower_bound_bytes": 690086
+  },
+  "nominal_10s_bytes": 655360,
+  "assumptions": "Inspected pinned native: compression none, queue1 and sequential delivery ACK; key+value+61-byte separate-batch lower bound, only invoke-to-ACK intervals fully contained in half-open window"
+}

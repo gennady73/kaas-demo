@@ -1,0 +1,64 @@
+{
+  "schema": "r305-diagnostic-audit/v1",
+  "status": "INCONCLUSIVE_SCOPED_QUOTA_DIAGNOSTIC",
+  "message_integrity": "ALL_ADMITTED_ORIGINALS_ACK_RECEIPT_COMMIT_RECONCILED",
+  "admitted_records_by_producer": {
+    "A1": 1500,
+    "A2": 1500,
+    "Bp": 986
+  },
+  "total_original_value_bytes": 3986000,
+  "received_and_committed_records": 3986,
+  "missing_duplicate_checksum_mismatches": 0,
+  "final_group_lag": 0,
+  "shared_broker_before_after_stable": true,
+  "shared_broker": 0,
+  "producer_positive_SDK_throttle": true,
+  "consumer_positive_SDK_throttle": true,
+  "positive_throttle_samples": {
+    "A1": 44,
+    "A2": 43,
+    "Bp": 0,
+    "Ac": 6,
+    "Bc": 0
+  },
+  "maximum_observed_A_dispatch_value_bytes_in_10s": 620000,
+  "A_backlog_original_value_bytes": 3000000,
+  "producer_and_consumer_pressure_envelopes_reached": false,
+  "B_E2E_p95_limit_ms": 1000,
+  "B_phases": {
+    "baseline": {
+      "samples": 163,
+      "p95_ms": 12
+    },
+    "producer": {
+      "samples": 245,
+      "p95_ms": 12
+    },
+    "recovery": {
+      "samples": 163,
+      "p95_ms": 12
+    },
+    "consumer": {
+      "samples": 239,
+      "p95_ms": 14
+    },
+    "post": {
+      "samples": 95,
+      "p95_ms": 15
+    },
+    "tail": {
+      "samples": 81,
+      "p95_ms": 13
+    }
+  },
+  "B_phase_sample_floor_met": true,
+  "B_fairness_criterion_matched": true,
+  "whole_client_seconds": 246.135,
+  "criterion": "Coordinator-selected existing proposed bounded diagnostic, not separately accepted productionSLO",
+  "byte_versus_request_quota_attribution": "NOT_ISOLATED_BY_COMBINED_SDK_THROTTLE; installed broker exporter lacks quota-type series",
+  "arbitrary_distinct_client_ID_scope": "NOT_TESTED; SDKdefaultclient.idrdkafka inferred from pinned source, not wire-captured",
+  "continuous_leader_churn_attestation": false,
+  "production_SLO_or_throughput_qualified": false,
+  "release_qualified": false
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "r305-runtime/v1",
+  "execution_authorized": false,
+  "deployment_authorized": false,
+  "authority_reference": null,
+  "job_start_unix_ms": null,
+  "plan_sha256": "8e5525f1c62935e852d44d70a828a78df2696df7d8f59dba737132352d843bb7",
+  "sources_sha256": "b4f2d4464eca9d515e7cebf18ff3b8373b27648a530bbe468d7d650d4ae031f7",
+  "binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "image_reference": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+  "deletion_enabled": false,
+  "external_notifications_enabled": false
+}

@@ -1,23 +1,23 @@
 # Remaining project completion work
 
-The shared sandbox launch is complete. Four R3 qualification areas remain; the Orders-to-Warehouse story does not introduce another acceptance gate. No passed security, payload or Registry case needs repetition merely to close the current queue. This plan authorizes no deployment, test traffic, overnight workload or disruptive action.
+The shared sandbox launch is complete. Three R3 qualification areas remain after the scoped R3-05 pass; the Orders-to-Warehouse story does not introduce another acceptance gate. No passed security, payload or Registry case needs repetition merely to close the current queue. This plan authorizes no deployment, test traffic, overnight workload or disruptive action.
 
 ## Finish the selected sandbox qualification
 
 | Order / area | Implementation or execution still needed | Completion evidence |
 |---|---|---|
-| 1. R3-05 quota/fairness | Publish the corrected exporter package; prepare the rule-only change at its existing GitOps owner path and a pinned manual activation. After deployment approval, verify actual exporter reload, preserved health and target identity. Prepare/approve the existing single bounded follow-up with valid typed sensors before pressure, including any sensor initialization within its existing positive/baseline budget. | Separate Produce/Fetch byte-rate/throttle and Request utilization/throttle observations per user/broker/time, combined with all ACK/receipt/offset reconciliation and tenant-B fairness. Missing/stale/non-finite sensors remain inconclusive. |
+| 1. R3-05 quota/fairness — scoped PASS | Completed one bounded follow-up after monitoring activation; all new Jobs are held. No additional quota run is scheduled. | [Result](r3-05-quota-followup-result-2026-12-02.md):3986 originals reconciled; typed Produce/Fetch byte throttling observed, Request utilization sampled below5% with undefined throttle averages retained; B p95 12–15ms. Production capacity and arbitrary client-ID behavior remain outside this bounded claim. |
 | 2. R3-07 recovery/no loss | Obtain DEP-PERSIST-01 supplying owner, scope and applicable storage-survival evidence. Select the recovery coverage claimed for this release and approve exact restart variants/window/restoration. Execute and reconcile the approved scenarios. A single-broker restart can be the smallest first scenario, but cannot qualify rolling/full-cluster/infrastructure restarts. | Acknowledged/ambiguous/received/durably processed/committed sets and offsets, retained lag/catch-up margin, restored health and measured recovery against the three-hour target for each claimed scope. Reuse inherited infrastructure evidence rather than duplicate destructive storage tests. |
 | 3. R3-08 continuity | Select an uninterrupted sandbox window and prepare/approve the final24-hour/100MB continuity run using the corrected runner/collector and existing custody contract. | Full24-hour producer/consumer progress and error/accounting evidence, final message/offset reconciliation and exported checksummed evidence. The previous stopped run is not a24hPASS. |
 | 4. R3-09 acceptance | Consolidate R3-05/07/08 outcomes, exact deployed pins/limits and selected operational scope; refresh the release handoff and obtain owner acceptance. | An explicit sandbox release decision, including any exclusions, runbooks, recovery responsibilities and evidence custody. Retain the accepted owner-led/no-backup/email-deferred sandbox model; do not invent staffed support or a production SLA. |
 
-The immediate next item after source publication is the **monitoring-only activation package at the existing owning path**, with its corrected pin and rollback ready for review. All deployment/test gates remain disabled until separately authorized. Zero restarts are expected for rule-only reload based on source/offline evidence; any disruptive fallback or budget increase requires approval.
+The immediate next item is **R3-07 recovery coverage**: reuse the inherited DEP-PERSIST-01 evidence and select/approve the exact bounded scenario. No recovery restart or continuity workload is authorized by the quota follow-up.
 
-R3-05's original value-versus-protocol pressure mismatch was explained offline. Exact byte-versus-request quota attribution still requires usable typed broker observations; do not repeat the old load merely to rediscover missing instrumentation. Sensors may be absent while idle, so the approved follow-up plan must explicitly budget positive/baseline sensor initialization before the pressure gate, not add an unbounded warm-up run.
+R3-05's original value-versus-protocol mismatch was resolved using the existing source-backed lower bound plus newly captured typed broker gauges. The frozen old auditor remains INCONCLUSIVE under its old value-only check; the new scoped result records the explicit combined evidence. Positive Request-quota enforcement was not separately stress-tested, and undefined averages were not imputed to zero. No previous capsule is relabeled PASS.
 
 R3-08 needs an actual24-hour window. A small sandbox continuity pass cannot establish TB throughput, storage survival or all restart categories. Release acceptance can explicitly select a limited sandbox scope; excluded requirements remain open rather than being relabeled PASS.
 
-## Additional product demonstrations, separate from the four R3 areas
+## Additional product demonstrations, separate from R3 acceptance
 
 | Capability | What remains | Scope |
 |---|---|---|

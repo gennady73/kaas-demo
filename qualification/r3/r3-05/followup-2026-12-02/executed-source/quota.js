@@ -1,0 +1,9 @@
+import native from 'k6/x/kaasr3data';import crypto from 'k6/crypto';import {sleep}from 'k6';import exec from 'k6/execution';import {runRole}from './core.mjs';
+const root=__ENV.R305_ROOT||'/quota',raw=open(root+'/plan.json'),runtime=JSON.parse(open(root+'/runtime.json')),sha=s=>crypto.sha256(s,'hex'),manifestRaw=open(root+'/sources.json'),manifest=JSON.parse(manifestRaw),plan=JSON.parse(raw);
+if(__ENV.K6_OUT||__ENV.K6_HTTP_DEBUG||sha(raw)!==runtime.plan_sha256||sha(manifestRaw)!==runtime.sources_sha256)throw Error('R305_SOURCE_REJECTED');
+if(manifest.schema!=='r305-source/v1'||Object.keys(manifest.files).sort().join(',')!==['Topology.java','core.mjs','launcher.py','log4j2.properties','quota.js'].join(','))throw Error('R305_SOURCE_REJECTED');
+for(const [file,digest]of Object.entries(manifest.files))if(sha(open(root+'/'+file))!==digest)throw Error('R305_SOURCE_REJECTED');
+for(const api of ['identity','start','openEvidence','snapshot','openProducer','openConsumer','position','produce','consume','commit','throttleStats','persistEvidence','closeAll','closeEvidence'])if(typeof native[api]!=='function')throw Error('R305_NATIVE_API_REJECTED');
+export const options={scenarios:Object.fromEntries(['A1','A2','Bp','Ac','Bc'].map(role=>[role,{executor:'per-vu-iterations',vus:1,iterations:1,exec:role,maxDuration:'285s',gracefulStop:'0s'}]))};
+function run(role){const result=runRole(role,plan,runtime,{native,sha,wall:()=>Date.now(),wait:ms=>sleep(ms/1000),emit:(kind,value)=>console.log('R305_'+kind+' '+JSON.stringify(value))});console.log('R305_RESULT '+JSON.stringify(result));if(result.status!=='ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT')exec.test.abort('R305_INCOMPLETE_NO_RETRY');}
+export function A1(){run('A1');}export function A2(){run('A2');}export function Bp(){run('Bp');}export function Ac(){run('Ac');}export function Bc(){run('Bc');}

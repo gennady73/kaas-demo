@@ -1,0 +1,374 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r305-run-20261202q1
+  namespace: kaas-demo
+immutable: true
+data:
+  plan.json: "{\n  \"schema\": \"r305-plan/v1\",\n  \"run_id\": \"r3-payload-q05-20261202q1\"\
+    ,\n  \"topic_A\": \"kaas-sbx-a-events\",\n  \"topic_B\": \"kaas-sbx-b-events\"\
+    ,\n  \"broker\": 0,\n  \"baseline_A\": 3012,\n  \"baseline_B\": 995,\n  \"producer_quota\"\
+    : 65536,\n  \"consumer_quota\": 262144,\n  \"request_percentage\": 5,\n  \"value_bytes\"\
+    : 1000,\n  \"maximum_original_bytes\": 4000000,\n  \"planned_maximum_original_bytes\"\
+    : 3993000,\n  \"maximum_seconds\": 300,\n  \"application_retries\": 0,\n  \"deletion_enabled\"\
+    : false,\n  \"external_notifications_enabled\": false,\n  \"producer_A\": {\n\
+    \    \"instances\": 2,\n    \"principal\": \"kaas-sbx-a-producer\",\n    \"maximum_records_each\"\
+    : 1500,\n    \"candidate_slots_each\": 2949,\n    \"offer_start_ms\": 65000,\n\
+    \    \"offer_end_ms\": 125000,\n    \"per_slot_phase_offsets\": [\n      0.25,\n\
+    \      0.75\n    ],\n    \"candidate_rate_total_original_Bps\": 98300,\n    \"\
+    late_skip_tolerance_ms\": 5\n  },\n  \"producer_B\": {\n    \"principal\": \"\
+    kaas-sbx-b-producer\",\n    \"maximum_records\": 993,\n    \"phases\": [\n   \
+    \   [\n        \"baseline\",\n        45000,\n        65000,\n        163\n  \
+    \    ],\n      [\n        \"producer\",\n        65000,\n        125000,\n   \
+    \     245\n      ],\n      [\n        \"recovery\",\n        125000,\n       \
+    \ 145000,\n        163\n      ],\n      [\n        \"consumer\",\n        145000,\n\
+    \        175000,\n        245\n      ],\n      [\n        \"post\",\n        175000,\n\
+    \        200000,\n        96\n      ],\n      [\n        \"tail\",\n        200000,\n\
+    \        240000,\n        81\n      ]\n    ],\n    \"late_skip_tolerance_ms\"\
+    : 5\n  },\n  \"consumer_A\": {\n    \"principal\": \"kaas-sbx-a-consumer\",\n\
+    \    \"subscribe_not_before_ms\": 145000,\n    \"expected_backlog_upper_bound\"\
+    : 3000,\n    \"minimum_inter_receipt_wait_ms\": 3\n  },\n  \"consumer_B\": {\n\
+    \    \"principal\": \"kaas-sbx-b-consumer\",\n    \"subscribe_not_before_ms\"\
+    : 30000,\n    \"finish_snapshot_not_before_ms\": 245000\n  },\n  \"criterion\"\
+    : {\n    \"kind\": \"COORDINATOR_SELECTED_BOUNDED_DIAGNOSTIC_USING_EXISTING_PROPOSAL_NOT_PRODUCTION_SLO\"\
+    ,\n    \"B_errors_or_missing\": 0,\n    \"minimum_samples_per_compared_phase\"\
+    : 30,\n    \"B_E2E_p95_limit\": \"max(2*baseline_p95,1000ms)\",\n    \"B_hard_observed_latency_stop_ms\"\
+    : 5000,\n    \"all_ACKs_reconciled_before_scope_PASS\": true,\n    \"no_throttle_sample\"\
+    : \"INCONCLUSIVE_NOT_ZERO\",\n    \"shared_broker_checks\": \"Before/after metadata\
+    \ and matching SDK broker samples; no continuous leader-churn attestation\"\n\
+    \  },\n  \"attribution_limit\": \"Capture separate typed user-only Produce/Fetch/Request\
+    \ gauges on the selected shared broker. Inactive sensors are absent, not zero;\
+    \ stop on health/instrumentation gap after bounded baseline initialization within\
+    \ this one run.\",\n  \"sdk_client_id\": \"rdkafka default from inspectedlibrdkafka2.14config/source;\
+    \ not wire-captured\",\n  \"budget_accounting\": \"Only admitted original value\
+    \ bytes count as ingestion; replay/consumption/protocol/replication separate;\
+    \ skipped candidate slots are not attempted Kafka records\",\n  \"typed_measurement_contract\"\
+    : {\n    \"instrumentation\": \"Previously activated14rules, installed exporter1.5.0.redhat-00001\"\
+    ,\n    \"collection_interval_seconds\": 10,\n    \"per_scrape_timeout_seconds\"\
+    : 12,\n    \"initialization\": \"Existing B baseline begins45s; A producer begins65s\
+    \ and A consumer145s. No additional warmup records or schedule changes. First\
+    \ active phase traffic initializes its sensors.\",\n    \"require_active_user_samples_by_ms\"\
+    : {\n      \"kaas-sbx-b-producer\": 80000,\n      \"kaas-sbx-b-consumer\": 80000,\n\
+    \      \"kaas-sbx-a-producer\": 90000,\n      \"kaas-sbx-a-consumer\": 175000\n\
+    \    },\n    \"required_for_each_active_principal\": [\n      \"respective Produce\
+    \ or Fetch byte-rate and throttle-time\",\n      \"Request request-time and throttle-time\"\
+    \n    ],\n    \"stop_on\": \"Health/exporter error, wrong entity, negative finite\
+    \ sample, or missing active entity byte-rate/request-time instrumentation by deadline.\
+    \ Undefined/NaN throttle averages are retained as undefined, never zero or positive\
+    \ proof; throttle attributes must be exposed after activation.\",\n    \"criteria\"\
+    : \"Delivery/offset reconciliation and unchanged existing B p95 criterion; independently\
+    \ report positive byte and Request throttle evidence per exact user and selected\
+    \ broker. Mixed positive values mean mixed binding, not byte-only attribution.\
+    \ No positive byte throttle is inconclusive, not PASS.\",\n    \"no_extra_traffic_or_budget\"\
+    : true,\n    \"undefined_averages\": \"Kafka records throttle-time only on throttle\
+    \ events; a never-throttled idle/low-load entity can expose NaN. Record undefined,\
+    \ do not impute zero or fail health solely for an undefined average.\"\n  }\n\
+    }\n"
+  runtime.json: "{\n  \"schema\": \"r305-runtime/v1\",\n  \"execution_authorized\"\
+    : true,\n  \"deployment_authorized\": true,\n  \"authority_reference\": \"Owner\
+    \ authorization: one bounded R3-05 quota/fairness follow-up 2026-12-02; no deletion/notifications;\
+    \ original Jobs held\",\n  \"job_start_unix_ms\": 1796220644865,\n  \"plan_sha256\"\
+    : \"8e5525f1c62935e852d44d70a828a78df2696df7d8f59dba737132352d843bb7\",\n  \"\
+    sources_sha256\": \"b4f2d4464eca9d515e7cebf18ff3b8373b27648a530bbe468d7d650d4ae031f7\"\
+    ,\n  \"binary_sha256\": \"80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858\"\
+    ,\n  \"image_reference\": \"image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb\"\
+    ,\n  \"deletion_enabled\": false,\n  \"external_notifications_enabled\": false\n\
+    }\n"
+  sources.json: "{\n  \"schema\": \"r305-source/v1\",\n  \"files\": {\n    \"core.mjs\"\
+    : \"099ce3a54358cf48c06880a6f86573606fe3d58769eb498a7fd63065fc48489c\",\n    \"\
+    quota.js\": \"5ece45d904888f63c7ff1bbb34e22ec2ed30a29027c3f814c7da11b0c687894d\"\
+    ,\n    \"launcher.py\": \"ad82dedc0ab8205c7e4bb78908e4607dc92a70e775f7cb3db46a89dabdf92893\"\
+    ,\n    \"Topology.java\": \"b68727a02ddd1eafbc28532189afcd323d9124116d90831acdf090506ff42fb6\"\
+    ,\n    \"log4j2.properties\": \"da852de93f47c369d4ab4481276a6b417be7b1459c097d3d77ae57956e78fe25\"\
+    \n  }\n}\n"
+  core.mjs: "// Pure finite schedule/ledger binder. Native/PVC/clock/logging are injected.\n\
+    export const ROLES=['A1','A2','Bp','Ac','Bc'];\nexport const B_PHASES=[['baseline',45000,65000,163],['producer',65000,125000,245],['recovery',125000,145000,163],['consumer',145000,175000,245],['post',175000,200000,96],['tail',200000,240000,81]];\n\
+    const must=x=>{if(!x)throw Error('R305_STOPPED');};\nexport const percentile95=a=>{must(a.length>0&&a.every(x=>Number.isFinite(x)&&x>=0));return\
+    \ [...a].sort((a,b)=>a-b)[Math.ceil(a.length*.95)-1];};\nexport function checkPlan(p){\n\
+    \ must(p.schema==='r305-plan/v1'&&/^r3-payload-[A-Za-z0-9_-]{1,33}$/.test(p.run_id));\n\
+    \ must(['events','audit'].some(s=>p.topic_A==='kaas-sbx-a-'+s)&&['events','audit'].some(s=>p.topic_B==='kaas-sbx-b-'+s));\n\
+    \ must(Number.isInteger(p.broker)&&p.broker>=0&&p.producer_quota===65536&&p.consumer_quota===262144&&p.request_percentage===5&&p.value_bytes===1000&&p.maximum_original_bytes===4000000&&p.planned_maximum_original_bytes===3993000&&p.maximum_seconds===300);\n\
+    \ must(p.deletion_enabled===false&&p.external_notifications_enabled===false&&p.application_retries===0&&Number.isSafeInteger(p.baseline_A)&&p.baseline_A>=0&&Number.isSafeInteger(p.baseline_B)&&p.baseline_B>=0);\n\
+    \ return true;\n}\nexport function schedule(role){\n if(role==='A1'||role==='A2')return\
+    \ Array.from({length:2949},(_,i)=>65000+(i+.25+(role==='A2'?.5:0))*60000/2949);\n\
+    \ if(role==='Bp')return B_PHASES.flatMap(([,start,end,n])=>Array.from({length:n},(_,i)=>start+(i+.5)*(end-start)/n));\n\
+    \ return [];\n}\nexport function payload(id,planHash,sha){return sha('r305|'+planHash+'|'+id).repeat(16).slice(0,1000);}\n\
+    export function decodeId(id,p){\n for(const role of ['A1','A2','Bp']){const topic=role==='Bp'?p.topic_B:p.topic_A,prefix=p.run_id+'-'+role+'/'+topic+'/';if(!id.startsWith(prefix))continue;const\
+    \ parts=id.slice(prefix.length).split('/');if(parts.length!==2||!parts.every(x=>/^(0|[1-9][0-9]*)$/.test(x)))break;const\
+    \ seq=Number(parts[0]),offered=Number(parts[1]);if(!Number.isSafeInteger(seq)||seq<0||seq>=(role==='Bp'?993:1500)||!Number.isSafeInteger(offered)||offered<0||offered>=240000)break;return\
+    \ {role,topic,seq,offered};}\n throw Error('R305_STOPPED');\n}\nexport function\
+    \ runRole(role,p,r,d){\n let started=false,journal=false,closed=false,seal=null,stage='admission',last=0,count=0,acks=0,receipts=0,commits=0,skipped=0,lastStats=0,pressureStart=null,pressureEnd=null;const\
+    \ observed=new Set(),base=role.startsWith('A')?p.baseline_A:p.baseline_B,topic=role.startsWith('A')?p.topic_A:p.topic_B,producer=['A1','A2','Bp'].includes(role),run=p.run_id+'-'+role,phaseValues={};\n\
+    \ const now=()=>{const n=d.native.now();must(Number.isSafeInteger(n)&&n>=last&&n<285000);last=n;return\
+    \ n;};\n const waitUntil=n=>{while(now()<n)d.wait(Math.min(n-last,500));};\n const\
+    \ persist=(id,type,fields={})=>{const raw=JSON.stringify({id,type,elapsed_ms:now(),topic,...fields,durable:true});const\
+    \ x=d.native.persistEvidence(raw);must(x?.ok===true&&x.durable===true&&x.event_sha256===d.sha(raw));};\n\
+    \ const stats=h=>{if(now()-lastStats<1000)return;lastStats=last;const result=d.native.throttleStats(h);must(result?.ok===true);for(const\
+    \ sample of result.samples||[])d.emit('THROTTLE',{role,principal:result.principal,topic,...sample});};\n\
+    \ try{\n  checkPlan(p);must(ROLES.includes(role)&&r.schema==='r305-runtime/v1'&&r.execution_authorized===true&&r.deployment_authorized===true&&r.deletion_enabled===false&&r.external_notifications_enabled===false);\n\
+    \  const id=d.native.identity();must(id?.ok===true&&id.mapping_id==='KAAS_R3_DATA_CONFLUENT_2_14_V2'&&id.native_version==='2.14.0'&&id.binary_sha256===r.binary_sha256);must(Number.isSafeInteger(r.job_start_unix_ms)&&d.wall()>=r.job_start_unix_ms&&d.wall()-r.job_start_unix_ms<=45000);\n\
+    \  must(d.native.start(r.job_start_unix_ms)?.ok===true);started=true;must(d.native.openEvidence(run,r.plan_sha256)?.ok===true);journal=true;\n\
+    \  stage='baseline';const initial=d.native.snapshot(topic,topic+'-group');must(initial?.ok===true&&initial.members===0&&initial.membership_observed===true&&initial.committed_offset===base&&initial.log_end_offset===base&&initial.log_start_offset<=base&&now()<25000);\n\
+    \  if(producer){\n   const principal=(role==='Bp'?'kaas-sbx-b':'kaas-sbx-a')+'-producer',opened=d.native.openProducer(principal,topic);must(opened?.ok===true);const\
+    \ h=opened.handle,cap=role==='Bp'?993:1500;stage='produce';\n   for(const slot\
+    \ of schedule(role)){\n    if(count>=cap)break;waitUntil(slot);const offered=now();if(offered>slot+5){skipped++;continue;}must(offered<(role==='Bp'?240000:125000));\n\
+    \    const key=run+'/'+topic+'/'+count+'/'+offered,value=payload(key,r.plan_sha256,d.sha);persist(key,'intent',{value_bytes:1000,checksum:d.sha(value)});count++;\n\
+    \    must(now()<250000);const invoke=now();if(pressureStart===null)pressureStart=invoke;const\
+    \ ack=d.native.produce(h,key,value),ackTime=now();must(ack?.ok===true&&ack.topic===topic&&ack.partition===0&&Number.isSafeInteger(ack.offset)&&ack.offset>=base&&ack.value_bytes===1000);acks++;\n\
+    \    persist(key,'ack',{partition:0,offset:ack.offset});pressureEnd=ackTime;d.emit('DELIVERY',{role,id:key,scheduled_ms:slot,offered_ms:offered,invoke_ms:invoke,ack_ms:ackTime,offset:ack.offset,value_bytes:1000});stats(h);\n\
+    \   }\n   if(role!=='Bp')while(now()<130000){stats(h);d.wait(250);}stats(h);\n\
+    \  }else{\n   if(role==='Bc'){waitUntil(30000);}else{waitUntil(145000);}\n   stage='consume';let\
+    \ target=null;\n   if(role==='Ac'){const snap=d.native.snapshot(topic,topic+'-group');must(snap?.ok===true&&snap.members===0&&snap.membership_observed===true&&snap.committed_offset===base&&snap.log_start_offset<=base&&Number.isSafeInteger(snap.log_end_offset)&&snap.log_end_offset>=base&&snap.log_end_offset-base<=3000);target=snap.log_end_offset-base;d.emit('BACKLOG',{role,topic,records:target,start_offset:base,end_offset:snap.log_end_offset,observed_ms:now()});}\n\
+    \   const principal=(role==='Ac'?'kaas-sbx-a':'kaas-sbx-b')+'-consumer',opened=d.native.openConsumer(principal,topic,topic+'-group');must(opened?.ok===true);const\
+    \ h=opened.handle;pressureStart=now();\n   if(role==='Bc'){const pos=d.native.position(h);must(pos?.ok===true&&pos.position===base);}\n\
+    \   while(now()<260000){\n    if(role==='Ac'&&receipts===target)break;\n    const\
+    \ polled=d.native.consume(h);must(polled?.ok===true&&Array.isArray(polled.messages));stats(h);\n\
+    \    for(const msg of polled.messages){\n     const decoded=decodeId(msg.key,p);must(decoded.topic===topic&&msg.topic===topic&&msg.partition===0&&Number.isSafeInteger(msg.offset)&&msg.offset===base+receipts&&!observed.has(msg.key)&&typeof\
+    \ msg.value==='string'&&msg.value.length===1000&&msg.value===payload(msg.key,r.plan_sha256,d.sha));must(role==='Ac'?decoded.role!=='Bp':decoded.role==='Bp');\n\
+    \     const received=now(),alias=run+'/'+msg.key,latency=received-decoded.offered;must(latency>=0);persist(alias,'receipt',{partition:0,offset:msg.offset,value_bytes:1000,checksum:d.sha(msg.value)});observed.add(msg.key);receipts++;must(now()<270000&&d.native.commit(h)?.ok===true);commits++;persist(alias,'commit',{partition:0,offset:msg.offset+1});pressureEnd=now();\n\
+    \     if(role==='Bc'){\n      must(latency<=5000);const phase=B_PHASES.find(([,a,b])=>decoded.offered>=a&&decoded.offered<b)?.[0];must(phase);(phaseValues[phase]??=[]).push(latency);\n\
+    \      const baseline=phaseValues.baseline||[];if(phase!=='baseline'&&baseline.length>=30&&phaseValues[phase].length>=30)must(percentile95(phaseValues[phase])<=Math.max(2*percentile95(baseline),1000));\n\
+    \     }else d.wait(3);\n    }\n    if(role==='Bc'&&now()>=245000&&polled.messages.length===0){const\
+    \ snap=d.native.snapshot(topic,topic+'-group');must(snap?.ok===true&&snap.members===1&&snap.membership_observed===true&&snap.committed_offset===base+receipts&&snap.log_end_offset>=base&&snap.log_end_offset-base<=993);if(snap.log_end_offset===snap.committed_offset)break;}\n\
+    \   }\n   if(role==='Ac')must(receipts===target);else{const snap=d.native.snapshot(topic,topic+'-group');must(snap?.ok===true&&snap.log_end_offset===base+receipts&&snap.committed_offset===snap.log_end_offset);}\n\
+    \   must(receipts===commits);stats(h);\n  }\n  stage='complete';\n }catch(_){stage='stopped_'+stage;}\n\
+    \ finally{\n  if(started){try{const x=d.native.closeAll();closed=x?.ok===true&&x.complete===true;}catch(_){closed=false;}}\n\
+    \  if(journal){try{seal=d.native.closeEvidence();}catch(_){seal=null;}}\n }\n\
+    \ if(started){try{const ended=d.native.now();if(Number.isSafeInteger(ended)&&ended>=last)last=ended;else\
+    \ closed=false;}catch(_){closed=false;}}\n const complete=last<295000&&stage==='complete'&&closed&&seal?.ok===true&&seal.events===2*(producer?acks:commits)&&(!producer||count===acks);\n\
+    \ return {schema:'r305-role-result/v1',role,run_id:run,status:complete?'ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT':'INCOMPLETE_STOPPED_NO_RETRY',stage,admitted:count,acknowledged:acks,received:receipts,committed:commits,skipped_slots:skipped,pressure_start_ms:pressureStart,pressure_end_ms:pressureEnd,elapsed_ms:last,close_complete:closed,journal_seal:seal?.ok===true?{events:seal.events,bytes:seal.bytes,sha256:seal.sha256}:null,release_qualified:false};\n\
+    }\n"
+  quota.js: 'import native from ''k6/x/kaasr3data'';import crypto from ''k6/crypto'';import
+    {sleep}from ''k6'';import exec from ''k6/execution'';import {runRole}from ''./core.mjs'';
+
+    const root=__ENV.R305_ROOT||''/quota'',raw=open(root+''/plan.json''),runtime=JSON.parse(open(root+''/runtime.json'')),sha=s=>crypto.sha256(s,''hex''),manifestRaw=open(root+''/sources.json''),manifest=JSON.parse(manifestRaw),plan=JSON.parse(raw);
+
+    if(__ENV.K6_OUT||__ENV.K6_HTTP_DEBUG||sha(raw)!==runtime.plan_sha256||sha(manifestRaw)!==runtime.sources_sha256)throw
+    Error(''R305_SOURCE_REJECTED'');
+
+    if(manifest.schema!==''r305-source/v1''||Object.keys(manifest.files).sort().join('','')!==[''Topology.java'',''core.mjs'',''launcher.py'',''log4j2.properties'',''quota.js''].join('',''))throw
+    Error(''R305_SOURCE_REJECTED'');
+
+    for(const [file,digest]of Object.entries(manifest.files))if(sha(open(root+''/''+file))!==digest)throw
+    Error(''R305_SOURCE_REJECTED'');
+
+    for(const api of [''identity'',''start'',''openEvidence'',''snapshot'',''openProducer'',''openConsumer'',''position'',''produce'',''consume'',''commit'',''throttleStats'',''persistEvidence'',''closeAll'',''closeEvidence''])if(typeof
+    native[api]!==''function'')throw Error(''R305_NATIVE_API_REJECTED'');
+
+    export const options={scenarios:Object.fromEntries([''A1'',''A2'',''Bp'',''Ac'',''Bc''].map(role=>[role,{executor:''per-vu-iterations'',vus:1,iterations:1,exec:role,maxDuration:''285s'',gracefulStop:''0s''}]))};
+
+    function run(role){const result=runRole(role,plan,runtime,{native,sha,wall:()=>Date.now(),wait:ms=>sleep(ms/1000),emit:(kind,value)=>console.log(''R305_''+kind+''
+    ''+JSON.stringify(value))});console.log(''R305_RESULT ''+JSON.stringify(result));if(result.status!==''ROLE_FINISHED_REQUIRES_EXTERNAL_AUDIT'')exec.test.abort(''R305_INCOMPLETE_NO_RETRY'');}
+
+    export function A1(){run(''A1'');}export function A2(){run(''A2'');}export function
+    Bp(){run(''Bp'');}export function Ac(){run(''Ac'');}export function Bc(){run(''Bc'');}
+
+    '
+  launcher.py: "#!/usr/bin/env python3\n\"\"\"Anchored <=295s quota diagnostic; verify\
+    \ shared leader before Kafka data.\"\"\"\nimport json,math,os,sys,time,subprocess,hashlib\n\
+    try:\n assert open('/arming/enabled').read().strip()=='true'\n with open('/quota/runtime.json')as\
+    \ f:r=json.load(f)\n with open('/quota/plan.json')as f:plan=json.load(f)\n source_raw=open('/quota/sources.json','rb').read();assert\
+    \ hashlib.sha256(source_raw).hexdigest()==r['sources_sha256']\n manifest=json.loads(source_raw);assert\
+    \ set(manifest['files'])=={'Topology.java','core.mjs','launcher.py','log4j2.properties','quota.js'}\n\
+    \ for name,digest in manifest['files'].items():assert hashlib.sha256(open('/quota/'+name,'rb').read()).hexdigest()==digest\n\
+    \ assert hashlib.sha256(open('/quota/plan.json','rb').read()).hexdigest()==r['plan_sha256']\n\
+    \ assert r['schema']=='r305-runtime/v1'and r['execution_authorized']is True and\
+    \ r['deployment_authorized']is True and r['deletion_enabled']is False and r['external_notifications_enabled']is\
+    \ False\n start=r['job_start_unix_ms'];now=time.time()*1000;assert type(start)is\
+    \ int and 0<=now-start<=45000\n assert not os.environ.get('K6_OUT')and not os.environ.get('K6_HTTP_DEBUG')\n\
+    \ # Metadata-only precondition. Same image/JVM and client mounts already verified.\n\
+    \ args=['java','-Xms32m','-Xmx128m','-XX:MaxMetaspaceSize=128m','-XX:ReservedCodeCacheSize=32m','-XX:ActiveProcessorCount=1','-Dlog4j2.configurationFile=/quota/log4j2.properties','--source','17','--class-path','/opt/kafka/libs/*','/quota/Topology.java']\n\
+    \ result=subprocess.run(args,capture_output=True,text=True,timeout=20);assert\
+    \ result.returncode==0\n rows=[json.loads(line.split('R305_TOPOLOGY ',1)[1])for\
+    \ line in result.stdout.splitlines()if line.startswith('R305_TOPOLOGY ')];assert\
+    \ len(rows)==4\n for topic in [plan['topic_A'],plan['topic_B']]:\n  row=next(x\
+    \ for x in rows if x['topic']==topic);assert row['leader']==plan['broker']and\
+    \ row['partition']==0 and len(row['ISR'])==len(row['replicas'])==2\n for row in\
+    \ rows:print('R305_TOPOLOGY '+json.dumps(row),flush=True)\n now=time.time()*1000;seconds=min(280,math.floor((start+290000-now)/1000));assert\
+    \ seconds>=1\nexcept (OSError,ValueError,KeyError,TypeError,AssertionError,StopIteration,subprocess.TimeoutExpired):\n\
+    \ print('R305_DISABLED_DEADLINE_OR_TOPOLOGY_PRECONDITION',file=sys.stderr);sys.exit(78)\n\
+    args=['/usr/bin/timeout','--signal=TERM','--kill-after=5s',str(seconds)+'s','/opt/r3/k6','run','--address=127.0.0.1:0','/quota/quota.js']\n\
+    os.execve(args[0],args,dict(os.environ,K6_NO_USAGE_REPORT='true'))\n"
+  Topology.java: "import java.util.*;\nimport java.nio.file.*;\nimport java.time.*;\n\
+    import java.util.concurrent.*;\nimport org.apache.kafka.clients.admin.*;\nclass\
+    \ Topology {\n static String q(String s){return \"\\\"\"+s.replace(\"\\\\\",\"\
+    \\\\\\\\\").replace(\"\\\"\",\"\\\\\\\"\")+\"\\\"\";}\n public static void main(String[]\
+    \ args){\n  try {\n   for(String tenant:List.of(\"a\",\"b\")){\n    String user=\"\
+    kaas-sbx-\"+tenant+\"-producer\",password=Files.readString(Path.of(\"/credentials/\"\
+    +user+\"/password\"));\n    if(password.isEmpty()||password.indexOf('\\n')>=0||password.indexOf('\\\
+    r')>=0||password.indexOf(0)>=0)throw new IllegalStateException();\n    Properties\
+    \ p=new Properties();p.put(\"bootstrap.servers\",\"kaas-dev-kafka-bootstrap.kaas-kafka.svc:9093\"\
+    );p.put(\"security.protocol\",\"SASL_SSL\");p.put(\"sasl.mechanism\",\"SCRAM-SHA-512\"\
+    );p.put(\"sasl.jaas.config\",\"org.apache.kafka.common.security.scram.ScramLoginModule\
+    \ required username=\"+q(user)+\" password=\"+q(password)+\";\");p.put(\"ssl.truststore.type\"\
+    ,\"PEM\");p.put(\"ssl.truststore.certificates\",Files.readString(Path.of(\"/credentials/cluster-ca/ca.crt\"\
+    )));p.put(\"ssl.endpoint.identification.algorithm\",\"https\");p.put(\"default.api.timeout.ms\"\
+    ,\"8000\");p.put(\"request.timeout.ms\",\"5000\");p.put(\"retries\",\"0\");p.put(\"\
+    client.id\",\"r305-topology-\"+tenant);\n    try(Admin admin=Admin.create(p)){\n\
+    \     var result=admin.describeTopics(List.of(\"kaas-sbx-\"+tenant+\"-events\"\
+    ,\"kaas-sbx-\"+tenant+\"-audit\")).allTopicNames().get(10,TimeUnit.SECONDS);\n\
+    \     for(var entry:result.entrySet())for(var part:entry.getValue().partitions()){\n\
+    \      if(part.leader()==null)throw new IllegalStateException();\n      System.out.println(\"\
+    R305_TOPOLOGY {\\\"topic\\\":\"+q(entry.getKey())+\",\\\"partition\\\":\"+part.partition()+\"\
+    ,\\\"leader\\\":\"+part.leader().id()+\",\\\"replicas\\\":\"+part.replicas().stream().map(n->n.id()).toList()+\"\
+    ,\\\"ISR\\\":\"+part.isr().stream().map(n->n.id()).toList()+\",\\\"UTC\\\":\"\
+    +q(Instant.now().toString())+\"}\");\n     }\n    }\n   }\n  }catch(Throwable\
+    \ error){System.out.println(\"R305_TOPOLOGY_FAILED\");System.exit(2);}\n }\n}\n"
+  log4j2.properties: 'status=off
+
+    rootLogger.level=off
+
+    '
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r305-arm-20261202q1
+  namespace: kaas-demo
+immutable: true
+data:
+  enabled: 'true'
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r305-quota-20261202q1
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-05
+    kaas.example.com/purpose: bounded-quota-diagnostic
+spec:
+  suspend: false
+  backoffLimit: 0
+  activeDeadlineSeconds: 295
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r2-component: client
+        kaas.example.com/r2-runner: trusted
+        kaas.example.com/r3-case: R3-05
+    spec:
+      serviceAccountName: kaas-r2-harness
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 0
+      containers:
+      - name: payload
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: K6_NO_USAGE_REPORT
+          value: 'true'
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        volumeMounts:
+        - name: cluster-ca
+          mountPath: /credentials/cluster-ca
+          readOnly: true
+        - name: credential-0
+          mountPath: /credentials/kaas-sbx-a-producer
+          readOnly: true
+        - name: credential-1
+          mountPath: /credentials/kaas-sbx-a-consumer
+          readOnly: true
+        - name: credential-2
+          mountPath: /credentials/kaas-sbx-b-producer
+          readOnly: true
+        - name: credential-3
+          mountPath: /credentials/kaas-sbx-b-consumer
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: arming
+          mountPath: /arming
+          readOnly: true
+        - name: evidence
+          mountPath: /evidence
+        - name: quota
+          mountPath: /quota
+          readOnly: true
+        command:
+        - python3
+        - /quota/launcher.py
+      volumes:
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: credential-0
+        secret:
+          secretName: kaas-sbx-a-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-1
+        secret:
+          secretName: kaas-sbx-a-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-2
+        secret:
+          secretName: kaas-sbx-b-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-3
+        secret:
+          secretName: kaas-sbx-b-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: tmp
+        emptyDir:
+          sizeLimit: 16Mi
+      - name: arming
+        configMap:
+          name: kaas-r305-arm-20261202q1
+      - name: evidence
+        persistentVolumeClaim:
+          claimName: kaas-r2-native-evidence
+      - name: quota
+        configMap:
+          name: kaas-r305-run-20261202q1
+      nodeSelector:
+        kubernetes.io/os: linux
+        kubernetes.io/arch: amd64
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000770000
+        fsGroup: 1000770000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                kaas.example.com/r2-component: evidence
+            topologyKey: kubernetes.io/hostname

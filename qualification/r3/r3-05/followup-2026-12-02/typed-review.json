@@ -1,0 +1,183 @@
+{
+  "schema": "r305-typed-observation-review/v1",
+  "selected_broker": 0,
+  "scrape_sets": 23,
+  "series": [
+    {
+      "user": "kaas-sbx-a-consumer",
+      "quota_type": "Fetch",
+      "family": "kaas_kafka_quota_byte_rate",
+      "finite_samples": 10,
+      "undefined_samples": 0,
+      "maximum": 254887.11716091394,
+      "first_positive_elapsed_ms": 156983,
+      "last_positive_elapsed_ms": 191810
+    },
+    {
+      "user": "kaas-sbx-a-consumer",
+      "quota_type": "Fetch",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 6,
+      "undefined_samples": 4,
+      "maximum": 2167.6,
+      "first_positive_elapsed_ms": 156983,
+      "last_positive_elapsed_ms": 215802
+    },
+    {
+      "user": "kaas-sbx-a-consumer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_request_time_percent",
+      "finite_samples": 23,
+      "undefined_samples": 0,
+      "maximum": 2.213292470265325,
+      "first_positive_elapsed_ms": 14671,
+      "last_positive_elapsed_ms": 191810
+    },
+    {
+      "user": "kaas-sbx-a-consumer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 0,
+      "undefined_samples": 23,
+      "maximum": null,
+      "first_positive_elapsed_ms": null,
+      "last_positive_elapsed_ms": null
+    },
+    {
+      "user": "kaas-sbx-a-producer",
+      "quota_type": "Produce",
+      "family": "kaas_kafka_quota_byte_rate",
+      "finite_samples": 17,
+      "undefined_samples": 0,
+      "maximum": 67228.35668553402,
+      "first_positive_elapsed_ms": 73244,
+      "last_positive_elapsed_ms": 120996
+    },
+    {
+      "user": "kaas-sbx-a-producer",
+      "quota_type": "Produce",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 9,
+      "undefined_samples": 8,
+      "maximum": 156.13513513513513,
+      "first_positive_elapsed_ms": 73244,
+      "last_positive_elapsed_ms": 168074
+    },
+    {
+      "user": "kaas-sbx-a-producer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_request_time_percent",
+      "finite_samples": 23,
+      "undefined_samples": 0,
+      "maximum": 3.090049215185252,
+      "first_positive_elapsed_ms": 14671,
+      "last_positive_elapsed_ms": 144332
+    },
+    {
+      "user": "kaas-sbx-a-producer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 0,
+      "undefined_samples": 23,
+      "maximum": null,
+      "first_positive_elapsed_ms": null,
+      "last_positive_elapsed_ms": null
+    },
+    {
+      "user": "kaas-sbx-b-consumer",
+      "quota_type": "Fetch",
+      "family": "kaas_kafka_quota_byte_rate",
+      "finite_samples": 20,
+      "undefined_samples": 0,
+      "maximum": 9817.832436587241,
+      "first_positive_elapsed_ms": 38940,
+      "last_positive_elapsed_ms": 252013
+    },
+    {
+      "user": "kaas-sbx-b-consumer",
+      "quota_type": "Fetch",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 0,
+      "undefined_samples": 20,
+      "maximum": null,
+      "first_positive_elapsed_ms": null,
+      "last_positive_elapsed_ms": null
+    },
+    {
+      "user": "kaas-sbx-b-consumer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_request_time_percent",
+      "finite_samples": 23,
+      "undefined_samples": 0,
+      "maximum": 0.3685936748893105,
+      "first_positive_elapsed_ms": 14671,
+      "last_positive_elapsed_ms": 252013
+    },
+    {
+      "user": "kaas-sbx-b-consumer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 0,
+      "undefined_samples": 23,
+      "maximum": null,
+      "first_positive_elapsed_ms": null,
+      "last_positive_elapsed_ms": null
+    },
+    {
+      "user": "kaas-sbx-b-producer",
+      "quota_type": "Produce",
+      "family": "kaas_kafka_quota_byte_rate",
+      "finite_samples": 19,
+      "undefined_samples": 0,
+      "maximum": 9715.562565720295,
+      "first_positive_elapsed_ms": 49601,
+      "last_positive_elapsed_ms": 239262
+    },
+    {
+      "user": "kaas-sbx-b-producer",
+      "quota_type": "Produce",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 0,
+      "undefined_samples": 19,
+      "maximum": null,
+      "first_positive_elapsed_ms": null,
+      "last_positive_elapsed_ms": null
+    },
+    {
+      "user": "kaas-sbx-b-producer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_request_time_percent",
+      "finite_samples": 23,
+      "undefined_samples": 0,
+      "maximum": 0.46913605808012904,
+      "first_positive_elapsed_ms": 14671,
+      "last_positive_elapsed_ms": 252013
+    },
+    {
+      "user": "kaas-sbx-b-producer",
+      "quota_type": "Request",
+      "family": "kaas_kafka_quota_throttle_time_milliseconds",
+      "finite_samples": 0,
+      "undefined_samples": 23,
+      "maximum": null,
+      "first_positive_elapsed_ms": null,
+      "last_positive_elapsed_ms": null
+    }
+  ],
+  "positive_throttle_in_matching_phase": {
+    "kaas-sbx-a-producer/Produce": true,
+    "kaas-sbx-a-producer/Request": false,
+    "kaas-sbx-a-consumer/Fetch": true,
+    "kaas-sbx-a-consumer/Request": false
+  },
+  "producer_byte_throttle_observed": true,
+  "consumer_byte_throttle_observed": true,
+  "request_throttling_observed": false,
+  "undefined_is_zero": false,
+  "exclusive_per_request_causality_proven": false,
+  "limits": [
+    "Typed broker gauges are sampled averages with their own smoothing windows; not packet capture or per-request event tracing.",
+    "Undefined averages remain undefined and cannot establish a zero-throttle negative control.",
+    "Before/after shared leader stability plus selected-broker samples does not prove absence of transient leader churn."
+  ]
+}

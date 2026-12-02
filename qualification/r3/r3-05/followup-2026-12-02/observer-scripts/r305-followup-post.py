@@ -1,0 +1,5 @@
+# Capture terminal outcome before metadata observers; never retry the data Job.
+j=get('job','kaas-demo',R305_JOB);ps=[p for p in get('pods','kaas-demo')['items'] if p['metadata'].get('labels',{}).get('job-name')==R305_JOB];save('lifecycle-latest',{'job':meta(j),'job_status':j.get('status',{}),'Pods':[{'metadata':meta(p),'status':p['status']}for p in ps]});assert j.get('status',{}).get('active',0)==0,'data Job still active'
+p=oc(['logs','job/'+R305_JOB,'-n','kaas-demo']);assert len(p.stdout)<8388608 and b'sha256~'not in p.stdout;(E/'client.log').write_bytes(p.stdout)
+metadata_job=yaml.safe_load((E/'metadata-before.yaml').read_text());META_POST='kaas-r305-meta-after-20261202q1';metadata_job['metadata']['name']=META_POST;raw=yaml.safe_dump(metadata_job,sort_keys=False).encode();(E/'metadata-after.yaml').write_bytes(raw)
+p=subprocess.run(['/home/gunger/.local/bin/oc','--request-timeout=20s','create','-f','-','-o','name'],input=raw,env=ENV,capture_output=True,pass_fds=(fd,),timeout=30);assert p.returncode==0;save('metadata-after-create',{'objects':p.stdout.decode().splitlines(),'kafka_data_bytes':0});print('DATA_JOB_TERMINAL_METADATA_AFTER_STARTED',flush=True)

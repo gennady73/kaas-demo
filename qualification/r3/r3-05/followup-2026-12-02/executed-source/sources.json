@@ -1,0 +1,10 @@
+{
+  "schema": "r305-source/v1",
+  "files": {
+    "core.mjs": "099ce3a54358cf48c06880a6f86573606fe3d58769eb498a7fd63065fc48489c",
+    "quota.js": "5ece45d904888f63c7ff1bbb34e22ec2ed30a29027c3f814c7da11b0c687894d",
+    "launcher.py": "ad82dedc0ab8205c7e4bb78908e4607dc92a70e775f7cb3db46a89dabdf92893",
+    "Topology.java": "b68727a02ddd1eafbc28532189afcd323d9124116d90831acdf090506ff42fb6",
+    "log4j2.properties": "da852de93f47c369d4ab4481276a6b417be7b1459c097d3d77ae57956e78fe25"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "metadata": {
+      "name": "kaas-r305-meta-before-20261202q1",
+      "namespace": "kaas-demo",
+      "uid": "fe91a33a-752e-469c-b1cc-a27ea87b7fcc",
+      "resourceVersion": "2041390",
+      "generation": 2
+    },
+    "suspended": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r305-quota-20261202q1",
+      "namespace": "kaas-demo",
+      "uid": "5968f4d7-cbd1-4617-bafc-7e4fa10f22e9",
+      "resourceVersion": "2041408",
+      "generation": 2
+    },
+    "suspended": true,
+    "active": 0
+  },
+  {
+    "metadata": {
+      "name": "kaas-r305-meta-after-20261202q1",
+      "namespace": "kaas-demo",
+      "uid": "a5447449-7b42-48eb-a366-a97066cc3592",
+      "resourceVersion": "2041416",
+      "generation": 2
+    },
+    "suspended": true,
+    "active": 0
+  }
+]
