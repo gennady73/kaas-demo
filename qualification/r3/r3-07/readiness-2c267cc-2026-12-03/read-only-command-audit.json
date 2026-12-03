@@ -1,0 +1,415 @@
+[
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pod",
+      "kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "exec",
+    "args": [
+      "exec",
+      "-n",
+      "kaas-kafka",
+      "kaas-dev-dual-role-1",
+      "-c",
+      "kafka"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "verb": "get",
+    "args": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0
+  }
+]

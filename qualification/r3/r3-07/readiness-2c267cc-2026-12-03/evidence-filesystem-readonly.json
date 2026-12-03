@@ -1,0 +1,10 @@
+{
+  "path": "/var/lib/r2/r3data",
+  "effective_uid": 1000770000,
+  "effective_gid": 0,
+  "owner_uid": 1000770000,
+  "owner_gid": 1000770000,
+  "mode": "0o2770",
+  "available_bytes": 981700608,
+  "writable_access_check": true
+}

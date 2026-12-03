@@ -1,0 +1,10 @@
+{
+  "all_jobs": 51,
+  "held_jobs": 35,
+  "active_jobs": 0,
+  "storage_bindings": 3,
+  "credential_metadata_only": 4,
+  "namespace_uid_matches_worker": true,
+  "permissions_checked": 8,
+  "no_client_connection_or_offset_probe_performed": true
+}

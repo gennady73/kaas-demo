@@ -1,0 +1,6 @@
+{
+  "memory_only_session_closed": true,
+  "persistent_credentials_written": false,
+  "original_four_client_Jobs_changed": false,
+  "runtime_counts": "Read-only readiness only; no clients, Jobs or faults run"
+}

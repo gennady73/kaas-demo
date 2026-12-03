@@ -1,0 +1,50 @@
+[
+  {
+    "verb": "get",
+    "resource": "pods",
+    "namespace": "kaas-kafka",
+    "allowed": true
+  },
+  {
+    "verb": "create",
+    "resource": "pods/exec",
+    "namespace": "kaas-kafka",
+    "allowed": true
+  },
+  {
+    "verb": "get",
+    "resource": "persistentvolumes",
+    "namespace": null,
+    "allowed": true
+  },
+  {
+    "verb": "create",
+    "resource": "jobs.batch",
+    "namespace": "kaas-demo",
+    "allowed": true
+  },
+  {
+    "verb": "patch",
+    "resource": "jobs.batch",
+    "namespace": "kaas-demo",
+    "allowed": true
+  },
+  {
+    "verb": "create",
+    "resource": "configmaps",
+    "namespace": "kaas-demo",
+    "allowed": true
+  },
+  {
+    "verb": "get",
+    "resource": "pods/log",
+    "namespace": "kaas-demo",
+    "allowed": true
+  },
+  {
+    "verb": "create",
+    "resource": "pods/exec",
+    "namespace": "kaas-demo",
+    "allowed": true
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "claim": {
+      "name": "data-kaas-dev-dual-role-0",
+      "namespace": "kaas-kafka",
+      "uid": "c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "resourceVersion": "422174"
+    },
+    "phase": "Bound",
+    "storageClassName": "gp3-csi",
+    "capacity": {
+      "storage": "20Gi"
+    },
+    "volumeMode": "Filesystem",
+    "volume_name": "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+    "volume_uid": "89aa6d29-d4ab-467b-9a8f-8c55754ecd5e",
+    "driver": "ebs.csi.aws.com",
+    "volume_spec_sha256": "f5020c442f9ae85f68b3d14847d3da7699f90c8a4c6b3721d7b08148d8cc8eec",
+    "reclaimPolicy": "Delete"
+  },
+  {
+    "claim": {
+      "name": "data-kaas-dev-dual-role-1",
+      "namespace": "kaas-kafka",
+      "uid": "c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "resourceVersion": "422178"
+    },
+    "phase": "Bound",
+    "storageClassName": "gp3-csi",
+    "capacity": {
+      "storage": "20Gi"
+    },
+    "volumeMode": "Filesystem",
+    "volume_name": "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+    "volume_uid": "9a1bff16-9159-4c10-a270-1cd038505f27",
+    "driver": "ebs.csi.aws.com",
+    "volume_spec_sha256": "e881fa21a4a5974fddbee98f60defd6de772bc34cdad097479fea9cc45a685f7",
+    "reclaimPolicy": "Delete"
+  },
+  {
+    "claim": {
+      "name": "data-kaas-dev-dual-role-2",
+      "namespace": "kaas-kafka",
+      "uid": "75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "resourceVersion": "422171"
+    },
+    "phase": "Bound",
+    "storageClassName": "gp3-csi",
+    "capacity": {
+      "storage": "20Gi"
+    },
+    "volumeMode": "Filesystem",
+    "volume_name": "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+    "volume_uid": "2cdc75bb-8585-4fb8-8989-b07e9f5e5921",
+    "driver": "ebs.csi.aws.com",
+    "volume_spec_sha256": "ad7adf1634e6574ca3a8eb4dad5fab9721ca81c73e4ad310842f80037b0197b2",
+    "reclaimPolicy": "Delete"
+  }
+]

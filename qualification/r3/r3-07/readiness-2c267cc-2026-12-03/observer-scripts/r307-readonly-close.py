@@ -1,0 +1,3 @@
+assert jobs()==json.loads((O/'four-Jobs-before.json').read_text())
+save('read-only-scope-closeout',{'source_commit':'2c267ccb450e96dbe0005ed0eeaadf8ef581fb0c','adapter_invocations_read_only':all(c['verb']in ['get','exec']for c in port.calls),'only_adapter_exec_was_readonly_process_inspection':True,'additional_exec':'Read-only stat/statvfs/access check in existing evidence sink; no file writes','nonpersistent_permission_checks':'SelfSubjectAccessReview via oc auth can-i only','Secret_metadata_negotiation':'PartialObjectMetadata, no data field requested/read','source_control_mutations':0,'cluster_resource_mutations':0,'test_or_fault_calls':0,'R3_08_suspended':True,'original_four_jobs_preserved':True})
+print('READ_ONLY_SCOPE_CLOSED',flush=True)

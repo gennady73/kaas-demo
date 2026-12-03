@@ -1,0 +1,26 @@
+{
+  "PVC": {
+    "name": "kaas-r2-native-evidence",
+    "namespace": "kaas-demo",
+    "uid": "d2cd40eb-6e4b-48d2-a2af-d4b5d10879a2",
+    "resourceVersion": "1057001"
+  },
+  "capacity": {
+    "storage": "1Gi"
+  },
+  "pod": {
+    "name": "kaas-r2-evidence-68fbdb6467-bdz6p",
+    "namespace": "kaas-demo",
+    "uid": "95789e3e-26e1-4a5c-a146-5c0ff02a2e21",
+    "resourceVersion": "2096581",
+    "generation": 1
+  },
+  "containers": [
+    {
+      "name": "evidence",
+      "ready": true,
+      "restartCount": 2,
+      "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r2-sink@sha256:f730c89baceda0f8a536ab9c94696b768c996fe55d60202300095b4d450efa25"
+    }
+  ]
+}

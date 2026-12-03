@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "name": "amqstreams.v3.2.1-10",
+    "namespace": "kafka-operator",
+    "uid": "d5d59f5a-ef43-4467-969c-69854e0f92a8",
+    "resourceVersion": "2097077",
+    "generation": 1
+  },
+  "version": "3.2.1-10",
+  "phase": "Succeeded"
+}

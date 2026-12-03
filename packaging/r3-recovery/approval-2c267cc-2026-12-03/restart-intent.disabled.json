@@ -1,0 +1,106 @@
+{
+  "status": "READY_FOR_OWNER_REVIEW_NOT_AUTHORIZED",
+  "source_commit": "2c267ccb450e96dbe0005ed0eeaadf8ef581fb0c",
+  "execution_enabled": false,
+  "fault_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "R3_08": "SUSPENDED_BY_OWNER",
+  "profile_sha256": "78b2959cc1c950d98094746cdac46e4306ce86209af58ea8d2815f79e01e9371",
+  "implementation_lock_sha256": "d9004850b457d88547f0730f9e0f9bfdc65b3d0be2b43e9ec2c54c1c4831e89f",
+  "proposed_window": {
+    "timezone": "Asia/Jerusalem",
+    "start": "2026-12-03T11:40:00+02:00",
+    "end": "2026-12-03T12:00:00+02:00",
+    "UTC_start": "2026-12-03T09:40:00+00:00",
+    "UTC_end": "2026-12-03T10:00:00+00:00",
+    "approved": false
+  },
+  "target": {
+    "namespace": "kaas-kafka",
+    "pod": "kaas-dev-dual-role-1",
+    "container": "kafka",
+    "pod_uid": "a37dd96a-ff4d-48a0-892c-809bdd145120",
+    "observed_restart_count": 5,
+    "fault_attempt_max": 1
+  },
+  "budget": {
+    "original_value_bytes": 34816,
+    "maximum_records": 34,
+    "seed_records": 32,
+    "post_recovery_probes": 2,
+    "data_Jobs": 2,
+    "metadata_only_Jobs": 2,
+    "maximum_concurrent_Jobs": 1,
+    "whole_window_seconds": 1200,
+    "fault_to_reconciled_stable_stop_seconds": 900,
+    "stable_seconds": 60,
+    "application_retries": 0,
+    "new_PVCs": 0,
+    "quota_or_resource_limit_increase": false
+  },
+  "new_Jobs_and_ConfigMaps_only": [
+    {
+      "name": "kaas-r307-r307-20261203a-inspect-before",
+      "namespace": "kaas-demo",
+      "kind": "Job",
+      "phase": "inspect",
+      "suspend": true,
+      "activeDeadlineSeconds": 120,
+      "backoffLimit": 0,
+      "source_ConfigMap": "kaas-r307-r307-20261203a-inspect-before"
+    },
+    {
+      "name": "kaas-r307-r307-20261203a-seed",
+      "namespace": "kaas-demo",
+      "kind": "Job",
+      "phase": "seed",
+      "suspend": true,
+      "activeDeadlineSeconds": 120,
+      "backoffLimit": 0,
+      "source_ConfigMap": "kaas-r307-r307-20261203a-seed"
+    },
+    {
+      "name": "kaas-r307-r307-20261203a-recover",
+      "namespace": "kaas-demo",
+      "kind": "Job",
+      "phase": "recover",
+      "suspend": true,
+      "activeDeadlineSeconds": 120,
+      "backoffLimit": 0,
+      "source_ConfigMap": "kaas-r307-r307-20261203a-recover"
+    },
+    {
+      "name": "kaas-r307-r307-20261203a-inspect-after",
+      "namespace": "kaas-demo",
+      "kind": "Job",
+      "phase": "inspect",
+      "suspend": true,
+      "activeDeadlineSeconds": 120,
+      "backoffLimit": 0,
+      "source_ConfigMap": "kaas-r307-r307-20261203a-inspect-after"
+    }
+  ],
+  "before_fault_guards": [
+    "Live current identities/version/health equal reviewed source and target; no other change/active Jobs",
+    "Original clients remain held; metadata checks exact shared leader0/fullISR{0,1}, actual independent group offsets/no lag",
+    "32 seeds ACKed, raw-checksum/offset journals sealed/exported/audited before fault",
+    "Fresh guarded process binding immediately before the one signal",
+    "Approval source/profile/UID/window hashes all match"
+  ],
+  "no_current_client_or_fault_authority": true,
+  "later_execution_command": [
+    "python3",
+    "packaging/r3-recovery/driver/main.py",
+    "--profile",
+    "packaging/r3-recovery/approval-2c267cc-2026-12-03/profile.disabled.json",
+    "--out",
+    "/home/gunger/Projects/kaas-solution/kaas-demo/qualification/r3/r3-07/run-r307-20261203a",
+    "--run",
+    "--approval",
+    "packaging/r3-recovery/approval-2c267cc-2026-12-03/approval.disabled.json"
+  ],
+  "readiness_reference": "qualification/r3/r3-07/readiness-2c267cc-2026-12-03/result.json",
+  "readiness_observed_at_utc": "2026-12-03T09:27:46.186677+00:00",
+  "remaining_runtime_barriers": "Approved first metadata phase verifies actual leader/ISR/group offsets before any seed; no client/admin Job was run during this read-only refresh."
+}
