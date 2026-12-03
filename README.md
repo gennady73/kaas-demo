@@ -36,7 +36,7 @@ Qualification code and receipts live under `tests/`, `packaging/` and `qualifica
 
 - [R3-07 controlled follower recovery passed](docs/r3-07-controlled-recovery-result-2026-12-03.md): one restart,34/34 records reconciled, zero final lag,155 seconds including stability. Broader restart/storage qualification remains open; no next run is armed.
 - R3-08 continuity is **suspended by the owner** for the sandbox and deferred to the real environment. No24-hour PASS is claimed and no daily run is armed.
-- Final handover requires the agreed recovery result and owner acceptance of the selected scope and explicit limitations.
+- [R3-09 scoped sandbox handover is owner-accepted](docs/r3-09-sandbox-handover-2026-12-03.md), with A1–A7 limitations. Production acceptance remains open; R3-08 stays suspended and no new test is queued.
 
 The sandbox profile is shared Kafka4.2.0 on Streams operator3.2.1-10 with RF2/minISR2, six-hour retention and TLS/SCRAM. It is not a production2TB/20TB capacity qualification. Target storage is VSAN with ODF migration planned; the sandbox uses gp3/EBS. See the blueprint for target adaptation and remaining scope.
 

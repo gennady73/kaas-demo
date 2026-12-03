@@ -1,0 +1,77 @@
+{
+  "schema": "kaas-r309-owner-acceptance/v1",
+  "status": "ACCEPTED_SCOPED_SANDBOX_HANDOVER",
+  "prepared_on": "2026-12-03",
+  "candidate_baseline_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+  "scope": "Existing shared trusted-owner sandbox service and reusable reference blueprint; no production release",
+  "decision_authority": "gunger, sandbox owner and approver",
+  "owner_decision": "Accept the scoped sandbox handover with A1\u2013A7; production acceptance remains open.",
+  "owner_decision_reference": "Explicit owner instruction in coordinating chat, recorded December 3, 2026",
+  "accepted_at_utc": "2026-12-03T09:55:46.933977+00:00",
+  "sandbox_handover_accepted": true,
+  "full_SRS_accepted": false,
+  "production_release_accepted": false,
+  "evidence_index": "evidence-index.json",
+  "limitations": [
+    {
+      "id": "A1",
+      "scope": "Recovery and inherited storage",
+      "disposition": "LIMITED_CASE_ONLY_BROADER_CLAIMS_OPEN",
+      "detail": "Only controlled quiescent follower-process restart passed. DEP-PERSIST-01 supplier owner/project/version/applicable survival evidence remains open. No leader, abrupt/rolling/full/infrastructure restart or VSAN/ODF qualification."
+    },
+    {
+      "id": "A2",
+      "scope": "Continuity/capacity",
+      "disposition": "OWNER_SUSPENDED_REAL_ENVIRONMENT_LATER",
+      "detail": "No24hPASS. R3-08 requirement retained for real environment. No2TB/20TB daily throughput or target partition/resource capacity claim."
+    },
+    {
+      "id": "A3",
+      "scope": "Tenant and identity boundary",
+      "disposition": "TRUSTED_OWNER_SHARED_SANDBOX",
+      "detail": "KafkaTLS/SCRAM+ACLs are separate from KeycloakRegistry roles. Tenant-scopedArgo delegation,KafkaOAuth,hostileKubernetes tenant isolation,dedicated mode and externalKafka exposure are not qualified by this handover."
+    },
+    {
+      "id": "A4",
+      "scope": "Operations and evidence",
+      "disposition": "OWNER_LED_NO_EXTERNAL_PAGING",
+      "detail": "gunger is owner/approver/responder/custodian; no backup. Email deferred, external notifications disabled.24hmetrics/4PVC24GiB selection and7dayevidence/workspacecopy retained; workspacecopy is not independent failure-domain backup. No24x7staffedSLA or tested restore for all components."
+    },
+    {
+      "id": "A5",
+      "scope": "Application demonstration",
+      "disposition": "JOINED_EXAMPLE_NOT_IMPLEMENTED",
+      "detail": "No tenantportal or working schema-awareOrders/Warehouse application claimed. Registry schema definitions are not automatic Kafka payload validation; applications must integrate serializers/schema references."
+    },
+    {
+      "id": "A6",
+      "scope": "Target deployment and release",
+      "disposition": "PRODUCTION_NOT_ACCEPTED",
+      "detail": "Curated26resource sandbox reference reuses fixed namespaces/URLs/gp3/SCC allocations. Air-gap mirrors,targetstorage/identity/failure domains/resources,compatibility and mode-specific qualification remain target work. Gravitino cancelled; Helm deferred. No new deployment or ownership migration."
+    },
+    {
+      "id": "A7",
+      "scope": "Evidence interpretation",
+      "disposition": "SCOPE_AND_PROVENANCE_PRESERVED",
+      "detail": "R3-05 raw audits remainINCONCLUSIVE; later combinedC0review is the scopedPASS source. Other raw failures and superseded partial attempts are not promoted. This consolidation is not independent reviewer signoff."
+    }
+  ],
+  "execution_enabled": false,
+  "client_workloads_enabled": false,
+  "broker_fault_enabled": false,
+  "R3_08": "SUSPENDED_BY_OWNER_REAL_ENVIRONMENT_LATER",
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "automatic_next_run": false,
+  "approval_effect": "Documentation of selected handover scope only; does not authorize tests, restart, cleanup, upgrades, deployment or budget changes.",
+  "acceptance_timestamp_basis": "Time owner acceptance was recorded; chat message timestamp not independently available",
+  "accepted_limitations": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+  ]
+}

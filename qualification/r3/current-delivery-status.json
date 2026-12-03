@@ -13,7 +13,7 @@
     "assessment": "r3-07/current-assessment.json",
     "full_R3_07_qualified": false,
     "inherited_storage_qualified": false,
-    "remaining": "Inherited DEP-PERSIST-01 reference and explicit broader-scope limitations for owner acceptance; no new live case armed."
+    "remaining": "Broader restart and inherited DEP-PERSIST-01 evidence remain open; their limitation is accepted for this sandbox handover, not qualified or waived. No next run armed."
   },
   "R3-08": {
     "status": "SUSPENDED_BY_OWNER",
@@ -23,8 +23,23 @@
     "qualified": false
   },
   "R3-09": {
-    "status": "OWNER_ACCEPTANCE_PENDING",
-    "production_release_accepted": false
+    "status": "ACCEPTED_SCOPED_SANDBOX_HANDOVER",
+    "reference": "r3-09/acceptance.json",
+    "handover": "../../docs/r3-09-sandbox-handover-2026-12-03.md",
+    "candidate_baseline_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+    "sandbox_handover_accepted": true,
+    "production_release_accepted": false,
+    "accepted_at_utc": "2026-12-03T09:55:46.933977+00:00",
+    "full_SRS_accepted": false,
+    "accepted_limitations": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+    ]
   },
   "client_workloads_enabled": false,
   "broker_fault_enabled": false,

@@ -1,0 +1,143 @@
+{
+  "schema": "kaas-r309-evidence-index/v1",
+  "baseline_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+  "assessment_type": "C0 saved-evidence consolidation; no independent concurrence or fresh runtime observation",
+  "entries": [
+    {
+      "area": "Service blueprint and operating contract",
+      "path": "blueprint/README.md",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "44f3b8ca2310635ff515637e8576203aeff3bf3ae7edc63a922b81fa9ac4459c",
+      "disposition": "SHARED_SANDBOX_REFERENCE",
+      "scope_and_limits": "Service resources, tenant journey, platform/application responsibilities; not a new installer"
+    },
+    {
+      "area": "Reference manifest catalog",
+      "path": "blueprint/resource-catalog.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "29d40e43610192934d2c2e8960f56cd1e7a41d19d0de0cfe59dabec3e704d45a",
+      "disposition": "CURATED_REFERENCE",
+      "scope_and_limits": "26 service objects; current live GitOps ownership remains on existing paths"
+    },
+    {
+      "area": "Native client integration",
+      "path": "docs/r2-05a3f2d-retest-2026-11-26/results.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "fd6b4fc42125e251a2e69ac0377263ce08c575ee33a9954501851e1bd94a011f",
+      "disposition": "BOUNDED_NATIVE_PASS",
+      "scope_and_limits": "16 positive originals reconciled and eight selected negative cases; prior failed attempts retained"
+    },
+    {
+      "area": "Evidence auditor",
+      "path": "qualification/r3/r3-00/result.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "a64fefe4ff5bbffeff968b5530309d23257f7011bbfa2c7feb34bad600c66a8b",
+      "disposition": "OFFLINE_AUDITOR_SCOPE_COMPLETE",
+      "scope_and_limits": "Saved regression and sealed R2 re-audit results; not a fresh run"
+    },
+    {
+      "area": "Configuration and authority",
+      "path": "qualification/r3/r3-01/result.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "3f31da2d08f6a8c400ebd0308f25e3efb82281030108120d7ea0cc82cd66214a",
+      "disposition": "OWNER_CONTRACT_SCOPE",
+      "scope_and_limits": "No general hostile-tenant admission/revocation acceptance"
+    },
+    {
+      "area": "Security boundaries",
+      "path": "docs/r3-qualification-status-2026-12-01.md",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "bf4a03bf003b1fdf4bccc0f20596a788be7b5d81d896a20d9895d43644532a33",
+      "disposition": "SELECTED_BOUNDARIES_RECORDED",
+      "scope_and_limits": "Saved AUTH/Kafka+HTTP TLS/META/ADMIN/NET cases; scope and positive controls retained"
+    },
+    {
+      "area": "Secret/workload boundary",
+      "path": "qualification/r3/r3-02/secret-boundary-review-2026-12-01/conclusion.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "8383acd247284c852b490607bb4b4060b28d707944c5a1995f1be769afdcc23d",
+      "disposition": "TRUSTED_OWNER_SCOPE",
+      "scope_and_limits": "Actual harness/sink permission review; hostile Kubernetes tenant boundary unqualified"
+    },
+    {
+      "area": "Monitoring",
+      "path": "qualification/r3/r3-03/dashboard-activation-2026-12-01/result.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "c2c9148f9cdbd749cc344b70a11741bab344a7f526a8e0d5e82520ade6fd3abf",
+      "disposition": "DASHBOARD_RECORDINGS_VERIFIED",
+      "scope_and_limits": "Saved nine recording expressions; external notifications not configured or tested"
+    },
+    {
+      "area": "Payload envelope",
+      "path": "qualification/r3/r3-04/retest-2026-12-01/qualification-result.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "7f6f6601ff22aa88ad740a43be59a44012d7272dab6be1000b191e1d0be15b93",
+      "disposition": "PASS_SELECTED_2MIB_PATH",
+      "scope_and_limits": "Eight records across four topics including four 2MiB values; not 10M/throughput acceptance"
+    },
+    {
+      "area": "Quota/fairness",
+      "path": "qualification/r3/r3-05/current-assessment.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "736eb6a438437a1194bfd9dd44386ecc5ce81e41fc7d0e2e0a3c7afd76c32a6f",
+      "disposition": "SCOPED_COMBINED_REVIEW_PASS_RAW_AUDIT_INCONCLUSIVE",
+      "scope_and_limits": "Combined review supplies PASS; original raw audits remain INCONCLUSIVE"
+    },
+    {
+      "area": "Registry roles/schema lifecycle",
+      "path": "qualification/r3/r3-06/registry-bounded-2026-11-30/summary.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "af5f8a143da1b2b1ebf91e8fdb78ecf90870a66f2b326fef68954a48e74db295",
+      "disposition": "BOUNDED_INITIAL_WITH_FOLLOWUP",
+      "scope_and_limits": "Initial partial result preserved; use follow-up for no-role/deletion disposition"
+    },
+    {
+      "area": "Registry no-role/deletion policy",
+      "path": "qualification/r3/r3-06/denied-delete-followup-2026-11-30/result.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "6f1fc7d8f94fd6422b633abb4c86414f24145b1f54a3d447b55cfcd63d4f0164",
+      "disposition": "NO_ROLE_PASS_DELETION_DISABLED",
+      "scope_and_limits": "Eight403denials; admin405 reflects feature flags false, not missing authority"
+    },
+    {
+      "area": "Recovery",
+      "path": "qualification/r3/r3-07/run-r307-20261203a/result.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "c17834f3acd9923f6f7ac063d164107d3ac4a4ba1e7ddf4656e6943d5900a037",
+      "disposition": "PASS_RST01_CONTROLLED_FOLLOWER_ONLY",
+      "scope_and_limits": "34/34 reconciled;155.323s including stability; no infrastructure-survival or broader restart claim"
+    },
+    {
+      "area": "Recovery offsets",
+      "path": "qualification/r3/r3-07/execution-227cac2-2026-12-03/offset-reconciliation.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "652daba27c41927fde4db9fa477cee792142cf2ce8bb87385726bbec054d003e",
+      "disposition": "ACK_RECEIPT_COMMIT_OFFSET_RECONCILED",
+      "scope_and_limits": "A6012\u21926029/B1981\u21921998; committed=end; zero lag"
+    },
+    {
+      "area": "Last saved closeout",
+      "path": "qualification/r3/r3-07/execution-227cac2-2026-12-03/execution-closeout.json",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "588e78489c9b397e27476cbed7baa6d907ba73c035444e697645f84f22b7c97a",
+      "disposition": "HEALTHY_ZERO_ACTIVE_CLIENT_JOBS",
+      "scope_and_limits": "51priorJobs preserved,4newterminalJobs held, original4held; not a new live refresh"
+    },
+    {
+      "area": "Operations",
+      "path": "docs/operations/release-runbook.md",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "f792c0791bd47cc4f3176b5bffd06777c5e83324b46835f01011f962c63e7790",
+      "disposition": "PROCEDURE_ONLY",
+      "scope_and_limits": "Manual no-prune promotion/revert and separate upgrade/recovery authority; historical references retain original date"
+    },
+    {
+      "area": "Access guide",
+      "path": "docs/sandbox-login-guide.md",
+      "source_commit": "a7285e3387e0a135049cbb9e0220d8aea4c0922f",
+      "sha256": "d606fe1e0508371b8ad7a8d20946f27fb8c538a075756e457e436d60891de235",
+      "disposition": "REFERENCES_ONLY",
+      "scope_and_limits": "Retrieve credentials through approved references; none embedded in this package"
+    }
+  ]
+}

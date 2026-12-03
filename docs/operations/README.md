@@ -21,6 +21,8 @@ Revision 0.2, 2026-11-25 (Asia/Jerusalem). **Ready for review; offline preparati
 | [Offline helpers](../../operations/README.md) | Local calculation/check commands; no network or deployment operations |
 | [Source snapshot](source-snapshot-2026-11-25.json) | Inspected local source hashes and repository revision |
 
+**Current sandbox handover (December 3):** use the [R3-09 owner-accepted sandbox handover](../r3-09-sandbox-handover-2026-12-03.md) for current dispositions. Older evidence and stage labels below retain their original dates; production acceptance is not implied.
+
 ## Evidence boundary
 
 VERIFIED locally: source manifests select Kafka 4.2.0, RF2, minISR2, 6h, internal TLS/SCRAM, three dual-role nodes and retained 20Gi gp3 claims. Historical deployment evidence reports metadata 4.2-IV1, OpenShift 4.21.42, Streams CSV 3.2.1-10 and GitOps operator 1.22.3; these are not fresh health/compatibility observations. Sandbox gp3 does not qualify current-target VSAN or planned ODF. Dedicated/shared profiles remain offline scaffolds with unresolved I1–I5 inputs.

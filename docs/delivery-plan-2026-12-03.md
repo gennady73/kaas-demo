@@ -16,7 +16,7 @@ No general tenant web portal, production TB/day capacity qualification, dedicate
 |---|---|---|
 | R3-07 recovery | **Selected controlled follower-process case PASS**;34/34 records, no missing/corrupt messages,155s including stability | Reuse the [sealed live result](r3-07-controlled-recovery-result-2026-12-03.md) in R3-09; preserve inherited storage/broader-restart limitations. No further live recovery case armed. |
 | R3-08 continuity | **SUSPENDED_BY_OWNER**, December3 | No sandbox24-hour run, image build or recurring watch. Preserve profiles/results. Execute continuity/capacity later in the real environment under that environment's operating contract. Not PASS and not removed from requirements. |
-| R3-09 handover | Pending owner acceptance | Package the reference sources, operating contract, recovery result/limits, deferred real-environment items and runbooks. Owner accepts this defined sandbox scope; production acceptance remains separate. |
+| R3-09 handover | **Owner-accepted scoped sandbox handover; closed** | [Accepted handover](r3-09-sandbox-handover-2026-12-03.md), evidence index and A1–A7 limitations recorded. Full SRS/production acceptance remains open; no follow-on execution is authorized. |
 
 R3-08 is removed from the active sandbox execution queue. It must be visible as deferred when R3-09 is decided, not silently waived or made a new reason to repeat completed cases. No test is automatically started by these decisions.
 

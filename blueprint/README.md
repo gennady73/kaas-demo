@@ -76,10 +76,10 @@ The credential and trust delivery mechanism must map to the application's namesp
 | Data contract | Make Registry and compatibility controls available | Own schema meaning, version adoption and serialization | Registry roles/lifecycle/compatibility checked separately; joined business example pending |
 | Ingestion | Provide the qualified payload/quotas/topology envelope and monitor pressure | Stay within it; buffer and handle errors/ambiguous sends | Up to2MiB value path checked; user-only producer64KiB/s and consumer256KiB/s in the selected tenant profile; no TB/day claim |
 | Retention/replay | Apply selected retention and preserve storage/recovery configuration | Read/process within the retained window and budget pre-lag plus outage/catch-up | Six hours selected; retention is not permanent archive or a no-loss guarantee |
-| Durability | Maintain the replication/ISR/acknowledgement contract and recovery procedures | Use ACK outcomes correctly; durably process before commit; make replay safe | RF2/minISR2/acks=all can block affected writes while a replica is unavailable; recovery test still pending |
+| Durability | Maintain the replication/ISR/acknowledgement contract and recovery procedures | Use ACK outcomes correctly; durably process before commit; make replay safe | RF2/minISR2/acks=all can block affected writes while a replica is unavailable; controlled follower recovery passed; broader failures/storage survival remain unqualified |
 | Availability | Observe service health, restore within the selected tested scope and communicate incidents | Handle temporary unavailability and reconnect safely | Three-hour recovery objective; no production SLA asserted |
 | Monitoring/support | Operate metrics/runbooks and name the responder/custodian | Supply application lag/error context and contact | Owner-led sandbox; no backup contact; email deferred, external notifications disabled |
-| Evidence/release | Preserve outcomes and qualify explicit variants | Accept the stated envelope and application obligations | Seven-day sandbox evidence plus workspace export; R3-08 deferred to real environment; final scoped acceptance pending |
+| Evidence/release | Preserve outcomes and qualify explicit variants | Accept the stated envelope and application obligations | Seven-day sandbox evidence plus workspace export; R3-08 deferred to real environment; sandbox handover accepted with A1–A7; production acceptance open |
 
 Schemas matter because producer and consumer applications evolve independently. A versioned definition allows both to agree the same fields/types and prevents an incompatible update from silently breaking consumers. Compatibility rules govern schema evolution; schema-aware clients must actually apply that contract when producing/consuming.
 
@@ -109,8 +109,8 @@ Do not point a second Argo Application at the existing resources or bulk-apply t
 
 ## The next short delivery path
 
-1. Finish the one already scoped R3-07 controlled recovery check using the completed offline driver, after fresh identity/process/readiness guards and exact-operation approval.
-2. Record owner acceptance of the selected sandbox blueprint with deferred/target-only requirements visible. R3-08 does not block this sandbox demonstration; it is suspended for execution in the real environment.
+1. Completed: [one controlled follower recovery check](../docs/r3-07-controlled-recovery-result-2026-12-03.md),34/34 records reconciled; broader failure/storage claims remain explicit.
+2. Completed: [owner accepted the scoped R3-09 handover](../docs/r3-09-sandbox-handover-2026-12-03.md) with A1–A7 and deferred/target-only requirements visible. R3-08 does not block this sandbox demonstration; it is suspended for execution in the real environment.
 3. Prepare one visible Orders-to-Warehouse example using the same request, connection and schema contract. Show the developer journey and one operational view; keep qualification receipts in the engineering appendix.
 
 No new presentation, deployment or live run is created by this blueprint. Historical evidence remains accessible under qualification and the archived chronological README.
