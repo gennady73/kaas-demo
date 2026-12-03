@@ -1,0 +1,2711 @@
+[
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291001.527056
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291002.2529004
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291002.9914663
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291003.7297425
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291004.3053906
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291005.203982
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291005.7774603
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291006.342245
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291007.6154342
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291008.1968055
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291008.7791624
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291009.5895882
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291010.1657743
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291010.728905
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291011.6210546
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291012.4447458
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291013.0193987
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291013.827378
+  },
+  {
+    "verb": "create",
+    "arguments": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291014.893518
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "configmap",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291015.5867536
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291016.186502
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291018.7519133
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291021.3250945
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291024.0252702
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291024.9690108
+  },
+  {
+    "verb": "logs",
+    "arguments": [
+      "logs",
+      "job/kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291026.0211077
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291026.7475617
+  },
+  {
+    "verb": "patch",
+    "arguments": [
+      "patch",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "--type=merge",
+      "-p",
+      "{\"metadata\": {\"resourceVersion\": \"2139076\"}, \"spec\": {\"suspend\": true}}",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291027.6441002
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291028.412078
+  },
+  {
+    "verb": "create",
+    "arguments": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291029.526669
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "configmap",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291030.2496645
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291030.859946
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291033.411196
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291035.9908123
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291038.736265
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291039.7274077
+  },
+  {
+    "verb": "logs",
+    "arguments": [
+      "logs",
+      "job/kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291040.8330238
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291041.5451539
+  },
+  {
+    "verb": "patch",
+    "arguments": [
+      "patch",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "--type=merge",
+      "-p",
+      "{\"metadata\": {\"resourceVersion\": \"2139185\"}, \"spec\": {\"suspend\": true}}",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291042.4100595
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291043.369398
+  },
+  {
+    "verb": "exec",
+    "arguments": [
+      "exec",
+      "-n",
+      "kaas-demo",
+      "kaas-r2-evidence-68fbdb6467-bdz6p",
+      "--",
+      "python3"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291045.162202
+  },
+  {
+    "verb": "exec",
+    "arguments": [
+      "exec",
+      "-n",
+      "kaas-demo",
+      "kaas-r2-evidence-68fbdb6467-bdz6p",
+      "--",
+      "python3"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291046.9914393
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291047.8771298
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291048.5826695
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291049.4023676
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291050.165731
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291050.7602367
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291051.6670215
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291052.242393
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291052.8210742
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291053.8726351
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291054.4460244
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291055.000393
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291055.776796
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291056.3302226
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291056.8849704
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291057.6908042
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291058.6731884
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291059.2381074
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pod",
+      "kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291059.9600832
+  },
+  {
+    "verb": "exec",
+    "arguments": [
+      "exec",
+      "-n",
+      "kaas-kafka",
+      "kaas-dev-dual-role-1",
+      "-c",
+      "kafka"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291061.6462526
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pod",
+      "kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291062.3900518
+  },
+  {
+    "verb": "exec",
+    "arguments": [
+      "exec",
+      "-n",
+      "kaas-kafka",
+      "kaas-dev-dual-role-1",
+      "-c",
+      "kafka"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291064.1124067
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291064.965224
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291065.6662643
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291066.368122
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291067.096952
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291067.6570103
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291068.5301402
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291069.1003928
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291069.6831238
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291070.6841667
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291071.260745
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291071.8347957
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 1,
+    "wall_unix_seconds": 1796291072.3978832
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291072.9578617
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291073.517733
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291074.3213904
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291075.2779624
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291075.8549204
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291081.78752
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291082.487842
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291083.2290413
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291083.9946842
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291084.5794802
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291085.4560502
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291086.0027225
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291086.5832608
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291087.8615294
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291088.4457154
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291089.0337849
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291090.6527748
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291091.246755
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291091.8803458
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291092.650917
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291093.6145892
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291094.1976233
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291100.1503499
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291100.9256124
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291101.6620605
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291102.3689158
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291102.9257736
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291103.8091664
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291104.3724132
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291104.9279928
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291105.958032
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291106.553231
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291107.113996
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291108.1638134
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291108.7234874
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291109.2844946
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291110.1050057
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291111.085512
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291111.6740875
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291112.4354742
+  },
+  {
+    "verb": "create",
+    "arguments": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291113.5078313
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "configmap",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291114.2479565
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291114.8385475
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291117.4186974
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291120.0129638
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291122.591194
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291125.3105662
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291126.2222548
+  },
+  {
+    "verb": "logs",
+    "arguments": [
+      "logs",
+      "job/kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291127.304804
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291128.0169523
+  },
+  {
+    "verb": "patch",
+    "arguments": [
+      "patch",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "--type=merge",
+      "-p",
+      "{\"metadata\": {\"resourceVersion\": \"2139691\"}, \"spec\": {\"suspend\": true}}",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291128.9170742
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291129.870128
+  },
+  {
+    "verb": "exec",
+    "arguments": [
+      "exec",
+      "-n",
+      "kaas-demo",
+      "kaas-r2-evidence-68fbdb6467-bdz6p",
+      "--",
+      "python3"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291131.6776705
+  },
+  {
+    "verb": "exec",
+    "arguments": [
+      "exec",
+      "-n",
+      "kaas-demo",
+      "kaas-r2-evidence-68fbdb6467-bdz6p",
+      "--",
+      "python3"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291133.5516846
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "--ignore-not-found",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291134.3272076
+  },
+  {
+    "verb": "create",
+    "arguments": [
+      "create",
+      "-f",
+      "-",
+      "-o",
+      "name"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291135.4292643
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "configmap",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291136.1511056
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291136.7173538
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291139.3113375
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291141.8828764
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291144.5982044
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291145.523216
+  },
+  {
+    "verb": "logs",
+    "arguments": [
+      "logs",
+      "job/kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291146.5633235
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291147.2757287
+  },
+  {
+    "verb": "patch",
+    "arguments": [
+      "patch",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "--type=merge",
+      "-p",
+      "{\"metadata\": {\"resourceVersion\": \"2139817\"}, \"spec\": {\"suspend\": true}}",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291148.1535678
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291149.0604894
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291149.7636588
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291150.499498
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291151.2536323
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291151.832714
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291152.8900907
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291153.4602318
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291154.0289414
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291155.081361
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291155.6324217
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291156.1928895
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291157.0677269
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291157.6150723
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291158.1682541
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291159.0419745
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291160.006421
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291160.5886476
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291166.581846
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291167.2734318
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291167.999542
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291168.7377129
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291169.3103738
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291170.2049103
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291170.7834046
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291171.3495684
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291172.3416617
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291172.9099197
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291173.4679089
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291174.2977116
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291174.883008
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291175.4426794
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291176.2207863
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291177.1852002
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291177.7454722
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291183.6598628
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291184.3591397
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291185.0672176
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291185.8138638
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291186.3691282
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291187.2641902
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291187.8396955
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291188.4228299
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291189.430976
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291190.046176
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291190.6342165
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291191.4615793
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291192.0272763
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291192.616079
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291193.3934093
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291194.3194401
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291194.9117022
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pods",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291200.793181
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafka",
+      "kaas-dev",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291201.5160215
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkausers",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291202.239004
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkatopics",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291202.9516857
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "kafkanodepools",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291203.5165691
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "nodes",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291204.4055226
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-0",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291204.9512494
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291205.5053298
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-0:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291206.532489
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-1",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291207.1043925
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291207.6696208
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-1:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291208.475854
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pvc",
+      "data-kaas-dev-dual-role-2",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291209.0419364
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "pv",
+      "pvc-75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291209.6197767
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "--raw",
+      "/api/v1/namespaces/kaas-kafka/pods/kaas-dev-dual-role-2:9404/proxy/metrics"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291210.4254093
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291211.4165864
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "jobs",
+      "-n",
+      "kaas-kafka",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291211.9761457
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-before",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291217.7305517
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-seed",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291218.4586627
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-recover",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291219.1952689
+  },
+  {
+    "verb": "get",
+    "arguments": [
+      "get",
+      "job",
+      "kaas-r307-r307-20261203a-inspect-after",
+      "-n",
+      "kaas-demo",
+      "-o",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_unix_seconds": 1796291219.885632
+  }
+]

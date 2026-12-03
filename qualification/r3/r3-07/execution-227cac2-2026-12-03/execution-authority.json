@@ -1,0 +1,12 @@
+{
+  "reference": "Owner message 2026-12-03: Proceed with R3-07 from 227cac2: refresh readiness and the window, perform the single approved restart, reconcile messages and document results. Keep R3-08 and original Jobs suspended, deletion and external notifications disabled.",
+  "source_commit": "227cac2632bc53b62320420b8771d1360c479289",
+  "window_start_utc": "2026-12-03T09:43:20+00:00",
+  "window_end_utc": "2026-12-03T10:03:20+00:00",
+  "single_run_only": true,
+  "no_automatic_retry": true,
+  "original_jobs_held": true,
+  "r3_08_suspended": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false
+}

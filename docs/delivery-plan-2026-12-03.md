@@ -14,7 +14,7 @@ No general tenant web portal, production TB/day capacity qualification, dedicate
 
 | Item | Current disposition | Concrete next action |
 |---|---|---|
-| R3-07 recovery | Recovery workers, phase barrier, one-shot coordinator, real oc adapter and disabled rendering implemented; offline checks only | Publish/review exact sources, refresh live process/UID/PVC/quorum guards, then obtain exact bounded restart/window authority and run the one selected controlled variant. No further driver implementation phase is planned. |
+| R3-07 recovery | **Selected controlled follower-process case PASS**;34/34 records, no missing/corrupt messages,155s including stability | Reuse the [sealed live result](r3-07-controlled-recovery-result-2026-12-03.md) in R3-09; preserve inherited storage/broader-restart limitations. No further live recovery case armed. |
 | R3-08 continuity | **SUSPENDED_BY_OWNER**, December3 | No sandbox24-hour run, image build or recurring watch. Preserve profiles/results. Execute continuity/capacity later in the real environment under that environment's operating contract. Not PASS and not removed from requirements. |
 | R3-09 handover | Pending owner acceptance | Package the reference sources, operating contract, recovery result/limits, deferred real-environment items and runbooks. Owner accepts this defined sandbox scope; production acceptance remains separate. |
 
@@ -34,3 +34,5 @@ The next small product increment is one joined schema-aware Orders/Warehouse exa
 - A tenant demonstration should open the service-specific view and its own stream/contract. The owner-admin OpenShift console is an operations view containing test history and unrelated platform resources.
 
 No cluster cleanup, namespace move, deletion, credential change, live test or publication occurred. Client Jobs and external notifications remain held. Continuity is suspended, not scheduled overnight. Current machine-readable disposition: [current-delivery-status.json](../qualification/r3/current-delivery-status.json).
+
+**December3 execution update:** The single owner-approved R3-07 case is complete; earlier preparation-only/no-live statements describe the original delivery-plan revision. All original and new client Jobs are held, final active Jobs0; no deletion, notification or R3-08 execution occurred. See the result above.

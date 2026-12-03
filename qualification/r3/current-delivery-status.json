@@ -1,15 +1,19 @@
 {
   "as_of": "2026-12-03",
   "scope": "Shared sandbox reference and limited service handover",
-  "runtime_health_refreshed": false,
+  "runtime_health_refreshed": true,
   "R3-05": {
     "status": "SCOPED_COMBINED_REVIEW_PASS_RAW_AUDIT_INCONCLUSIVE",
     "reference": "r3-05/current-assessment.json"
   },
   "R3-07": {
-    "status": "DRIVER_IMPLEMENTED_OFFLINE_LIVE_VARIANT_NOT_RUN",
+    "status": "PASS_RST01_CONTROLLED_FOLLOWER_ONLY",
     "execution_enabled": false,
-    "reference": "../../packaging/r3-recovery/driver/README.md"
+    "reference": "r3-07/run-r307-20261203a/result.json",
+    "assessment": "r3-07/current-assessment.json",
+    "full_R3_07_qualified": false,
+    "inherited_storage_qualified": false,
+    "remaining": "Inherited DEP-PERSIST-01 reference and explicit broader-scope limitations for owner acceptance; no new live case armed."
   },
   "R3-08": {
     "status": "SUSPENDED_BY_OWNER",
@@ -26,5 +30,6 @@
   "broker_fault_enabled": false,
   "deletion_enabled": false,
   "external_notifications_enabled": false,
-  "automatic_next_run": false
+  "automatic_next_run": false,
+  "runtime_health_reference": "r3-07/execution-227cac2-2026-12-03/final-inventory.json"
 }

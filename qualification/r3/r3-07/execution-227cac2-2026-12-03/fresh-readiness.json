@@ -1,0 +1,867 @@
+{
+  "ready": true,
+  "active_jobs": 0,
+  "brokers": {
+    "kaas-dev-dual-role-0": {
+      "uid": "256b20a4-c4a8-4858-b787-760e8074ea96",
+      "node": "ip-10-0-29-133.us-east-2.compute.internal",
+      "node_uid": "5b0b0f0d-9579-4760-a505-9c6af06b6bbb",
+      "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+      "image_id": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+      "container_ready": true,
+      "container_id": "cri-o://81bddabed30bd74ec32d8231f286da1deb3c21db1f6e3e0904db7a20cc2e5235",
+      "restarts": 5,
+      "pvc_uid": "c5de6469-b3e0-4c17-9e30-5c1d949b18fa",
+      "pv_uid": "89aa6d29-d4ab-467b-9a8f-8c55754ecd5e",
+      "volume_hash": "f5020c442f9ae85f68b3d14847d3da7699f90c8a4c6b3721d7b08148d8cc8eec"
+    },
+    "kaas-dev-dual-role-1": {
+      "uid": "a37dd96a-ff4d-48a0-892c-809bdd145120",
+      "node": "ip-10-0-38-189.us-east-2.compute.internal",
+      "node_uid": "f260505f-a868-4813-9d49-81c63b33a283",
+      "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+      "image_id": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+      "container_ready": true,
+      "container_id": "cri-o://8e4f1c2c54e0e9f90503eb20f8bb5ce9c06b69913f3c7bcb02603a1843ee81e1",
+      "restarts": 5,
+      "pvc_uid": "c2bd7c96-78d0-442a-a4be-4559c943aa69",
+      "pv_uid": "9a1bff16-9159-4c10-a270-1cd038505f27",
+      "volume_hash": "e881fa21a4a5974fddbee98f60defd6de772bc34cdad097479fea9cc45a685f7"
+    },
+    "kaas-dev-dual-role-2": {
+      "uid": "eb01d080-79d4-405c-b956-a2733de42f28",
+      "node": "ip-10-0-89-147.us-east-2.compute.internal",
+      "node_uid": "0ea77238-eb3b-4ea9-b16a-ea08653bbfa6",
+      "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+      "image_id": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ccca1fa9be261fac850b918c27cecdd31bc2bbe85baf9c8a268db96ee332aa05",
+      "container_ready": true,
+      "container_id": "cri-o://9ae2b57fd58221f5ca58ba295e02db421480db032319c749c92ce67feefe4a44",
+      "restarts": 5,
+      "pvc_uid": "75b00ccd-d16b-4c33-922d-2993dfab4352",
+      "pv_uid": "2cdc75bb-8585-4fb8-8989-b07e9f5e5921",
+      "volume_hash": "ad7adf1634e6574ca3a8eb4dad5fab9721ca81c73e4ad310842f80037b0197b2"
+    }
+  },
+  "jobs": {
+    "kaas-demo/kaas-continuity-15m-20261125074735-d966": {
+      "uid": "ad9228d5-95fe-45f2-8073-9a6a3162279f",
+      "rv": "843828",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-continuity-15m-20261125074735-d966-watch": {
+      "uid": "0b9a7c36-5755-4edd-b2d7-c44310e01bab",
+      "rv": "843858",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-continuity-15m-20261125081237-5917": {
+      "uid": "495fbe57-0671-4861-a631-fc4cb4bb1108",
+      "rv": "852229",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-continuity-15m-20261125081237-5917-watch": {
+      "uid": "e4d1eebe-a958-4cc4-8227-d6e488793a26",
+      "rv": "852335",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-continuity-24h-20261124170112-1a83": {
+      "uid": "9f877733-2a34-4005-bb52-bc6c9faa1128",
+      "rv": "783235",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-continuity-24h-20261124170112-1a83-watch": {
+      "uid": "acb39c10-4d8d-434c-bb92-d1997aa0bee0",
+      "rv": "783226",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-continuity-24h-20261125083551-5d08": {
+      "uid": "5b2d4498-75b6-43cf-8db2-81322dc2f1af",
+      "rv": "923764",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-continuity-24h-20261125083551-5d08-watch": {
+      "uid": "e0c9e354-e604-443a-a709-a9b78c93451a",
+      "rv": "923750",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-r2-native-client": {
+      "uid": "a9deb28d-74be-436a-83e3-f4e0995069eb",
+      "rv": "1077808",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r2-native-client-02e2e2f-r2": {
+      "uid": "21fa27ff-9fa4-45f5-b157-b1bd89a394e6",
+      "rv": "1090643",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r2-native-client-05a3f2d-r2": {
+      "uid": "54651f9e-ed87-40f9-bcd6-a010ac49f5f7",
+      "rv": "1116406",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r2-native-client-351528d-r2": {
+      "uid": "ad6736b3-8df4-41f8-bc94-2adb6a7d4a0e",
+      "rv": "1104106",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-admin-v1-r1": {
+      "uid": "573ad171-66e9-4ecb-963c-f7a735a0d819",
+      "rv": "1621420",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-auth-96b046d-r1": {
+      "uid": "a8f345a7-3f41-485a-9636-0294f6b3f922",
+      "rv": "1516470",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-hca-v1-r1": {
+      "uid": "8193f840-7517-43d4-9b1b-6c9f04cc60b5",
+      "rv": "1629069",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-hhost-v1-r1": {
+      "uid": "d8a08210-befa-4dba-8156-0ad07de52b92",
+      "rv": "1632881",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-kca-v1-r1": {
+      "uid": "b962eab9-c310-442a-aaaa-3059ce12730f",
+      "rv": "1586194",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-kca-v2-r1": {
+      "uid": "86943e8e-9098-497d-b1a9-d2ae3b17643f",
+      "rv": "1597062",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-khost-v2-r1": {
+      "uid": "b5bfebd2-de5c-4c5e-8464-8a425975d4fe",
+      "rv": "1597894",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-meta-v1-r1": {
+      "uid": "36276077-f96a-4feb-8e5d-a3665705edc3",
+      "rv": "1616304",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-h-negative-v1": {
+      "uid": "092f23b9-0a3a-4e5d-be6c-22933cacc44b",
+      "rv": "1638480",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-h-negative-v2": {
+      "uid": "19edf525-8772-4122-a55d-370fe326ff59",
+      "rv": "1667664",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-h-positive-after-v1": {
+      "uid": "34a69aad-9f4b-404d-aefa-09a89c3d8468",
+      "rv": "1638520",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-h-positive-after-v2": {
+      "uid": "bbf9adfd-3936-4822-8f15-47e424503ce8",
+      "rv": "1667849",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-h-positive-before-v1": {
+      "uid": "3217b929-46bb-4138-b840-adf40b1127a2",
+      "rv": "1638801",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-h-positive-before-v2": {
+      "uid": "f46a8601-8e75-461f-959e-fb0354147160",
+      "rv": "1667451",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-k-positive-after-v1": {
+      "uid": "474f9120-3aa4-4ca1-a482-776b73b5545e",
+      "rv": "1644011",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r3-net-k-positive-before-v1": {
+      "uid": "f15fdaab-3f23-4e77-9f12-3109da5eed2f",
+      "rv": "1642969",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r304-drain-20261201-1924": {
+      "uid": "554d65a6-1ebf-4c31-88da-8c659b1b089a",
+      "rv": "1849614",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r304-drain-offset-after-20261201": {
+      "uid": "c1036fc4-8f26-4624-a27f-0101230c843a",
+      "rv": "1850185",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r304-fresh-offset-after-20261201": {
+      "uid": "92d0d9bd-0014-4992-9e9a-da6c2c6c00b4",
+      "rv": "1854190",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r304-offset-after-20261201": {
+      "uid": "7bf5debf-c0d2-4d6e-967e-cbe7eb3db8d9",
+      "rv": "1797198",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r304-offset-before-20261201": {
+      "uid": "1b33a101-7cf6-458d-8ee9-6ec7d677d3ca",
+      "rv": "1797178",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r304-payload-20261201-1646": {
+      "uid": "8d87e084-df26-4a96-be12-4e5aca6f30c8",
+      "rv": "1797188",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r304-payload-20261201-1928": {
+      "uid": "56a79c58-e61a-48ed-a7a7-08a73bebfbc6",
+      "rv": "1851108",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-meta-after-20261202q1": {
+      "uid": "a5447449-7b42-48eb-a366-a97066cc3592",
+      "rv": "2041416",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-meta-before-20261202q1": {
+      "uid": "fe91a33a-752e-469c-b1cc-a27ea87b7fcc",
+      "rv": "2041390",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-metadata-after-20261201": {
+      "uid": "9c1254e3-06b8-4732-a245-1fa77cb654d1",
+      "rv": "1894385",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-metadata-after-v2-20261201": {
+      "uid": "b62c42f8-5d6f-45b1-8ae9-040b95bd9565",
+      "rv": "1894396",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-offset-before-20261201": {
+      "uid": "7ec3eb98-0c30-46d0-a55d-4ceac24c582e",
+      "rv": "1894359",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-quota-20261201a": {
+      "uid": "5ef2ec9c-434a-42b5-9721-d1352e238214",
+      "rv": "1894376",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-quota-20261202q1": {
+      "uid": "5968f4d7-cbd1-4617-bafc-7e4fa10f22e9",
+      "rv": "2041408",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r305-topology-before-20261201": {
+      "uid": "c1569d40-d267-4581-8b49-9400b64a3b26",
+      "rv": "1894353",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-smoke-20261123-a": {
+      "uid": "1c873953-7a37-48ae-bad0-f3b77df1237d",
+      "rv": "466015",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-smoke-20261123-b": {
+      "uid": "5e2edc1a-2407-4f13-ae06-5dfe4b9c9db1",
+      "rv": "471157",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-smoke-20261124-c": {
+      "uid": "09402267-32d0-4883-b994-a77860598c8c",
+      "rv": "514104",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-smoke-image-20261123": {
+      "uid": "5dc31eae-52aa-46a9-8719-119d171a2f32",
+      "rv": "465208",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-smoke-image-20261123-b": {
+      "uid": "ebf04ba5-baca-4a27-adad-d68a705a4f0c",
+      "rv": "465465",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-smoke-java-tools-20261123": {
+      "uid": "301a43ce-9435-4bfb-8c89-de6043e5911b",
+      "rv": "469154",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-smoke-kafka-tools-20261123": {
+      "uid": "a17e38ea-ae69-45e7-a1b8-becdfd2a2ee1",
+      "rv": "467097",
+      "suspend": false,
+      "active": 0
+    },
+    "kaas-demo/kaas-xk6-config-probe-20261124": {
+      "uid": "6005ee6b-5ab5-4ec5-aa7f-32c9afd87491",
+      "rv": "512420",
+      "suspend": false,
+      "active": 0
+    }
+  },
+  "configuration": {
+    "kafka": {
+      "cruiseControl": {
+        "jvmOptions": {
+          "-Xms": "128m",
+          "-Xmx": "256m"
+        },
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "768Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "512Mi"
+          }
+        }
+      },
+      "entityOperator": {
+        "topicOperator": {
+          "jvmOptions": {
+            "-Xms": "128m",
+            "-Xmx": "256m"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          }
+        },
+        "userOperator": {
+          "jvmOptions": {
+            "-Xms": "128m",
+            "-Xmx": "256m"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          }
+        }
+      },
+      "kafka": {
+        "authorization": {
+          "type": "simple"
+        },
+        "config": {
+          "auto.create.topics.enable": false,
+          "default.replication.factor": 2,
+          "log.retention.ms": 21600000,
+          "message.max.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "offsets.topic.replication.factor": 2,
+          "replica.fetch.max.bytes": 4194304,
+          "transaction.state.log.min.isr": 2,
+          "transaction.state.log.replication.factor": 2,
+          "unclean.leader.election.enable": false
+        },
+        "image": "registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d",
+        "listeners": [
+          {
+            "authentication": {
+              "type": "scram-sha-512"
+            },
+            "name": "tls",
+            "networkPolicyPeers": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-kafka"
+                  }
+                }
+              },
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kaas-demo"
+                  }
+                }
+              }
+            ],
+            "port": 9093,
+            "tls": true,
+            "type": "internal"
+          }
+        ],
+        "metricsConfig": {
+          "type": "jmxPrometheusExporter",
+          "valueFrom": {
+            "configMapKeyRef": {
+              "key": "metrics.yml",
+              "name": "kaas-dev-r3-jmx-metrics"
+            }
+          }
+        },
+        "version": "4.2.0"
+      }
+    },
+    "pools": [
+      {
+        "jvmOptions": {
+          "-Xms": "512m",
+          "-Xmx": "1g"
+        },
+        "replicas": 3,
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "2Gi"
+          },
+          "requests": {
+            "cpu": "500m",
+            "memory": "2Gi"
+          }
+        },
+        "roles": [
+          "controller",
+          "broker"
+        ],
+        "storage": {
+          "class": "gp3-csi",
+          "deleteClaim": false,
+          "size": "20Gi",
+          "type": "persistent-claim"
+        },
+        "template": {
+          "pod": {
+            "affinity": {
+              "podAntiAffinity": {
+                "requiredDuringSchedulingIgnoredDuringExecution": [
+                  {
+                    "labelSelector": {
+                      "matchLabels": {
+                        "strimzi.io/name": "kaas-dev-kafka"
+                      }
+                    },
+                    "topologyKey": "kubernetes.io/hostname"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "users": {
+      "kaas-r3-config-observer": {
+        "authentication": {
+          "type": "scram-sha-512"
+        },
+        "authorization": {
+          "acls": [
+            {
+              "operations": [
+                "Describe",
+                "DescribeConfigs"
+              ],
+              "resource": {
+                "name": "kaas-sbx-a-events",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            }
+          ],
+          "type": "simple"
+        }
+      },
+      "kaas-sbx-a-consumer": {
+        "authentication": {
+          "type": "scram-sha-512"
+        },
+        "authorization": {
+          "acls": [
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-a-events",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-a-audit",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-a-events-group",
+                "patternType": "literal",
+                "type": "group"
+              }
+            },
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-a-audit-group",
+                "patternType": "literal",
+                "type": "group"
+              }
+            }
+          ],
+          "type": "simple"
+        },
+        "quotas": {
+          "consumerByteRate": 262144,
+          "producerByteRate": 65536,
+          "requestPercentage": 5
+        }
+      },
+      "kaas-sbx-a-producer": {
+        "authentication": {
+          "type": "scram-sha-512"
+        },
+        "authorization": {
+          "acls": [
+            {
+              "operations": [
+                "Write",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-a-events",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "Write",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-a-audit",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "IdempotentWrite"
+              ],
+              "resource": {
+                "type": "cluster"
+              }
+            }
+          ],
+          "type": "simple"
+        },
+        "quotas": {
+          "consumerByteRate": 65536,
+          "producerByteRate": 65536,
+          "requestPercentage": 5
+        }
+      },
+      "kaas-sbx-b-consumer": {
+        "authentication": {
+          "type": "scram-sha-512"
+        },
+        "authorization": {
+          "acls": [
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-b-events",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-b-audit",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-b-events-group",
+                "patternType": "literal",
+                "type": "group"
+              }
+            },
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-b-audit-group",
+                "patternType": "literal",
+                "type": "group"
+              }
+            }
+          ],
+          "type": "simple"
+        },
+        "quotas": {
+          "consumerByteRate": 262144,
+          "producerByteRate": 65536,
+          "requestPercentage": 5
+        }
+      },
+      "kaas-sbx-b-producer": {
+        "authentication": {
+          "type": "scram-sha-512"
+        },
+        "authorization": {
+          "acls": [
+            {
+              "operations": [
+                "Write",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-b-events",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "Write",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-sbx-b-audit",
+                "patternType": "literal",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "IdempotentWrite"
+              ],
+              "resource": {
+                "type": "cluster"
+              }
+            }
+          ],
+          "type": "simple"
+        },
+        "quotas": {
+          "consumerByteRate": 65536,
+          "producerByteRate": 65536,
+          "requestPercentage": 5
+        }
+      },
+      "kaas-smoke-client": {
+        "authentication": {
+          "type": "scram-sha-512"
+        },
+        "authorization": {
+          "acls": [
+            {
+              "operations": [
+                "Read",
+                "Write",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-dev-smoke-",
+                "patternType": "prefix",
+                "type": "topic"
+              }
+            },
+            {
+              "operations": [
+                "Read",
+                "Describe"
+              ],
+              "resource": {
+                "name": "kaas-dev-smoke-",
+                "patternType": "prefix",
+                "type": "group"
+              }
+            },
+            {
+              "operations": [
+                "IdempotentWrite"
+              ],
+              "resource": {
+                "type": "cluster"
+              }
+            }
+          ],
+          "type": "simple"
+        }
+      }
+    },
+    "topics": {
+      "kaas-dev-smoke-01": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2
+      },
+      "kaas-dev-smoke-02": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2
+      },
+      "kaas-dev-smoke-03": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2
+      },
+      "kaas-dev-smoke-04": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2
+      },
+      "kaas-sbx-a-audit": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2,
+        "topicName": "kaas-sbx-a-audit"
+      },
+      "kaas-sbx-a-events": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2,
+        "topicName": "kaas-sbx-a-events"
+      },
+      "kaas-sbx-b-audit": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2,
+        "topicName": "kaas-sbx-b-audit"
+      },
+      "kaas-sbx-b-events": {
+        "config": {
+          "cleanup.policy": "delete",
+          "max.message.bytes": 3145728,
+          "min.insync.replicas": 2,
+          "retention.ms": 21600000
+        },
+        "partitions": 1,
+        "replicas": 2,
+        "topicName": "kaas-sbx-b-events"
+      }
+    }
+  }
+}

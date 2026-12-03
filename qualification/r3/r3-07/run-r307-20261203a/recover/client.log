@@ -1,0 +1,54 @@
+R307_TOPOLOGY {"topic": "kaas-sbx-a-events", "partition": 0, "leader": 0, "replicas": [0, 1], "ISR": [0, 1], "UTC": "2026-12-03T09:45:18.196006121Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-a-audit", "partition": 0, "leader": 2, "replicas": [1, 2], "ISR": [1, 2], "UTC": "2026-12-03T09:45:18.201926466Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-b-audit", "partition": 0, "leader": 2, "replicas": [2, 0], "ISR": [0, 2], "UTC": "2026-12-03T09:45:18.386831591Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-b-events", "partition": 0, "leader": 0, "replicas": [0, 1], "ISR": [0, 1], "UTC": "2026-12-03T09:45:18.386982193Z"}
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /recovery/worker.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 2 max VUs, 1m50s max duration (incl. graceful stop):
+              * a: 1 iterations for each of 1 VUs (maxDuration: 1m50s, exec: a)
+              * b: 1 iterations for each of 1 VUs (maxDuration: 1m50s, exec: b)
+
+
+running (0m01.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+a      [   0% ] 1 VUs  0m01.0s/1m50s  0/1 iters, 1 per VU
+b      [   0% ] 1 VUs  0m01.0s/1m50s  0/1 iters, 1 per VU
+
+running (0m02.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+a      [   0% ] 1 VUs  0m02.0s/1m50s  0/1 iters, 1 per VU
+b      [   0% ] 1 VUs  0m02.0s/1m50s  0/1 iters, 1 per VU
+
+running (0m03.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+a      [   0% ] 1 VUs  0m03.0s/1m50s  0/1 iters, 1 per VU
+b      [   0% ] 1 VUs  0m03.0s/1m50s  0/1 iters, 1 per VU
+time="2026-12-03T09:45:22Z" level=info msg="R307_RESULT {\"schema\":\"r307-phase-result/v1\",\"tenant\":\"a\",\"phase\":\"recover\",\"run_id\":\"r3-payload-r307-20261203a-recover-a\",\"status\":\"PHASE_COMPLETE_REQUIRES_AUDIT\",\"stage\":\"complete\",\"acks\":1,\"received\":17,\"committed\":17,\"elapsed_ms\":9878,\"initial_snapshot\":{\"log_start_offset\":6012,\"members\":0,\"membership_observed\":true,\"group_absent\":false,\"ok\":true,\"committed_offset\":6012,\"log_end_offset\":6028},\"close_complete\":true,\"journal_seal\":{\"events\":36,\"bytes\":20778,\"sha256\":\"b25674e2390a448893191e8b0f556f5ea3b88d3792418c1951c74dea80e214b8\"}}" source=console
+time="2026-12-03T09:45:22Z" level=info msg="R307_RESULT {\"schema\":\"r307-phase-result/v1\",\"tenant\":\"b\",\"phase\":\"recover\",\"run_id\":\"r3-payload-r307-20261203a-recover-b\",\"status\":\"PHASE_COMPLETE_REQUIRES_AUDIT\",\"stage\":\"complete\",\"acks\":1,\"received\":17,\"committed\":17,\"elapsed_ms\":9871,\"initial_snapshot\":{\"membership_observed\":true,\"group_absent\":false,\"ok\":true,\"committed_offset\":1981,\"log_end_offset\":1997,\"log_start_offset\":1981,\"members\":0},\"close_complete\":true,\"journal_seal\":{\"events\":36,\"bytes\":20778,\"sha256\":\"b6a4d93680c5fa28ecd98cfe8a63a2bf3562037f0300ceb25f92cf51b3582c96\"}}" source=console
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=3.9s min=3.9s med=3.9s max=3.91s p(90)=3.91s p(95)=3.91s
+    iterations...........: 2   0.511207/s
+    vus..................: 2   min=2      max=2
+    vus_max..............: 2   min=2      max=2
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (0m03.9s), 0/2 VUs, 2 complete and 0 interrupted iterations
+a    ✓ [ 100% ] 1 VUs  0m03.9s/1m50s  1/1 iters, 1 per VU
+b    ✓ [ 100% ] 1 VUs  0m03.9s/1m50s  1/1 iters, 1 per VU

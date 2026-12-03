@@ -1,0 +1,37 @@
+R307_TOPOLOGY {"topic": "kaas-sbx-a-events", "partition": 0, "leader": 0, "replicas": [0, 1], "ISR": [0, 1], "UTC": "2026-12-03T09:43:39.766510701Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-a-audit", "partition": 0, "leader": 1, "replicas": [1, 2], "ISR": [1, 2], "UTC": "2026-12-03T09:43:39.772132683Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-b-audit", "partition": 0, "leader": 2, "replicas": [2, 0], "ISR": [0, 2], "UTC": "2026-12-03T09:43:39.978427363Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-b-events", "partition": 0, "leader": 0, "replicas": [0, 1], "ISR": [0, 1], "UTC": "2026-12-03T09:43:39.978572725Z"}
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /recovery/inspect.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 1m20s max duration (incl. graceful stop):
+              * inspect: 1 iterations shared among 1 VUs (maxDuration: 1m20s)
+
+time="2026-12-03T09:43:40Z" level=info msg="R307_OFFSETS {\"kaas-sbx-a-events\":{\"log_start\":6012,\"log_end\":6012,\"committed\":6012,\"members\":0},\"kaas-sbx-b-events\":{\"log_start\":1981,\"log_end\":1981,\"committed\":1981,\"members\":0}}" source=console
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=452.52ms min=452.52ms med=452.52ms max=452.52ms p(90)=452.52ms p(95)=452.52ms
+    iterations...........: 1   2.209369/s
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (0m00.5s), 0/1 VUs, 1 complete and 0 interrupted iterations
+inspect ✓ [ 100% ] 1 VUs  0m00.5s/1m20s  1/1 shared iters

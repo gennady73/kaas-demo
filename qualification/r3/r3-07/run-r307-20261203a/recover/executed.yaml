@@ -1,0 +1,281 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-r307-r307-20261203a-recover
+  namespace: kaas-demo
+immutable: true
+data:
+  plan.json: "{\n  \"schema\": \"r307-driver-plan/v1\",\n  \"run_id\": \"r3-payload-r307-20261203a\"\
+    ,\n  \"record_bytes\": 1024,\n  \"seed_count\": 16,\n  \"probe_count\": 1,\n \
+    \ \"max_value_bytes\": 34816,\n  \"worker_seconds\": 120,\n  \"recovery_seconds\"\
+    : 900,\n  \"stable_seconds\": 60,\n  \"srs_seconds\": 10800,\n  \"baselines\"\
+    : {\n    \"a\": 6012,\n    \"b\": 1981\n  },\n  \"deletion_enabled\": false,\n\
+    \  \"external_notifications_enabled\": false\n}\n"
+  runtime.json: "{\n  \"execution_enabled\": true,\n  \"phase\": \"recover\",\n  \"\
+    worker_start_ms\": 1796291112440,\n  \"deletion_enabled\": false,\n  \"external_notifications_enabled\"\
+    : false,\n  \"binary_sha256\": \"80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858\"\
+    ,\n  \"plan_sha256\": \"316b4f4b7e687820604bd27b41fbe0dc45d5b03debde1a0d6372f2ffd0f84209\"\
+    ,\n  \"sources_sha256\": \"ca54480626d8100ed3f19b83278e2b91b520b04e2942e0b2384f9eccc86e49da\"\
+    \n}\n"
+  sources.json: "{\n  \"core.mjs\": \"3b988fd6477bd3212c6ddef37f0f4b3561e39148eb214e16b4306f6f15194c6b\"\
+    ,\n  \"worker.js\": \"3843a17ac6736bd369e7797444899f088b1e649dd2410bca3d2ee16196db8de2\"\
+    ,\n  \"launcher.py\": \"ff1e6f7d9d3b032d56bbc57415ab27c87c83a8982aa69d2ebeab41a3d679d01c\"\
+    ,\n  \"inspect.js\": \"1bcca836e44ae84be3587041fa6eb6ff0dcc4f0d28c974de55df224523278001\"\
+    ,\n  \"Topology.java\": \"b68727a02ddd1eafbc28532189afcd323d9124116d90831acdf090506ff42fb6\"\
+    ,\n  \"log4j2.properties\": \"da852de93f47c369d4ab4481276a6b417be7b1459c097d3d77ae57956e78fe25\"\
+    \n}\n"
+  core.mjs: "// Recovery-specific finite worker. All IO is injected; faults never\
+    \ run here.\nconst must=(x,why='R307_REJECTED')=>{if(!x)throw Error(why);};\n\
+    export function checkPlan(p){\n must(p.schema==='r307-driver-plan/v1'&&/^r3-payload-[A-Za-z0-9_-]{1,25}$/.test(p.run_id));\n\
+    \ must(p.record_bytes===1024&&p.seed_count===16&&p.probe_count===1&&p.max_value_bytes===34816);\n\
+    \ must(p.worker_seconds===120&&p.recovery_seconds===900&&p.stable_seconds===60&&p.srs_seconds===10800);\n\
+    \ must(p.deletion_enabled===false&&p.external_notifications_enabled===false);\n\
+    \ for(const t of ['a','b']){must(Number.isSafeInteger(p.baselines[t])&&p.baselines[t]>=0&&Number.isSafeInteger(p.baselines[t]+17));}\n\
+    \ return true;\n}\nexport const key=(p,t,i)=>`${p.run_id}/${t}/${i}`;\nexport\
+    \ const value=(p,t,i,hash,sha)=>sha(hash+'|'+key(p,t,i)).repeat(16);\nexport function\
+    \ runPhase(phase,t,p,r,d){\n let started=false,journal=false,closed=false,seal=null,initial=null,last=0,stage='admission',acks=0,received=0,committed=0;\n\
+    \ const topic=`kaas-sbx-${t}-events`,group=topic+'-group',base=p.baselines?.[t],run=p.run_id+'-'+phase+'-'+t;\n\
+    \ const now=()=>{let n=d.native.now();must(Number.isSafeInteger(n)&&n>=last&&n<110000,'worker_deadline');last=n;return\
+    \ n;};\n const persist=(i,type,fields)=>{const raw=JSON.stringify({id:run+'/'+key(p,t,i),type,elapsed_ms:now(),topic,durable:true,...fields});const\
+    \ x=d.native.persistEvidence(raw);must(x?.ok===true&&x.durable===true&&x.event_sha256===d.sha(raw),'journal');};\n\
+    \ const snapshot=(end,members=0)=>{const x=d.native.snapshot(topic,group);must(x?.ok===true&&x.membership_observed===true&&x.members===members&&x.committed_offset===base&&x.log_end_offset===end&&x.log_start_offset<=base,'snapshot');return\
+    \ x;};\n try{\n  checkPlan(p);must(['seed','recover'].includes(phase)&&['a','b'].includes(t));must(r.execution_enabled===true&&r.phase===phase&&r.deletion_enabled===false&&r.external_notifications_enabled===false);\n\
+    \  must(Number.isSafeInteger(r.worker_start_ms)&&d.wall()>=r.worker_start_ms&&d.wall()-r.worker_start_ms<=45000);\n\
+    \  const identity=d.native.identity();must(identity?.ok===true&&identity.mapping_id==='KAAS_R3_DATA_CONFLUENT_2_14_V2'&&identity.native_version==='2.14.0'&&identity.binary_sha256===r.binary_sha256,'identity');\n\
+    \  must(d.native.start(r.worker_start_ms)?.ok===true);started=true;must(d.native.openEvidence(run,r.plan_sha256)?.ok===true);journal=true;\n\
+    \  stage='baseline';initial=snapshot(base+(phase==='seed'?0:16));\n  stage='produce';const\
+    \ prod=d.native.openProducer('kaas-sbx-'+t+'-producer',topic);must(prod?.ok===true);\n\
+    \  const indices=phase==='seed'?Array.from({length:16},(_,i)=>i):[16];\n  for(const\
+    \ i of indices){const v=value(p,t,i,r.plan_sha256,d.sha);must(v.length===1024);const\
+    \ checksum=d.sha(v);persist(i,'intent',{value_bytes:1024,checksum});const ack=d.native.produce(prod.handle,key(p,t,i),v);must(ack?.ok===true&&ack.topic===topic&&ack.partition===0&&ack.offset===base+i&&ack.value_bytes===1024,'ack');acks++;persist(i,'ack',{partition:0,offset:ack.offset});}\n\
+    \  if(phase==='seed'){snapshot(base+16);}else{\n   stage='consume';const cons=d.native.openConsumer('kaas-sbx-'+t+'-consumer',topic,group);must(cons?.ok===true);\
+    \ // A backlog is present: Position() may poll a record. Validate the first actual\
+    \ receipt instead.\n   while(received<17){now();const batch=d.native.consume(cons.handle);must(batch?.ok===true&&Array.isArray(batch.messages)&&batch.messages.length<=1,'consume');\n\
+    \    for(const msg of batch.messages){const i=received;must(i<17&&msg.topic===topic&&msg.partition===0&&msg.offset===base+i&&msg.key===key(p,t,i)&&msg.value===value(p,t,i,r.plan_sha256,d.sha),'received_integrity');persist(i,'receipt',{partition:0,offset:msg.offset,value_bytes:1024,checksum:d.sha(msg.value)});received++;must(d.native.commit(cons.handle)?.ok===true,'commit');committed++;persist(i,'commit',{partition:0,offset:msg.offset+1});}\n\
+    \    if(!batch.messages.length)d.wait(10);\n   }\n  }\n  stage='complete';\n }catch(e){stage='stopped_'+stage;}\n\
+    \ finally{\n  if(started){try{const x=d.native.closeAll();closed=x?.ok===true&&x.complete===true;}catch(_){}}\n\
+    \  if(journal){try{seal=d.native.closeEvidence();}catch(_){}}\n }\n const expected=phase==='seed'?32:36,ok=stage==='complete'&&closed&&seal?.ok===true&&seal.events===expected;\n\
+    \ return {schema:'r307-phase-result/v1',tenant:t,phase,run_id:run,status:ok?'PHASE_COMPLETE_REQUIRES_AUDIT':'STOPPED_NO_RETRY',stage,acks,received,committed,elapsed_ms:last,initial_snapshot:initial,close_complete:closed,journal_seal:seal?.ok===true?{events:seal.events,bytes:seal.bytes,sha256:seal.sha256}:null};\n\
+    }\n"
+  worker.js: 'import native from ''k6/x/kaasr3data'';import crypto from ''k6/crypto'';import
+    exec from ''k6/execution'';import {sleep}from ''k6'';import {runPhase,checkPlan}from
+    ''./core.mjs'';
+
+    const root=__ENV.R307_ROOT||''/recovery'',sha=x=>crypto.sha256(x,''hex''),raw=open(root+''/plan.json''),p=JSON.parse(raw),r=JSON.parse(open(root+''/runtime.json'')),manifest=JSON.parse(open(root+''/sources.json''));
+
+    for(const name of [''identity'',''start'',''snapshot'',''openEvidence'',''persistEvidence'',''openProducer'',''produce'',''openConsumer'',''consume'',''commit'',''closeAll'',''closeEvidence''])if(typeof
+    native[name]!==''function'')throw Error(''R307_ABI_MISMATCH'');
+
+    checkPlan(p);if(sha(raw)!==r.plan_sha256||r.execution_enabled!==true||__ENV.K6_OUT||__ENV.K6_HTTP_DEBUG)throw
+    Error(''R307_DISABLED_OR_UNPINNED'');
+
+    for(const [name,hash]of Object.entries(manifest))if(sha(open(root+''/''+name))!==hash)throw
+    Error(''R307_SOURCE_MISMATCH'');
+
+    export const options={scenarios:{a:{executor:''per-vu-iterations'',vus:1,iterations:1,exec:''a'',maxDuration:''110s'',gracefulStop:''0s''},b:{executor:''per-vu-iterations'',vus:1,iterations:1,exec:''b'',maxDuration:''110s'',gracefulStop:''0s''}}};
+
+    function run(t){const result=runPhase(r.phase,t,p,r,{native,sha,wall:()=>Date.now(),wait:ms=>sleep(ms/1000)});console.log(''R307_RESULT
+    ''+JSON.stringify(result));if(result.status!==''PHASE_COMPLETE_REQUIRES_AUDIT'')exec.test.abort(''R307_STOPPED_NO_RETRY'');}
+
+    export function a(){run(''a'');}export function b(){run(''b'');}
+
+    '
+  launcher.py: "\"\"\"In-container fail-closed, finite launcher. Contains no fault\
+    \ capability.\"\"\"\nimport hashlib,json,os,subprocess,time,sys\nfrom pathlib\
+    \ import Path\n\ndef main():\n    if sys.flags.optimize:raise RuntimeError(\"\
+    optimized Python disabled\")\n    root=Path('/recovery');r=json.loads((root/'runtime.json').read_text());p=json.loads((root/'plan.json').read_text())\n\
+    \    assert r['execution_enabled'] is True and r['phase'] in ['inspect','seed','recover']\n\
+    \    assert r['deletion_enabled'] is False and r['external_notifications_enabled']\
+    \ is False\n    assert type(r['worker_start_ms']) is int and 0<=time.time()*1000-r['worker_start_ms']<=45000\n\
+    \    assert hashlib.sha256((root/'plan.json').read_bytes()).hexdigest()==r['plan_sha256']\n\
+    \    manifest=json.loads((root/'sources.json').read_text())\n    assert set(manifest)=={'core.mjs','worker.js','launcher.py','Topology.java','log4j2.properties','inspect.js'}\n\
+    \    assert hashlib.sha256((root/'sources.json').read_bytes()).hexdigest()==r['sources_sha256']\n\
+    \    for name,digest in manifest.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest\n\
+    \    assert not os.environ.get('R307_ROOT')\n    assert not os.environ.get('K6_OUT')\
+    \ and not os.environ.get('K6_HTTP_DEBUG')\n    binary=Path('/opt/r3/k6');assert\
+    \ hashlib.sha256(binary.read_bytes()).hexdigest()==r['binary_sha256']\n    command=['java','-Xms32m','-Xmx128m','-XX:MaxMetaspaceSize=128m','-XX:ReservedCodeCacheSize=32m','-XX:ActiveProcessorCount=1','-Dlog4j2.configurationFile=/recovery/log4j2.properties','--source','17','--class-path','/opt/kafka/libs/*','/recovery/Topology.java']\n\
+    \    observed=subprocess.run(command,timeout=20,capture_output=True,text=True);assert\
+    \ observed.returncode==0\n    rows=[json.loads(line.split('R305_TOPOLOGY ',1)[1])for\
+    \ line in observed.stdout.splitlines()if line.startswith('R305_TOPOLOGY ')];assert\
+    \ len(rows)==4\n    for topic in ['kaas-sbx-a-events','kaas-sbx-b-events']:\n\
+    \        row=next(x for x in rows if x['topic']==topic);assert row['leader']==0\
+    \ and set(row['replicas'])==set(row['ISR'])=={0,1}\n    for row in rows:print('R307_TOPOLOGY\
+    \ '+json.dumps(row),flush=True)\n    seconds=int((r['worker_start_ms']+115000-time.time()*1000)//1000);assert\
+    \ seconds>0\n    command=['/usr/bin/timeout','--signal=TERM','--kill-after=3s',str(seconds)+'s',str(binary),'run','--address=127.0.0.1:0','/recovery/'+('inspect.js'\
+    \ if r['phase']=='inspect' else 'worker.js')]\n    os.execve(command[0],command,dict(os.environ,K6_NO_USAGE_REPORT='true'))\n\
+    if __name__=='__main__':\n    try:main()\n    except Exception:raise SystemExit('R307_DISABLED_OR_PRECONDITION_FAILED')\n"
+  inspect.js: "// Metadata only: no producer, assignment, consumer, commit or offset\
+    \ reset.\nimport native from 'k6/x/kaasr3data';import exec from 'k6/execution';\n\
+    const r=JSON.parse(open('/recovery/runtime.json'));\nexport const options={scenarios:{inspect:{executor:'shared-iterations',vus:1,iterations:1,maxDuration:'80s',gracefulStop:'0s'}}};\n\
+    export default function(){\n if(r.execution_enabled!==true||r.phase!=='inspect'||native.start(r.worker_start_ms)?.ok!==true)exec.test.abort('R307_INSPECT_DISABLED');\n\
+    \ const offsets={};\n for(const topic of ['kaas-sbx-a-events','kaas-sbx-b-events']){const\
+    \ s=native.snapshot(topic,topic+'-group');if(s?.ok!==true||s.membership_observed!==true||s.members!==0)exec.test.abort('R307_INSPECT_FAILED');offsets[topic]={log_start:s.log_start_offset,log_end:s.log_end_offset,committed:s.committed_offset,members:s.members};}\n\
+    \ console.log('R307_OFFSETS '+JSON.stringify(offsets));\n}\n"
+  Topology.java: "import java.util.*;\nimport java.nio.file.*;\nimport java.time.*;\n\
+    import java.util.concurrent.*;\nimport org.apache.kafka.clients.admin.*;\nclass\
+    \ Topology {\n static String q(String s){return \"\\\"\"+s.replace(\"\\\\\",\"\
+    \\\\\\\\\").replace(\"\\\"\",\"\\\\\\\"\")+\"\\\"\";}\n public static void main(String[]\
+    \ args){\n  try {\n   for(String tenant:List.of(\"a\",\"b\")){\n    String user=\"\
+    kaas-sbx-\"+tenant+\"-producer\",password=Files.readString(Path.of(\"/credentials/\"\
+    +user+\"/password\"));\n    if(password.isEmpty()||password.indexOf('\\n')>=0||password.indexOf('\\\
+    r')>=0||password.indexOf(0)>=0)throw new IllegalStateException();\n    Properties\
+    \ p=new Properties();p.put(\"bootstrap.servers\",\"kaas-dev-kafka-bootstrap.kaas-kafka.svc:9093\"\
+    );p.put(\"security.protocol\",\"SASL_SSL\");p.put(\"sasl.mechanism\",\"SCRAM-SHA-512\"\
+    );p.put(\"sasl.jaas.config\",\"org.apache.kafka.common.security.scram.ScramLoginModule\
+    \ required username=\"+q(user)+\" password=\"+q(password)+\";\");p.put(\"ssl.truststore.type\"\
+    ,\"PEM\");p.put(\"ssl.truststore.certificates\",Files.readString(Path.of(\"/credentials/cluster-ca/ca.crt\"\
+    )));p.put(\"ssl.endpoint.identification.algorithm\",\"https\");p.put(\"default.api.timeout.ms\"\
+    ,\"8000\");p.put(\"request.timeout.ms\",\"5000\");p.put(\"retries\",\"0\");p.put(\"\
+    client.id\",\"r305-topology-\"+tenant);\n    try(Admin admin=Admin.create(p)){\n\
+    \     var result=admin.describeTopics(List.of(\"kaas-sbx-\"+tenant+\"-events\"\
+    ,\"kaas-sbx-\"+tenant+\"-audit\")).allTopicNames().get(10,TimeUnit.SECONDS);\n\
+    \     for(var entry:result.entrySet())for(var part:entry.getValue().partitions()){\n\
+    \      if(part.leader()==null)throw new IllegalStateException();\n      System.out.println(\"\
+    R305_TOPOLOGY {\\\"topic\\\":\"+q(entry.getKey())+\",\\\"partition\\\":\"+part.partition()+\"\
+    ,\\\"leader\\\":\"+part.leader().id()+\",\\\"replicas\\\":\"+part.replicas().stream().map(n->n.id()).toList()+\"\
+    ,\\\"ISR\\\":\"+part.isr().stream().map(n->n.id()).toList()+\",\\\"UTC\\\":\"\
+    +q(Instant.now().toString())+\"}\");\n     }\n    }\n   }\n  }catch(Throwable\
+    \ error){System.out.println(\"R305_TOPOLOGY_FAILED\");System.exit(2);}\n }\n}\n"
+  log4j2.properties: 'status=off
+
+    rootLogger.level=off
+
+    '
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaas-r307-r307-20261203a-recover
+  namespace: kaas-demo
+  labels:
+    kaas.example.com/r3-case: R3-07
+    kaas.example.com/purpose: bounded-recovery
+spec:
+  suspend: false
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  parallelism: 1
+  completions: 1
+  template:
+    metadata:
+      labels:
+        kaas.example.com/r2-component: client
+        kaas.example.com/r2-runner: trusted
+        kaas.example.com/r3-case: R3-07
+    spec:
+      serviceAccountName: kaas-r2-harness
+      automountServiceAccountToken: false
+      hostNetwork: false
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 3
+      containers:
+      - name: payload
+        image: image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: K6_NO_USAGE_REPORT
+          value: 'true'
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+          readOnlyRootFilesystem: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        volumeMounts:
+        - name: cluster-ca
+          mountPath: /credentials/cluster-ca
+          readOnly: true
+        - name: credential-0
+          mountPath: /credentials/kaas-sbx-a-producer
+          readOnly: true
+        - name: credential-1
+          mountPath: /credentials/kaas-sbx-a-consumer
+          readOnly: true
+        - name: credential-2
+          mountPath: /credentials/kaas-sbx-b-producer
+          readOnly: true
+        - name: credential-3
+          mountPath: /credentials/kaas-sbx-b-consumer
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+        - name: evidence
+          mountPath: /evidence
+        - name: recovery
+          mountPath: /recovery
+          readOnly: true
+        command:
+        - python3
+        - /recovery/launcher.py
+      volumes:
+      - name: cluster-ca
+        configMap:
+          name: kaas-r2-cluster-ca
+          items:
+          - key: ca.crt
+            path: ca.crt
+          defaultMode: 292
+      - name: credential-0
+        secret:
+          secretName: kaas-sbx-a-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-1
+        secret:
+          secretName: kaas-sbx-a-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-2
+        secret:
+          secretName: kaas-sbx-b-producer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: credential-3
+        secret:
+          secretName: kaas-sbx-b-consumer
+          items:
+          - key: password
+            path: password
+          defaultMode: 288
+      - name: tmp
+        emptyDir:
+          sizeLimit: 16Mi
+      - name: evidence
+        persistentVolumeClaim:
+          claimName: kaas-r2-native-evidence
+      - name: recovery
+        configMap:
+          name: kaas-r307-r307-20261203a-recover
+      nodeSelector:
+        kubernetes.io/os: linux
+        kubernetes.io/arch: amd64
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000770000
+        fsGroup: 1000770000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                kaas.example.com/r2-component: evidence
+            topologyKey: kubernetes.io/hostname

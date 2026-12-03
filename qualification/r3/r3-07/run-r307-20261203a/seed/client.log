@@ -1,0 +1,40 @@
+R307_TOPOLOGY {"topic": "kaas-sbx-a-events", "partition": 0, "leader": 0, "replicas": [0, 1], "ISR": [0, 1], "UTC": "2026-12-03T09:43:54.207357549Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-a-audit", "partition": 0, "leader": 1, "replicas": [1, 2], "ISR": [1, 2], "UTC": "2026-12-03T09:43:54.264224738Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-b-audit", "partition": 0, "leader": 2, "replicas": [2, 0], "ISR": [0, 2], "UTC": "2026-12-03T09:43:54.465765341Z"}
+R307_TOPOLOGY {"topic": "kaas-sbx-b-events", "partition": 0, "leader": 0, "replicas": [0, 1], "ISR": [0, 1], "UTC": "2026-12-03T09:43:54.465912253Z"}
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /recovery/worker.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 2 max VUs, 1m50s max duration (incl. graceful stop):
+              * a: 1 iterations for each of 1 VUs (maxDuration: 1m50s, exec: a)
+              * b: 1 iterations for each of 1 VUs (maxDuration: 1m50s, exec: b)
+
+time="2026-12-03T09:43:55Z" level=info msg="R307_RESULT {\"schema\":\"r307-phase-result/v1\",\"tenant\":\"a\",\"phase\":\"seed\",\"run_id\":\"r3-payload-r307-20261203a-seed-a\",\"status\":\"PHASE_COMPLETE_REQUIRES_AUDIT\",\"stage\":\"complete\",\"acks\":16,\"received\":0,\"committed\":0,\"elapsed_ms\":6702,\"initial_snapshot\":{\"members\":0,\"membership_observed\":true,\"group_absent\":false,\"ok\":true,\"committed_offset\":6012,\"log_end_offset\":6012,\"log_start_offset\":6012},\"close_complete\":true,\"journal_seal\":{\"events\":32,\"bytes\":17730,\"sha256\":\"8f5c658a3acea241df3852d9ed3aa93f91d3a29247bb6cfad977d966dcc03e73\"}}" source=console
+time="2026-12-03T09:43:55Z" level=info msg="R307_RESULT {\"schema\":\"r307-phase-result/v1\",\"tenant\":\"b\",\"phase\":\"seed\",\"run_id\":\"r3-payload-r307-20261203a-seed-b\",\"status\":\"PHASE_COMPLETE_REQUIRES_AUDIT\",\"stage\":\"complete\",\"acks\":16,\"received\":0,\"committed\":0,\"elapsed_ms\":6691,\"initial_snapshot\":{\"group_absent\":false,\"ok\":true,\"committed_offset\":1981,\"log_end_offset\":1981,\"log_start_offset\":1981,\"members\":0,\"membership_observed\":true},\"close_complete\":true,\"journal_seal\":{\"events\":32,\"bytes\":17730,\"sha256\":\"d1610e226b1cac3570082a96920a23aa969a7ecc7c8318a237d541cf40b407fb\"}}" source=console
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=757.57ms min=707.15ms med=757.57ms max=808ms p(90)=797.91ms p(95)=802.95ms
+    iterations...........: 2   2.474791/s
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (0m00.8s), 0/2 VUs, 2 complete and 0 interrupted iterations
+a    ✓ [ 100% ] 1 VUs  0m00.7s/1m50s  1/1 iters, 1 per VU
+b    ✓ [ 100% ] 1 VUs  0m00.8s/1m50s  1/1 iters, 1 per VU

@@ -1,0 +1,10 @@
+{
+  "live_execution": true,
+  "one_controlled_fault": true,
+  "authority_reference": "Owner message 2026-12-03: Proceed with R3-07 from 227cac2: refresh readiness and the window, perform the single approved restart, reconcile messages and document results. Keep R3-08 and original Jobs suspended, deletion and external notifications disabled.",
+  "target_pod_uid": "a37dd96a-ff4d-48a0-892c-809bdd145120",
+  "profile_sha256": "78b2959cc1c950d98094746cdac46e4306ce86209af58ea8d2815f79e01e9371",
+  "implementation_sha256": "d9004850b457d88547f0730f9e0f9bfdc65b3d0be2b43e9ec2c54c1c4831e89f",
+  "not_before_unix": 1796291000,
+  "not_after_unix": 1796292200
+}

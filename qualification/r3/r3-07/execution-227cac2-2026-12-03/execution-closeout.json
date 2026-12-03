@@ -1,0 +1,59 @@
+{
+  "result": {
+    "status": "PASS_RST01_CONTROLLED_FOLLOWER_ONLY",
+    "records_reconciled": 34,
+    "original_value_bytes": 34816,
+    "missing_or_corrupt": 0,
+    "t0_monotonic": 624603.892714486,
+    "t1_monotonic": 624759.215380725,
+    "t0_wall_unix_seconds": 1796291061.656537,
+    "t1_wall_unix_seconds": 1796291216.981809,
+    "recovery_seconds": 155.3226662389934,
+    "stable_seconds": 68.82168840791564,
+    "fault_attempts": 1,
+    "full_R3_07_qualified": false,
+    "inherited_storage_qualified": false,
+    "runtime_acceptance": "SCOPED_LIVE_RESULT",
+    "new_jobs_held": true,
+    "deletion_enabled": false,
+    "external_notifications_enabled": false,
+    "next_run_armed": false
+  },
+  "original_jobs_preserved": true,
+  "preexisting_job_count": 51,
+  "new_jobs": {
+    "kaas-demo/kaas-r307-r307-20261203a-inspect-after": {
+      "uid": "95e12b86-43b7-4c79-b85e-8fb23b33dcbf",
+      "rv": "2139840",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r307-r307-20261203a-inspect-before": {
+      "uid": "5120a571-01c4-4387-92f4-8ee83f1b4b7e",
+      "rv": "2139112",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r307-r307-20261203a-recover": {
+      "uid": "5e58ac05-9242-4ba6-959a-1fcccffe2e30",
+      "rv": "2139716",
+      "suspend": true,
+      "active": 0
+    },
+    "kaas-demo/kaas-r307-r307-20261203a-seed": {
+      "uid": "588a43bb-4a27-4b70-b19c-f2a3def15881",
+      "rv": "2139208",
+      "suspend": true,
+      "active": 0
+    }
+  },
+  "active_jobs": 0,
+  "brokers_healthy": true,
+  "target_restart_delta": 1,
+  "same_pod_node_pvc_pv": true,
+  "R3_08": "SUSPENDED_BY_OWNER",
+  "single_execution_complete_no_next_run_armed": true,
+  "approval_used_is_historical_not_reusable": true,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false
+}

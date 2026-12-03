@@ -1,0 +1,52 @@
+{
+  "before": {
+    "kaas-sbx-a-events": {
+      "log_start": 6012,
+      "log_end": 6012,
+      "committed": 6012,
+      "members": 0
+    },
+    "kaas-sbx-b-events": {
+      "log_start": 1981,
+      "log_end": 1981,
+      "committed": 1981,
+      "members": 0
+    }
+  },
+  "after": {
+    "kaas-sbx-a-events": {
+      "log_start": 6012,
+      "log_end": 6029,
+      "committed": 6029,
+      "members": 0
+    },
+    "kaas-sbx-b-events": {
+      "log_start": 1981,
+      "log_end": 1998,
+      "committed": 1998,
+      "members": 0
+    }
+  },
+  "per_tenant": {
+    "a": {
+      "baseline": 6012,
+      "expected_end": 6029,
+      "actual_committed": 6029,
+      "actual_end": 6029,
+      "seed_acks": 16,
+      "post_probe_acks": 1,
+      "received": 17,
+      "committed": 17
+    },
+    "b": {
+      "baseline": 1981,
+      "expected_end": 1998,
+      "actual_committed": 1998,
+      "actual_end": 1998,
+      "seed_acks": 16,
+      "post_probe_acks": 1,
+      "received": 17,
+      "committed": 17
+    }
+  }
+}

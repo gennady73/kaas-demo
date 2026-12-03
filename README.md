@@ -34,7 +34,7 @@ The Orders/Warehouse labels explain the intended application flow. Their schema-
 
 Qualification code and receipts live under `tests/`, `packaging/` and `qualification/`; they are engineering evidence, not tenant-facing service features. [Current status](qualification/r3/current-delivery-status.json) separates raw auditor results, combined assessments and outstanding qualification. [R3-05 verdict index](qualification/r3/r3-05/README.md) explicitly retains raw INCONCLUSIVE results alongside the later scoped combined-review PASS.
 
-- R3-07 recovery driver and phase barriers are implemented and checked offline; live recovery is not yet qualified. All live/fault gates remain disabled.
+- [R3-07 controlled follower recovery passed](docs/r3-07-controlled-recovery-result-2026-12-03.md): one restart,34/34 records reconciled, zero final lag,155 seconds including stability. Broader restart/storage qualification remains open; no next run is armed.
 - R3-08 continuity is **suspended by the owner** for the sandbox and deferred to the real environment. No24-hour PASS is claimed and no daily run is armed.
 - Final handover requires the agreed recovery result and owner acceptance of the selected scope and explicit limitations.
 

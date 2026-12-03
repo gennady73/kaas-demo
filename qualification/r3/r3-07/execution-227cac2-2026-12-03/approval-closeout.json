@@ -1,0 +1,8 @@
+{
+  "historical_approval_consumed": true,
+  "execution_complete": true,
+  "next_run_armed": false,
+  "reusable": false,
+  "reason": "Single run output exists; one-shot driver refuses replay. Source profiles and approval templates remain disabled.",
+  "window_not_extended": true
+}

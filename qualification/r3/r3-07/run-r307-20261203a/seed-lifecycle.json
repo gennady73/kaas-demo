@@ -1,0 +1,697 @@
+{
+  "job": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+      "creationTimestamp": "2026-12-03T09:43:49Z",
+      "generation": 1,
+      "labels": {
+        "kaas.example.com/purpose": "bounded-recovery",
+        "kaas.example.com/r3-case": "R3-07"
+      },
+      "name": "kaas-r307-r307-20261203a-seed",
+      "namespace": "kaas-demo",
+      "resourceVersion": "2139185",
+      "uid": "588a43bb-4a27-4b70-b19c-f2a3def15881"
+    },
+    "spec": {
+      "activeDeadlineSeconds": 120,
+      "backoffLimit": 0,
+      "completionMode": "NonIndexed",
+      "completions": 1,
+      "manualSelector": false,
+      "parallelism": 1,
+      "podReplacementPolicy": "TerminatingOrFailed",
+      "selector": {
+        "matchLabels": {
+          "batch.kubernetes.io/controller-uid": "588a43bb-4a27-4b70-b19c-f2a3def15881"
+        }
+      },
+      "suspend": false,
+      "template": {
+        "metadata": {
+          "labels": {
+            "batch.kubernetes.io/controller-uid": "588a43bb-4a27-4b70-b19c-f2a3def15881",
+            "batch.kubernetes.io/job-name": "kaas-r307-r307-20261203a-seed",
+            "controller-uid": "588a43bb-4a27-4b70-b19c-f2a3def15881",
+            "job-name": "kaas-r307-r307-20261203a-seed",
+            "kaas.example.com/r2-component": "client",
+            "kaas.example.com/r2-runner": "trusted",
+            "kaas.example.com/r3-case": "R3-07"
+          }
+        },
+        "spec": {
+          "affinity": {
+            "podAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": [
+                {
+                  "labelSelector": {
+                    "matchLabels": {
+                      "kaas.example.com/r2-component": "evidence"
+                    }
+                  },
+                  "topologyKey": "kubernetes.io/hostname"
+                }
+              ]
+            }
+          },
+          "automountServiceAccountToken": false,
+          "containers": [
+            {
+              "command": [
+                "python3",
+                "/recovery/launcher.py"
+              ],
+              "env": [
+                {
+                  "name": "K6_NO_USAGE_REPORT",
+                  "value": "true"
+                }
+              ],
+              "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "payload",
+              "resources": {
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "256Mi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true,
+                "runAsNonRoot": true,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/credentials/cluster-ca",
+                  "name": "cluster-ca",
+                  "readOnly": true
+                },
+                {
+                  "mountPath": "/credentials/kaas-sbx-a-producer",
+                  "name": "credential-0",
+                  "readOnly": true
+                },
+                {
+                  "mountPath": "/credentials/kaas-sbx-a-consumer",
+                  "name": "credential-1",
+                  "readOnly": true
+                },
+                {
+                  "mountPath": "/credentials/kaas-sbx-b-producer",
+                  "name": "credential-2",
+                  "readOnly": true
+                },
+                {
+                  "mountPath": "/credentials/kaas-sbx-b-consumer",
+                  "name": "credential-3",
+                  "readOnly": true
+                },
+                {
+                  "mountPath": "/tmp",
+                  "name": "tmp"
+                },
+                {
+                  "mountPath": "/evidence",
+                  "name": "evidence"
+                },
+                {
+                  "mountPath": "/recovery",
+                  "name": "recovery",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "nodeSelector": {
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/os": "linux"
+          },
+          "restartPolicy": "Never",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "fsGroup": 1000770000,
+            "runAsNonRoot": true,
+            "runAsUser": 1000770000,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "serviceAccount": "kaas-r2-harness",
+          "serviceAccountName": "kaas-r2-harness",
+          "terminationGracePeriodSeconds": 3,
+          "volumes": [
+            {
+              "configMap": {
+                "defaultMode": 292,
+                "items": [
+                  {
+                    "key": "ca.crt",
+                    "path": "ca.crt"
+                  }
+                ],
+                "name": "kaas-r2-cluster-ca"
+              },
+              "name": "cluster-ca"
+            },
+            {
+              "name": "credential-0",
+              "secret": {
+                "defaultMode": 288,
+                "items": [
+                  {
+                    "key": "password",
+                    "path": "password"
+                  }
+                ],
+                "secretName": "kaas-sbx-a-producer"
+              }
+            },
+            {
+              "name": "credential-1",
+              "secret": {
+                "defaultMode": 288,
+                "items": [
+                  {
+                    "key": "password",
+                    "path": "password"
+                  }
+                ],
+                "secretName": "kaas-sbx-a-consumer"
+              }
+            },
+            {
+              "name": "credential-2",
+              "secret": {
+                "defaultMode": 288,
+                "items": [
+                  {
+                    "key": "password",
+                    "path": "password"
+                  }
+                ],
+                "secretName": "kaas-sbx-b-producer"
+              }
+            },
+            {
+              "name": "credential-3",
+              "secret": {
+                "defaultMode": 288,
+                "items": [
+                  {
+                    "key": "password",
+                    "path": "password"
+                  }
+                ],
+                "secretName": "kaas-sbx-b-consumer"
+              }
+            },
+            {
+              "emptyDir": {
+                "sizeLimit": "16Mi"
+              },
+              "name": "tmp"
+            },
+            {
+              "name": "evidence",
+              "persistentVolumeClaim": {
+                "claimName": "kaas-r2-native-evidence"
+              }
+            },
+            {
+              "configMap": {
+                "defaultMode": 420,
+                "name": "kaas-r307-r307-20261203a-seed"
+              },
+              "name": "recovery"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "completionTime": "2026-12-03T09:43:57Z",
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-03T09:43:57Z",
+          "lastTransitionTime": "2026-12-03T09:43:57Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-12-03T09:43:57Z",
+          "lastTransitionTime": "2026-12-03T09:43:57Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ],
+      "ready": 0,
+      "startTime": "2026-12-03T09:43:49Z",
+      "succeeded": 1,
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    }
+  },
+  "pod": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "annotations": {
+        "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.130.0.34/23\"],\"mac_address\":\"0a:58:0a:82:00:22\",\"gateway_ips\":[\"10.130.0.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.130.0.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.130.0.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.130.0.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.130.0.1\"}],\"ip_address\":\"10.130.0.34/23\",\"gateway_ip\":\"10.130.0.1\",\"role\":\"primary\"}}",
+        "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.130.0.34\"\n    ],\n    \"mac\": \"0a:58:0a:82:00:22\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+        "openshift.io/scc": "restricted-v2",
+        "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+        "security.openshift.io/validated-scc-subject-type": "user"
+      },
+      "creationTimestamp": "2026-12-03T09:43:49Z",
+      "generateName": "kaas-r307-r307-20261203a-seed-",
+      "generation": 1,
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "588a43bb-4a27-4b70-b19c-f2a3def15881",
+        "batch.kubernetes.io/job-name": "kaas-r307-r307-20261203a-seed",
+        "controller-uid": "588a43bb-4a27-4b70-b19c-f2a3def15881",
+        "job-name": "kaas-r307-r307-20261203a-seed",
+        "kaas.example.com/r2-component": "client",
+        "kaas.example.com/r2-runner": "trusted",
+        "kaas.example.com/r3-case": "R3-07"
+      },
+      "name": "kaas-r307-r307-20261203a-seed-n7xkf",
+      "namespace": "kaas-demo",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch/v1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "kaas-r307-r307-20261203a-seed",
+          "uid": "588a43bb-4a27-4b70-b19c-f2a3def15881"
+        }
+      ],
+      "resourceVersion": "2139184",
+      "uid": "5977af12-a60d-4063-bbff-d6f7df9eea82"
+    },
+    "spec": {
+      "affinity": {
+        "podAffinity": {
+          "requiredDuringSchedulingIgnoredDuringExecution": [
+            {
+              "labelSelector": {
+                "matchLabels": {
+                  "kaas.example.com/r2-component": "evidence"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            }
+          ]
+        }
+      },
+      "automountServiceAccountToken": false,
+      "containers": [
+        {
+          "command": [
+            "python3",
+            "/recovery/launcher.py"
+          ],
+          "env": [
+            {
+              "name": "K6_NO_USAGE_REPORT",
+              "value": "true"
+            }
+          ],
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "payload",
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "securityContext": {
+            "allowPrivilegeEscalation": false,
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            },
+            "readOnlyRootFilesystem": true,
+            "runAsNonRoot": true,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File",
+          "volumeMounts": [
+            {
+              "mountPath": "/credentials/cluster-ca",
+              "name": "cluster-ca",
+              "readOnly": true
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-a-producer",
+              "name": "credential-0",
+              "readOnly": true
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-a-consumer",
+              "name": "credential-1",
+              "readOnly": true
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-b-producer",
+              "name": "credential-2",
+              "readOnly": true
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-b-consumer",
+              "name": "credential-3",
+              "readOnly": true
+            },
+            {
+              "mountPath": "/tmp",
+              "name": "tmp"
+            },
+            {
+              "mountPath": "/evidence",
+              "name": "evidence"
+            },
+            {
+              "mountPath": "/recovery",
+              "name": "recovery",
+              "readOnly": true
+            }
+          ]
+        }
+      ],
+      "dnsPolicy": "ClusterFirst",
+      "enableServiceLinks": true,
+      "imagePullSecrets": [
+        {
+          "name": "kaas-r2-harness-dockercfg-prhj2"
+        }
+      ],
+      "nodeName": "ip-10-0-38-189.us-east-2.compute.internal",
+      "nodeSelector": {
+        "kubernetes.io/arch": "amd64",
+        "kubernetes.io/os": "linux"
+      },
+      "preemptionPolicy": "PreemptLowerPriority",
+      "priority": 0,
+      "restartPolicy": "Never",
+      "schedulerName": "default-scheduler",
+      "securityContext": {
+        "fsGroup": 1000770000,
+        "runAsNonRoot": true,
+        "runAsUser": 1000770000,
+        "seLinuxOptions": {
+          "level": "s0:c28,c7"
+        },
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "serviceAccount": "kaas-r2-harness",
+      "serviceAccountName": "kaas-r2-harness",
+      "terminationGracePeriodSeconds": 3,
+      "tolerations": [
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/not-ready",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        },
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/unreachable",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        },
+        {
+          "effect": "NoSchedule",
+          "key": "node.kubernetes.io/memory-pressure",
+          "operator": "Exists"
+        }
+      ],
+      "volumes": [
+        {
+          "configMap": {
+            "defaultMode": 292,
+            "items": [
+              {
+                "key": "ca.crt",
+                "path": "ca.crt"
+              }
+            ],
+            "name": "kaas-r2-cluster-ca"
+          },
+          "name": "cluster-ca"
+        },
+        {
+          "name": "credential-0",
+          "secret": {
+            "defaultMode": 288,
+            "items": [
+              {
+                "key": "password",
+                "path": "password"
+              }
+            ],
+            "secretName": "kaas-sbx-a-producer"
+          }
+        },
+        {
+          "name": "credential-1",
+          "secret": {
+            "defaultMode": 288,
+            "items": [
+              {
+                "key": "password",
+                "path": "password"
+              }
+            ],
+            "secretName": "kaas-sbx-a-consumer"
+          }
+        },
+        {
+          "name": "credential-2",
+          "secret": {
+            "defaultMode": 288,
+            "items": [
+              {
+                "key": "password",
+                "path": "password"
+              }
+            ],
+            "secretName": "kaas-sbx-b-producer"
+          }
+        },
+        {
+          "name": "credential-3",
+          "secret": {
+            "defaultMode": 288,
+            "items": [
+              {
+                "key": "password",
+                "path": "password"
+              }
+            ],
+            "secretName": "kaas-sbx-b-consumer"
+          }
+        },
+        {
+          "emptyDir": {
+            "sizeLimit": "16Mi"
+          },
+          "name": "tmp"
+        },
+        {
+          "name": "evidence",
+          "persistentVolumeClaim": {
+            "claimName": "kaas-r2-native-evidence"
+          }
+        },
+        {
+          "configMap": {
+            "defaultMode": 420,
+            "name": "kaas-r307-r307-20261203a-seed"
+          },
+          "name": "recovery"
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-03T09:43:57Z",
+          "observedGeneration": 1,
+          "status": "False",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-03T09:43:49Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-03T09:43:55Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "False",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-03T09:43:55Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "False",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-03T09:43:49Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "containerStatuses": [
+        {
+          "allocatedResources": {
+            "cpu": "100m",
+            "memory": "256Mi"
+          },
+          "containerID": "cri-o://b68a765a9ce43e15791447c622b1e11fe88f9422472a6713254cd17eca39c830",
+          "image": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+          "imageID": "image-registry.openshift-image-registry.svc:5000/kaas-demo/kaas-r304-runner@sha256:02c732c28fcc233d5ae2f3a9de8f76662cfbd8960ebe9bf172bb33528410bcfb",
+          "lastState": {},
+          "name": "payload",
+          "ready": false,
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "cri-o://b68a765a9ce43e15791447c622b1e11fe88f9422472a6713254cd17eca39c830",
+              "exitCode": 0,
+              "finishedAt": "2026-12-03T09:43:55Z",
+              "reason": "Completed",
+              "startedAt": "2026-12-03T09:43:50Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 0,
+              "supplementalGroups": [
+                0,
+                1000770000
+              ],
+              "uid": 1000770000
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/credentials/cluster-ca",
+              "name": "cluster-ca",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-a-producer",
+              "name": "credential-0",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-a-consumer",
+              "name": "credential-1",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-b-producer",
+              "name": "credential-2",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/credentials/kaas-sbx-b-consumer",
+              "name": "credential-3",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            },
+            {
+              "mountPath": "/tmp",
+              "name": "tmp"
+            },
+            {
+              "mountPath": "/evidence",
+              "name": "evidence"
+            },
+            {
+              "mountPath": "/recovery",
+              "name": "recovery",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "hostIP": "10.0.38.189",
+      "hostIPs": [
+        {
+          "ip": "10.0.38.189"
+        }
+      ],
+      "observedGeneration": 1,
+      "phase": "Succeeded",
+      "podIP": "10.130.0.34",
+      "podIPs": [
+        {
+          "ip": "10.130.0.34"
+        }
+      ],
+      "qosClass": "Burstable",
+      "startTime": "2026-12-03T09:43:49Z"
+    }
+  }
+}

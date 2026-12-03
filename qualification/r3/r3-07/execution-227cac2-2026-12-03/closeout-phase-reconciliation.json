@@ -1,0 +1,78 @@
+{
+  "seed": {
+    "status": "PHASE_EVIDENCE_VALID",
+    "phase": "seed",
+    "tenants": {
+      "a": {
+        "ack_offsets": [
+          6012,
+          6013,
+          6014,
+          6015,
+          6016,
+          6017,
+          6018,
+          6019,
+          6020,
+          6021,
+          6022,
+          6023,
+          6024,
+          6025,
+          6026,
+          6027
+        ],
+        "ack_records": 16,
+        "received_records": 0,
+        "journal_sha256": "8f5c658a3acea241df3852d9ed3aa93f91d3a29247bb6cfad977d966dcc03e73"
+      },
+      "b": {
+        "ack_offsets": [
+          1981,
+          1982,
+          1983,
+          1984,
+          1985,
+          1986,
+          1987,
+          1988,
+          1989,
+          1990,
+          1991,
+          1992,
+          1993,
+          1994,
+          1995,
+          1996
+        ],
+        "ack_records": 16,
+        "received_records": 0,
+        "journal_sha256": "d1610e226b1cac3570082a96920a23aa969a7ecc7c8318a237d541cf40b407fb"
+      }
+    },
+    "plan_sha256": "316b4f4b7e687820604bd27b41fbe0dc45d5b03debde1a0d6372f2ffd0f84209"
+  },
+  "recover": {
+    "status": "PHASE_EVIDENCE_VALID",
+    "phase": "recover",
+    "tenants": {
+      "a": {
+        "ack_offsets": [
+          6028
+        ],
+        "ack_records": 1,
+        "received_records": 17,
+        "journal_sha256": "b25674e2390a448893191e8b0f556f5ea3b88d3792418c1951c74dea80e214b8"
+      },
+      "b": {
+        "ack_offsets": [
+          1997
+        ],
+        "ack_records": 1,
+        "received_records": 17,
+        "journal_sha256": "b6a4d93680c5fa28ecd98cfe8a63a2bf3562037f0300ceb25f92cf51b3582c96"
+      }
+    },
+    "plan_sha256": "316b4f4b7e687820604bd27b41fbe0dc45d5b03debde1a0d6372f2ffd0f84209"
+  }
+}

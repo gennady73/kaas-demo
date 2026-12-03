@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-12-03",
+  "source_package_commit": "227cac2632bc53b62320420b8771d1360c479289",
+  "status": "PASS_RST01_CONTROLLED_FOLLOWER_ONLY",
+  "raw_driver_result": "run-r307-20261203a/result.json",
+  "closeout": "execution-227cac2-2026-12-03/execution-closeout.json",
+  "records_reconciled": 34,
+  "missing_or_corrupt": 0,
+  "recovery_including_stability_seconds": 155.3226662389934,
+  "full_R3_07_qualified": false,
+  "inherited_storage_qualified": false,
+  "reviewer_scope": "C0 implementation/evidence assessment; no independent reviewer concurrence invented",
+  "remaining": "DEP-PERSIST-01 inherited evidence; broader failure categories explicitly unqualified; R3-09 owner acceptance",
+  "next_run_armed": false
+}
