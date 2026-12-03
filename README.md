@@ -1,66 +1,43 @@
-# KaaS demo
+# Kafka as a Service on OpenShift
 
-**R3-04 payload qualification:** [selected sandbox path passed](docs/r3-04-qualified-2026-12-01.md): four topics, four 2 MiB values plus four controls, 8/8 ACK/receipt/commit, zero lag, about 34 seconds. The matching runtime, regression tests and sanitized evidence are included in this follow-up publication. All client Jobs remain suspended; canonical profiles stay disabled. No tests or cluster changes accompany publication.
+A team requests a stream through reviewed Git configuration. The platform supplies the topic, producer/consumer identities, access rules, quotas, schema service and operational visibility. Application teams use a documented connection contract and own their event semantics and processing.
 
-## Current sandbox launch — December 1, 2026
+**Start with the [solution blueprint and tenant journey](blueprint/README.md).** Its [sandbox reference bundle](blueprint/sandbox-service/) contains26 service resources and no test Jobs, evidence collectors or builds. It is an offline reference export, not a newly deployed or registered Application. Existing pinned Applications continue to own the running resources.
 
-**The selected shared sandbox is deployed and running.** Kafka and tenants, Cruise Control, Registry API/UI with PostgreSQL, Keycloak Registry SSO, Argo CD and monitoring collection are present. Latest postmaintenance checks confirm Kafka/tenants, inspected service Pods and storage Ready, with eleven manual Applications Synced/Healthy including the [dashboard recordings](docs/r3-dashboard-activation-2026-12-01.md). Earlier detailed inventory snapshots remain historical.
+```mermaid
+flowchart LR
+  Team[Application team] -->|stream request in YAML| Git[Git review]
+  Git -->|owner-approved manual sync| Argo[Argo CD]
+  Argo --> Operator[Streams operator]
+  Operator --> Kafka[Kafka topics / users / quotas]
+  Orders[Orders producer] -->|TLS + SCRAM events| Kafka
+  Kafka -->|events + group offsets| Warehouse[Warehouse consumer]
+  Orders -. schema/version .-> Registry[Apicurio Registry]
+  Warehouse -. schema/version .-> Registry
+  IdP[Keycloak] -. login + Registry roles .-> Registry
+  Ops[Platform operations] -->|health / capacity / recovery| Kafka
+```
 
-The historical Keycloak RealmImport API-timeout warning is [resolved](docs/keycloak-import-status-resolution-2026-12-01.md): the operator reports Done=True/HasErrors=False after a metadata-only refresh of its retained completed Job. The realm/users/credentials were not edited. The [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) retains the historical exception and its resolution and supplies service URLs, ownership, source pins and the finite work after launch.
+The Orders/Warehouse labels explain the intended application flow. Their schema-aware joined example is not yet a delivered workload. Current tenant resources and scoped client integration are implemented; synthetic qualification is separate.
 
-[Maintenance-window offline preparation](docs/r3-maintenance-offline-2026-12-01.md) is included with its candidate, tests and saved validation in the owning documentation commit. [Publication/authentication addendum](docs/r3-maintenance-publication-2026-12-01.md) records a later CA-verified admin login and four suspended/active0 client Jobs; no comprehensive postmaintenance health or live-test result is claimed. Earlier maintenance-time receipts retain their original descriptions.
+## What belongs to the solution
 
-Start with the [login guide](docs/sandbox-login-guide.md) and [separate qualification status](docs/r3-qualification-status-2026-12-01.md). All four client Jobs remain suspended; deletion is disabled and no data case is armed. Full service/production acceptance is separate. Older sections below are historical.
+| Part | Purpose |
+|---|---|
+| [Blueprint](blueprint/README.md) | Whole system, tenant journey, operating contract and component ownership |
+| [Reference service manifests](blueprint/sandbox-service/kustomization.yaml) | Curated Kafka, tenants, Registry/PostgreSQL and broker monitoring; operator/identity/trust prerequisites documented |
+| `platform/`, `tenants/`, `environments/`, `gitops/` | Existing deployment sources and manual GitOps governance; pins remain unchanged |
+| [Login guide](docs/sandbox-login-guide.md) | Sandbox service access and credential references |
+| [Current delivery plan](docs/delivery-plan-2026-12-03.md) | Finite work remaining for the selected sandbox handover |
 
+## Qualification and current limits
 
-GitOps implementation repository for the KaaS OpenShift development sandbox.
+Qualification code and receipts live under `tests/`, `packaging/` and `qualification/`; they are engineering evidence, not tenant-facing service features. [Current status](qualification/r3/current-delivery-status.json) separates raw auditor results, combined assessments and outstanding qualification. [R3-05 verdict index](qualification/r3/r3-05/README.md) explicitly retains raw INCONCLUSIVE results alongside the later scoped combined-review PASS.
 
-Status verified 2026-11-24: Kafka 4.2.0 dev cluster is Ready. The rebuilt custom xk6 passed the four-topic smoke: 16/16 records including 2 MiB values, within 268 seconds through container completion. See the [custom xk6 build audit and result](docs/xk6-build-and-smoke-2026-11-24.md), [earlier deployment result](docs/kafka-cluster-result-2026-11-23.md), and [historical Java smoke/old-image failure](docs/smoke-test-result-2026-11-23.md). The new image is sandbox-local; the original Docker Hub image is unchanged.
+- R3-07 recovery driver and phase barriers are implemented and checked offline; live recovery is not yet qualified. All live/fault gates remain disabled.
+- R3-08 continuity is **suspended by the owner** for the sandbox and deferred to the real environment. No24-hour PASS is claimed and no daily run is armed.
+- Final handover requires the agreed recovery result and owner acceptance of the selected scope and explicit limitations.
 
-## Guides
+The sandbox profile is shared Kafka4.2.0 on Streams operator3.2.1-10 with RF2/minISR2, six-hour retention and TLS/SCRAM. It is not a production2TB/20TB capacity qualification. Target storage is VSAN with ODF migration planned; the sandbox uses gp3/EBS. See the blueprint for target adaptation and remaining scope.
 
-- [Current launch state and remaining qualification](docs/sandbox-launch-handoff-2026-12-01.md); [November 29 historical position](docs/project-status-2026-11-29.md).
-- [Applied Argo CD owner access and verification](docs/argocd-owner-access-result-2026-11-29.md).
-
-- [Registry UI and Keycloak login guide](docs/sandbox-login-guide.md), including credential retrieval, realm selection and the supplied Argo CD observation.
-
-- [Staged continuity plan](docs/staged-xk6-continuity-plan.md): preparation only; 24-hour/100 MB sandbox continuity before later terabyte-profile finalization, plus existing Argo CD UI URL.
-
-- [Bootstrap guide](docs/bootstrap-guide.md): prerequisites, namespace/project/Application bootstrap, manual sync and exact initial-plan approval, readiness checks and current limits.
-- [Git workflow](docs/git-workflow.md): what belongs in each local repository, credential setup, review/push and the separate ArgoCD promotion step.
-- [Operator stage result](docs/operator-stage-result-2026-11-22.md): observed installation result and evidence references.
-
-## Layout
-
-| Path | Purpose |
-| --- | --- |
-| `platform/` | Operator and Kafka infrastructure configuration |
-| `tenants/` | GitOps-managed tenant topics and access resources |
-| `environments/dev/` | Intended development overlay and ArgoCD source path |
-| `gitops/` | ArgoCD project/application definitions and sync controls |
-| `tests/dev-smoke/` | Four-topic smoke contract, executed native runner and independent reconciliation |
-| `docs/` | Baseline provenance and implementation status |
-
-## Selected baseline
-
-- Red Hat Streams for Apache Kafka operator identifier `3.2.1-10`; selected artifact/digest and broker mapping verified; exact deployed details are in the result report. This is an operator version, not the broker version.
-- OpenShift 4.20.18 through 4.21.x. Development sandbox was observed on 4.21.42 with AWS EBS CSI; target storage direction remains VSAN with planned ODF migration.
-- Target RF=2 and retention 6 hours. Preserve explicit dev billing/storage differences when implementing overlays.
-- Immediate test: four topics, producer/consumer clients, at most 300 seconds total including startup/retry/drain/shutdown; value payload maximum 2 MiB (2,097,152 bytes).
-- Proposed small test: four boundary-size records per topic, 16 originals and 12,849,152 original value bytes overall. The JSON is design input, not a runnable configuration.
-
-## Change workflow
-
-Review changes in Git. Only permitted personnel may initiate/authorize ArgoCD synchronization; connecting the repository does not enable automated sync. Install privileged operator/CRD resources separately from tenant changes. Keep test Jobs outside recurring application reconciliation so routine sync cannot accidentally rerun traffic.
-
-GitHub is the selected repository origin. A disconnected target needs an accessible internal Git mirror and controlled promotion of reviewed revisions and image dependencies. Credentials/private keys belong in approved Secret storage, never in this repository.
-
-See [implementation status](docs/implementation-status.md) for the inputs needed to produce deployable manifests.
-
-## Continuity evidence collection
-
-The 24-hour/100 MB sandbox run was owner-stopped on November 25 and reconciled; it is not in progress and is not a 24-hour PASS. See the current [launch handoff](docs/sandbox-launch-handoff-2026-12-01.md) and its saved stop reconciliation. The following run-checkpoint links are historical. See the [run checkpoint](docs/continuity-24h-run-2026-11-24.md) and [collector and one-run monitor guide](tests/continuity/collector/README.md). Publishing this source does not deploy, restart, or rerun the test; the committed stage profiles remain disabled.
-
-Historical November 25: [collector fix, short validation PASS and daily rerun](docs/collector-fix-validation-2026-11-25.md). Earlier daily-run checkpoints are historical.
-
-C7 offline support: [operations/recovery/release guides and templates](docs/operations/README.md), [helpers and regression commands](operations/README.md). These tools do not enable execution or qualify a release.
+Previous chronological front-page content is preserved in [the December3 archive](docs/archive/repository-readme-before-reset-2026-12-03.md). No historical evidence is removed and no cluster resources are deleted by this documentation change.

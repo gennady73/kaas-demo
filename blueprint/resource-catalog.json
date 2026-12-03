@@ -1,0 +1,259 @@
+{
+  "status": "OFFLINE_REFERENCE_BLUEPRINT_NOT_DEPLOYED",
+  "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+  "deployment_enabled": false,
+  "automatic_sync_enabled": false,
+  "resources": [
+    {
+      "kind": "KafkaNodePool",
+      "namespace": "kaas-kafka",
+      "name": "dual-role",
+      "source_path": "platform/kafka/nodepool.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "84a29493b38d8e83a656ff91fe030880b00115e7447b7cafbd58c4b095b20a90",
+      "semantic_sha256": "fd3e3580e227689ce406d70fd71f91044d51d2370f1b3b6ac57786b941c75cd9"
+    },
+    {
+      "kind": "Kafka",
+      "namespace": "kaas-kafka",
+      "name": "kaas-dev",
+      "source_path": "platform/kafka/kafka.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "b1ae316a7d0e0cbaa84950b6311fc3951d0333f52f38c6f3cc4f5ef74aefec6f",
+      "semantic_sha256": "911885dd4962d7d77e0161c7d69b1cee40f9ef73b0ba01cc87d8dfc90a85e7b2"
+    },
+    {
+      "kind": "KafkaTopic",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-a-events",
+      "source_path": "environments/sandbox-tenants/a/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "3c56f873f35a52836aca839130950187be5fd45984a694c09543288491abd48f",
+      "semantic_sha256": "fc5a184e304c3680e02435c8b64bff1c0cf2a7f10c0a8c2d95eda32abda1e072"
+    },
+    {
+      "kind": "KafkaTopic",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-a-audit",
+      "source_path": "environments/sandbox-tenants/a/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "3c56f873f35a52836aca839130950187be5fd45984a694c09543288491abd48f",
+      "semantic_sha256": "ac3664b050ea496b7b0157afbd8b223c46fec398c4d5698e88eaa69cfaefee9a"
+    },
+    {
+      "kind": "KafkaUser",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-a-producer",
+      "source_path": "environments/sandbox-tenants/a/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "3c56f873f35a52836aca839130950187be5fd45984a694c09543288491abd48f",
+      "semantic_sha256": "0afe20b6bc28f33713e7fcc71f1755414046504c70ac9d90345fbf3a65c1207c"
+    },
+    {
+      "kind": "KafkaUser",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-a-consumer",
+      "source_path": "environments/sandbox-tenants/a/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "3c56f873f35a52836aca839130950187be5fd45984a694c09543288491abd48f",
+      "semantic_sha256": "a7133bdaab1feff5c156acc465d5a4a3d053da60deb1b1a864d0b8fd5b117445"
+    },
+    {
+      "kind": "KafkaTopic",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-b-events",
+      "source_path": "environments/sandbox-tenants/b/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "10a52542282ba94e88a6abef7de76ffe0865a7abe61d1296b7cbe8591f7c3cc1",
+      "semantic_sha256": "319a7bb065ceb542594bb44f75ee2443f6d30ddd55fa04fa17c5aac92955b76d"
+    },
+    {
+      "kind": "KafkaTopic",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-b-audit",
+      "source_path": "environments/sandbox-tenants/b/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "10a52542282ba94e88a6abef7de76ffe0865a7abe61d1296b7cbe8591f7c3cc1",
+      "semantic_sha256": "c4941eff83b3b62a9df04d6844a843ee8f7a3a5064874ea334b7b47128675207"
+    },
+    {
+      "kind": "KafkaUser",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-b-producer",
+      "source_path": "environments/sandbox-tenants/b/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "10a52542282ba94e88a6abef7de76ffe0865a7abe61d1296b7cbe8591f7c3cc1",
+      "semantic_sha256": "23dd148050918de5677d06df9f4f8fa4e8210bce06a087b1b8acb47be0bfb478"
+    },
+    {
+      "kind": "KafkaUser",
+      "namespace": "kaas-kafka",
+      "name": "kaas-sbx-b-consumer",
+      "source_path": "environments/sandbox-tenants/b/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "10a52542282ba94e88a6abef7de76ffe0865a7abe61d1296b7cbe8591f7c3cc1",
+      "semantic_sha256": "fa908dd1f82da1b732aa718866c291b90a4318887ff78ea70b9b58a353bff289"
+    },
+    {
+      "kind": "ConfigMap",
+      "namespace": "kaas-kafka",
+      "name": "kaas-dev-r3-jmx-metrics",
+      "source_path": "packaging/r3-quota-metrics/candidate/metrics-configmap.yaml.disabled",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "6d51ccd5b21abc36716709bf83ff800ffdde54c3edf0797174de54cdd38c273c",
+      "semantic_sha256": "03e14d838c7231e729c000c4639226cefcaf8da21677d686abd21e496f676d4d"
+    },
+    {
+      "kind": "PodMonitor",
+      "namespace": "kaas-kafka",
+      "name": "kaas-dev-broker-metrics",
+      "source_path": "qualification/r3/r3-03/activation-execution/candidate/broker-scrape/podmonitor.yaml.disabled",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "a10e6040ff925b01a65285e760f57b3842b8ab54c5f6e88f26b10b5873f5f576",
+      "semantic_sha256": "4d56f191a9f400ba03af90a75778be90cbbd453dfa7c8cc94cc89b882e344d4e"
+    },
+    {
+      "kind": "ServiceAccount",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-postgres",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "2893a60bf2ae3b8a59f42ea073fd71512b638e77219c7d16eaa77a2b1441f385"
+    },
+    {
+      "kind": "PersistentVolumeClaim",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-postgres-data",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "19fc266304716a06f1f1aca005e51e5da6498713ece5f5778d2f77a47d5572d6"
+    },
+    {
+      "kind": "Service",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-postgres",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "f0ed78ffaf64c13013689bbedbacfc79c3a9b44743d9728d0f8e38817fbdebd6"
+    },
+    {
+      "kind": "ConfigMap",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-postgres-config",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "f41d098111f9a7a9d863ce9618bc0c2a17748559b27b17acd478e36d47d68291"
+    },
+    {
+      "kind": "ConfigMap",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-db-ca",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "e3d3cc45bb5fdecbeb4acb943d419491789b6187b93529cbc4cbc694f20161d9"
+    },
+    {
+      "kind": "Deployment",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-postgres",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "4245cbf81cf618b24c8031535809cf42bbe1c9be93623e3512f1be1cfd906aa0"
+    },
+    {
+      "kind": "NetworkPolicy",
+      "namespace": "kaas-c5-registry",
+      "name": "c5-default-deny-ingress",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "eed24655093fc44e95e5c9cf617bab954972f60b30b1627342c6a989abd7fbda"
+    },
+    {
+      "kind": "NetworkPolicy",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-postgres-from-api",
+      "source_path": "governance/c5-registry/rendered/postgres/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "e287b9af3dcd06e3b92ca74a706789f60367576b50cb88aa5c32ec4edb8364eb",
+      "semantic_sha256": "d1096cb0fa517e7b79e529a7c883cea7cb23da4f5dd67644dedd16e417118682"
+    },
+    {
+      "kind": "ApicurioRegistry3",
+      "namespace": "kaas-c5-registry",
+      "name": "kaas-c5-registry",
+      "source_path": "deployment/first-healthy-2026-11-27/registry/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "2224be66d4d91d84bd611cdfc99e86c382fd1e64648949a3a214c9577dc3ca1a",
+      "semantic_sha256": "9533d8d6bb5be3d260546d49c6b4ee4d3e8712046267c41ae5340d6f4b9d3d88"
+    },
+    {
+      "kind": "Route",
+      "namespace": "kaas-c5-registry",
+      "name": "kaas-c5-registry-app",
+      "source_path": "deployment/first-healthy-2026-11-27/registry/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "2224be66d4d91d84bd611cdfc99e86c382fd1e64648949a3a214c9577dc3ca1a",
+      "semantic_sha256": "c2f47d67178a4dd16391363a6da5551393d740b8b67a36c8c9479a1be390c13e"
+    },
+    {
+      "kind": "Route",
+      "namespace": "kaas-c5-registry",
+      "name": "kaas-c5-registry-ui",
+      "source_path": "deployment/first-healthy-2026-11-27/registry/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "2224be66d4d91d84bd611cdfc99e86c382fd1e64648949a3a214c9577dc3ca1a",
+      "semantic_sha256": "92a4ab11dc5285222cb2a0a0724e423a0d16dd70bafdeb6e208bb9537aa8c10f"
+    },
+    {
+      "kind": "NetworkPolicy",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-app-ingress",
+      "source_path": "deployment/first-healthy-2026-11-27/registry/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "2224be66d4d91d84bd611cdfc99e86c382fd1e64648949a3a214c9577dc3ca1a",
+      "semantic_sha256": "9e8f336d23ad27094baaaa925ba4468f09820bc8d221c6be4c01bb44748931fb"
+    },
+    {
+      "kind": "NetworkPolicy",
+      "namespace": "kaas-c5-registry",
+      "name": "registry-ui-ingress",
+      "source_path": "deployment/first-healthy-2026-11-27/registry/resources.yaml",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "2224be66d4d91d84bd611cdfc99e86c382fd1e64648949a3a214c9577dc3ca1a",
+      "semantic_sha256": "4d54af0ec24001b8b2560a26fb05bbaee65a7a6974346e33877675dacf295b40"
+    },
+    {
+      "kind": "PrometheusRule",
+      "namespace": "kaas-kafka",
+      "name": "kaas-dashboard-broker",
+      "source_path": "packaging/r3-maintenance-offline/monitoring/broker.yaml.disabled",
+      "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+      "source_file_sha256": "22d9e812d83d02f587208b5042cead58b0d749402c75ad92f97eebc3437abab4",
+      "semantic_sha256": "faae61350d76e15e59995200302af373ca6a3c00b79eb7b7779d9067fd7e130a"
+    }
+  ],
+  "excluded": "Test Jobs, probes, evidence services, builds, smoke fixtures, bootstrap realm import and Argo registration. Existing IdP/operator/namespace/Secret/CA/bootstrap contracts are prerequisites.",
+  "kind_counts": {
+    "KafkaNodePool": 1,
+    "Kafka": 1,
+    "KafkaTopic": 4,
+    "KafkaUser": 4,
+    "ConfigMap": 3,
+    "PodMonitor": 1,
+    "ServiceAccount": 1,
+    "PersistentVolumeClaim": 1,
+    "Service": 1,
+    "Deployment": 1,
+    "NetworkPolicy": 4,
+    "ApicurioRegistry3": 1,
+    "Route": 2,
+    "PrometheusRule": 1
+  }
+}

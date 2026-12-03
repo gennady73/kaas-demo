@@ -1,0 +1,10 @@
+{
+  "live_execution": false,
+  "one_controlled_fault": false,
+  "authority_reference": null,
+  "target_pod_uid": null,
+  "profile_sha256": null,
+  "implementation_sha256": null,
+  "not_before_unix": null,
+  "not_after_unix": null
+}

@@ -1,5 +1,7 @@
 # Remaining project completion work
 
+**Historical December2 plan.** The [December3 delivery plan](delivery-plan-2026-12-03.md) supersedes its active queue: R3-08 sandbox continuity is suspended by owner direction and retained for the real environment.
+
 The shared sandbox launch is complete. Three R3 qualification areas remain after the scoped R3-05 pass; the Orders-to-Warehouse story does not introduce another acceptance gate. No passed security, payload or Registry case needs repetition merely to close the current queue. This plan authorizes no deployment, test traffic, overnight workload or disruptive action.
 
 ## Finish the selected sandbox qualification

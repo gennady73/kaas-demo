@@ -1,0 +1,925 @@
+# OFFLINE REFERENCE EXPORT. Not registered, applied or a production profile.
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: dual-role
+  namespace: kaas-kafka
+  annotations:
+    argocd.argoproj.io/sync-wave: '0'
+  labels:
+    strimzi.io/cluster: kaas-dev
+spec:
+  replicas: 3
+  roles:
+  - controller
+  - broker
+  storage:
+    type: persistent-claim
+    size: 20Gi
+    class: gp3-csi
+    deleteClaim: false
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      cpu: '1'
+      memory: 2Gi
+  jvmOptions:
+    -Xms: 512m
+    -Xmx: 1g
+  template:
+    pod:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                strimzi.io/name: kaas-dev-kafka
+            topologyKey: kubernetes.io/hostname
+---
+apiVersion: kafka.strimzi.io/v1
+kind: Kafka
+metadata:
+  name: kaas-dev
+  namespace: kaas-kafka
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+spec:
+  kafka:
+    metricsConfig:
+      type: jmxPrometheusExporter
+      valueFrom:
+        configMapKeyRef:
+          name: kaas-dev-r3-jmx-metrics
+          key: metrics.yml
+    version: 4.2.0
+    image: registry.redhat.io/amq-streams/kafka-42-rhel9@sha256:ce7dc91b664600c6f06e1df3d6b56a4684bb779865d9c28b4df648addd89189d
+    listeners:
+    - name: tls
+      port: 9093
+      type: internal
+      tls: true
+      authentication:
+        type: scram-sha-512
+      networkPolicyPeers:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kaas-kafka
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kaas-demo
+    authorization:
+      type: simple
+    config:
+      default.replication.factor: 2
+      min.insync.replicas: 2
+      offsets.topic.replication.factor: 2
+      transaction.state.log.replication.factor: 2
+      transaction.state.log.min.isr: 2
+      log.retention.ms: 21600000
+      auto.create.topics.enable: false
+      message.max.bytes: 3145728
+      replica.fetch.max.bytes: 4194304
+      unclean.leader.election.enable: false
+  entityOperator:
+    topicOperator: &id001
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
+      jvmOptions:
+        -Xms: 128m
+        -Xmx: 256m
+    userOperator: *id001
+  cruiseControl:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 768Mi
+    jvmOptions:
+      -Xms: 128m
+      -Xmx: 256m
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: kaas-sbx-a-events
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-a
+spec:
+  topicName: kaas-sbx-a-events
+  partitions: 1
+  replicas: 2
+  config:
+    retention.ms: 21600000
+    min.insync.replicas: 2
+    max.message.bytes: 3145728
+    cleanup.policy: delete
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: kaas-sbx-a-audit
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-a
+spec:
+  topicName: kaas-sbx-a-audit
+  partitions: 1
+  replicas: 2
+  config:
+    retention.ms: 21600000
+    min.insync.replicas: 2
+    max.message.bytes: 3145728
+    cleanup.policy: delete
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaUser
+metadata:
+  name: kaas-sbx-a-producer
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-a
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+    - resource:
+        type: topic
+        name: kaas-sbx-a-events
+        patternType: literal
+      operations:
+      - Write
+      - Describe
+    - resource:
+        type: topic
+        name: kaas-sbx-a-audit
+        patternType: literal
+      operations:
+      - Write
+      - Describe
+    - resource:
+        type: cluster
+      operations:
+      - IdempotentWrite
+  quotas:
+    producerByteRate: 65536
+    consumerByteRate: 65536
+    requestPercentage: 5
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaUser
+metadata:
+  name: kaas-sbx-a-consumer
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-a
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+    - resource:
+        type: topic
+        name: kaas-sbx-a-events
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+    - resource:
+        type: topic
+        name: kaas-sbx-a-audit
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+    - resource:
+        type: group
+        name: kaas-sbx-a-events-group
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+    - resource:
+        type: group
+        name: kaas-sbx-a-audit-group
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+  quotas:
+    producerByteRate: 65536
+    consumerByteRate: 262144
+    requestPercentage: 5
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: kaas-sbx-b-events
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-b
+spec:
+  topicName: kaas-sbx-b-events
+  partitions: 1
+  replicas: 2
+  config:
+    retention.ms: 21600000
+    min.insync.replicas: 2
+    max.message.bytes: 3145728
+    cleanup.policy: delete
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: kaas-sbx-b-audit
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-b
+spec:
+  topicName: kaas-sbx-b-audit
+  partitions: 1
+  replicas: 2
+  config:
+    retention.ms: 21600000
+    min.insync.replicas: 2
+    max.message.bytes: 3145728
+    cleanup.policy: delete
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaUser
+metadata:
+  name: kaas-sbx-b-producer
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-b
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+    - resource:
+        type: topic
+        name: kaas-sbx-b-events
+        patternType: literal
+      operations:
+      - Write
+      - Describe
+    - resource:
+        type: topic
+        name: kaas-sbx-b-audit
+        patternType: literal
+      operations:
+      - Write
+      - Describe
+    - resource:
+        type: cluster
+      operations:
+      - IdempotentWrite
+  quotas:
+    producerByteRate: 65536
+    consumerByteRate: 65536
+    requestPercentage: 5
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaUser
+metadata:
+  name: kaas-sbx-b-consumer
+  namespace: kaas-kafka
+  labels:
+    strimzi.io/cluster: kaas-dev
+    kaas.example.com/tenant: kaas-sbx-b
+spec:
+  authentication:
+    type: scram-sha-512
+  authorization:
+    type: simple
+    acls:
+    - resource:
+        type: topic
+        name: kaas-sbx-b-events
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+    - resource:
+        type: topic
+        name: kaas-sbx-b-audit
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+    - resource:
+        type: group
+        name: kaas-sbx-b-events-group
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+    - resource:
+        type: group
+        name: kaas-sbx-b-audit-group
+        patternType: literal
+      operations:
+      - Read
+      - Describe
+  quotas:
+    producerByteRate: 65536
+    consumerByteRate: 262144
+    requestPercentage: 5
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kaas-dev-r3-jmx-metrics
+  namespace: kaas-kafka
+data:
+  metrics.yml: "lowercaseOutputName: true\nrules:\n- pattern: kafka.server<type=ReplicaManager,\
+    \ name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|OfflineReplicaCount)><>Value\n\
+    \  name: kafka_server_replicamanager_$1\n  type: GAUGE\n- pattern: kafka.controller<type=KafkaController,\
+    \ name=(ActiveControllerCount|OfflinePartitionsCount)><>Value\n  name: kafka_controller_kafkacontroller_$1\n\
+    \  type: GAUGE\n# R3-05: four explicit user-only entities; no client-id or global\
+    \ entity.\n# Match the full exporter input, including the attribute/value boundary.\n\
+    - pattern: '^kafka\\.server<type=Produce, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>byte-rate:\
+    \ .*$'\n  name: kaas_kafka_quota_byte_rate\n  type: GAUGE\n  help: User-only broker\
+    \ bandwidth quota sensor in bytes per second.\n  labels:\n    quota_type: Produce\n\
+    \    quota_user: $1\n    quota_scope: user\n- pattern: '^kafka\\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)),\
+    \ type=Produce><>byte-rate: .*$'\n  name: kaas_kafka_quota_byte_rate\n  type:\
+    \ GAUGE\n  help: User-only broker bandwidth quota sensor in bytes per second.\n\
+    \  labels:\n    quota_type: Produce\n    quota_user: $1\n    quota_scope: user\n\
+    - pattern: '^kafka\\.server<type=Produce, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time:\
+    \ .*$'\n  name: kaas_kafka_quota_throttle_time_milliseconds\n  type: GAUGE\n \
+    \ help: Average user-only broker quota throttle duration in milliseconds.\n  labels:\n\
+    \    quota_type: Produce\n    quota_user: $1\n    quota_scope: user\n- pattern:\
+    \ '^kafka\\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Produce><>throttle-time:\
+    \ .*$'\n  name: kaas_kafka_quota_throttle_time_milliseconds\n  type: GAUGE\n \
+    \ help: Average user-only broker quota throttle duration in milliseconds.\n  labels:\n\
+    \    quota_type: Produce\n    quota_user: $1\n    quota_scope: user\n- pattern:\
+    \ '^kafka\\.server<type=Fetch, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>byte-rate:\
+    \ .*$'\n  name: kaas_kafka_quota_byte_rate\n  type: GAUGE\n  help: User-only broker\
+    \ bandwidth quota sensor in bytes per second.\n  labels:\n    quota_type: Fetch\n\
+    \    quota_user: $1\n    quota_scope: user\n- pattern: '^kafka\\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)),\
+    \ type=Fetch><>byte-rate: .*$'\n  name: kaas_kafka_quota_byte_rate\n  type: GAUGE\n\
+    \  help: User-only broker bandwidth quota sensor in bytes per second.\n  labels:\n\
+    \    quota_type: Fetch\n    quota_user: $1\n    quota_scope: user\n- pattern:\
+    \ '^kafka\\.server<type=Fetch, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time:\
+    \ .*$'\n  name: kaas_kafka_quota_throttle_time_milliseconds\n  type: GAUGE\n \
+    \ help: Average user-only broker quota throttle duration in milliseconds.\n  labels:\n\
+    \    quota_type: Fetch\n    quota_user: $1\n    quota_scope: user\n- pattern:\
+    \ '^kafka\\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Fetch><>throttle-time:\
+    \ .*$'\n  name: kaas_kafka_quota_throttle_time_milliseconds\n  type: GAUGE\n \
+    \ help: Average user-only broker quota throttle duration in milliseconds.\n  labels:\n\
+    \    quota_type: Fetch\n    quota_user: $1\n    quota_scope: user\n- pattern:\
+    \ '^kafka\\.server<type=Request, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>request-time:\
+    \ .*$'\n  name: kaas_kafka_quota_request_time_percent\n  type: GAUGE\n  help:\
+    \ User-only broker request processing utilization percentage.\n  labels:\n   \
+    \ quota_type: Request\n    quota_user: $1\n    quota_scope: user\n- pattern: '^kafka\\\
+    .server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Request><>request-time:\
+    \ .*$'\n  name: kaas_kafka_quota_request_time_percent\n  type: GAUGE\n  help:\
+    \ User-only broker request processing utilization percentage.\n  labels:\n   \
+    \ quota_type: Request\n    quota_user: $1\n    quota_scope: user\n- pattern: '^kafka\\\
+    .server<type=Request, user=(kaas-sbx-(?:a|b)-(?:producer|consumer))><>throttle-time:\
+    \ .*$'\n  name: kaas_kafka_quota_throttle_time_milliseconds\n  type: GAUGE\n \
+    \ help: Average user-only broker quota throttle duration in milliseconds.\n  labels:\n\
+    \    quota_type: Request\n    quota_user: $1\n    quota_scope: user\n- pattern:\
+    \ '^kafka\\.server<user=(kaas-sbx-(?:a|b)-(?:producer|consumer)), type=Request><>throttle-time:\
+    \ .*$'\n  name: kaas_kafka_quota_throttle_time_milliseconds\n  type: GAUGE\n \
+    \ help: Average user-only broker quota throttle duration in milliseconds.\n  labels:\n\
+    \    quota_type: Request\n    quota_user: $1\n    quota_scope: user\n"
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: kaas-dev-broker-metrics
+  namespace: kaas-kafka
+  labels:
+    kaas.example.com/monitoring: r3-03
+spec:
+  selector:
+    matchLabels:
+      strimzi.io/cluster: kaas-dev
+      strimzi.io/name: kaas-dev-kafka
+      strimzi.io/component-type: kafka
+  namespaceSelector:
+    matchNames:
+    - kaas-kafka
+  podMetricsEndpoints:
+  - port: tcp-prometheus
+    path: /metrics
+    interval: 30s
+    scrapeTimeout: 10s
+    relabelings:
+    - targetLabel: kaas_cluster
+      replacement: kaas-dev
+    - targetLabel: kaas_component
+      replacement: broker
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: registry-postgres
+  namespace: kaas-c5-registry
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: registry-postgres-data
+  namespace: kaas-c5-registry
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: gp3-csi
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: registry-postgres
+  namespace: kaas-c5-registry
+  annotations:
+    service.beta.openshift.io/serving-cert-secret-name: registry-postgres-tls
+spec:
+  selector:
+    app.kubernetes.io/name: c5-registry-postgres
+  ports:
+  - name: postgres
+    port: 5432
+    targetPort: postgres
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: registry-postgres-config
+  namespace: kaas-c5-registry
+data:
+  ssl.conf: 'ssl = on
+
+    ssl_cert_file = ''/etc/pgsql-tls/tls.crt''
+
+    ssl_key_file = ''/etc/pgsql-tls/tls.key''
+
+    password_encryption = ''scram-sha-256''
+
+    '
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: registry-db-ca
+  namespace: kaas-c5-registry
+  annotations:
+    service.beta.openshift.io/inject-cabundle: 'true'
+data: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: registry-postgres
+  namespace: kaas-c5-registry
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: c5-registry-postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: c5-registry-postgres
+    spec:
+      serviceAccountName: registry-postgres
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: postgres
+        image: registry.redhat.io/rhel9/postgresql-16@sha256:3f586d6fd6139bbad131716168590b12db0cdfe4dcbb15ccee65b080d5594b6e
+        ports:
+        - name: postgres
+          containerPort: 5432
+        env:
+        - name: POSTGRESQL_USER
+          value: registry
+        - name: POSTGRESQL_DATABASE
+          value: registry
+        - name: POSTGRESQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: registry-db-credentials
+              key: password
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/pgsql/data
+        - name: tls
+          mountPath: /etc/pgsql-tls
+          readOnly: true
+        - name: config
+          mountPath: /opt/app-root/src/postgresql-cfg
+          readOnly: true
+        readinessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -ec
+            - pg_isready -q -h 127.0.0.1 -p 5432
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 3
+        startupProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -ec
+            - pg_isready -q -h 127.0.0.1 -p 5432
+          failureThreshold: 30
+          periodSeconds: 10
+          timeoutSeconds: 3
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: registry-postgres-data
+      - name: tls
+        secret:
+          secretName: registry-postgres-tls
+          defaultMode: 288
+      - name: config
+        configMap:
+          name: registry-postgres-config
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: c5-default-deny-ingress
+  namespace: kaas-c5-registry
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: registry-postgres-from-api
+  namespace: kaas-c5-registry
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: c5-registry-postgres
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/instance: kaas-c5-registry
+          app.kubernetes.io/component: app
+    ports:
+    - port: 5432
+      protocol: TCP
+---
+apiVersion: registry.apicur.io/v1
+kind: ApicurioRegistry3
+metadata:
+  name: kaas-c5-registry
+  namespace: kaas-c5-registry
+spec:
+  app:
+    replicas: 1
+    ingress:
+      enabled: false
+    networkPolicy:
+      enabled: false
+    podDisruptionBudget:
+      enabled: false
+    storage:
+      type: postgresql
+      sql:
+        dataSource:
+          url: jdbc:postgresql://registry-postgres.kaas-c5-registry.svc:5432/registry?sslmode=verify-full&sslrootcert=/etc/postgres-ca/service-ca.crt
+          username: registry
+          password:
+            name: registry-db-credentials
+            key: password
+    auth:
+      enabled: true
+      appClientId: c5-registry-api
+      uiClientId: c5-registry-ui
+      authServerUrl: https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc
+      redirectUri: https://kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com/
+      logoutUrl: https://kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com/
+      anonymousReadsEnabled: false
+      basicAuth:
+        enabled: false
+      tls:
+        tlsVerificationType: required
+        truststoreSecretRef:
+          name: registry-oidc-trust
+          key: ca.p12
+        truststorePasswordSecretRef:
+          name: registry-oidc-trust
+          key: ca.password
+      authz:
+        enabled: true
+        ownerOnlyEnabled: true
+        groupAccessEnabled: true
+        readAccessEnabled: false
+        roles:
+          source: token
+          admin: sr-admin
+          developer: sr-developer
+          readOnly: sr-readonly
+        adminOverride:
+          enabled: true
+          from: token
+          type: role
+          role: sr-admin
+    env:
+    - name: QUARKUS_OIDC_TOKEN_AUDIENCE
+      value: c5-registry-api
+    - name: QUARKUS_OIDC_ROLES_ROLE_CLAIM_PATH
+      value: realm_access/roles
+    - name: QUARKUS_HTTP_CORS_ENABLED
+      value: 'true'
+    - name: QUARKUS_HTTP_CORS_ORIGINS
+      value: https://kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com
+    - name: APICURIO_AUTH_ANONYMOUS_READ_ACCESS_ENABLED
+      value: 'false'
+    - name: APICURIO_AUTH_AUTHENTICATED_READ_ACCESS_ENABLED
+      value: 'false'
+    podTemplateSpec:
+      spec:
+        automountServiceAccountToken: false
+        securityContext:
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        containers:
+        - name: apicurio-registry-app
+          image: registry.redhat.io/apicurio/apicurio-registry-rhel9@sha256:73a58499f0c827ecb958de02753962ab951ddc39bfa3c17f692fed8cded3f4b5
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: '1'
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+          volumeMounts:
+          - name: pg-ca
+            mountPath: /etc/postgres-ca
+            readOnly: true
+        volumes:
+        - name: pg-ca
+          configMap:
+            name: registry-db-ca
+      metadata:
+        annotations:
+          kaas.example.com/realm-ready: '2026-11-29'
+  ui:
+    enabled: true
+    replicas: 1
+    ingress:
+      enabled: false
+    networkPolicy:
+      enabled: false
+    podDisruptionBudget:
+      enabled: false
+    env:
+    - name: REGISTRY_API_URL
+      value: https://kaas-c5-registry-api.apps.ocp.rddgh.sandbox3088.opentlc.com/apis/registry/v3
+    - name: REGISTRY_AUTH_TYPE
+      value: oidc
+    - name: REGISTRY_AUTH_URL
+      value: https://sso.apps.ocp.rddgh.sandbox3088.opentlc.com/realms/kaas-c5-poc
+    - name: REGISTRY_AUTH_CLIENT_ID
+      value: c5-registry-ui
+    - name: REGISTRY_AUTH_CLIENT_SCOPES
+      value: openid profile email
+    - name: REGISTRY_AUTH_REDIRECT_URL
+      value: https://kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com/
+    - name: REGISTRY_AUTH_RBAC_ENABLED
+      value: 'true'
+    - name: REGISTRY_AUTH_OBAC_ENABLED
+      value: 'true'
+    podTemplateSpec:
+      spec:
+        automountServiceAccountToken: false
+        securityContext:
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        containers:
+        - name: apicurio-registry-ui
+          image: registry.redhat.io/apicurio/apicurio-registry-ui-rhel9@sha256:6ff4b3a98498d8acd4249b8cf5e11926a86e7fe5969d13531255ec11d34e10fa
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+          volumeMounts:
+          - name: ui-assets
+            mountPath: /opt/app-root/src
+        initContainers:
+        - name: writable-ui-assets
+          image: registry.redhat.io/apicurio/apicurio-registry-ui-rhel9@sha256:6ff4b3a98498d8acd4249b8cf5e11926a86e7fe5969d13531255ec11d34e10fa
+          command:
+          - /bin/sh
+          - -ec
+          - cp -R /opt/app-root/src/. /work/
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+          volumeMounts:
+          - name: ui-assets
+            mountPath: /work
+        volumes:
+        - name: ui-assets
+          emptyDir:
+            sizeLimit: 128Mi
+  consolePlugin:
+    enabled: false
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: kaas-c5-registry-app
+  namespace: kaas-c5-registry
+spec:
+  host: kaas-c5-registry-api.apps.ocp.rddgh.sandbox3088.opentlc.com
+  to:
+    kind: Service
+    name: kaas-c5-registry-app-service
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: kaas-c5-registry-ui
+  namespace: kaas-c5-registry
+spec:
+  host: kaas-c5-registry-ui.apps.ocp.rddgh.sandbox3088.opentlc.com
+  to:
+    kind: Service
+    name: kaas-c5-registry-ui-service
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: registry-app-ingress
+  namespace: kaas-c5-registry
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: kaas-c5-registry
+      app.kubernetes.io/component: app
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          policy-group.network.openshift.io/ingress: ''
+    - podSelector:
+        matchLabels:
+          kaas.c5/client: 'true'
+    ports:
+    - port: 8080
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: registry-ui-ingress
+  namespace: kaas-c5-registry
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: kaas-c5-registry
+      app.kubernetes.io/component: ui
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          policy-group.network.openshift.io/ingress: ''
+    ports:
+    - port: 8080
+      protocol: TCP
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: kaas-dashboard-broker
+  namespace: kaas-kafka
+  labels:
+    kaas.example.com/monitoring: dashboard-only
+spec:
+  groups:
+  - name: kaas-dashboard-broker
+    interval: 30s
+    rules:
+    - record: kaas:broker_scrape_problem
+      expr: (sum(up{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+        < bool 3) or vector(1)
+      labels:
+        kaas_service: kaas-dev
+        kaas_use: dashboard-only
+    - record: kaas:broker_family_missing
+      expr: max(label_replace((((count(kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+        or vector(0)) < bool 3)), "family", "0", "", "") or label_replace((((count(kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+        or vector(0)) < bool 3)), "family", "1", "", "") or label_replace((((count(kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+        or vector(0)) < bool 3)), "family", "2", "", "") or label_replace((((count(kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+        or vector(0)) < bool 3)), "family", "3", "", ""))
+      labels:
+        kaas_service: kaas-dev
+        kaas_use: dashboard-only
+    - record: kaas:broker_under_min_isr
+      expr: max(kafka_server_replicamanager_underminisrpartitioncount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+      labels:
+        kaas_service: kaas-dev
+        kaas_use: dashboard-only
+    - record: kaas:broker_under_replicated
+      expr: max(kafka_server_replicamanager_underreplicatedpartitions{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+      labels:
+        kaas_service: kaas-dev
+        kaas_use: dashboard-only
+    - record: kaas:broker_offline_partitions
+      expr: max(kafka_controller_kafkacontroller_offlinepartitionscount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+      labels:
+        kaas_service: kaas-dev
+        kaas_use: dashboard-only
+    - record: kaas:broker_active_controllers
+      expr: sum(kafka_controller_kafkacontroller_activecontrollercount{namespace="kaas-kafka",kaas_cluster="kaas-dev",kaas_component="broker"})
+      labels:
+        kaas_service: kaas-dev
+        kaas_use: dashboard-only

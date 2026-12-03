@@ -1,0 +1,29 @@
+PASS positive seed a
+PASS positive recover a
+PASS positive seed b
+PASS positive recover b
+PASS invalid baseline a true
+PASS invalid baseline a -1
+PASS invalid baseline a 1.5
+PASS invalid baseline a 9007199254740991
+PASS invalid baseline a 9007199254740992
+PASS invalid baseline b true
+PASS invalid baseline b -1
+PASS invalid baseline b 1.5
+PASS invalid baseline b 9007199254740991
+PASS invalid baseline b 9007199254740992
+PASS disabled before native start
+PASS wrong image identity before data
+PASS lag blocks seed
+PASS changed group blocks recovery probe
+PASS durable intent required before send
+PASS unknown ACK stops without second send
+PASS bad received value
+PASS bad received key
+PASS bad received offset
+PASS duplicate receipt stops before second commit
+PASS close failure cannot pass
+PASS wrong seal count cannot pass
+PASS worker deadline bound
+PASS backlog recovery never pre-polls through Position
+TOTAL 28 OFFLINE RECOVERY WORKER CHECKS

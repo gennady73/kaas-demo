@@ -1,5 +1,7 @@
 # Read the current R3 position
 
+**December3 delivery reset:** [current delivery status](current-delivery-status.json) is the queue entry point. R3-08 is suspended by the owner for later execution in the real environment. R3-07 driver implementation is complete offline; its live controlled variant remains disabled/not run. See the [service blueprint](../../blueprint/README.md) for the product and the [delivery plan](../../docs/delivery-plan-2026-12-03.md) for the remaining handover. Historical receipts below remain unchanged.
+
 **December 2 quota update:** [One bounded R3-05 follow-up passed](../../docs/r3-05-quota-followup-result-2026-12-02.md) for the selected sandbox scope:3986 records reconciled, typed Produce/Fetch throttling observed, tenant-B p95 12–15ms, all Jobs held. Earlier partial/INCONCLUSIVE receipts remain historical. Recovery (R3-07), final continuity (R3-08) and release acceptance (R3-09) remain. No workload is armed. Raw auditor verdicts remain INCONCLUSIVE for both runs; the scoped PASS is the explicitly separate combined assessment. See the [verdict index](r3-05/README.md).
 
 The **shared sandbox is launched**. Start with the [launch handoff](../../docs/sandbox-launch-handoff-2026-12-01.md) and [qualification summary](../../docs/r3-qualification-status-2026-12-01.md).

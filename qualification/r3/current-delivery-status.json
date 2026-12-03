@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-12-03",
+  "scope": "Shared sandbox reference and limited service handover",
+  "runtime_health_refreshed": false,
+  "R3-05": {
+    "status": "SCOPED_COMBINED_REVIEW_PASS_RAW_AUDIT_INCONCLUSIVE",
+    "reference": "r3-05/current-assessment.json"
+  },
+  "R3-07": {
+    "status": "DRIVER_IMPLEMENTED_OFFLINE_LIVE_VARIANT_NOT_RUN",
+    "execution_enabled": false,
+    "reference": "../../packaging/r3-recovery/driver/README.md"
+  },
+  "R3-08": {
+    "status": "SUSPENDED_BY_OWNER",
+    "execution_enabled": false,
+    "future_environment": "Real environment; separately scoped/authorized",
+    "requirement_removed": false,
+    "qualified": false
+  },
+  "R3-09": {
+    "status": "OWNER_ACCEPTANCE_PENDING",
+    "production_release_accepted": false
+  },
+  "client_workloads_enabled": false,
+  "broker_fault_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "automatic_next_run": false
+}

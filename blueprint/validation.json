@@ -1,0 +1,25 @@
+{
+  "status": "OFFLINE_REFERENCE_RENDER_AND_CATALOG_PASS",
+  "resources": 26,
+  "source_commit": "61fb7edabb648bee4996b13ccd23b1a8a3359542",
+  "kind_counts": {
+    "ServiceAccount": 1,
+    "ConfigMap": 3,
+    "Service": 1,
+    "PersistentVolumeClaim": 1,
+    "Deployment": 1,
+    "Kafka": 1,
+    "KafkaNodePool": 1,
+    "KafkaTopic": 4,
+    "KafkaUser": 4,
+    "PodMonitor": 1,
+    "PrometheusRule": 1,
+    "NetworkPolicy": 4,
+    "ApicurioRegistry3": 1,
+    "Route": 2
+  },
+  "jobs_builds_raw_secrets_or_registrations": 0,
+  "deployed": false,
+  "cluster_requests": 0,
+  "limitation": "Local rendering/semantic/source catalog checks only; prerequisite/target adaptation and deployment not performed."
+}

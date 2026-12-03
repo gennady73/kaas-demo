@@ -1,0 +1,25 @@
+{
+  "schema": "r307-driver-profile/v1",
+  "execution_enabled": false,
+  "deletion_enabled": false,
+  "external_notifications_enabled": false,
+  "continuity_status": "SUSPENDED_BY_OWNER_REAL_ENVIRONMENT_LATER",
+  "plan": {
+    "schema": "r307-driver-plan/v1",
+    "run_id": "r3-payload-r307-candidate",
+    "record_bytes": 1024,
+    "seed_count": 16,
+    "probe_count": 1,
+    "max_value_bytes": 34816,
+    "worker_seconds": 120,
+    "recovery_seconds": 900,
+    "stable_seconds": 60,
+    "srs_seconds": 10800,
+    "baselines": {
+      "a": null,
+      "b": null
+    },
+    "deletion_enabled": false,
+    "external_notifications_enabled": false
+  }
+}

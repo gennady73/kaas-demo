@@ -1,0 +1,1 @@
+time="2026-12-03T10:05:24+02:00" level=error msg="GoError: stat /recovery/plan.json: no such file or directory\n\tat go.k6.io/k6/internal/js.(*Bundle).setInitGlobals.func3 (native)\n\tat file:///tmp/r307-inspect-7_zmvp17/worker.js:2:79(33)\n" hint="script exception"

@@ -1,0 +1,12 @@
+{
+  "status": "OFFLINE_INIT_AND_ABI_IMPORT_PASS",
+  "binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "scenarios": [
+    "a",
+    "b"
+  ],
+  "network_clients_created": 0,
+  "live_execution": false,
+  "source": "Existing verified local R3-04 binary; k6 inspect only, never k6 run",
+  "initial_attempt": "inspect does not import system env by default; initial source-root setup failed before native clients. Explicit -e fixed harness invocation; original diagnostic retained."
+}

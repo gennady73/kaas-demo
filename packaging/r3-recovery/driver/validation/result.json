@@ -1,0 +1,32 @@
+{
+  "status": "OFFLINE_IMPLEMENTATION_PASS_NOT_LIVE_RECOVERY",
+  "worker_checks": 28,
+  "python_regressions": 24,
+  "native_inspection": "PASS_REAL_BINARY_INIT_ONLY_NO_CLIENTS",
+  "binary_sha256": "80f9bc5ea69af70e5e8acb2290d2a909bac53a3c7f7fedfdee3f197679dd1858",
+  "implementation_lock_sha256": "d9004850b457d88547f0730f9e0f9bfdc65b3d0be2b43e9ec2c54c1c4831e89f",
+  "current_source_sha256": {
+    "packaging/r3-recovery/driver/core.mjs": "3b988fd6477bd3212c6ddef37f0f4b3561e39148eb214e16b4306f6f15194c6b",
+    "packaging/r3-recovery/driver/worker.js": "3843a17ac6736bd369e7797444899f088b1e649dd2410bca3d2ee16196db8de2",
+    "packaging/r3-recovery/driver/inspect.js": "1bcca836e44ae84be3587041fa6eb6ff0dcc4f0d28c974de55df224523278001",
+    "packaging/r3-recovery/driver/launcher.py": "ff1e6f7d9d3b032d56bbc57415ab27c87c83a8982aa69d2ebeab41a3d679d01c",
+    "packaging/r3-recovery/driver/audit.py": "9f9208d36399a5a7efa71f3541a7d1da1e94d6738c73ad2c383c7580c9d798d6",
+    "packaging/r3-recovery/driver/coordinator.py": "fae04c367fe4f46182f822bd89dada931f43706e96024ef9a79430b57b5b2e40",
+    "packaging/r3-recovery/driver/adapter.py": "8eabdd7eee67bebf5e85be42d8271ead762848a413012d97cb5972c892371909",
+    "packaging/r3-recovery/driver/main.py": "404187969624f54c8c608c01a59144bbc95caf30c0407ad5d3a4a90c6100ab55",
+    "operations/qualification_offline.py": "db55b7545be355d7546763775afa9f73b8200898838e047d0bf4f43466880316",
+    "packaging/r3-quota/client.disabled.yaml": "b1968aefcf6747893efe847e96f2466869a93d4bb21763c9e786e3d3372697ac",
+    "qualification/r3/r3-05/followup-2026-12-02/executed-source/Topology.java": "b68727a02ddd1eafbc28532189afcd323d9124116d90831acdf090506ff42fb6",
+    "qualification/r3/r3-05/followup-2026-12-02/executed-source/log4j2.properties": "da852de93f47c369d4ab4481276a6b417be7b1459c097d3d77ae57956e78fe25"
+  },
+  "disabled_rendered_phases": [
+    "inspect",
+    "seed",
+    "recover"
+  ],
+  "real_cluster_requests": 0,
+  "real_Kafka_clients_started": 0,
+  "real_faults": 0,
+  "live_recovery_qualified": false,
+  "R3_08_status": "SUSPENDED_BY_OWNER_REAL_ENVIRONMENT_LATER"
+}

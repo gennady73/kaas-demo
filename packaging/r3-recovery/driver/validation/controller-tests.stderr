@@ -1,0 +1,29 @@
+test_900s_bound_is_incomplete_not_fake_3h_fail (test_driver.DriverTests.test_900s_bound_is_incomplete_not_fake_3h_fail) ... ok
+test_PV_identity_change_stops (test_driver.DriverTests.test_PV_identity_change_stops) ... ok
+test_bad_boolean_offset_rejected_even_when_resealed (test_driver.DriverTests.test_bad_boolean_offset_rejected_even_when_resealed) ... ok
+test_bad_initial_health_blocks_data (test_driver.DriverTests.test_bad_initial_health_blocks_data) ... ok
+test_cli_run_without_approval_rejected (test_driver.DriverTests.test_cli_run_without_approval_rejected) ... ok
+test_disabled_adapter_never_invokes_subprocess (test_driver.DriverTests.test_disabled_adapter_never_invokes_subprocess) ... ok
+test_expired_window_blocks_everything (test_driver.DriverTests.test_expired_window_blocks_everything) ... ok
+test_export_failure_blocks_fault (test_driver.DriverTests.test_export_failure_blocks_fault) ... ok
+test_extra_restart_stops (test_driver.DriverTests.test_extra_restart_stops) ... ok
+test_full_sequence_synthetic_no_cluster (test_driver.DriverTests.test_full_sequence_synthetic_no_cluster) ... ok
+test_hold_failure_overrides_success (test_driver.DriverTests.test_hold_failure_overrides_success) ... ok
+test_invalid_signal_binding_never_invokes_oc (test_driver.DriverTests.test_invalid_signal_binding_never_invokes_oc) ... ok
+test_missing_receipt_rejected_even_when_resealed (test_driver.DriverTests.test_missing_receipt_rejected_even_when_resealed) ... ok
+test_oc_metadata_builder_arms_ephemeral_objects_with_mock_runner (test_driver.DriverTests.test_oc_metadata_builder_arms_ephemeral_objects_with_mock_runner) ... ok
+test_old_job_drift_blocks_fault (test_driver.DriverTests.test_old_job_drift_blocks_fault) ... ok
+test_optimized_python_rejected (test_driver.DriverTests.test_optimized_python_rejected) ... ok
+test_rendered_all_phases_disabled_no_fault_in_workers (test_driver.DriverTests.test_rendered_all_phases_disabled_no_fault_in_workers) ... ok
+test_resealed_bad_journal_blocks_fault (test_driver.DriverTests.test_resealed_bad_journal_blocks_fault) ... ok
+test_reuse_or_crash_receipt_cannot_reinject (test_driver.DriverTests.test_reuse_or_crash_receipt_cannot_reinject) ... ok
+test_signal_timeout_never_retries (test_driver.DriverTests.test_signal_timeout_never_retries) ... ok
+test_stability_failure_is_incomplete (test_driver.DriverTests.test_stability_failure_is_incomplete) ... ok
+test_unapproved_cannot_send_or_fault (test_driver.DriverTests.test_unapproved_cannot_send_or_fault) ... ok
+test_uncertain_signal_observed_recovery_no_second_fault (test_driver.DriverTests.test_uncertain_signal_observed_recovery_no_second_fault) ... ok
+test_wrong_implementation_approval_rejected (test_driver.DriverTests.test_wrong_implementation_approval_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.321s
+
+OK
